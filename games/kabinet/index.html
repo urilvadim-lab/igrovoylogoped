@@ -197,10 +197,22 @@ main .cab .promo>div{padding-right:34px}
 main .cab .promo .consult{grid-column:1/-1;display:block;text-align:center;background:#fff;color:#14534d;border:2px solid #1d726a;border-radius:999px;padding:12px 16px;font:700 15px Onest,sans-serif;text-decoration:none}
 @media(max-width:560px){main .go2b{grid-template-columns:1fr}main .cab .box,main .go2{padding:20px 18px}}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114300635', 'ym');
+    ym(114300635, 'init', {webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:true});
+</script>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все игры</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/#faq">Помощь</a></nav></div></header>
 <main class="s" id="m"></main>
+<script src="/platform/track.js"></script>
 <div class="sf"><a href="../../privacy/">Политика конфиденциальности</a> · <a href="../../oferta/">Публичная оферта</a><br>Поддержка: <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a></div>
 <script>
 (function(){
@@ -217,7 +229,11 @@ function $(id){return document.getElementById(id);}
 function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
 function say(e){var x=$("er");if(x)x.textContent=ERR[e]||"Что-то пошло не так. Повторите позже.";}
 var st=null, more=false, changed=false, returned=/[?&]s=return/.test(location.search), polls=0, timer=0;   /* st = последний ответ сервера */
-function remember(r){st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);}
+/* отметки для статистики (platform/track.js); без почты и кода */
+function goal(n,p){if(window.iglGoal)window.iglGoal(n,p);}
+/* оплата считается один раз: после перехода к оплате с этого устройства сервер подтвердил доступ */
+function paid(r){var t=0;try{t=+localStorage.getItem("igl_pay_started")||0;}catch(e){}if(!t||!r.access||!r.card||r.pending)return;try{localStorage.removeItem("igl_pay_started");}catch(e){}if(Date.now()-t<864e5)goal("pay_done",{plan:String(r.plan||"1")});}
+function remember(r){paid(r);st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);}
 function day(t){return new Date(t).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"")+" года";}
 function row(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>';}
 var WAYS={sbp:'СБП',sberbank:'SberPay',tinkoff_bank:'T-Pay',yoo_money:'ЮMoney',mir_pay:'Mir Pay',alfabank:'Alfa Pay'};
@@ -292,9 +308,9 @@ function show(n){
  m.innerHTML=views[n]();window.scrollTo(0,0);
  on("f","submit",function(e){e.preventDefault();var b=$("go");
   if(n==="email"){if($("hp").value)return;b.disabled=true;var em=$("em").value.trim().toLowerCase();set({email:em});
-   call("code").then(function(r){b.disabled=false;if(r.ok)show("code");else say(r.error);});}
-  else{b.disabled=true;call("login",{code:$("cd").value.trim(),news:true}).then(function(r){b.disabled=false;if(!r.ok)return say(r.error);remember(r);show("cab");if(r.pending)load();});}});
- function toPay(b,data){b.disabled=true;data.consent=true;call("pay",data).then(function(r){if(r.ok&&r.url){location.href=r.url;return;}b.disabled=false;say(r.error);if(r.error==="price_changed"){changed=true;load();}else if(r.error==="pending"||r.error==="already"||r.error==="pending_plan")load();});}
+   call("code").then(function(r){b.disabled=false;if(r.ok){goal("cab_code");show("code");}else say(r.error);});}
+  else{b.disabled=true;call("login",{code:$("cd").value.trim(),news:true}).then(function(r){b.disabled=false;if(!r.ok)return say(r.error);goal("cab_login");remember(r);show("cab");if(r.pending)load();});}});
+ function toPay(b,data){b.disabled=true;data.consent=true;call("pay",data).then(function(r){if(r.ok&&r.url){goal("pay_click",{plan:String(data.plan)});try{localStorage.setItem("igl_pay_started",String(Date.now()));}catch(e){}setTimeout(function(){location.href=r.url;},300);return;}b.disabled=false;say(r.error);if(r.error==="price_changed"){changed=true;load();}else if(r.error==="pending"||r.error==="already"||r.error==="pending_plan")load();});}
  function arm(){var b=$("start")||$("psave");if(!b)return;var same=n==="planAsk"&&pick===nextPlan();if(n==="planAsk"){var mine=pick===(st.plan||"1");$("cbox").style.display=mine?"none":"";b.disabled=same||(!mine&&!$("ag").checked);}else b.disabled=!$("ag").checked;}
  on("ag","change",arm);
  /* согласие даётся на конкретную сумму: при смене тарифа отметка снимается */
@@ -307,7 +323,7 @@ function show(n){
  on("resume","click",function(){toPay(this,{plan:st.pendingPlan||"1",amount:st.pendingAmount||undefined});});
  on("again","click",function(){var b=this;b.disabled=true;polls=0;call("check").then(function(r){b.disabled=false;if(r.ok){remember(r);draw();watch();}else say(r.error);});});
  on("unbind","click",function(){clearTimeout(timer);show("unbindAsk");});
- on("uyes","click",function(){var b=this;b.disabled=true;call("unbind").then(function(r){if(r.ok){returned=false;remember(r);show("cab");}else{b.disabled=false;say(r.error);}});});
+ on("uyes","click",function(){var b=this;b.disabled=true;call("unbind").then(function(r){if(r.ok){goal("sub_cancel",{plan:String((st&&st.plan)||"1")});returned=false;remember(r);show("cab");}else{b.disabled=false;say(r.error);}});});
  on("back","click",function(e){e.preventDefault();show("email");});
  on("nw2","change",function(){var c=this;c.disabled=true;call("news",{on:c.checked}).then(function(r){c.disabled=false;if(r.ok){remember(r);$("nws").textContent="Сохранено.";}else{c.checked=!c.checked;say(r.error);}});});
  on("out","click",function(){clearTimeout(timer);call("logout").then(function(){st=null;set({});show("email");});});
@@ -315,6 +331,7 @@ function show(n){
  on("no","click",function(){pick="3";show("cab");});
  on("yes","click",function(){var b=this;b.disabled=true;call("remove").then(function(r){if(r.ok){set({});show("email");}else{b.disabled=false;say(r.error);}});});
 }
+goal("cab_open");
 if(get().token){show("cab");load();}
 else show("email");
 })();
