@@ -2,7 +2,23 @@
    в конце сама отмечается сыгранной и возвращает в занятие, где подсвечена следующая игра.
    Обычный запуск игры из каталога не меняется. */
 (function () {
-  if (new URLSearchParams(location.search).get("today") !== "1") return;
+  var mode = new URLSearchParams(location.search).get("today");
+  /* разминка перед тремя играми: в финале запоминаем, что сделана, и ведём обратно в занятие */
+  if (mode === "warm") {
+    var back = function () {
+      var a = document.querySelector('#modal.show #mcard .mnav a[href="index.html"]');
+      if (a) {
+        try { localStorage.setItem("igl_warm", new Date().toLocaleDateString("sv")); } catch (e) {}
+        a.href = "/games/segodnya/#go"; a.textContent = "Дальше: к играм ›";
+      }
+      var top = document.querySelector('a[href="index.html"][title="Все занятия"]');
+      if (top) { top.href = "/games/segodnya/#go"; top.textContent = "‹ К занятию на сегодня"; top.title = "Занятие на сегодня"; }
+    };
+    new MutationObserver(back).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    back();
+    return;
+  }
+  if (mode !== "1") return;
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   var run = read("igl_today_run");
   if (!run || run.date !== new Date().toLocaleDateString("sv") || !read("igl_today")) return;

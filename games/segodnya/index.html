@@ -410,7 +410,7 @@ main{max-width:960px;margin:0 auto;padding:34px 20px 70px;min-height:70vh}
 .stars i.got{background:var(--yellow);color:#fff;box-shadow:0 6px 0 #d8a62f;animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
 .list{display:grid;gap:16px;margin-top:24px}
 .task{display:grid;grid-template-columns:230px 1fr auto;gap:22px;align-items:center;background:#fff;border:3px solid transparent;border-radius:28px;padding:16px;box-shadow:var(--sh)}
-.task.next{border-color:var(--terra)}
+.task.next{border-color:var(--terra)}.task.warm{margin-top:22px;background:var(--mint)}
 .task img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:18px;background:#fbe9cf}
 .task .n{font:700 12.5px Onest,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--hl)}
 .task h3{margin:3px 0 6px;font-size:21px}
@@ -468,7 +468,7 @@ nav a{white-space:nowrap}
   <nav><a href="/games/">Все игры</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/#check">Проверка речи</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="#">Войти</a></nav>
   <a class="btn main small" href="/games/?free=1">Попробовать</a>
 </div></header>
-<script>window.LESSONS={"chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21};</script>
+<script>window.LESSONS={"chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "razminka-dlya-yazychka": 32, "artikulyacionnaya-gimnastika": 33, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21};</script>
 <main>
   <div class="title"><h1>Занятие на сегодня</h1><p id="sub">Два вопроса, и покажем три игры. Регистрация для пробы не нужна.</p></div>
   <div class="steps3" id="steps" role="group" aria-label="Шаги"><button type="button" data-s="1"><i>1</i>Как говорит ребёнок</button><button type="button" data-s="2"><i>2</i>Что развивать</button><button type="button" data-s="3"><i>3</i>Три игры</button></div>
@@ -490,7 +490,7 @@ function nb(t){return t.replace(/(^|[\s(« ])(в|во|на|с|со|к|ко|у|�
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 /* три игры: по очереди из каждого выбранного навыка; если не хватает, другие игры этапа */
 function plan(){
-  var st=games.filter(function(g){return g.stage===s.stage});
+  var st=games.filter(function(g){return g.stage===s.stage&&!/razminka-dlya-yazychka|artikulyacionnaya-gimnastika/.test(g.url)});
   var res=[],n=s.skills.length,off=n?((s.day-1)*3)%n:0,turn=0;
   function free(g){return res.indexOf(g)<0}
   while(res.length<3&&turn<n*3){
@@ -518,7 +518,7 @@ function trialOver(){var d=trialDay();return !isSubscriber()&&!!d&&d!==today()}
 function lockedScreen(){
   mark(0);document.getElementById('steps').hidden=true;
   sub.textContent=nb('Пробный набор вы уже посмотрели.');
-  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 399 ₽ в месяц. Три бесплатные игры по-прежнему открыты целиком.')+'</p><div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/?free=1">Три бесплатные игры</a></div></div>';
+  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 399 ₽ в месяц. Разминка для язычка и три бесплатные игры по-прежнему открыты целиком.')+'</p><div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/lesson.html?l=32">Разминка бесплатно</a><a class="btn line" href="/games/?free=1">Бесплатные игры</a></div></div>';
 }
 function draw(){
   if(trialOver()){lockedScreen();return}
@@ -542,6 +542,8 @@ function draw(){
     h+='<div class="progress">'+(n===3?'Занятие на сегодня пройдено!':(passed===3?'Вы посмотрели всё занятие':'Сыграно '+n+' из 3'))+'<div class="stars">'+[0,1,2].map(function(i){return '<i class="'+(i<n?'got':'')+'">★</i>'}).join('')+'</div></div>';
     if(passed===3&&n<3)h+='<div class="finish"><h2>Это был пробный набор</h2><p>'+nb('Все игры целиком и новые занятия каждый день открываются по подписке.')+'</p><a class="btn main" href="/games/kabinet/">Оформить подписку</a></div>';
     if(n===3)h+='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Отлично позанимались!</h2><p>'+nb('По звёздочке за каждую игру. Завтра будет новый набор.')+'</p><a class="btn line" href="/games/">Посмотреть все игры</a></div><aside class="promo"><img src="/platform/img/alex_face.png" alt=""><div><b>Для родителей: нужна помощь с речью ребёнка?</b><span>Можно разобрать вашу ситуацию на консультации.</span></div><a class="btn line small" href="/aleksandra-karachintseva/">Узнать об Александре</a><button type="button" class="x" aria-label="Скрыть">✕</button></aside>';
+    var warmDone=false;try{warmDone=localStorage.getItem('igl_warm')===today()}catch(e){}
+    h+='<article class="task warm'+(warmDone?' done':'')+'"><img src="/platform/img/warm.jpg" alt=""><div><span class="n">Сначала разминка · 5 минут · бесплатно</span><h3>Разминка для язычка</h3><p>'+nb('Пять упражнений для губ и языка перед играми. Зверята и девочка показывают, ребёнок повторяет.')+'</p></div><div class="act"><a class="btn '+(warmDone?'line':'main')+' small" href="/games/lesson.html?l=32&today=warm">'+(warmDone?'Размяться ещё раз':'▶ Начать разминку')+'</a></div></article>';
     h+='<div class="list">'+list.map(function(g,i){var d=s.done.indexOf(i)>-1,sm=sample.indexOf(i)>-1,why=g.skills.filter(function(k){return s.skills.indexOf(k)>-1}).map(function(k){return '<em>'+SKILLS[k][0]+'</em>'}).join('');return '<article class="task'+(d?' done':sm?' sampled':(i===next?' next':''))+'"><img src="'+g.img+'" alt=""><div><span class="n">Игра '+(i+1)+' из 3'+(i===next&&passed>0?' · следующая':'')+(sm?' · посмотрели пробу':'')+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(nb(g.desc))+'</p><div class="why2">'+(why||'<em class="extra">Дополнительно для этого этапа</em>')+'</div></div><div class="act">'+((d||sm)?'<a class="btn line small" href="'+playUrl(g)+'" data-play="'+i+'">'+(sm?'Посмотреть ещё раз':'Сыграть ещё раз')+'</a>':'<a class="btn '+(i===next?'main':'line')+' small" href="'+playUrl(g)+'" data-play="'+i+'">▶ Играть</a>'+(canTick(g)?'<button type="button" class="btn light small" style="border-color:var(--line)" data-done="'+i+'">✓ Сыграли</button>':'')+'<button type="button" class="link" data-swap="'+i+'">Заменить игру</button>')+'</div></article>'}).join('')+'</div>';
   }
   view.innerHTML=h;

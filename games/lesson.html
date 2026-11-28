@@ -206,7 +206,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .bigc[style*="display: none"]{display:none!important}
 .bstage{position:relative;height:78%;aspect-ratio:1;display:grid;place-items:center;flex:none}
 .btext{display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqw;max-width:40%;text-align:left}
-.bstage img{max-height:100%;max-width:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1.5cqw 1.5cqw rgba(120,70,20,.25));animation:bigin .7s cubic-bezier(.3,1.5,.5,1)}
+.bstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1.5cqw 1.5cqw rgba(120,70,20,.25));animation:bigin .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes bigin{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .bigc.say .bstage img{animation:abounce .6s ease-out 4}
 .bigc .wave{inset:6%}
@@ -238,7 +238,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 /* --- Новые игры: голос, просьба, слух, звуки и слоги, найди пару --- */
 .voice{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#e9f6ff,#fff3dc);display:grid;place-items:center;overflow:hidden}
 .vo-stage{position:relative;height:66%;aspect-ratio:1;display:grid;place-items:center}
-.vo-an{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 2cqw 2cqw rgba(60,40,20,.25));transition:transform .08s}
+.vo-an{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 2cqw 2cqw rgba(60,40,20,.25));transition:transform .08s}
 .vo-ring{position:absolute;inset:6%;border-radius:50%;border:.8cqw solid rgba(240,166,43,.8);opacity:calc(var(--l,0) * 1.3);transform:scale(calc(1 + var(--l,0) * .6));transition:transform .12s,opacity .12s;pointer-events:none}
 .vo-ring.r2{border-color:rgba(255,120,120,.6);transform:scale(calc(1.15 + var(--l,0) * .9))}
 .vo-stars{position:absolute;left:3cqw;top:3cqw;display:flex;gap:1.2cqw}
@@ -251,24 +251,24 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .vo-praise{top:16%;right:4%}
 .want{position:absolute;inset:0;container-type:size;display:grid;grid-template-columns:26% 1fr 26%;gap:1.5cqw;padding:2cqw;background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
 .wn-tema{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0}
-.wn-kid{height:72%;object-fit:contain;position:relative;z-index:1}
+.wn-kid{flex:1 1 0;min-height:0;width:100%;object-fit:contain;object-position:bottom;position:relative;z-index:1}
 .wn-kid.hop{animation:kidhop .9s cubic-bezier(.3,1.4,.5,1)}
-@keyframes kidhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-6cqw) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}80%{transform:translateY(-2cqw)}}
-.wn-think{position:absolute;top:0;left:50%;transform:translateX(-50%);width:20cqw;height:17cqw;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 1cqw 2cqw rgba(120,80,30,.18);animation:thinkf 3s ease-in-out infinite}
+@keyframes kidhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-2.4cqw) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}80%{transform:translateY(-1cqw)}}
+.wn-think{position:relative;flex:none;margin:1cqw 0 5cqw;width:19cqw;height:15cqw;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 1cqw 2cqw rgba(120,80,30,.18);animation:thinkf 3s ease-in-out infinite}
 .wn-think::after{content:"";position:absolute;bottom:-2cqw;left:34%;width:3.2cqw;height:3.2cqw;border-radius:50%;background:#fff;box-shadow:-1.6cqw 2.2cqw 0 -.8cqw #fff}
-.wn-think img{width:70%;height:70%;object-fit:contain}
-@keyframes thinkf{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-1cqw)}}
+.wn-think img{position:absolute;left:16%;top:12%;width:68%;height:76%;object-fit:contain}.want.gave .wn-think{animation:abounce .6s ease-out 2}
+@keyframes thinkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8cqw)}}
 .wn-mid{display:flex;flex-direction:column;gap:2.4cqw;justify-content:center;align-items:center}
 .wn-title{font-size:4.2cqw;font-weight:800;color:#8a6a45;text-align:center}
 .wn-items{display:flex;gap:2cqw;justify-content:center;align-items:flex-end;flex-wrap:wrap}
 .wn-item{border:0;background:rgba(255,255,255,.82);border-radius:3cqw;padding:1.6cqw 1.8cqw 1.2cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8cqw;font:inherit;font-weight:800;font-size:2.8cqw;color:#7a5a38;box-shadow:0 1cqw 0 rgba(0,0,0,.07);transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .3s}
 .wn-item img{height:15cqw;width:15cqw;object-fit:contain}
 .wn-item:hover{transform:translateY(-1cqw) scale(1.05)}
-.wn-item.fly{transform:translateX(-42cqw) translateY(-6cqw) scale(.8);transition:transform .8s cubic-bezier(.4,.1,.3,1);z-index:3}
+.wn-item.fly{transform:translate(var(--fx),var(--fy)) scale(.5);opacity:0;transition:transform .75s cubic-bezier(.4,.1,.3,1),opacity .25s .55s;z-index:3;pointer-events:none}
 .wn-item.fade{opacity:.22;transform:scale(.9)}.wn-item.shake{animation:shk .5s}
 .wn-mama-box{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
-.wn-mama{height:92%;object-fit:contain}
-.wn-bubble{position:absolute;left:-30%;top:2%;max-width:75%;background:#fff;border-radius:2.4cqw;padding:1.2cqw 1.8cqw;font-weight:800;font-size:2.6cqw;color:#7a5a38;box-shadow:0 1cqw 2cqw rgba(120,80,30,.15);opacity:0;transition:opacity .3s;z-index:2;line-height:1.3}
+.wn-mama{height:74%;object-fit:contain}
+.wn-bubble{position:absolute;left:0;right:0;top:3%;margin:auto;width:fit-content;max-width:100%;text-align:center;background:#fff;border-radius:2.4cqw;padding:1.2cqw 1.8cqw;font-weight:800;font-size:2.6cqw;color:#7a5a38;box-shadow:0 1cqw 2cqw rgba(120,80,30,.15);opacity:0;transition:opacity .3s;z-index:2;line-height:1.3}
 .wn-bubble.show{opacity:1}
 .hear{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#eef6ff,#fff3dc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:3cqw}
 .he-top{display:flex;align-items:center;gap:3cqw}
@@ -283,7 +283,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .chain{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#fff4dc,#ffe6bf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:3cqw}
 .ch-hint{background:rgba(255,255,255,.72);border-radius:1.8cqw;padding:1.4cqw 2.2cqw;font-size:2.3cqw;font-weight:700;color:#8a6a45;text-align:center;line-height:1.35;max-width:92%}
 .ch-main{display:flex;align-items:center;gap:4cqw}
-.ch-mouth{width:30cqw;height:26cqw;border-radius:3cqw;overflow:hidden;box-shadow:0 1cqw 2cqw rgba(120,80,30,.2);background:#fff}.ch-mouth img{width:100%;height:100%;object-fit:cover;display:block}
+.ch-mouth{width:32cqw;aspect-ratio:406/382;flex:none}.ch-mouth img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 1cqw 1.4cqw rgba(120,80,30,.22))}
 .ch-row{display:flex;gap:2cqw;align-items:center}
 .ch-chip{display:grid;place-items:center;min-width:17cqw;height:15cqw;padding:0 2cqw;border-radius:3cqw;background:color-mix(in srgb,var(--c) 26%,#fff);box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.07);cursor:pointer;font-style:normal;transition:transform .25s cubic-bezier(.3,1.7,.5,1),background .2s}
 .ch-chip b{font-size:8cqw;font-weight:800;color:#6a5238;transition:color .2s}
@@ -528,6 +528,7 @@ body.noru .tl-sp{display:none}
 .mt-row2 .mt-o{flex:0 0 17cqw;height:19cqh;flex-direction:row;gap:.8cqw;padding:.6cqh 1cqw}
 .mt-row2 .mt-o img{flex:0 0 30%;width:30%;height:100%}
 .mt-row2 .mt-o span{font-size:2.3cqw;flex:1}
+.mt-rows{grid-column:2;grid-row:4;display:flex;flex-direction:column;gap:1.2cqh;min-height:0}.mt.two .mt-row2 .mt-o{height:12cqh}.mt.two .mt-row2 .mt-o img{flex-basis:34%;width:34%}.mt.two .mt-q{font-size:3.6cqw}
 .mt-foot{grid-column:2;grid-row:5;display:flex;align-items:center;justify-content:space-between;gap:1.6cqw;min-height:0}
 .mt-chip{min-width:0;line-height:1.1;font-weight:800;font-size:1.9cqw;color:#9a6a1f;background:rgba(255,255,255,.7);border-radius:99px;padding:.7cqh 1.6cqw}
 .mt-skip{white-space:nowrap;flex:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:2.1cqw;color:#8a7560;background:rgba(255,255,255,.75);border-radius:99px;padding:1.1cqh 2.2cqw;box-shadow:var(--shadow);margin-left:auto}
@@ -714,6 +715,7 @@ body.gxl .stage{min-width:0}
 </div>
 
 <script src="games2.js"></script>
+<script src="gym.js"></script>
 <script>
 /* ============ Данные ============ */
 const PICS_ALL = [
@@ -778,7 +780,7 @@ PICS_ALL.push({kind:"want", g:9, thumb:"assets/toddler.png", alpha:true, title:"
 PICS_ALL.push({kind:"hear", g:10, thumb:"assets/hr_drill.png", alpha:true, title:"Что звучит дома?", level:"Слушаем и узнаём",
   sounds:[{k:"drill",n:"Дрель"},{k:"vacuum",n:"Пылесос"},{k:"door",n:"Стук в дверь"},{k:"clock",n:"Будильник"},{k:"phone",n:"Телефон"},{k:"bell",n:"Дверной звонок"},{k:"kettle",n:"Чайник"},{k:"micro",n:"Микроволновка"},{k:"washer",n:"Стиральная машина"}]});
 /* ---- звуки и слоги, логопед показывает (l=8) ---- */
-PICS_ALL.push({kind:"chain", g:7, mouth:true, thumb:"assets/mouth_a.jpg", title:"Гласные звуки", level:"А О У И Э Ы", items:["А","О","У","И","Э","Ы","А-О-У","И-Э-Ы"],
+PICS_ALL.push({kind:"chain", g:7, mouth:true, thumb:"assets/vowel_a.webp", alpha:true, title:"Гласные звуки", level:"А О У И Э Ы", items:["А","О","У","И","Э","Ы","А-О-У","И-Э-Ы"],
   how:"Логопед показывает положение губ и произносит звук протяжно. Ребёнок повторяет, глядя на рот логопеда или в зеркало."});
 PICS_ALL.push({kind:"chain", g:7, thumb:"assets/smile_calm.png", alpha:true, title:"Прямые слоги", level:"ПА-ПО-ПУ, ТА-ТО-ТУ…", items:["ПА-ПО-ПУ","ТА-ТО-ТУ","КА-КО-КУ","МА-МО-МУ","НА-НО-НУ","ЛА-ЛО-ЛУ"],
   how:"Один согласный и разные гласные. Говорим плавно, на одном выдохе, в ритме мячика."});
@@ -851,10 +853,10 @@ const CH={m:"чей",f:"чья",n:"чьё",p:"чьи"};
 const ACC={ball:"мяч",dress:"платье",shorts:"шорты",bag:"сумку",cap:"кепку",comb:"расчёску",skirt:"юбку",scrunchie:"резинку",backpack:"рюкзак",car:"машинку",sandals:"босоножки",flipflops:"шлёпанцы"};
 function mk(kind,it,to,extra){return Object.assign({kind:"give",lv:kind,item:it,to},extra||{});}
 DATA.g2=[].concat(
- [["ball","misha"],["dress","olya"],["cap","misha"],["comb","olya"],["car","misha"],["sandals","olya"]].map(function(p){var w=WHO[p[1]];
+ [["dress","olya"],["cap","misha"],["skirt","olya"],["car","misha"],["bag","olya"],["shorts","misha"]].map(function(p){var w=WHO[p[1]];
    return mk(1,p[0],p[1],{title:"Кому отдадим?",say:"Отдай "+ACC[p[0]]+" "+w.dat+".",goal:"Дательный падеж одушевлённых существительных",
      qs:[{q:"Кому отдали "+ACC[p[0]]+"?",a:[w.dat+".",p[1]==="misha"?"Мальчику.":"Девочке."],goal:"Д. п."}]});}),
- [["bag","olya"],["backpack","misha"],["dress","olya"],["shorts","misha"],["comb","misha"],["ball","olya"],["sandals","olya"],["skirt","misha"]].map(function(p){var it=ITEMS[p[0]],w=WHO[p[1]];
+ [["scrunchie","olya"],["backpack","misha"],["dress","olya"],["shorts","misha"],["bag","olya"],["cap","misha"],["skirt","olya"],["car","misha"]].map(function(p){var it=ITEMS[p[0]],w=WHO[p[1]];
    return mk(2,p[0],p[1],{title:"Чья вещь?",say:"Положи рядом с "+(p[1]==="misha"?"Мишей":"Олей")+". Это вещь "+w.gen+".",goal:"Согласование «чей / чья / чьё / чьи» с родом и числом",
      qs:[{q:CH[it.g][0].toUpperCase()+CH[it.g].slice(1)+" "+(it.g==="p"?"это ":"это ")+it.n+"?",a:[w.pos[it.g]+" "+it.n.split(" ")[0]+".",it.n[0].toUpperCase()+it.n.slice(1)+" "+w.gen+"."],goal:"Притяжательное прилагательное или Р. п."}]});}),
  [["ball","red"],["bag","blue"],["dress","green"],["shorts","yellow"],["ball","blue"],["bag","red"],["dress","yellow"],["shorts","red"]].map(function(p){var it=ITEMS[p[0]],c=COLORS[p[1]].ru[it.g];
@@ -862,8 +864,8 @@ DATA.g2=[].concat(
      qs:[{q:({m:"Какой",f:"Какая",n:"Какое",p:"Какие"})[it.g]+" "+(it.g==="p"?"это ":"это ")+it.n+"?",a:[c[0].toUpperCase()+c.slice(1)+" "+it.n+"."],goal:"Согласование прилагательного"}]});}),
  [
   mk(4,"ball","misha",{from:"olya",title:"Что Оля дала Мише?",say:"Оля даёт мяч Мише.",goal:"В. п. и Д. п. в предложении",qs:[{q:"Что Оля дала Мише?",a:["Мяч.","Оля дала Мише мяч."],goal:"В. п."},{q:"Кому Оля дала мяч?",a:["Мише.","Оля дала мяч Мише."],goal:"Д. п."}]}),
-  mk(4,"car","olya",{from:"misha",title:"Кому Миша подарил машинку?",say:"Миша дарит машинку Оле.",goal:"Д. п., глагол «подарить»",qs:[{q:"Кому Миша подарил машинку?",a:["Оле.","Миша подарил машинку Оле."],goal:"Д. п."}]}),
-  mk(4,"bag","olya",{from:"misha",title:"Чью сумку взяла Оля?",say:"Оля берёт у Миши сумку.",goal:"Вопрос «чью?», притяжательное прилагательное в В. п.",qs:[{q:"Чью сумку взяла Оля?",a:["Мишину сумку.","Оля взяла Мишину сумку.","Сумку Миши."],goal:"«чью», В. п."}]}),
+  mk(4,"bag","olya",{from:"misha",title:"Кому Миша подарил сумку?",say:"Миша дарит сумку Оле.",goal:"Д. п., глагол «подарить»",qs:[{q:"Кому Миша подарил сумку?",a:["Оле.","Миша подарил сумку Оле."],goal:"Д. п."}]}),
+  mk(4,"car","olya",{from:"misha",title:"Чью машинку взяла Оля?",say:"Оля берёт у Миши машинку поиграть.",goal:"Вопрос «чью?», притяжательное прилагательное в В. п.",qs:[{q:"Чью машинку взяла Оля?",a:["Мишину машинку.","Оля взяла Мишину машинку.","Машинку Миши."],goal:"«чью», В. п."}]}),
   mk(4,"shorts","misha",{from:"olya",color:"red",title:"Какие шорты у Миши?",say:"Оля отдаёт красные шорты Мише.",goal:"Согласование прилагательного с существительным во мн. числе",qs:[{q:"Какие шорты у Миши?",a:["Красные.","У Миши красные шорты."],goal:"Согласование, мн. число"},{q:"Что Оля дала Мише?",a:["Красные шорты."],goal:"В. п. с прилагательным"}]})
  ]);
 /* ---- Игра 3: эмоции ---- */
@@ -1062,33 +1064,33 @@ TELL.forEach((c,i)=>add({g:15,t:"tell",tell:c,thumb:"assets/sprite_t_"+c.k+".png
  {pose:"olya_wave",title:"Расскажи про свою семью!",opts:[["mama","мама"],["papa","папа"],["sister","сестрёнка"],["brother","братик"],["grandma","бабушка"],["grandpa","дедушка"]],multi:true,thumb:"mama",skill:"Рассказ о семье: кто есть в семье, имена, с кем живёт ребёнок. Словарь по теме «семья».",
   say:"Ребёнок выбирает тех, кто есть в его семье. Не предполагайте, что у каждого ребёнка есть оба родителя.",note:"Не предполагайте, что у ребёнка есть и мама, и папа. Пусть сам выберет тех, кто есть в его семье, и расскажет, с кем живёт.",
   qs:["Как зовут твою маму? А папу?","С кем ты живёшь?","Кто есть в твоей семье?"],more:["Что вы любите делать всей семьёй?","Есть ли у тебя братик или сестрёнка?","Как зовут твою бабушку и дедушку?"]},
- {pose:"olya_cheer",title:"Во что ты любишь играть?",opts:[["dolls","куклы"],["cars","машинки"],["blocks","конструктор"],["ball","мяч"],["puzzle","пазлы"],["board","настольные игры"]],multi:true,thumb:"blocks",skill:"Рассказ об интересах, словарь по теме «игрушки», ответы полным предложением: «Я люблю играть в…».",
-  say:"Можно выбрать несколько картинок. Попросите рассказать про любимую игру.",qs:["Во что ты любишь играть?","Ты играешь один или с кем-то?"],more:["Какая у тебя самая любимая игрушка?","Как её зовут?","Во что ты играешь с друзьями?"]},
- {pose:"olya_think",title:"Какие мультики тебе нравятся?",opts:[["c_cat","кот-герой"],["robot","робот"],["princess","принцесса"],["dino","динозавр"],["c_car","машинка"],["dragon","дракончик"]],multi:true,deco:"tv",thumb:"tv",skill:"Пересказ любимого мультфильма, называние героев и их действий.",
-  say:"Картинки обобщённые, мультфильмы называет сам ребёнок. Пусть расскажет, про что мультик и что делает герой.",qs:["Какие мультики тебе нравятся?","Кто твой любимый герой?"],more:["Про что этот мультик?","Что делает этот герой?","Ты хочешь с ним дружить?"]},
- {pose:"olya_wave",title:"Кто тебе больше нравится: кошки или собаки?",opts:[["cat","кошка"],["dog","собака"],["parrot","попугай"],["rabbit","кролик"]],multi:true,cols:2,thumb:"dog",skill:"Выбор и объяснение своего выбора, словарь по теме «животные».",
-  say:"Можно выбрать несколько животных. Спросите «Почему?» и помогите ответить: «Потому что…».",qs:["Кто тебе больше нравится: кошки или собаки?","Почему?"],more:["Какое у тебя любимое животное?","Что оно умеет делать?","Как оно говорит?"]},
+ {pose:"olya_cheer",title:"Во что тебе больше нравится играть?",opts:[["dolls","куклы"],["cars","машинки"],["blocks","конструктор"],["ball","мяч"],["puzzle","пазлы"],["board","настольные игры"]],multi:true,thumb:"blocks",skill:"Рассказ об интересах, словарь по теме «игрушки», ответы полным предложением: «Я люблю играть в…».",
+  say:"Можно выбрать несколько картинок. Попросите рассказать про любимую игру.",qs:["Во что из этого тебе больше нравится играть?","Ты играешь один или с кем-то?"],more:["Какая у тебя самая любимая игрушка?","Как её зовут?","Во что ты играешь с друзьями?"]},
+ {pose:"olya_think",title:"Какой герой тебе нравится больше?",opts:[["c_cat","кот-герой"],["robot","робот"],["princess","принцесса"],["dino","динозавр"],["c_car","машинка"],["dragon","дракончик"]],multi:true,deco:"tv",thumb:"tv",skill:"Пересказ любимого мультфильма, называние героев и их действий.",
+  say:"Картинки обобщённые, мультфильмы называет сам ребёнок. Пусть расскажет, про что мультик и что делает герой.",qs:["Какой из этих героев тебе нравится больше?","Почему он тебе нравится?"],more:["Про что этот мультик?","Что делает этот герой?","Ты хочешь с ним дружить?"]},
+ {pose:"olya_wave",title:"Какое животное тебе нравится больше?",opts:[["cat","кошка"],["dog","собака"],["parrot","попугай"],["rabbit","кролик"]],multi:true,cols:2,thumb:"dog",skill:"Выбор и объяснение своего выбора, словарь по теме «животные».",
+  say:"Можно выбрать несколько животных. Спросите «Почему?» и помогите ответить: «Потому что…».",qs:["Кто из этих животных тебе нравится больше?","Почему?"],more:["Какое у тебя любимое животное?","Что оно умеет делать?","Как оно говорит?"]},
  {pose:"olya_think",title:"А у тебя есть домашние животные?",opts:[["cat","кошка"],["dog","собака"],["parrot","попугай"],["hamster","хомяк"],["fish","рыбки"],["turtle","черепаха"],["nopet","у меня нет питомца"]],multi:true,cols:4,thumb:"hamster",skill:"Ответ на вопрос, рассказ о питомце: кто, как зовут, что любит делать.",
   say:"Если питомца нет, спросите про любимое животное или про животных у друзей и бабушки.",note:"Вариант «У меня нет питомца» нужен, чтобы ребёнок не чувствовал себя неловко.",
   qs:["Кто у тебя живёт?","Как его зовут?","Что он любит делать?"],more:["Кто его кормит?","Какого он цвета?","Какое животное ты хотел(а) бы завести?"]},
- {pose:"olya_cheer",title:"Что ты любишь делать?",opts:[["a_draw","рисовать"],["a_dance","танцевать"],["a_sing","петь"],["a_walk","гулять"],["a_swim","плавать"],["a_read","читать"],["a_bike","кататься на велосипеде"]],multi:true,cols:4,thumb:"a_draw",skill:"Глаголы, рассказ о любимых занятиях: «Я люблю…».",
-  say:"Ребёнок выбирает любимые занятия и называет их глаголами. Попросите показать действие.",qs:["Что ты любишь делать?","Что тебе нравится больше всего?"],more:["Что ты любишь делать дома?","Кто тебя этому научил?","Чему ты хочешь научиться?"]},
+ {pose:"olya_cheer",title:"Что из этого тебе нравится делать больше?",opts:[["a_draw","рисовать"],["a_dance","танцевать"],["a_sing","петь"],["a_walk","гулять"],["a_swim","плавать"],["a_read","читать"],["a_bike","кататься на велосипеде"]],multi:true,cols:4,thumb:"a_draw",skill:"Глаголы, рассказ о любимых занятиях: «Я люблю…».",
+  say:"Ребёнок выбирает любимые занятия и называет их глаголами. Попросите показать действие.",qs:["Что из этого тебе нравится делать больше?","Покажи, как ты это делаешь."],more:["Что ты любишь делать дома?","Кто тебя этому научил?","Чему ты хочешь научиться?"]},
  {pose:"olya_point",title:"Какая погода сейчас за твоим окном?",lead:"Посмотри внимательно в окно!",opts:[["sunny","солнечно"],["cloudy","пасмурно"],["rainy","дождливо"],["snowy","снежно"],["windy","ветрено"]],cols:3,
-  row2:{q:"На улице тепло или холодно?",opts:[["warm","тепло"],["cold","холодно"]]},thumb:"sunny",skill:"Описание погоды, прилагательные, сравнение «тепло — холодно».",
-  say:"Попросите ребёнка посмотреть в настоящее окно и выбрать картинку, которая похожа на погоду сейчас.",qs:["Какая погода за окном?","На улице тепло или холодно?"],more:["Что ты надел(а) сегодня на улицу?","Что можно делать в такую погоду?","Какая погода тебе нравится?"]},
- {pose:"olya_think",title:"Какое время года тебе нравится?",opts:[["winter","зима"],["spring","весна"],["summer","лето"],["autumn","осень"]],cols:2,thumb:"summer",skill:"Времена года, объяснение выбора: «Мне нравится… потому что…».",
-  say:"Ребёнок выбирает время года и объясняет, почему оно нравится.",qs:["Какое время года тебе нравится?","Почему тебе нравится это время года?"],more:["Что ты делаешь летом? А зимой?","Какое время года сейчас?","Какое время года будет после этого?"]},
- {pose:"olya_wave",title:"Какая одежда тебе нравится?",opts:[["dress","платье"],["tshirt","футболка"],["jeans","брюки"],["skirt","юбка"],["hoodie","толстовка"],["sneakers","кроссовки"]],multi:true,thumb:"hoodie",skill:"Словарь по теме «одежда», прилагательные цвета, рассказ: «Я люблю носить…».",
-  say:"Можно выбрать несколько. Спросите про цвет любимой одежды.",qs:["Что ты любишь носить?","Какого цвета твоя любимая одежда?"],more:["Что ты надеваешь, когда холодно?","Что надеваешь, когда жарко?","Что ты надеваешь на праздник?"]},
- {pose:"olya_cheer",title:"Какая еда тебе нравится?",opts:[["fruit","фрукты"],["soup","суп"],["pizza","пицца"],["icecream","мороженое"],["porridge","каша"],["pasta","макароны"]],multi:true,thumb:"pizza",skill:"Словарь по теме «еда», рассказ о любимых блюдах: «Я люблю есть…».",
-  say:"Можно выбрать несколько любимых блюд. Это опрос, а не оценка: любое блюдо подходит.",qs:["Что ты любишь кушать?","Какое у тебя любимое блюдо?"],more:["Что было сегодня на завтрак?","Что ты не любишь есть?","Кто готовит тебе еду?"]},
- {pose:"olya_think",title:"Какой твой любимый цвет?",opts:[["red","красный"],["yellow","жёлтый"],["green","зелёный"],["blue","синий"],["orange","оранжевый"],["purple","фиолетовый"]],thumb:"red",skill:"Названия цветов, поиск предметов нужного цвета, ответ полным предложением.",
-  say:"Ребёнок выбирает цвет и называет предметы такого цвета, которые есть у него дома.",qs:["Какой твой любимый цвет?","А что у тебя есть такого цвета?"],more:["Какого цвета небо? А трава?","Что вокруг нас такого же цвета?","Какого цвета твоя любимая игрушка?"]},
- {pose:"olya_cheer",title:"Что тебе нравится делать на прогулке?",opts:[["swing","качели"],["slide","горка"],["bike","велосипед"],["sandbox","песочница"],["park","парк"],["kite","воздушный змей"]],multi:true,thumb:"swing",skill:"Рассказ о прогулке, словарь по теме «детская площадка», глаголы.",
-  say:"Можно выбрать несколько. Попросите рассказать о любимой прогулке.",qs:["Что тебе нравится делать на прогулке?","Куда вы ходите гулять?"],more:["С кем ты гуляешь?","Что ты берёшь с собой на прогулку?","Что тебе нравится больше всего на площадке?"]},
+  row2:{q:"На улице тепло или холодно?",opts:[["warm","тепло"],["cold","холодно"]]},row3:{q:"За окном светло или темно?",opts:[["light","светло"],["dark","темно"]]},thumb:"sunny",skill:"Описание погоды, прилагательные, сравнение «тепло — холодно».",
+  say:"Попросите ребёнка посмотреть в настоящее окно и выбрать картинку, которая похожа на погоду сейчас.",qs:["Какая погода за окном?","На улице тепло или холодно?","За окном светло или темно?"],more:["Что ты надел(а) сегодня на улицу?","Что можно делать в такую погоду?","Какая погода тебе нравится?"]},
+ {pose:"olya_think",title:"Какое время года тебе нравится больше?",opts:[["winter","зима"],["spring","весна"],["summer","лето"],["autumn","осень"]],cols:2,thumb:"summer",skill:"Времена года, объяснение выбора: «Мне нравится… потому что…».",
+  say:"Ребёнок выбирает время года и объясняет, почему оно нравится.",qs:["Какое время года тебе нравится больше?","Почему тебе нравится это время года?"],more:["Что ты делаешь летом? А зимой?","Какое время года сейчас?","Какое время года будет после этого?"]},
+ {pose:"olya_wave",title:"Какая одежда тебе нравится больше?",opts:[["dress","платье"],["tshirt","футболка"],["jeans","брюки"],["skirt","юбка"],["hoodie","толстовка"],["sneakers","кроссовки"]],multi:true,thumb:"hoodie",skill:"Словарь по теме «одежда», прилагательные цвета, рассказ: «Я люблю носить…».",
+  say:"Можно выбрать несколько. Спросите про цвет любимой одежды.",qs:["Что из этой одежды тебе нравится больше?","Какого цвета твоя любимая одежда?"],more:["Что ты надеваешь, когда холодно?","Что надеваешь, когда жарко?","Что ты надеваешь на праздник?"]},
+ {pose:"olya_cheer",title:"Какая еда тебе нравится больше?",opts:[["fruit","фрукты"],["soup","суп"],["pizza","пицца"],["icecream","мороженое"],["porridge","каша"],["pasta","макароны"]],multi:true,thumb:"pizza",skill:"Словарь по теме «еда», рассказ о любимых блюдах: «Я люблю есть…».",
+  say:"Можно выбрать несколько любимых блюд. Это опрос, а не оценка: любое блюдо подходит.",qs:["Что из этой еды тебе нравится больше?","Почему?"],more:["Что было сегодня на завтрак?","Что ты не любишь есть?","Кто готовит тебе еду?"]},
+ {pose:"olya_think",title:"Какой цвет тебе нравится больше?",opts:[["red","красный"],["yellow","жёлтый"],["green","зелёный"],["blue","синий"],["orange","оранжевый"],["purple","фиолетовый"]],thumb:"red",skill:"Названия цветов, поиск предметов нужного цвета, ответ полным предложением.",
+  say:"Ребёнок выбирает цвет и называет предметы такого цвета, которые есть у него дома.",qs:["Какой из этих цветов тебе нравится больше?","А что у тебя есть такого цвета?"],more:["Какого цвета небо? А трава?","Что вокруг нас такого же цвета?","Какого цвета твоя любимая игрушка?"]},
+ {pose:"olya_cheer",title:"Что на прогулке тебе нравится больше?",opts:[["swing","качели"],["slide","горка"],["bike","велосипед"],["sandbox","песочница"],["park","парк"],["kite","воздушный змей"]],multi:true,thumb:"swing",skill:"Рассказ о прогулке, словарь по теме «детская площадка», глаголы.",
+  say:"Можно выбрать несколько. Попросите рассказать о любимой прогулке.",qs:["Что из этого на прогулке тебе нравится больше?","Куда вы ходите гулять?"],more:["С кем ты гуляешь?","Что ты берёшь с собой на прогулку?","Что тебе нравится больше всего на площадке?"]},
  {pose:"olya_cheer",title:"А теперь твоя очередь спрашивать!",intro:{b:"Ты столько рассказал о себе!",t:"А теперь задай мне вопросы!",btn:"Давай!"},thumb:"olya_cheer",skill:"Переход к инициативной речи: ребёнок готовится задавать вопросы.",
   say:"Скажите ребёнку, что теперь он будет задавать вопросы, а отвечать будет логопед или педагог.",qs:["Ты хочешь задать Оле вопросы?"],more:[]},
- {pose:"olya_point",title:"Теперь ты спроси меня!",ask:[["cat","Животные","А у тебя есть кошка или собака?"],["ball","Игрушки","Во что ты любишь играть?"],["sunny","Погода","Какая у тебя сегодня погода?"],["red","Цвета","Какой твой любимый цвет?"],["pizza","Еда","Что ты любишь кушать?"],["tv","Мультфильмы","Какие мультики тебе нравятся?"],["mama","Семья","А у тебя большая семья?"]],cols:4,thumb:"star",skill:"Задавание вопросов собеседнику: ребёнок учится самостоятельно начинать разговор.",
+ {pose:"olya_point",title:"Теперь ты спроси меня!",ask:[["cat","Животные","А у тебя есть кошка или собака?"],["ball","Игрушки","Во что ты любишь играть?"],["sunny","Погода","Какая у тебя сегодня погода?"],["red","Цвета","Какой цвет тебе нравится?"],["pizza","Еда","Что ты любишь кушать?"],["tv","Мультфильмы","Какие мультики тебе нравятся?"],["mama","Семья","А у тебя большая семья?"]],cols:4,thumb:"star",skill:"Задавание вопросов собеседнику: ребёнок учится самостоятельно начинать разговор.",
   say:"Ребёнок нажимает на картинку и произносит вопрос вслух. Взрослый отвечает полным предложением, как образец. Помогите начать фразу, если нужно.",note:"Самое важное в этом задании: ребёнок задаёт вопрос сам. Ответьте полным предложением и похвалите за вопрос.",
   qs:["Нажми на картинку и задай мне вопрос","Спроси ещё о чём-нибудь"],more:["Если трудно, задайте вопрос вместе, а потом пусть ребёнок повторит","Ответьте полным предложением, как образец","Похвалите за каждый заданный вопрос"]}
 ].forEach((x,i,arr)=>add({g:20,t:"meet",meet:x,thumb:"assets/sprite_mt_"+x.thumb+".png",alpha:true,title:x.title,level:i===0?"Знакомство с Олей":(i<arr.length-2?"Вопрос "+i+" из "+(arr.length-3):"Теперь спрашиваешь ты"),pos:i===0?"Знакомимся":(i<arr.length-2?"Вопрос "+i+" из "+(arr.length-3):(i===arr.length-2?"Меняемся ролями":"Задай вопрос")),
@@ -1462,7 +1464,7 @@ function mtMore(st){
   st.root.querySelector(".mt").appendChild(ov); if(gxLearn()) SFX.panel();
 }
 function mtPick(st,b,grp,multi){
-  const k=b.dataset.k, root=st.root, on=!st.sel.has(k), M=st.p.meet, q=grp==="row2"?".mt-row2 .mt-o":".mt-grid .mt-o";
+  const k=b.dataset.k, root=st.root, on=!st.sel.has(k), M=st.p.meet, q=grp==="grid"?".mt-grid .mt-o":".mt-"+grp+" .mt-o";
   if(!multi) root.querySelectorAll(q).forEach(x=>{ x.classList.remove("sel"); st.sel.delete(x.dataset.k); });
   if(on&&grp==="grid"&&M.opts&&M.opts.some(o=>o[0]==="nopet")) root.querySelectorAll(q).forEach(x=>{ if((k==="nopet")!==(x.dataset.k==="nopet")&&x!==b){ x.classList.remove("sel"); st.sel.delete(x.dataset.k); } });
   if(on){ st.sel.add(k); b.classList.add("sel"); mtCelebrate(st,b); mtSay(st,MT_REACT[Math.floor(Math.random()*MT_REACT.length)]); }
@@ -1493,10 +1495,11 @@ function meetRender(st){
   }
   const n=M.opts.length, cols=M.cols||(n<=3?n:(n===4?2:(n<=6?3:4)));
   const opt=(o,i)=>`<button class="mt-o ${st.sel.has(o[0])?"sel":""}" type="button" data-k="${o[0]}" style="--i:${i}"><img src="${mtSpr(o[0])}" alt="" draggable="false"><span>${o[1]}</span></button>`;
-  const row2=M.row2?`<div class="mt-row2"><div class="mt-q2">${M.row2.q}</div>${M.row2.opts.map((o,i)=>opt(o,i+n)).join("")}</div>`:"";
-  root.innerHTML=`<div class="mt">${dots}${olya}${head}<div class="mt-grid c${cols}">${M.opts.map(opt).join("")}</div>${row2}<div class="mt-foot"><span class="mt-chip">${M.multi?"Можно выбрать несколько · ":""}рассказываем вслух</span><button class="mt-skip" type="button">Пропустить ›</button></div></div>`;
+  const rw=(R,c,off)=>`<div class="mt-row2 ${c}"><div class="mt-q2">${R.q}</div>${R.opts.map((o,i)=>opt(o,i+off)).join("")}</div>`;
+  const row2=M.row3?`<div class="mt-rows">${rw(M.row2,"mt-r2",n)}${rw(M.row3,"mt-r3",n+2)}</div>`:(M.row2?rw(M.row2,"mt-r2",n):"");
+  root.innerHTML=`<div class="mt ${M.row3?"two":""}">${dots}${olya}${head}<div class="mt-grid c${cols}">${M.opts.map(opt).join("")}</div>${row2}<div class="mt-foot"><span class="mt-chip">${M.multi?"Можно выбрать несколько · ":""}рассказываем вслух</span><button class="mt-skip" type="button">Пропустить ›</button></div></div>`;
   root.querySelectorAll(".mt-grid .mt-o").forEach(b=>b.onclick=()=>mtPick(st,b,"grid",!!M.multi));
-  root.querySelectorAll(".mt-row2 .mt-o").forEach(b=>b.onclick=()=>mtPick(st,b,"row2",false));
+  ["r2","r3"].forEach(g=>root.querySelectorAll(".mt-"+g+" .mt-o").forEach(b=>b.onclick=()=>mtPick(st,b,g,false)));
   wire();
 }
 function meetSide(){
@@ -1551,6 +1554,7 @@ const slides=PICS.map(p=>{
   if(p.kind==="memory"){ tilt.appendChild(s); makeMemory(s,p); return s; }
   if(p.kind==="gx"){ tilt.appendChild(s); makeGX(s,p); return s; }
   if(p.kind==="ng"){ tilt.appendChild(s); NG.make(s,p); return s; }
+  if(p.kind==="gym"){ tilt.appendChild(s); GYM.make(s,p); return s; }
   if(p.kind==="story"){ tilt.appendChild(s); s.innerHTML=`<div class="story">${p.slides.map((x,i)=>`<img class="sl ${i===0?"on":""}" src="${x.img}" alt="Кадр ${i+1}" draggable="false">`).join("")}</div>`; return s; }
   s.innerHTML=`<div class="zoom"><img src="${p.file}" alt="${p.title}" draggable="false"><div class="fxl"></div><div class="hov"></div><div class="focus"></div></div>`;
   buildFx(s.querySelector(".fxl"),p.fx||[]); tilt.appendChild(s);
@@ -1592,7 +1596,7 @@ function startQuiz(){
 function loadCredits(){
   const box=document.getElementById("credBox"); if(!box) return;
   const draw=()=>{ const names={}; (PICS[cur].animals||[]).forEach(a=>names[a.k]=a.n); (PICS[cur].sounds||[]).forEach(a=>names[a.a||("h_"+a.k)]=a.n);
-    box.innerHTML=credits.filter(c=>names[c.key]).map(c=>`<div>${names[c.key]||c.key}: <a href="${c.page}" target="_blank" rel="noopener">${c.file}</a>, ${c.license}${c.artist?`, ${c.artist}`:""}</div>`).join("")+`<div style="margin-top:6px">Источник: Wikimedia Commons.</div>`; };
+    box.innerHTML=credits.filter(c=>names[c.key]).map(c=>`<div>${names[c.key]||c.key}: <a href="${c.page}" target="_blank" rel="noopener">${c.file}</a>, ${c.license}${c.artist?`, ${c.artist}`:""}</div>`).join("")+`<div style="margin-top:6px">Источники: Wikimedia Commons, Mixkit.</div>`; };
   if(credits) return draw();
   fetch("audio/credits.json").then(r=>r.json()).then(j=>{ credits=j; draw(); }).catch(()=>{ box.textContent="Источник звуков: Wikimedia Commons."; });
 }
@@ -1738,7 +1742,7 @@ function voiceRender(st){
   st=st||VO[cur]; if(!st) return;
   st.root.querySelector(".vo-an").src="assets/an_"+st.k+".png";
   [...st.root.querySelectorAll(".vo-chip")].forEach((b,i)=>b.classList.toggle("on",st.p.animals[i].k===st.k));
-  st.root.querySelector(".vo-stars").innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<st.hits?"on":""}"></i>`).join("");
+  st.root.querySelector(".vo-stars").innerHTML=Array.from({length:3},(_,i)=>`<i class="${i<st.hits?"on":""}"></i>`).join("");
 }
 function voiceTick(ts){
   requestAnimationFrame(voiceTick);
@@ -1752,7 +1756,7 @@ function voiceTick(ts){
 }
 function voiceHit(st){
   st.hits++; tone(500+st.hits*80,560+st.hits*80,.18,.07,"triangle"); miniStars(st.root.querySelector(".vo-stage"),6);
-  if(st.hits>=5){ st.hits=0; const sm=st.root.querySelector(".vo-smile"); sm.src="assets/smile_happy.png"; const pr=st.root.querySelector(".vo-praise"); pr.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop"); chime(); burst(frame); setTimeout(()=>{ if(PICS[cur]===st.p) playAnimal(st.k); },700); setTimeout(()=>sm.src="assets/smile_calm.png",2200); }
+  if(st.hits>=3){ st.hits=0; const sm=st.root.querySelector(".vo-smile"); sm.src="assets/smile_happy.png"; const pr=st.root.querySelector(".vo-praise"); pr.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop"); chime(); burst(frame); setTimeout(()=>{ if(PICS[cur]===st.p) playAnimal(st.k); },700); setTimeout(()=>sm.src="assets/smile_calm.png",2200); }
   voiceRender(st);
 }
 
@@ -1777,7 +1781,7 @@ function wantRender(){
 function wantPick(b,k){
   const st=WN[cur]; if(st.done) return; const it=st.p.items[k];
   if(k!==st.target){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); tone(300,260,.12,.04); st.root.querySelector(".wn-bubble").textContent=st.p.who.other; return; }
-  st.done=true; b.classList.add("fly");
+  st.done=true; { const tb=st.root.querySelector(".wn-think").getBoundingClientRect(), bb=b.getBoundingClientRect(); b.style.setProperty("--fx",(tb.left+tb.width/2-bb.left-bb.width/2)+"px"); b.style.setProperty("--fy",(tb.top+tb.height/2-bb.top-bb.height/2)+"px"); } b.classList.add("fly");
   [...st.root.querySelectorAll(".wn-item")].forEach(x=>{ if(x!==b) x.classList.add("fade"); });
   setTimeout(()=>{ const kk=st.root.querySelector(".wn-kid"); kk.src=st.p.who.happy; if(st.p.who.hop){ kk.classList.remove("hop"); void kk.offsetWidth; kk.classList.add("hop"); } st.root.classList.add("gave"); },700);
   st.root.querySelector(".wn-bubble").textContent=st.p.who.give+it.acc+"!"; chime(); miniStars(st.root.querySelector(".wn-tema"),10);
@@ -1807,7 +1811,8 @@ function hearPick(b,o){
 
 /* ============ Звуки и слоги (с логопедом) ============ */
 const VOW={"А":[20,30],"О":[17,22],"У":[9,12],"И":[34,6],"Э":[28,14],"Ы":[24,9]};
-function mouthSvg(v){ const m={"А":"a","О":"o","У":"u","И":"i","Э":"e","Ы":"y"}[v]; return m?`<img src="assets/mouth_${m}.jpg" alt="" draggable="false">`:""; }
+function mouthSvg(v){ const m={"А":"a","О":"o","У":"u","И":"i","Э":"e","Ы":"y"}[v]; return m?`<img src="assets/vowel_${m}.webp" alt="" draggable="false">`:""; }
+["a","o","u","i","e","y"].forEach(m=>{ new Image().src="assets/vowel_"+m+".webp"; });
 function makeChain(s,p){
   const idx=PICS.indexOf(p); CH=CH||{};
   s.innerHTML=`<div class="chain"><div class="ch-hint">Логопед показывает, ребёнок повторяет. Сначала смотрим и слушаем, потом повторяем вместе.</div>
@@ -1965,6 +1970,7 @@ function renderSide(){
   const p=PICS[cur], d=INFO[cur], n=nPanels(cur);
   if(p.kind==="gx"){ gxSide(); return; }
   if(p.kind==="ng"){ NG.side(); return; }
+  if(p.kind==="gym"){ GYM.side(); return; }
   if(p.kind==="story"){
     const sl=p.slides[sub];
     $("side").innerHTML=`
@@ -2008,7 +2014,7 @@ function renderSide(){
     $("side").innerHTML=`
       <h3>Отрабатываем</h3><p class="skill">${d.skill}</p>
       <div class="ask">Как играть</div>
-      <div class="tip">Включите микрофон. Любой звук ребёнка («а», «м», «ба-ба») оживляет зверька: он подпрыгивает, и зажигается звёздочка. Пять звёздочек: награда. Хвалите каждую попытку, даже самую тихую.</div>
+      <div class="tip">Включите микрофон. Любой звук ребёнка («а», «м», «ба-ба») оживляет зверька: он подпрыгивает, и зажигается звёздочка. Три звёздочки: награда. Хвалите каждую попытку, даже самую тихую.</div>
       <button class="zbtn" id="bMic">🎤 ${MIC?"Микрофон включён":"Включить микрофон"}</button>
       <button class="zbtn" id="bHold">🗣 Сказать (удерживать, клавиша B)</button>
       <div class="meter"><i id="meterFill"></i></div>
@@ -2139,7 +2145,7 @@ function updateUI(){
   [...dots.children].forEach((d,i)=>d.classList.toggle("active",i===cur));
   const ball=p.kind==="ball", custom=!!p.kind;
   const o=orderOf(cur), ix=o.indexOf(sub), N=p.animals?p.animals.length:0;
-  $("pos").textContent=p.kind==="ng"?NG.pos(p):ball?"Перетащите мячик":p.kind==="gx"?(p.t==="tell"?(sub<=8?`Вопрос ${sub} из 8`:"Составляем рассказ"):(G_ROUND.includes(p.t)?gPos():(p.pos||""))):(p.kind==="blow"?"Дуйте или гудите":p.kind==="voice"?"Говорите любой звук":p.kind==="want"?`Раунд ${sub} из ${p.rounds.length}`:p.kind==="hear"?`Звук ${sub} из ${p.sounds.length}`:p.kind==="chain"?`${sub} из ${p.items.length}`:p.kind==="memory"?"Находим пары":p.kind==="syll"?`Слово ${sub} из ${p.words.length}`:p.kind==="sounds"?(sub===0?(p.mixed?"Все картинки":"Все животные"):(sub<=N?`${p.mixed?"Картинка":"Животное"} ${sub} из ${N}`:(p.mixed?"Угадай звук":"Угадай, кто говорит"))):(p.cols?(sub>0?`Эпизод ${sub} из ${n}`:"Вся картинка: расскажи по порядку"):"Картинка целиком"));
+  $("pos").textContent=p.kind==="gym"?`Упражнение ${cur+1} из ${PICS.length}`:p.kind==="ng"?NG.pos(p):ball?"Перетащите мячик":p.kind==="gx"?(p.t==="tell"?(sub<=8?`Вопрос ${sub} из 8`:"Составляем рассказ"):(G_ROUND.includes(p.t)?gPos():(p.pos||""))):(p.kind==="blow"?"Дуйте или гудите":p.kind==="voice"?"Говорите любой звук":p.kind==="want"?`Раунд ${sub} из ${p.rounds.length}`:p.kind==="hear"?`Звук ${sub} из ${p.sounds.length}`:p.kind==="chain"?`${sub} из ${p.items.length}`:p.kind==="memory"?"Находим пары":p.kind==="syll"?`Слово ${sub} из ${p.words.length}`:p.kind==="sounds"?(sub===0?(p.mixed?"Все картинки":"Все животные"):(sub<=N?`${p.mixed?"Картинка":"Животное"} ${sub} из ${N}`:(p.mixed?"Угадай звук":"Угадай, кто говорит"))):(p.cols?(sub>0?`Эпизод ${sub} из ${n}`:"Вся картинка: расскажи по порядку"):"Картинка целиком"));
   $("modeAll").style.display=$("modePanel").style.display=custom?"none":""; $("resetBall").style.display=ball?"":"none";
   $("modeAll").classList.toggle("on",sub===0); $("modePanel").classList.toggle("on",sub>0); $("modePanel").disabled=!n;
   const atEnd=(cur===PICS.length-1&&ix===o.length-1);
@@ -2173,7 +2179,7 @@ function setSub(s){ sub=s; applyView(); updateUI(); onEnter(); if(PICS[cur].kind
 /* единая логика «дальше / назад» — по порядку занятия */
 function next(){ const o=orderOf(cur), ix=o.indexOf(sub); if(ix<o.length-1) setSub(o[ix+1]); else if(cur<PICS.length-1) go(cur+1); else showFinale(); }
 function onEnter(){
-  const p=PICS[cur]; if(p.kind!=="blow"&&p.kind!=="voice") stopMic(); chainStop(); NG.stop(); if(p.kind==="ng"){ NG.render(); return; } if(p.kind==="gx"){ gxRender(); return; } if(p.kind==="want"){ wantRender(); return; } if(p.kind==="hear"){ hearStart(); return; } if(p.kind==="chain"){ chainRender(); return; } if(p.kind==="syll"){ sylRender(); return; } if(p.kind!=="sounds") return;
+  const p=PICS[cur]; if(p.kind!=="blow"&&p.kind!=="voice") stopMic(); chainStop(); NG.stop(); GYM.stop(); if(p.kind==="gym"){ GYM.enter(); return; } if(p.kind==="ng"){ NG.render(); return; } if(p.kind==="gx"){ gxRender(); return; } if(p.kind==="want"){ wantRender(); return; } if(p.kind==="hear"){ hearStart(); return; } if(p.kind==="chain"){ chainRender(); return; } if(p.kind==="syll"){ sylRender(); return; } if(p.kind!=="sounds") return;
   const N=p.animals.length, big=slides[cur].querySelector(".bigc");
   if(sub>=1&&sub<=N){ quiz=null; playAnimal(p.animals[sub-1].k); big.classList.remove("say"); void big.offsetWidth; big.classList.add("say"); setTimeout(()=>big.classList.remove("say"),2600); }
   else if(sub===N+1){ quizStop=false; startQuiz(); }
@@ -2322,7 +2328,7 @@ addEventListener("resize",fit);
 (function(){ const r=$("rot"); let off=false; try{ off=sessionStorage.getItem("rotx")==="1"; }catch(e){} const mq=matchMedia("(max-width:900px) and (orientation:portrait)"); const upd=()=>r.classList.toggle("show",mq.matches&&!off&&!modal.classList.contains("show")); mq.addEventListener?mq.addEventListener("change",upd):mq.addListener(upd); $("rotX").onclick=()=>{ off=true; try{sessionStorage.setItem("rotx","1");}catch(e){} upd(); }; $("rotFs").onclick=()=>{ toggleFS(); }; setTimeout(upd,900); setTimeout(()=>{ off=true; try{sessionStorage.setItem("rotx","1");}catch(e){} upd(); },8000); })();
 if("ResizeObserver" in window) new ResizeObserver(fit).observe($("stage"));
 setFx(fxOn);
-slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
+slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
 let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; localStorage.setItem("w3_"+LESSON,"1"); }catch(e){}
 /* описание игры теперь на странице игры (/games/<slug>/); окно приветствия открывается кнопкой ? */
 </script>
