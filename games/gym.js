@@ -7,8 +7,10 @@ const NG=window.NG;
 const SRC=(who,n)=>"assets/gym/"+who+"_"+n+".webp";
 
 /* ---------- кадры девочки ---------- */
-const G={rest:1,aaa:2,teeth:3,tube:4,open:5,left:6,right:7,up:8,down:9,happy:10,cheekL:11,cheekR:12,flat:13,narrow:14,cup:15,mushroom:16,palate:17,low:5 /* кадр 18 получился с сердитыми бровями, не используем */,lickL:19,lickR:20,brushL:21,brushR:22};
+const G={rest:1,aaa:2,teeth:3,tube:4,open:5,left:6,right:7,up:8,down:9,happy:10,cheekL:11,cheekR:12,flat:13,narrow:14,cup:15,mushroom:16,palate:17,low:5 /* кадр 18 получился с сердитыми бровями, не используем */,lickL:19,lickR:20,c1:23,c2:24,c3:25,c4:26,c5:27,c6:28};
 
+/* круг языком перед зубами: слева сверху, верх, справа сверху, справа снизу, низ, слева снизу */
+const RING=[["c1",5],["c2",6],["c3",7],["c4",8],["c5",9],["c6",10]];
 /* ---------- сценарии ----------
    hold: подготовка → движение → удержание (счёт задаёт взрослый) → отдых, reps раз
    alt:  подготовка → по очереди позы a/b, count движений */
@@ -34,8 +36,8 @@ const EX={
    type:"alt",count:8,rest:P("rest",4),ready:P("open",1),a:P("up",2),mid:P("open",1),b:P("down",3),wa:"Вверх!",wb:"Вниз!",sa:660,sb:392,sway:true},
  jam:{n:"Котик и варенье",who:"cat",bg:"kitchen",say:"Слижи вкусное варенье с верхней губки!",how:"Рот открыт. Широким языком облизать верхнюю губу. Нижняя губа не помогает.",skill:"Язык вверх: облизываем верхнюю губу.",
    type:"alt",count:6,rest:P("rest",1),ready:P("open",1),a:P("lickL",2),mid:P("up",2),b:P("lickR",3),wa:"Ням!",wb:"Ещё!",sa:520,sb:600,joy:P("happy",4),endWord:"Чисто!"},
- brush:{n:"Чистим зубки",who:"beaver",bg:"bath",say:"Почистим верхние зубки язычком!",how:"Улыбнуться, открыть рот. Кончиком языка водить за верхними зубами влево и вправо. Рот не закрывать.",skill:"Точные движения кончика языка за верхними зубами.",
-   type:"alt",count:8,rest:P("rest",1),ready:P("open",1),a:P("brushL",2),mid:P("palate",1),b:P("brushR",3),wa:"Шик!",wb:"Шук!",sa:700,sb:560,joy:P("happy",4),endWord:"Блестят!"},
+ brush:{n:"Чистим зубки",who:"beaver",bg:"bath",say:"Почистим зубки язычком: по кругу!",how:"Улыбнуться, приоткрыть рот. Языком вести по кругу перед зубами, под губами: вдоль верхней губы, потом вдоль нижней. Сначала в одну сторону, потом в другую.",skill:"Круговые движения языка перед зубами.",
+   type:"circle",count:6,rest:P("rest",1),ready:P("open",1),ring:RING.map(r=>P(r[0],r[1])),joy:P("happy",4),endWord:"Блестят!"},
  cup:{n:"Чашечка",who:"mouse",bg:"kitchen",say:"Сделай из язычка чашечку для чая!",how:"Открыть рот, высунуть широкий язык, поднять его края и кончик вверх. Держать, нижней губой не помогать.",skill:"Форма языка «чашечка»: подготовка к шипящим звукам.",
    type:"hold",reps:3,rest:P("rest",1),ready:P("open",2),pose:P("cup",3),joy:P("cup",3),word:"Чашечка!",off:"Отдыхаем",snd:[440,580]},
  horse:{n:"Лошадка",who:"horse",bg:"meadow",say:"Поцокай язычком, как лошадка!",how:"Улыбнуться, открыть рот. Присасывать язык к нёбу и щёлкать. Нижняя челюсть не прыгает.",skill:"Сила и подвижность языка: щёлканье.",
@@ -54,7 +56,7 @@ function daySet(){
   return ORDER.filter(k=>pick.includes(k));
 }
 
-const thumbOf=k=>{ const e=EX[k]; return k==="duo"?SRC("frog",2):SRC(e.who,k==="hippo"?3:(e.type==="hold"?e.pose.a:e.a.a)); };
+const thumbOf=k=>{ const e=EX[k]; return k==="duo"?SRC("frog",2):SRC(e.who,k==="hippo"?3:(e.type==="hold"?e.pose.a:(e.ring?e.ring[0].a:e.a.a))); };
 function lesson(gIdx,name,title,aim,plan,keys){
   NG.groups.push({name}); NG.titles.push(title); NG.aims.push(aim); NG.plans.push(plan);
   keys.forEach(k=>NG.pics.push({kind:"gym",g:gIdx,ex:k,alpha:true,thumb:thumbOf(k),title:EX[k].n,level:"Артикуляционная гимнастика",
@@ -144,7 +146,7 @@ const GIRL_EYES=["ellipse(10.5% 10% at 35% 46%)","ellipse(10.5% 10% at 67% 46%)"
 
 /* ---------- состояние ---------- */
 const ST={}; let tempo=1, holdN=5, timer=null, blinkT=null;
-const frameSet=e=>[...new Set([e.rest,e.ready,e.pose,e.joy,e.a,e.b,e.mid].filter(Boolean))];
+const frameSet=e=>[...new Set([e.rest,e.ready,e.pose,e.joy,e.a,e.b,e.mid].concat(e.ring||[]).filter(Boolean))];
 function make(s,p){
   const e=EX[p.ex], idx=PICS.indexOf(p);
   s.innerHTML=`<div class="gym"><div class="gy-an bg-${e.bg}${e.clock?" has-clock":""}">${e.clock?clockSvg():""}<div class="gy-big"></div></div>
@@ -194,6 +196,18 @@ function plan(st){
       add(.9,()=>{ go(e.rest,320); big(st,e.off); dots(st,r+1); beep(e.snd[1],e.snd[0],.3,.035); });
       add(.55,()=>big(st,""));
     }
+  } else if(e.type==="circle"){
+    add(.8,()=>{ go(e.ready,260); big(st,"Приготовились"); });
+    for(let r=0;r<e.count;r++){
+      const back=r>=e.count/2;                      /* половина кругов в одну сторону, половина в другую */
+      for(let i=0;i<6;i++){
+        const n=back?(6-i)%6:i;
+        add(.46,()=>{ go(e.ring[n],300); lean(st,0); if(i===0){ big(st,back?"Обратно":"По кругу"); beep(back?420:520,back?520:660,.16,.035,"triangle"); } });
+      }
+      add(.05,()=>dots(st,r+1));
+    }
+    add(.7,()=>{ go(e.ready,260); big(st,""); });
+    add(.7,()=>{ go(e.rest,300); });
   } else {
     const k=e.fast?.62:1;
     add(.8,()=>{ go(e.ready,260); big(st,"Приготовились"); });
