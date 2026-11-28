@@ -6,15 +6,6 @@ if(nav){
   nav.addEventListener('click',function(){nav.classList.remove('open');b.textContent='☰'});
 }
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.promo .x');if(x)x.parentNode.remove()});
-/* подсказка про большой экран: на телефоне, один раз за посещение */
-var phone=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)||window.innerWidth<600;
-var seen=false;try{seen=!!sessionStorage.getItem('big_ok')}catch(e){}
-if(phone&&!seen){
-  var d=document.createElement('div');d.className='big';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-  d.innerHTML='<div><i>💻</i><h2>Упражнения лучше на большом экране</h2><p>Мы рекомендуем заниматься с <b>компьютера или планшета</b>: картинки крупнее, а\u00a0ребёнку удобнее нажимать и\u00a0слушать.</p><button type="button" class="btn main">Всё равно продолжить</button><small>Можно вернуться позже с\u00a0компьютера</small></div>';
-  document.body.appendChild(d);document.documentElement.style.overflow='hidden';
-  d.querySelector('button').addEventListener('click',function(){d.remove();document.documentElement.style.overflow='';try{sessionStorage.setItem('big_ok','1')}catch(e){}});
-}
 })();
 
 /* кто уже вошёл или подписан: своё меню, без рекламы подписки */

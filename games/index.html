@@ -663,6 +663,7 @@ draw();
 function go(){var k=location.hash.slice(1),b=document.querySelector('.age[data-v="'+k+'"]');if(b&&!b.classList.contains('on'))b.click()}
 go();addEventListener('hashchange',go);
 if(Date.now()>Date.parse("2026-12-31T23:59:59+03:00")){var n=document.querySelector('.nyc');if(n)n.remove()}
+else{var p=document.querySelector('.sub > div');if(p){var d=document.createElement('span');d.className='nysale';d.style.cssText='display:block;margin-top:8px;font-weight:700';d.textContent='🎄 Новогодняя скидка до 31 декабря: 3 месяца 799 ₽ вместо 999, 12 месяцев 2390 ₽ вместо 2990. Скидка на первую оплату.';p.appendChild(d)}}
 })();
 </script>
 <!--lock--><script src="lock.js"></script><!--/lock-->

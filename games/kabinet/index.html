@@ -158,6 +158,14 @@ a.b{text-decoration:none !important;color:#fff !important}
 @media (prefers-reduced-motion:reduce){.pl.top,.pl .shine:before{animation:none}}
 .salebar{background:linear-gradient(100deg,#C4561F,#E0763A);color:#fff;border-radius:12px;padding:11px 14px;margin:0 0 14px;font-size:13.5px;line-height:1.45}
 .salebar b{display:block;font:800 16px Onest,sans-serif}
+.about-sub{background:#EEF5F3;border-radius:16px;padding:16px;margin:0 0 20px;color:#193449;font-size:14.5px;line-height:1.5}
+.about-sub>b{font:800 17px Onest,sans-serif}.about-sub ul{margin:8px 0 12px;padding-left:19px}.about-sub li{margin:0 0 3px}
+.about-sub .nyline{background:#17535b;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px;text-wrap:balance}
+.about-sub .nyline b{display:block;font:800 15px Onest,sans-serif}.about-sub .nyline span{font-size:13.5px;color:#d8ecea}
+.about-sub .asp>div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 7px}
+.about-sub .asp span{font-weight:700}.about-sub .asp small{display:block;font-weight:500;font-size:12.5px;color:#5b6b76;line-height:1.35}
+.about-sub .asp em{font:800 17px Onest,sans-serif;font-style:normal;color:#194F52;white-space:nowrap}.about-sub .asp s{font:600 13px Inter,sans-serif;color:#8a959d;margin-right:4px}
+.about-sub p{margin:8px 0 0;font-size:12.5px;color:#5b6b76}
 </style>
 <link rel="stylesheet" href="/platform/platform.css">
 <style>
@@ -290,8 +298,17 @@ function draw(){if($("sb"))show("cab");}
 /* ждём подтверждение оплаты: несколько проверок с паузой */
 function watch(){clearTimeout(timer);if(!st||!st.pending||polls>=8)return;timer=setTimeout(function(){polls++;call("check").then(function(r){if(!r.ok)return;remember(r);draw();watch();});},4000);}
 function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r);draw();if(r.pending){call("check").then(function(c){if(c.ok){remember(c);draw();watch();}});}}else if(r.error==="auth"){set({email:get().email});st=null;show("email");}else say(r.error);});}
+/* до входа: что даёт подписка и сколько стоит. Цены здесь записаны вручную (сервер без входа их не присылает);
+   новогодний блок после 31.12 пропадает сам */
+var NY_END=Date.parse("2026-12-31T23:59:59+03:00");
+function about(){var ny=Date.now()<=NY_END;return '<div class="about-sub"><b>Что даёт подписка</b><ul><li>все игры и артикуляционная гимнастика целиком</li><li>новое «Занятие на сегодня» каждый день</li><li>до&nbsp;3&nbsp;устройств, без рекламы</li></ul>'+
+ (ny?'<div class="nyline"><b>🎄 Новогодняя скидка до&nbsp;31&nbsp;декабря</b><span>на первую оплату за&nbsp;3 и&nbsp;12&nbsp;месяцев</span></div>':'')+
+ '<div class="asp"><div><span>1&nbsp;месяц<small>первый для новых, дальше 399&nbsp;₽</small></span><em>299&nbsp;₽</em></div>'+
+ '<div><span>3&nbsp;месяца'+(ny?'<small>дальше 999&nbsp;₽</small>':'')+'</span><em>'+(ny?'<s>999</s> 799&nbsp;₽':'999&nbsp;₽')+'</em></div>'+
+ '<div><span>12&nbsp;месяцев'+(ny?'<small>дальше 2990&nbsp;₽</small>':'')+'</span><em>'+(ny?'<s>2990</s> 2390&nbsp;₽':'2990&nbsp;₽')+'</em></div></div>'+
+ '<p>Подписка продлевается сама. Отключить можно в&nbsp;кабинете.</p></div>';}
 var views={
-email:function(){return '<div class="narrow"><div class="box"><h1>Личный кабинет</h1><p>Введите почту: пришлём письмо с кодом из 6 цифр. Пароль придумывать не нужно. Если кабинета ещё нет, он создастся сам.</p><form id="f"><label class="lbl" for="em">Ваша почта</label><input class="inp" id="em" type="email" autocomplete="email" value="'+esc(get().email)+'"><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+email:function(){return '<div class="narrow"><div class="box"><h1>Личный кабинет</h1>'+about()+'<p>Введите почту: пришлём письмо с кодом из 6 цифр. Пароль придумывать не нужно. Если кабинета ещё нет, он создастся сам.</p><form id="f"><label class="lbl" for="em">Ваша почта</label><input class="inp" id="em" type="email" autocomplete="email" value="'+esc(get().email)+'"><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
  '<p class="err" id="er"></p><button class="b dk" id="go">Получить код</button></form><p class="fine" style="margin:12px 0 0">Регистрируясь, вы соглашаетесь получать на эту почту письма о подписке, о реферальной программе, скидках и новых играх, а также на обработку адреса по <a href="../../privacy/">политике конфиденциальности</a>. Отписаться можно в кабинете.</p></div></div>';},
 code:function(){return '<div class="narrow"><div class="box"><h1>Введите код</h1><p>Отправили 6 цифр на <b>'+esc(get().email)+'</b>. Если письма нет, проверьте папку «Спам».</p><form id="f"><input class="inp code-inp" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код из 6 цифр"><p class="err" id="er"></p><button class="b dk" id="go">Войти</button></form><p class="small center" style="margin-top:14px">Код действует 10 минут. <a href="#" id="back">Изменить почту или прислать новый</a></p><p class="small center" style="margin:0">Вход на этом устройстве запомним на 90 дней.</p></div></div>';},
 cab:function(){var v=get();return '<div class="cab"><h1>Мой кабинет</h1><p class="who2">'+esc(v.email)+'</p>'+

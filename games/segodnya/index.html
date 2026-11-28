@@ -515,10 +515,12 @@ function today(){return new Date().toLocaleDateString('sv')}
 /* без подписки: один пробный набор (один день) */
 function trialDay(){try{return localStorage.getItem('igl_trial')||''}catch(e){return ''}}
 function trialOver(){var d=trialDay();return !isSubscriber()&&!!d&&d!==today()}
+/* новогодняя скидка: после 31.12 пропадает сама */
+function nySale(){return Date.now()>Date.parse('2026-12-31T23:59:59+03:00')?'':'<p style="background:#17535b;color:#fff;border-radius:16px;padding:12px 16px;max-width:460px;margin-left:auto;margin-right:auto"><b style="display:block">🎄 Новогодняя скидка до 31 декабря</b>3 месяца 799 ₽ вместо 999<br>12 месяцев 2390 ₽ вместо 2990<br><small>Скидка на первую оплату, дальше обычная цена.</small></p>'}
 function lockedScreen(){
   mark(0);document.getElementById('steps').hidden=true;
   sub.textContent=nb('Пробный набор вы уже посмотрели.');
-  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 399 ₽ в месяц. Разминка для язычка и три бесплатные игры по-прежнему открыты целиком.')+'</p><div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/lesson.html?l=32">Разминка бесплатно</a><a class="btn line" href="/games/?free=1">Бесплатные игры</a></div></div>';
+  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 399 ₽ в месяц. Разминка для язычка и три бесплатные игры по-прежнему открыты целиком.')+'</p>'+nySale()+'<div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/lesson.html?l=32">Разминка бесплатно</a><a class="btn line" href="/games/?free=1">Бесплатные игры</a></div></div>';
 }
 function draw(){
   if(trialOver()){lockedScreen();return}
@@ -540,7 +542,7 @@ function draw(){
       '<div><span>Развиваем</span><p>'+s.skills.map(function(k){return '<em>'+SKILLS[k][0]+'</em>'}).join('')+'</p></div><button type="button" class="btn line small" data-go="2">Изменить</button></div>';
     if(s.skills.length>3)h+='<p class="hint">'+nb('Навыков больше трёх, поэтому они чередуются по дням.')+'</p>';
     h+='<div class="progress">'+(n===3?'Занятие на сегодня пройдено!':(passed===3?'Вы посмотрели всё занятие':'Сыграно '+n+' из 3'))+'<div class="stars">'+[0,1,2].map(function(i){return '<i class="'+(i<n?'got':'')+'">★</i>'}).join('')+'</div></div>';
-    if(passed===3&&n<3)h+='<div class="finish"><h2>Это был пробный набор</h2><p>'+nb('Все игры целиком и новые занятия каждый день открываются по подписке.')+'</p><a class="btn main" href="/games/kabinet/">Оформить подписку</a></div>';
+    if(passed===3&&n<3)h+='<div class="finish"><h2>Это был пробный набор</h2><p>'+nb('Все игры целиком и новые занятия каждый день открываются по подписке.')+'</p>'+nySale()+'<a class="btn main" href="/games/kabinet/">Оформить подписку</a></div>';
     if(n===3)h+='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Отлично позанимались!</h2><p>'+nb('По звёздочке за каждую игру. Завтра будет новый набор.')+'</p><a class="btn line" href="/games/">Посмотреть все игры</a></div><aside class="promo"><img src="/platform/img/alex_face.png" alt=""><div><b>Для родителей: нужна помощь с речью ребёнка?</b><span>Можно разобрать вашу ситуацию на консультации.</span></div><a class="btn line small" href="/aleksandra-karachintseva/">Узнать об Александре</a><button type="button" class="x" aria-label="Скрыть">✕</button></aside>';
     var warmDone=false;try{warmDone=localStorage.getItem('igl_warm')===today()}catch(e){}
     h+='<article class="task warm'+(warmDone?' done':'')+'"><img src="/platform/img/warm.jpg" alt=""><div><span class="n">Сначала разминка · 5 минут · бесплатно</span><h3>Разминка для язычка</h3><p>'+nb('Пять упражнений для губ и языка перед играми. Зверята и девочка показывают, ребёнок повторяет.')+'</p></div><div class="act"><a class="btn '+(warmDone?'line':'main')+' small" href="/games/lesson.html?l=32&today=warm">'+(warmDone?'Размяться ещё раз':'▶ Начать разминку')+'</a></div></article>';

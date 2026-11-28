@@ -29,6 +29,7 @@
     if (row[1]) button(row[1], "Все игры", "/games/");
     all(".mbar a, .final a.btn").forEach(function (a) { button(a, "Занятие на сегодня", "/games/segodnya/"); });
     all(".final p").forEach(function (p) { p.textContent = "Сядьте рядом с ребёнком и откройте занятие на сегодня."; });
+    all(".faq p, details p").forEach(function (p) { p.textContent = p.textContent.replace(/,\s*и\sначните\sс\sбесплатных\sзаданий/, ""); });
     drop(".path .soon");
     all(".path p").forEach(function (p) { p.textContent = p.textContent.replace(/\s*Один\sпробный\sнабор[^.]*\./, ""); });
     all(".path a.btn").forEach(function (a) { button(a, "Открыть занятие →"); });

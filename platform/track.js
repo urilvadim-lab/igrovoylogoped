@@ -28,7 +28,7 @@
   once("game_open");
   window.addEventListener("pointerdown", function (e) {
     var t = e.target;
-    if (!t || !t.closest || t.closest(".gate, .cab-btn, header, .topbar, a, #modal")) return;
+    if (!t || !t.closest || t.closest("#iglbig, .gate, .cab-btn, header, .topbar, a, #modal")) return;
     if (t.closest("button, .frame, #frame, #side, .gx, .ng")) once("game_start");
   }, true);
   document.addEventListener("click", function (e) {

@@ -86,6 +86,7 @@
     ".gate{position:fixed;inset:0;z-index:200;background:rgba(25,52,73,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}" +
     ".gate>div{background:#FAF5EB;border-radius:18px;max-width:440px;width:100%;max-height:100%;overflow:auto;padding:24px;text-align:center;font-family:Nunito,system-ui,sans-serif;color:#193449}" +
     ".gate h2{margin:0 0 10px;font-size:22px;line-height:1.25}.gate p{margin:0 0 12px;font-size:16px;line-height:1.5}.gate small{display:block;font-size:13px;color:#5b6b76;margin-top:12px}.gate small a{color:#194F52}" +
+    ".gate .gny{background:#17535b;color:#fff;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.55}.gate .gny b{display:block}.gate .gny s{opacity:.7}.gate .gny small{color:#d8ecea;margin-top:4px}" +
     ".gate .gb{display:block;width:100%;box-sizing:border-box;border-radius:12px;padding:13px;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px;border:0}" +
     ".gate .gb.main{background:#194F52;color:#fff}.gate .gb.ln{background:#fff;color:#193449;border:1.5px solid rgba(25,52,73,.3)}";
   document.head.appendChild(st);
@@ -128,7 +129,12 @@
     box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='Это только начало игры'><h2>Это только начало игры</h2>" +
       "<p>Остальные задания открываются по подписке.</p>" +
       (selling
-        ? "<p>Первый месяц 299&nbsp;₽ для новых подписчиков, дальше 399&nbsp;₽ в&nbsp;месяц. На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.</p><a class='gb main' href='kabinet/' target='_top'>Оформить подписку</a><a class='gb ln' href='kabinet/' target='_top'>Уже подписаны? Войти</a>"
+        ? "<p>Первый месяц 299&nbsp;₽ для новых подписчиков, дальше 399&nbsp;₽ в&nbsp;месяц." + (Date.now() <= Date.parse("2026-12-31T23:59:59+03:00") ? "" : " На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.") + "</p>" +
+          /* новогодняя скидка: после 31.12 блок пропадает сам */
+          (Date.now() <= Date.parse("2026-12-31T23:59:59+03:00")
+            ? "<p class='gny'><b>🎄 Новогодняя скидка до&nbsp;31&nbsp;декабря</b>3&nbsp;месяца <s>999</s> 799&nbsp;₽<br>12&nbsp;месяцев <s>2990</s> 2390&nbsp;₽<small>Скидка на&nbsp;первую оплату, дальше обычная цена.</small></p>"
+            : "") +
+          "<a class='gb main' href='kabinet/' target='_top'>Оформить подписку</a><a class='gb ln' href='kabinet/' target='_top'>Уже подписаны? Войти</a>"
         : "<p><b>Подписка сейчас в разработке</b>, оформить её пока нельзя.</p>") +
       "<a class='gb ln' href='index.html' target='_top'>Другие игры</a>" +
       "<small>Вопросы: <a href='mailto:igrovoylogoped@gmail.com'>igrovoylogoped@gmail.com</a></small></div>";
@@ -163,7 +169,7 @@
     acts += 1;
     return true;
   }
-  function gameArea(t) { return t && t.closest && !t.closest(".gate, .cab-btn, header, .topbar, a, #modal") && t.closest("button, .frame, #frame, #side, .gx, .ng"); }
+  function gameArea(t) { return t && t.closest && !t.closest("#iglbig, .gate, .cab-btn, header, .topbar, a, #modal") && t.closest("button, .frame, #frame, #side, .gx, .ng"); }
   window.addEventListener("pointerdown", function (e) {
     if (box) return;
     if (!gameArea(e.target)) return;
