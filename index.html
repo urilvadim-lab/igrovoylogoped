@@ -396,12 +396,600 @@ body.notes header .why{display:none}
 .teamgrid b{font:700 20px Onest,sans-serif}.teamgrid span{color:var(--ink2);font-size:15px;text-wrap:balance}
 .serv{margin-top:46px}
 @media(max-width:900px){.teamgrid{grid-template-columns:1fr}}</style>
+<style id="home-v2">
+:root{--hl:#b04e1f}
+.hero h1{font-size:clamp(28px,min(2.9vw,5.8vh),40px);line-height:1.14}
+.say-t.sm{font-size:24px!important}
+@media(min-width:901px){.hero .eyebrow{margin-bottom:8px}.hero .lead{font-size:16.5px;line-height:1.55;margin:8px 0 14px}.homesub{margin-top:8px}.proof{margin-top:12px;font-size:14px}.hero .ticks{margin-top:10px}}
+.hero h1 em{display:block;font-style:normal;color:var(--hl)}
+.homesub{margin-top:12px;font:700 clamp(19px,1.8vw,23px)/1.35 Onest,sans-serif;color:var(--ink)}
+.hero .lead{margin:10px 0 18px}
+.hero .row{flex-wrap:wrap}
+.proof{margin-top:16px;padding-left:14px;border-left:4px solid var(--terra);font-size:14.5px;line-height:1.5;color:var(--ink2);max-width:520px;text-wrap:pretty}
+.stage p .tr{margin:0;color:var(--ink);font:700 15px Inter,sans-serif}
+.roles{margin:0;display:grid;gap:2px;font-size:15px;line-height:1.5}
+.roles dt{font:700 12px Onest,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-top:6px}
+.roles dd{margin:0;color:var(--ink2);text-wrap:pretty}
+.under{display:flex;flex-direction:column;align-items:center;gap:14px}
+.buy{font:700 15px Onest,sans-serif;color:var(--teal);text-underline-offset:4px}
+.buy.light{color:#fff;display:inline-block;margin-left:18px}
+.serious+.band{border-top:0}
+.path{margin-top:0;padding:34px 32px}
+.path h2{margin-bottom:10px}
+.path .top p{color:var(--teal);max-width:680px}
+.trial{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:var(--paper);border-radius:22px;padding:22px 24px;margin-top:22px}
+.trial>div{flex:1 1 420px}
+.trial p{margin-top:6px;color:var(--ink2);text-wrap:balance}
+.basis{max-width:760px;margin:24px auto 0;text-align:center;color:var(--ink2);text-wrap:balance}
+.nyb{padding:0 0 22px}
+.nyb+.band{padding-top:62px}
+.sum s{color:#66757f}
+.more{padding:0 0 30px}
+.more h3{text-align:center}
+.more .serv{margin-top:18px}
+@media(min-width:901px){.nyb .box{aspect-ratio:auto;height:clamp(230px,23vw,270px)}.nyb .tx{transform:translateY(-50%)}.nyb h2{font-size:clamp(24px,2.6vw,34px)}}
+@media(max-width:900px){.path{padding:26px 18px}.trial{padding:18px}.trial .btn{width:100%}.buy.light{display:block;margin:16px 0 0}}
+</style>
+<style id="home-v3">
+.hero .w{align-items:center}
+.hero h1{font-size:clamp(32px,min(3.5vw,7vh),48px)}
+.hero h1 em{margin-top:6px}
+.homesub{margin-top:20px;font-weight:600;color:var(--ink2)}
+.hero .row{margin-top:30px}
+.hero .btn.herocta{min-height:60px;padding:16px 38px;font-size:18px}
+.teamline{background:var(--mint);margin-top:8px}
+.teamline p{padding:20px 0;text-align:center;font:600 16px/1.55 Inter,sans-serif;color:var(--teal);max-width:760px;margin:0 auto;text-wrap:balance}
+.teamline+.band{border-top:0}
+.head.lastly{margin-bottom:0;max-width:760px}
+#why .head{max-width:760px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.four>div{background:var(--paper);border-radius:26px;box-shadow:var(--sh);padding:24px 22px}
+.four i{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:var(--mint);color:var(--teal);font:800 19px Onest,sans-serif;font-style:normal;margin-bottom:14px}
+.four h3{font-size:19px}.four p{margin-top:8px;color:var(--ink2);font-size:15.5px}
+#why .basis{margin-top:30px}
+div.stage:hover{transform:none}
+.open{align-self:flex-start;background:var(--mint);color:var(--teal);border-radius:999px;padding:4px 12px;font:800 13px Onest,sans-serif}
+#how .step{background:var(--cream)}
+#how .path{margin-top:30px}
+#how .path h3{font-size:clamp(22px,2.4vw,28px)}
+#how .path .top p{margin-top:8px}
+#how .trial h3{font-size:20px}
+#benefits .eyebrow{margin-bottom:14px}
+.gets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gets>div{background:var(--cream);border-radius:22px;padding:22px 22px 22px 56px;position:relative}
+.gets>div::before{content:"✓";position:absolute;left:18px;top:20px;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font:800 14px Onest,sans-serif}
+.gets h3{font-size:18px;line-height:1.3}.gets p{margin-top:6px;color:var(--ink2);font-size:15px}
+.paynote{text-align:center;margin-top:28px;color:var(--ink2);font-size:15px}
+.nyb{padding:56px 0 22px}
+#pros{padding:20px 0 40px}
+.pros{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;background:var(--mint);border-radius:30px;padding:32px 34px}
+.pros>div{flex:1 1 520px}.pros h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}.pros p{margin-top:6px;color:#2f4f58;text-wrap:pretty}
+.more{padding:60px 0 64px;margin-top:20px}
+.more .serv{margin-top:30px}
+@media(max-width:900px){.hero h1{font-size:clamp(29px,8vw,44px)}.hero .btn.herocta{width:100%}.four,.gets{grid-template-columns:1fr}.four>div{padding:20px}.pros{padding:26px 20px}.pros .btn{width:100%}.nyb{padding-top:40px}}
+</style>
+<style id="home-v4">
+.hero{padding:clamp(16px,3vh,34px) 0 22px}
+.hero h1{font-size:clamp(30px,min(3.2vw,6.2vh),44px)}
+.hero .homesub{margin-top:12px;font:500 18px/1.55 Inter,sans-serif;max-width:500px;text-wrap:pretty}
+.hero .row{margin-top:20px;gap:10px}
+.hero .btn.herocta{min-height:54px;padding:13px 24px;font-size:16px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:20px 0 0;padding:0;list-style:none;max-width:520px}
+.perks li{display:flex;align-items:center;gap:10px;font:700 14.5px/1.3 Onest,sans-serif}
+.perks i{flex:none;width:34px;height:34px;border-radius:12px;background:var(--mint);color:var(--teal);display:grid;place-items:center}
+.perks svg{width:19px;height:19px}
+.nymini{display:flex;align-items:center;gap:14px;margin-top:20px;max-width:500px;background:#17535b;color:#fff;border-radius:22px;padding:0 18px 0 0;overflow:hidden;text-decoration:none;box-shadow:var(--sh);transition:transform .2s}
+.nymini:hover{transform:translateY(-3px)}
+.nymini img{flex:none;width:104px;height:88px;object-fit:cover}
+.nymini span{display:block;padding:10px 0}
+.nymini b{display:block;color:var(--yellow);font:800 16px/1.3 Onest,sans-serif}
+.nymini small{display:block;margin-top:4px;font-size:13.5px;color:#e3f0ee}
+.teamline{margin-top:0}
+#stages .head{max-width:800px;margin-bottom:22px}
+.ask{text-align:center;font:800 19px/1.4 Onest,sans-serif;color:var(--hl);margin-bottom:18px;text-wrap:balance}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pick{display:flex;flex-direction:column;align-items:stretch;padding:0;border:3px solid transparent;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:var(--sh);cursor:pointer;text-align:center;transition:transform .25s,border-color .2s}
+.pick:hover{transform:translateY(-6px)}
+.pick img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pt{display:flex;align-items:center;justify-content:center;flex:1;padding:16px 16px 10px;font:700 19px/1.3 Onest,sans-serif;text-wrap:balance}
+.pb{margin:0 16px 16px;border-radius:999px;padding:11px;color:#fff;font:700 15px Onest,sans-serif}
+.p1 .pb{background:var(--s1)}.p2 .pb{background:var(--s2)}.p3 .pb{background:var(--s3)}
+.pick[aria-expanded=true]{transform:translateY(-6px)}
+.p1[aria-expanded=true]{border-color:var(--s1)}.p2[aria-expanded=true]{border-color:var(--s2)}.p3[aria-expanded=true]{border-color:var(--s3)}
+.pick[aria-expanded=true] .pb{opacity:.75}
+.ans{margin-top:20px;background:var(--cream);border:3px solid var(--s1);border-radius:30px;padding:24px;animation:pop .4s both;scroll-margin:90px}
+.ans[hidden]{display:none}
+.a2{border-color:var(--s2)}.a3{border-color:var(--s3)}
+.what{text-align:center;font-size:18px;text-wrap:balance}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.shots figure{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.shots img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.shots figcaption{padding:12px 14px;text-align:center;font:700 15px/1.35 Onest,sans-serif;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;margin-top:20px}
+.go .all{font:700 15px Onest,sans-serif;color:var(--teal);text-underline-offset:4px}
+.live{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:center}
+.try{background:linear-gradient(170deg,#fff,#fdf1de);border-radius:32px;box-shadow:var(--sh);padding:24px;text-align:center}
+.try .tag{display:inline-block;background:var(--yellow);border-radius:999px;padding:5px 14px;font:800 13px Onest,sans-serif}
+.tq{margin:12px 0 14px;font:800 20px/1.35 Onest,sans-serif;text-wrap:balance}
+.try-play{cursor:pointer;min-width:220px}
+.try-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.try-c{display:grid;justify-items:center;gap:6px;border:3px solid var(--line);background:#fff;border-radius:22px;padding:12px 8px;cursor:pointer;font:700 15px Onest,sans-serif;color:var(--ink);transition:transform .2s,border-color .2s,background .2s}
+.try-c:hover{transform:translateY(-4px);border-color:var(--terra)}
+.try-c img{width:100%;height:96px;object-fit:contain}
+.try-c.yes{border-color:#3f9b5a;background:#eaf7ec;animation:yes .5s}
+.try-c.no{animation:no .4s}
+@keyframes yes{50%{transform:scale(1.08)}}
+@keyframes no{25%{translate:-7px 0}75%{translate:7px 0}}
+.tmsg{min-height:26px;margin-top:12px;font:800 17px Onest,sans-serif;color:var(--teal)}
+.tstars{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.tstars i{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:21px;color:#cfdcd8;box-shadow:0 4px 0 #dbe6e2}
+.tstars i.got{background:var(--yellow);color:#fff;box-shadow:0 4px 0 #d8a62f;animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+.tdone{margin-top:16px}.tdone[hidden]{display:none}.tdone p{margin-bottom:12px;font-weight:600}
+.points{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.points li{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:22px;padding:16px 18px;box-shadow:var(--sh)}
+.points i{flex:none;width:42px;height:42px;border-radius:15px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font:800 19px Onest,sans-serif;font-style:normal}
+.points b{display:block;font:700 17px/1.3 Onest,sans-serif}
+.points span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+@media(max-width:900px){
+ .hero .btn.herocta{width:100%}
+ .perks{gap:10px}.perks li{font-size:13.5px;gap:8px}.perks i{width:30px;height:30px}
+ .nymini img{width:92px}
+ .picks,.shots,.live{grid-template-columns:1fr}
+ .ans{padding:18px 14px}.go .btn{width:100%}
+ .try{padding:20px 12px}.try-cards{gap:8px}.try-c{font-size:13px;padding:10px 4px}.try-c img{height:70px}
+}
+</style>
+<style id="home-v5">
+.hero{padding:clamp(28px,6vh,64px) 0}
+.hero .w{align-items:center}
+.hero h1{font-size:clamp(34px,min(3.8vw,7.6vh),54px);line-height:1.12}
+.hero h1 em{margin-top:10px}
+.hero .homesub{margin-top:22px;font-size:20px}
+.hero .row{margin-top:30px;gap:12px}
+.hero .btn.herocta{min-height:60px;padding:16px 30px;font-size:17px}
+/* новогодняя плашка во всю ширину */
+.nymini{position:relative;display:block;margin:0;max-width:none;padding:0;border-radius:0;overflow:hidden;background:linear-gradient(90deg,#123f46,#1b5c63 50%,#123f46);color:#fff;text-decoration:none;box-shadow:none}
+.nymini:hover{transform:none}
+.nymini .w{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:24px;min-height:96px;padding-top:8px}
+.nymini img{width:108px;height:88px;object-fit:cover;border-radius:18px;transform-origin:50% 90%;animation:nyswing 3.6s ease-in-out infinite}
+.nymini b{display:block;color:var(--yellow);font:800 clamp(18px,2.2vw,26px)/1.3 Onest,sans-serif;text-wrap:balance}
+.nymini em{flex:none;font:700 15px Onest,sans-serif;font-style:normal;background:#fff;color:#14534d;border-radius:999px;padding:11px 22px;transition:transform .2s}
+.nymini:hover em{transform:translateY(-2px)}
+.nysnow{position:absolute;inset:0;pointer-events:none}
+.nysnow s{position:absolute;top:-18px;text-decoration:none;color:#fff;opacity:.7;animation:nyfall linear infinite}
+.nylights{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-around;border-top:2px solid #6c9a7c}
+.nylights u{width:8px;height:12px;border-radius:50%;background:#ff6a4d;text-decoration:none;animation:blink 1.8s ease-in-out infinite}
+.nylights u:nth-child(4n+2){background:#ffc940;animation-delay:-.45s}.nylights u:nth-child(4n+3){background:#53d19b;animation-delay:-.9s}.nylights u:nth-child(4n){background:#6bb4ff;animation-delay:-1.35s}
+@keyframes nyfall{to{translate:18px 130px;rotate:260deg}}
+@keyframes nyswing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+/* преимущества и команда */
+.teamline{padding:26px 0 24px}
+.teamline .perks{grid-template-columns:repeat(4,auto);justify-content:center;gap:12px 40px;margin:0;max-width:none}
+.teamline .perks li{font-size:17px;gap:12px}
+.teamline .perks i{width:46px;height:46px;border-radius:15px;background:#fff}
+.teamline .perks svg{width:24px;height:24px}
+.teamline p{padding:18px 0 0;margin-top:20px;border-top:1px solid #bfd9d2;max-width:900px;font-size:15.5px}
+/* задания */
+.demo4{max-width:860px;margin:0 auto}
+.dm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dm-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--line);background:#fff;border-radius:22px;padding:12px 6px;font:800 17px Onest,sans-serif;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.dm-tabs button:hover{transform:translateY(-3px)}
+.dm-tabs i{font-style:normal;font-size:26px;line-height:1}
+.dm-tabs button[aria-selected=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+.dm-box{position:relative;overflow:hidden;margin-top:14px;min-height:540px;box-sizing:border-box;background:linear-gradient(170deg,#fff,#fdf1de);border-radius:32px;box-shadow:var(--sh);padding:24px;text-align:center}
+.dm-tag{display:inline-block;background:var(--yellow);border-radius:999px;padding:5px 14px;font:800 13px Onest,sans-serif}
+.dm-q{margin:14px 0 18px;font:800 clamp(20px,2.4vw,26px)/1.35 Onest,sans-serif;text-wrap:balance}
+.dm-pane[hidden],.dm-done[hidden],.dm-praise[hidden]{display:none}
+.dm-play{cursor:pointer;min-width:230px;margin-bottom:20px}
+.dm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;margin:0 auto}
+.dm-c{display:grid;justify-items:center;align-content:center;gap:8px;min-height:170px;border:4px solid var(--line);background:#fff;border-radius:26px;padding:14px 8px;cursor:pointer;font:700 17px Onest,sans-serif;color:var(--ink);transition:transform .2s,border-color .2s,background .2s}
+.dm-c:hover,.dm-a:hover{transform:translateY(-5px);border-color:var(--terra)}
+.dm-c img{width:100%;height:125px;object-fit:contain}
+.dm-c.yes,.dm-a.yes{border-color:#3f9b5a;background:#e7f6ea;animation:yes .5s}
+.dm-c.no,.dm-a.no{animation:no .4s}
+.dm-word{display:grid;justify-items:center;gap:14px}
+.dm-word>img{height:170px;width:auto;object-fit:contain}
+.dm-syl{display:flex;gap:12px;justify-content:center}
+.dm-syl span{min-width:84px;border-radius:20px;background:#fff;border:3px solid var(--line);padding:10px 14px;font:800 28px Onest,sans-serif;transition:background .25s,scale .25s}
+.dm-syl span.lit{background:var(--yellow);border-color:#d8a62f;scale:1.14}
+.dm-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.dm-row .btn{cursor:pointer}.dm-row .btn.line{background:#fff}
+.dm-scene{position:relative;width:min(100%,420px);aspect-ratio:420/260;margin:0 auto}
+.dm-table{position:absolute;left:21%;bottom:2%;width:58%}
+.dm-ball{position:absolute;width:17%;transition:left .5s,bottom .5s;animation:drop .6s cubic-bezier(.3,1.5,.5,1)}
+.dm-ball.on{left:41.5%;bottom:64%}.dm-ball.under{left:41.5%;bottom:3%}.dm-ball.near{left:2%;bottom:3%}
+@keyframes drop{from{translate:0 -40px;opacity:0}}
+.dm-a{border:4px solid var(--line);background:#fff;border-radius:999px;padding:12px 22px;font:700 17px Onest,sans-serif;color:var(--ink);cursor:pointer;transition:transform .2s}
+.dm-msg{min-height:26px;margin-top:14px;font:800 18px Onest,sans-serif;color:var(--hl)}
+.dm-stars{display:flex;justify-content:center;gap:14px;margin-top:6px}
+.dm-stars i{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:26px;color:#cfdcd8;box-shadow:0 4px 0 #dbe6e2}
+.dm-stars i.got{background:var(--yellow);color:#fff;box-shadow:0 4px 0 #d8a62f;animation:pop .6s cubic-bezier(.3,1.9,.5,1)}
+.dm-done{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.dm-done .btn{cursor:pointer}.dm-done .btn.line{background:#fff}
+.dm-praise{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,250,240,.9);animation:fade .25s both}
+.dm-praise img{height:280px;width:auto;animation:jump .7s cubic-bezier(.3,1.8,.5,1) both}
+.dm-praise b{font:800 clamp(32px,5vw,58px)/1.1 Onest,sans-serif;color:var(--hl);animation:pop .6s .1s cubic-bezier(.3,1.9,.5,1) both;max-width:8em}
+@keyframes fade{from{opacity:0}}
+@keyframes jump{from{translate:0 120px;opacity:0}}
+.dm-conf{position:absolute;left:50%;top:55%;z-index:4;pointer-events:none}
+.dm-conf i{position:absolute;width:10px;height:15px;border-radius:3px;font-style:normal;font-size:26px;line-height:1;animation:burst 1.3s cubic-bezier(.15,.7,.4,1) both}
+.dm-conf i:not(:empty){width:auto;height:auto}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}60%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.2);opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 150px)) rotate(var(--r));opacity:0}}
+#why .points{grid-template-columns:repeat(4,1fr);margin-top:24px;align-items:stretch}
+#why .points li{flex-direction:column;text-align:center;gap:10px}
+#why .basis{margin-top:24px}
+@media(max-width:900px){
+ .hero{padding:24px 0}
+ .hero h1{font-size:clamp(30px,8.4vw,46px)}
+ .hero .homesub{margin-top:16px;font-size:17px}.hero .row{margin-top:20px}
+ .nymini .w{gap:12px;justify-content:flex-start;flex-wrap:wrap;padding-top:14px;padding-bottom:12px}
+ .nymini img{width:76px;height:66px}.nymini b{flex:1;font-size:17px}.nymini em{width:100%;text-align:center;padding:9px}
+ .teamline .perks{grid-template-columns:1fr 1fr;gap:12px;justify-content:stretch}
+ .teamline .perks li{font-size:14px;gap:8px}.teamline .perks i{width:36px;height:36px}
+ .dm-tabs{gap:6px}.dm-tabs button{font-size:12.5px;padding:9px 2px;border-radius:16px}.dm-tabs i{font-size:21px}
+ .dm-box{padding:18px 10px;min-height:520px}
+ .dm-cards{gap:8px}.dm-c{min-height:120px;font-size:13px;padding:8px 4px}.dm-c img{height:80px}
+ .dm-word>img{height:130px}.dm-syl span{min-width:62px;font-size:22px}
+ .dm-a{padding:10px 14px;font-size:15px}
+ .dm-praise{flex-direction:column;gap:6px;text-align:center}.dm-praise img{height:230px}
+ .dm-done .btn{width:100%}
+ #why .points{grid-template-columns:1fr}#why .points li{flex-direction:row;text-align:left}
+}
+</style>
+<style id="home-air">
+.nymini span.w{display:flex;padding:8px 24px 0}
+@media(max-width:900px){.nymini span.w{padding:16px 16px 14px}.nymini em{box-sizing:border-box}}
+.hero{padding:clamp(34px,6vh,70px) 0 clamp(40px,6vh,64px)}
+.nymini{width:min(1200px,calc(100% - 40px));margin:0 auto;border-radius:30px;box-shadow:var(--sh)}
+.nymini .w{min-height:104px}
+.teamline{background:transparent;padding:56px 0 64px}
+.teamline .perks{gap:18px 48px}
+.teamline .perks i{background:var(--mint)}
+.teamline p{margin:40px auto 0;padding-top:30px;border-top:1px solid var(--line)}
+#stages{padding-top:84px}
+@media(max-width:900px){.hero{padding:24px 0 30px}.nymini{width:calc(100% - 24px);border-radius:24px}.teamline{padding:36px 0 42px}.teamline p{margin-top:26px;padding-top:22px}#stages{padding-top:56px}}
+</style>
+<style id="home-hero">
+.hero{padding:clamp(18px,3.5vh,44px) 0 30px}
+.hero .eyebrow{margin-bottom:12px}
+.hero h1{font-size:clamp(34px,min(3.55vw,6.9vh),52px);line-height:1.1}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 span:last-child,.hero h1 span.acc{color:var(--hl)}
+.hero .lead{font-size:17.5px;line-height:1.6;margin:14px 0 20px;max-width:520px}
+.hero .row{margin:0;gap:10px;flex-wrap:nowrap}
+.hero .row .btn{min-height:52px;padding:12px 22px;font-size:16px;white-space:nowrap}
+.hero .ticks{display:grid;grid-template-columns:auto auto;justify-content:start;gap:5px 24px;margin-top:16px;font-size:14.5px}
+.teamline{padding:34px 0 40px}
+.teamline p{margin:0 auto;padding-top:0;border-top:0;font-size:16.5px}
+@media(max-width:900px){
+ .hero{padding:24px 0 26px}
+ .hero h1{font-size:clamp(28px,8.2vw,46px)}
+ .hero .row{flex-wrap:wrap}.hero .row .btn{width:100%}
+ .hero .ticks{grid-template-columns:1fr}
+ .teamline{padding:26px 0 30px}
+}
+</style>
+<style id="home-v7">
+/* верхняя полоска читается */
+.ny{padding:14px 16px;font:700 17px/1.45 Onest,sans-serif;background:#12474a}
+.ny a{display:inline-block;margin-left:14px;background:var(--yellow);color:#193449;border-radius:999px;padding:4px 18px;text-decoration:none;font-size:15px}
+/* первый экран: меньше элементов, больше воздуха */
+.hero{padding:clamp(34px,6.5vh,72px) 0 clamp(34px,6vh,66px)}
+.hero h1{font-size:clamp(34px,min(3.55vw,7vh),52px);line-height:1.12}
+.forwho{display:flex;align-items:center;gap:14px;margin:clamp(18px,3vh,28px) 0 0;font:700 clamp(19px,1.75vw,24px)/1.35 Onest,sans-serif;color:var(--ink)}
+.forwho i{flex:none;width:52px;height:52px;border-radius:17px;background:var(--mint);color:var(--teal);display:grid;place-items:center}
+.forwho svg{width:28px;height:28px}
+.hero .row{margin-top:clamp(22px,4vh,34px)}
+.hero .row .btn{min-height:58px;padding:14px 26px;font-size:17px}
+.hero .ticks{margin-top:clamp(20px,3.5vh,30px);gap:12px 28px;font:600 15.5px/1.4 Inter,sans-serif}
+.teamline{background:var(--mint);padding:26px 0}
+.teamline p{font-size:17px}
+/* одинаковый ритм блоков */
+section[id]:not(.nyb):not(#price),.finsec,.more{padding-top:88px;padding-bottom:88px}
+.hero{border:0}
+.head{margin-bottom:44px}
+#stages .head{margin-bottom:48px}
+.ask{margin:0 0 26px}
+.nyb.band{padding:72px 0 26px;border-bottom:0}
+.nyb.band+.band{border-top:0}
+#price{padding-bottom:88px}
+.more{margin-top:0}
+#how .step{background:var(--paper)}
+#benefits .gets>div{background:var(--paper);box-shadow:var(--sh)}
+#team .teamgrid>div,#free .game{box-shadow:var(--sh)}
+/* задания: содержимое по центру, окно не прыгает */
+.dm-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:600px}
+.dm-pane{width:100%;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dm-pane[hidden]{display:none}
+.dm-cards{width:100%}
+.dm-cards.four-faces{grid-template-columns:repeat(4,1fr);max-width:760px}
+.four-faces .dm-c{min-height:200px}.four-faces .dm-c img{height:160px}
+.dm-done{margin-top:18px}
+/* праздник */
+.dm-praise{background:radial-gradient(circle at 50% 50%,#fff9dd 0,rgba(255,246,222,.96) 45%,rgba(255,236,200,.96) 100%)}
+.dm-praise img{position:relative;height:340px}
+.dm-praise b{position:relative;text-shadow:0 4px 0 #fff,0 10px 24px rgba(194,87,36,.3)}
+.dm-rays{position:absolute;left:50%;top:50%;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:repeating-conic-gradient(rgba(247,198,75,.34) 0 9deg,transparent 9deg 22deg);animation:rays 9s linear infinite}
+.dm-bigstar{position:absolute;right:12%;top:12%;font-size:110px;line-height:1;color:#f7b500;filter:drop-shadow(0 8px 12px rgba(200,130,0,.35));animation:bigstar 1s cubic-bezier(.3,1.9,.5,1) both}
+@keyframes rays{to{rotate:360deg}}
+@keyframes bigstar{from{scale:0;rotate:-220deg}}
+.dm-conf i{animation-duration:1.9s}
+/* календарь */
+#how .path .top{display:flex;flex-wrap:nowrap;align-items:center;gap:30px;justify-content:flex-start}
+.cal{flex:none;width:clamp(180px,22vw,260px);height:auto;filter:drop-shadow(0 14px 18px rgba(25,52,73,.16));animation:calfloat 5s ease-in-out infinite}
+@keyframes calfloat{50%{translate:0 -8px}}
+@media(max-width:900px){
+ .ny{font-size:15px;padding:11px 14px}.ny a{margin:6px 0 0 8px}
+ .hero{padding:28px 0 34px}.hero h1{font-size:clamp(28px,8.2vw,46px)}
+ .forwho{font-size:18px;gap:12px}.forwho i{width:44px;height:44px;border-radius:14px}.forwho br{display:none}
+ .hero .ticks{gap:10px}
+ section[id]:not(.nyb):not(#price),.finsec,.more{padding-top:56px;padding-bottom:56px}
+ #price{padding-bottom:56px}.nyb.band{padding-top:48px}
+ .head,#stages .head{margin-bottom:30px}
+ .dm-box{min-height:580px}.dm-pane{min-height:280px}
+ .dm-cards.four-faces{grid-template-columns:1fr 1fr;max-width:320px}.four-faces .dm-c{min-height:125px}.four-faces .dm-c img{height:100px}
+ .dm-praise img{height:250px}.dm-bigstar{font-size:70px;top:6%;right:8%}
+ #how .path .top{flex-direction:column;gap:14px;text-align:center}.cal{width:190px}
+}
+</style>
+<style id="home-v8">
+.hero .w{align-items:center}
+.hero h1{line-height:1.1}
+.hero h1 span.over{color:var(--ink);font-size:clamp(23px,min(2.35vw,4.6vh),33px);line-height:1.25;margin-bottom:10px}
+.hero h1 span.acc{font-size:clamp(40px,min(4.15vw,8.2vh),60px)}
+.hero .forwho{display:block;margin:clamp(20px,3.5vh,30px) 0 0;font:500 19px/1.55 Inter,sans-serif;color:var(--ink2)}
+.forwho b{display:block;font:700 clamp(19px,1.7vw,23px)/1.4 Onest,sans-serif;color:var(--ink)}
+.hero .row{align-items:center;flex-wrap:wrap;gap:18px 28px;margin-top:clamp(24px,4vh,36px)}
+.hero .row .btn{min-height:62px;padding:16px 38px;font-size:18px}
+.golink{font:700 16.5px Onest,sans-serif;color:var(--teal);text-underline-offset:5px}
+.hero .ticks{margin-top:clamp(24px,4vh,36px);padding-top:clamp(18px,2.6vh,24px);border-top:1px solid var(--line);max-width:500px}
+/* картинки к шагам и подписке */
+#how .step::before{width:34px;height:34px;border-radius:12px;font-size:16px;position:absolute;left:18px;top:18px;margin:0}
+#how .step{position:relative;text-align:center;padding:26px 22px}
+.stepic{height:124px;width:auto;margin:0 auto 16px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.step:hover .stepic{transform:scale(1.08) rotate(-4deg)}
+#benefits .gets>div{padding:24px 22px;text-align:center}
+#benefits .gets>div::before{display:none}
+.getic{height:104px;width:auto;max-width:100%;object-fit:contain;margin:0 auto 14px;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.gets>div:hover .getic{transform:scale(1.09) rotate(-4deg)}
+.save{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;margin-top:28px;background:#fff3d6;border:2px solid #f0d58c;border-radius:30px;padding:24px 32px}
+.save img{height:112px;width:auto;animation:calfloat 5s ease-in-out infinite}
+.save h3{font-size:clamp(19px,1.9vw,24px);line-height:1.35;text-wrap:balance}
+.save em{font-style:normal;color:var(--hl);white-space:nowrap}
+.save p{margin-top:8px;font-size:14.5px;line-height:1.55;color:#5d5338;text-wrap:pretty}
+/* специалистам */
+.pros{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+.pros>div:first-child .btn{margin-top:22px}
+.call{background:#17323f;border-radius:22px;padding:10px;box-shadow:0 22px 44px rgba(25,52,73,.28)}
+.call-top{display:flex;align-items:center;gap:6px;padding:2px 6px 10px;color:#cfe0e4;font:600 12.5px Inter,sans-serif}
+.call-top i{width:9px;height:9px;border-radius:50%;background:#ff6a5c}.call-top i:nth-child(2){background:#ffc53d}.call-top i:nth-child(3){background:#42c96b}
+.call-top span{margin-left:8px}
+.call-body{display:grid;grid-template-columns:1fr 100px;gap:8px}
+.call-screen{position:relative;border-radius:14px;overflow:hidden;background:#fdf3e2;border:3px solid #42c96b;align-self:stretch;display:flex;align-items:center}
+.call-screen>img{width:100%}
+.cursor{position:absolute;width:26px;height:26px;left:20%;top:75%;animation:point 5s ease-in-out infinite}
+@keyframes point{0%,10%{left:80%;top:86%}40%,70%{left:47%;top:62%}100%{left:80%;top:86%}}
+.yay{position:absolute;left:50%;top:10%;translate:-50% 0;background:#f7c64b;border-radius:999px;padding:6px 16px;font:800 14px Onest,sans-serif;white-space:nowrap;animation:yay 5s infinite;opacity:0}
+@keyframes yay{0%,44%{opacity:0;scale:.5}50%,68%{opacity:1;scale:1}74%,100%{opacity:0;scale:.8}}
+.call-people{display:grid;gap:8px}
+.call-people figure{position:relative;margin:0;border-radius:14px;overflow:hidden;min-height:100px}
+.who-a{background:#cfe8e1}.who-b{background:#f9e0c9}
+.call-people img{position:absolute;left:50%;translate:-50% 0}
+.who-a img{top:6px;width:128%;max-width:none}
+.who-b img{top:8px;width:92%}
+.call-people figcaption{position:absolute;left:6px;bottom:6px;background:rgba(23,50,63,.82);color:#fff;border-radius:8px;padding:2px 8px;font:600 11.5px Inter,sans-serif}
+.call-bar{display:flex;justify-content:center;gap:10px;padding:10px 0 2px}
+.call-bar b{width:36px;height:36px;border-radius:50%;background:#2d4b59;display:grid;place-items:center;font-size:15px;font-weight:400}
+.call-bar b.on{background:#2f8f6b}.call-bar b.end{background:#d9483b;color:#fff;font-weight:800}
+@media(max-width:900px){
+ .hero h1 span.over{font-size:clamp(19px,5.6vw,26px);white-space:normal}
+ .hero h1 span.acc{font-size:clamp(30px,8.8vw,48px)}
+ .hero .row .btn{width:100%}.golink{margin:0 auto}
+ .save{grid-template-columns:1fr;text-align:center;padding:22px 18px;gap:14px}.save img{margin:0 auto}.save .btn{width:100%}
+ .pros{grid-template-columns:1fr;gap:24px}
+ .call-body{grid-template-columns:1fr}.call-people{grid-template-columns:1fr 1fr}.call-people figure{min-height:92px}
+ .who-a img{width:64%}.who-b img{width:46%}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style id="home-real">
+.rf .dm-pane.gx-choices,.rf .dm-pane.syl{align-items:stretch;justify-items:stretch;justify-content:stretch}
+.rf .gx-ch{height:100%;width:100%}.rf .sy-pic{height:100%;width:100%}.rf .sy-col{align-self:stretch}
+.howplay span{display:block;margin-top:12px;font-size:.66em;line-height:1.35;color:var(--hl);text-wrap:balance}
+.rf .gx-ch{position:relative}.rf .gx-ch img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.rf .sy-pic{position:relative;overflow:hidden;min-width:0}.rf .sy-pic img{position:absolute;left:5%;top:0;width:90%;height:84%}.rf .sy-cap{position:absolute;left:0;right:0;bottom:0;text-align:center}
+@media(max-width:900px){.rf .sy-pic img{height:100%}}
+.demo4{max-width:940px}
+.dm-box{display:block;min-height:0;padding:18px 18px 24px}
+.dm-tag{margin-bottom:14px}
+/* окно как в настоящем занятии */
+.rf{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#fffaf1;box-shadow:0 10px 30px rgba(120,80,30,.16);container-type:size;font-family:Nunito,system-ui,sans-serif;color:#4a3b2e;user-select:none}
+.rf .dm-pane{position:absolute;inset:0;min-height:0;box-sizing:border-box}
+.rf .dm-pane[hidden]{display:none}
+.rf .gx-say{position:absolute;left:3%;right:3%;top:3%;z-index:2;margin:0;background:rgba(255,250,241,.96);border-radius:16px;padding:.9cqw 2cqw;font:800 2.5cqw/1.35 Nunito,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(120,80,30,.16)}
+.rf .hear{width:100%;background:linear-gradient(160deg,#eef6ff,#fff3dc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:10cqw 3cqw 2cqw}
+.he-top{display:flex;align-items:center;gap:3cqw}
+.he-play{width:12cqw;height:12cqw;border-radius:50%;border:0;background:#f0a62b;color:#fff;padding:2.8cqw;cursor:pointer;box-shadow:0 1.2cqw 2cqw rgba(240,166,43,.5);animation:hepulse 2.4s ease-in-out infinite}
+.he-play svg{width:100%;height:100%;display:block}
+@keyframes hepulse{50%{transform:scale(1.08)}}
+.he-q{font-size:5.4cqw;font-weight:800;color:#8a6a45}
+.he-choices{display:flex;gap:3cqw;justify-content:center}
+.rf .he-card{min-height:0;border:0;background:rgba(255,255,255,.85);border-radius:3cqw;padding:1.6cqw 2.4cqw 1.4cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;font:800 2.8cqw Nunito,sans-serif;color:#7a5a38;box-shadow:0 1cqw 0 rgba(0,0,0,.07);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s}
+.rf .he-card img{height:17cqw;width:20cqw;object-fit:contain}
+.rf .he-card:hover{transform:translateY(-1cqw) scale(1.05)}
+.rf .he-card.yes{background:#fff3b0;transform:scale(1.12)}
+.rf .gx-choices{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.4%;padding:11% 16% 2.6%;background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
+.rf .gx-choices[hidden]{display:none}
+.rf .gx-ch{display:block;min-height:0;min-width:0;border:0;border-radius:22px;background:#fff;box-shadow:0 8px 22px rgba(120,80,30,.16);overflow:hidden;padding:6px;cursor:pointer;animation:gxin .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i,0)*.09s)}
+.rf .gx-ch img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.rf .gx-ch:hover{transform:scale(1.03)}
+.rf .gx-ch.yes{box-shadow:0 0 0 7px #7ed957;background:#fff}
+@keyframes gxin{from{opacity:0;scale:.7}}
+.rf .syl{width:100%;display:grid;grid-template-columns:1fr 1.05fr;gap:3cqw;padding:9cqw 3cqw 3cqw;background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
+.rf .syl[hidden]{display:none}
+.sy-pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;min-height:0}
+.sy-pic img{width:90%;height:76%;object-fit:contain;filter:drop-shadow(0 1.5cqw 1.5cqw rgba(120,70,20,.22))}
+.sy-cap{font-weight:800;font-size:4.2cqw;color:#8a6a45;letter-spacing:.2cqw}
+.sy-col{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2cqw;min-height:0}
+.sy-hint{background:rgba(255,255,255,.7);border-radius:1.8cqw;padding:1.2cqw 2cqw;font-size:2cqw;font-weight:700;color:#8a6a45;text-align:center;line-height:1.35}
+.sy-row{display:flex;align-items:center;gap:2cqw}
+.sy-smile{width:8cqw;height:8cqw;object-fit:contain}
+.sy-worm{display:flex;gap:1.2cqw}
+.seg{display:grid;place-items:center;min-width:9cqw;height:9cqw;padding:0 1.2cqw;border-radius:2.2cqw;background:color-mix(in srgb,var(--c) 24%,#fff);box-shadow:inset 0 -.7cqw 0 rgba(0,0,0,.07);transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .2s}
+.seg b{font-size:3.8cqw;font-weight:800;color:#6a5238}
+.seg.on{background:var(--c);transform:scale(1.14) translateY(-1.2cqw);box-shadow:0 1.4cqw 1.6cqw rgba(0,0,0,.2)}.seg.on b{color:#fff}
+.sy-word{font-size:5cqw;font-weight:800;color:#b25b1f;opacity:0;transform:scale(.7);transition:.35s cubic-bezier(.3,1.6,.5,1);min-height:6cqw}
+.sy-word.show{opacity:1;transform:none}
+.sy-btns{display:flex;gap:1.6cqw;align-items:center}
+.sy-show,.sy-clap{border:0;border-radius:999px;padding:1.3cqw 2.2cqw;font:800 2.4cqw Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.sy-show{color:#7a4a15;background:rgba(255,255,255,.85);box-shadow:0 .7cqw 0 #f0d9b0}
+.sy-clap{color:#fff;background:#f0a62b;box-shadow:0 .8cqw 0 #c98511}
+.rf .ballp{width:100%}
+.ball-bg{width:100%;height:100%;object-fit:cover;display:block}
+.dm-zone{position:absolute;translate:-50% -50%;border:4px dashed transparent;border-radius:22px;background:transparent;cursor:pointer;transition:border-color .2s,background .2s}
+.dm-zone:hover,.dm-zone:focus-visible{border-color:rgba(240,166,43,.95);background:rgba(240,166,43,.14)}
+.rball{position:absolute;z-index:3;width:8.5%;aspect-ratio:1;translate:-50% -50%;cursor:grab;touch-action:none;transition:left .45s cubic-bezier(.3,1.3,.5,1),top .45s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 6px 6px rgba(80,50,20,.35))}
+.rball>div{width:100%;height:100%;animation:bob 2.6s ease-in-out infinite}
+.rball svg{width:100%;height:100%;display:block}
+.rball.drag{cursor:grabbing;transition:none;scale:1.18;filter:drop-shadow(0 0 14px rgba(255,205,80,.95))}
+.rball.drag>div{animation:none}
+.rball.no{animation:no .4s}.rball.yes>div{animation:bounce .7s ease-out}
+@keyframes bob{50%{transform:translateY(-8%)}}
+@keyframes bounce{35%{transform:translateY(-35%)}65%{transform:translateY(0)}80%{transform:translateY(-10%)}}
+.rf .dm-praise{z-index:5}.rf .dm-praise img{height:82cqh;width:auto}.rf .dm-praise b{font:800 7cqw/1.1 Nunito,sans-serif}
+.rf .dm-bigstar{font-size:12cqw;top:8%;right:8%}
+/* микрофон */
+.micbox{max-width:940px;margin:28px auto 0;background:#fff;border-radius:32px;box-shadow:var(--sh);padding:26px 26px 22px}
+.mic-head{display:flex;align-items:center;gap:18px}
+.mic-ic{flex:none;width:64px;height:64px;border-radius:50%;background:#fff0d2;display:grid;place-items:center;font-size:30px;animation:micpulse 1.8s ease-out infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(240,166,43,.55)}100%{box-shadow:0 0 0 18px rgba(240,166,43,0)}}
+.mic-head h3{font-size:clamp(20px,2.2vw,26px)}.mic-head p{margin-top:5px;color:var(--ink2);font-size:15.5px}
+.mic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.mic-grid figure{margin:0;border-radius:20px;overflow:hidden;background:var(--cream)}
+.mic-grid figure>div{overflow:hidden;aspect-ratio:16/9}
+.mic-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mic-grid figure:hover img{transform:scale(1.06)}
+.mic-grid figcaption{padding:12px 14px 14px;text-align:center}
+.mic-grid figcaption b{display:block;font:700 16.5px/1.35 Onest,sans-serif}.mic-grid figcaption span{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:900px){
+ .dm-box{padding:14px 8px 20px;min-height:0}
+ .rf{aspect-ratio:4/5}
+ .rf .gx-say{font-size:15px;padding:7px 10px}
+ .rf .hear{padding:70px 8px 10px;gap:18px}
+ .he-play{width:76px;height:76px;padding:18px}.he-q{font-size:24px}.he-choices{gap:8px}
+ .rf .he-card{font-size:12.5px;padding:8px 4px;border-radius:16px}.rf .he-card img{width:27cqw;height:27cqw}
+ .rf .gx-choices{padding:68px 3% 3%}
+ .rf .syl{grid-template-columns:1fr;grid-template-rows:34% 1fr;padding:62px 8px 10px;gap:6px}
+ .sy-pic img{height:100%;min-height:0}.sy-cap{display:none}
+ .sy-col{gap:10px}.sy-hint{font-size:12px;padding:6px 10px}.sy-smile{width:40px;height:40px}.sy-row{gap:8px}
+ .seg{min-width:54px;height:52px;border-radius:14px}.seg b{font-size:21px}
+ .sy-word{font-size:28px;min-height:36px}.sy-show,.sy-clap{font-size:13.5px;padding:10px 12px}
+ /* сцена с мячиком остаётся горизонтальной */
+ .rf.wide{aspect-ratio:16/9}.rf.wide .gx-say{font-size:12.5px;padding:3px 8px;top:2%}
+ .rf .dm-praise{flex-direction:column}.rf .dm-praise img{height:66cqh}.rf .dm-praise b{font-size:34px}
+ .rf.wide .dm-praise{flex-direction:row}.rf.wide .dm-praise img{height:84cqh}.rf.wide .dm-praise b{font-size:24px}
+ .micbox{padding:18px 12px}.mic-grid{grid-template-columns:1fr}.mic-ic{width:52px;height:52px;font-size:24px}.mic-head{gap:14px}
+}
+</style>
+<style id="home-fit">.rf .gx-ch img{width:calc(100% - 16px);height:calc(100% - 16px)}</style>
+<style id="home-v10">
+/* первый экран: плотная лестница из трёх уровней */
+.hero h1 span.over{font-size:clamp(26px,min(2.75vw,5.4vh),39px);margin-bottom:2px;letter-spacing:-.02em}
+.hero h1 span.acc{font-size:clamp(40px,min(4.15vw,8.2vh),60px);line-height:1.08}
+.hero .forwho{margin:clamp(16px,2.6vh,24px) 0 0;font:600 clamp(17px,1.5vw,20px)/1.45 Onest,sans-serif;color:var(--ink2);text-wrap:balance}
+.hero .row{margin-top:clamp(24px,4vh,36px)}
+.on-phone{display:none}
+/* мини-обзор */
+#why .head .eyebrow{margin-bottom:14px}
+.dm-tabs{grid-template-columns:repeat(6,1fr);gap:8px}
+.dm-tabs button{font-size:15px}
+.ask-row{position:absolute;left:0;right:0;bottom:2.5%;z-index:4;display:flex;gap:1.4cqw;align-items:center;justify-content:center;flex-wrap:wrap}
+.ask-row[hidden]{display:none}
+.ask-row span{background:rgba(255,250,241,.96);border-radius:999px;padding:.9cqw 1.8cqw;font:800 2.2cqw Nunito,sans-serif}
+.ask-row button{border:0;border-radius:999px;background:#f0a62b;color:#fff;padding:1.1cqw 2.4cqw;font:800 2.4cqw Nunito,sans-serif;box-shadow:0 .7cqw 0 #c98511;cursor:pointer}
+.ask-row button.no{animation:no .4s}
+.rf .dm-pane.gymp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;padding:9.5cqw 3cqw 2cqw;background:linear-gradient(160deg,#eef8f0,#fff3dc)}
+.rf .dm-pane.gymp[hidden],.rf .dm-pane.micp[hidden]{display:none}
+.gym-two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;width:100%}
+.gym-two figure{position:relative;margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(120,80,30,.16)}
+.gym-two img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gym-btn{flex:none}
+.rf .dm-pane.micp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:2cqw;padding:10cqw 3cqw 2.5cqw;background:linear-gradient(160deg,#eef6ff,#fff3dc)}
+.micp figure{margin:0;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw;text-align:center}
+.micp img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 8px 22px rgba(120,80,30,.18)}
+.micp b{font:800 2.5cqw/1.3 Nunito,sans-serif}
+.micp>p{grid-column:1/-1;margin:0;text-align:center;font:700 2.2cqw Nunito,sans-serif;color:#8a6a45}
+.dm-stars[hidden],#dmAgain[hidden]{display:none}
+.ovw{display:none}
+#why .basis{margin-top:28px}
+.trial-end{margin:30px auto 0;max-width:940px;background:var(--paper);box-shadow:var(--sh)}
+.ans .go{margin-top:22px}
+@media(max-width:900px){
+ .on-pc{display:none}.on-phone{display:inline}
+ /* на телефоне без мини-игр: картинки с описанием */
+ #why .demo4{display:none}
+ .ovw{display:grid;gap:16px}
+ .ovw figure{margin:0;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
+ .ovw img{width:100%;aspect-ratio:16/9;object-fit:cover}
+ .ovw figcaption{padding:13px 16px 15px;text-align:center}
+ .ovw b{display:block;font:700 18px/1.3 Onest,sans-serif}.ovw span{display:block;margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--ink2);text-wrap:pretty}
+ .hero h1 span.over{font-size:clamp(20px,5.9vw,28px)}
+ .hero h1 span.acc{font-size:clamp(31px,9.2vw,50px)}
+}
+</style>
+<style id="home-v11">.dm-tabs{grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:0 auto}.dm-tabs button{font-size:18px}.dm-box{max-width:860px;margin:14px auto 0}@media(max-width:900px){#why .head p{display:none}}</style>
+<style id="home-words">
+.dm-tabs{grid-template-columns:repeat(4,1fr);max-width:860px}
+.dm-q[hidden]{display:none}
+.rf .dm-pane.ng{width:100%;overflow:hidden;background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
+.ng-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ng-s{position:absolute;transform:translateX(-50%);pointer-events:none;z-index:2}
+.rf .ng-s>img{height:100%;width:auto;max-width:none;display:block;transform-origin:50% 100%;filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.25))}
+.ng-s.breathe>img{animation:ngbreathe 3.2s ease-in-out infinite}@keyframes ngbreathe{50%{transform:scale(1.015,.985)}}
+.ng-s.pop>img{animation:ngpop .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes ngpop{from{opacity:0;transform:scale(.3) translateY(20%)}to{opacity:1;transform:none}}
+.ng-s.hop>img{animation:nghop .75s cubic-bezier(.3,1.4,.5,1) 3}@keyframes nghop{40%{transform:translateY(-7%) scale(.98,1.03)}70%{transform:translateY(0) scale(1.04,.96)}}
+.ng-s.shake>img{animation:ngshake .55s ease-in-out 2}@keyframes ngshake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.ng-top{position:absolute;left:50%;top:2.4%;transform:translateX(-50%);z-index:6;max-width:94%;width:max-content;background:rgba(255,250,241,.96);border-radius:2.4cqw;padding:1cqh 2.8cqw;font-weight:800;font-size:3.6cqw;line-height:1.15;color:#4a3b2e;text-align:center;box-shadow:0 8px 22px rgba(120,80,30,.16);animation:ngdown .45s cubic-bezier(.3,1.5,.5,1) both}
+.ng-top small{display:block;margin-top:.5cqh;font-size:2.4cqw;line-height:1.15;color:#3f7a62;font-weight:800}
+@keyframes ngdown{from{opacity:0;transform:translate(-50%,-40%)}}
+.ng-word{position:absolute;left:50%;top:21%;transform:translateX(-50%);z-index:7;white-space:nowrap;font-weight:800;font-size:9cqw;line-height:1;color:#c4561f;-webkit-text-stroke:1.3cqw #fffaf1;paint-order:stroke fill;filter:drop-shadow(0 1cqh .8cqh rgba(90,55,20,.28));animation:ngword .6s cubic-bezier(.3,1.7,.5,1) both;pointer-events:none}
+.ng-word.pulse{animation:ngword .6s cubic-bezier(.3,1.7,.5,1) both,ngpulse 1.3s ease-in-out .7s infinite}
+@keyframes ngword{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes ngpulse{50%{transform:translateX(-50%) scale(1.09)}}
+.ng-act{position:absolute;left:2%;right:2%;bottom:2.4%;z-index:8;display:flex;justify-content:center;gap:2cqw}
+.ng-btn{border:0;cursor:pointer;font:800 3.3cqw/1.1 Nunito,sans-serif;color:#fff;background:#f0a62b;border-radius:99px;padding:1.7cqh 4cqw;box-shadow:0 1cqh 2.2cqh rgba(160,95,20,.38)}
+.ng-btn.pulse{animation:ngbtn 1.5s ease-in-out infinite}@keyframes ngbtn{50%{transform:scale(1.07);box-shadow:0 0 0 1.1cqw rgba(240,166,43,.28)}}
+.ng-wait{position:absolute;left:50%;top:23%;transform:translateX(-50%);z-index:7;display:flex;gap:2cqw;pointer-events:none}
+.ng-wait i{width:3.4cqw;height:3.4cqw;border-radius:50%;background:#fffaf1;box-shadow:0 6px 14px rgba(120,80,30,.2);animation:ngdot 1.4s ease-in-out infinite}
+.ng-wait i:nth-child(2){animation-delay:.2s}.ng-wait i:nth-child(3){animation-delay:.4s}
+@keyframes ngdot{40%{transform:translateY(-1.8cqh) scale(1.25);background:#ffd23f}}
+.more6{max-width:1100px;margin:56px auto 0}
+.more6 h3{text-align:center;font-size:clamp(22px,2.4vw,30px);margin-bottom:24px}
+.more6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.more6 figure{margin:0;background:var(--paper);border-radius:24px;overflow:hidden;box-shadow:var(--sh);transition:transform .25s}
+.more6 figure:hover{transform:translateY(-6px)}
+.more6 figure>div{aspect-ratio:16/10;overflow:hidden;background:#fbf0dc}
+.more6 img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.more6 figure:hover img{transform:scale(1.05)}
+.more6 figcaption{padding:14px 16px 18px;text-align:center}
+.more6 b{display:block;font:700 18px/1.3 Onest,sans-serif}.more6 span{display:block;margin-top:5px;font-size:14.5px;line-height:1.5;color:var(--ink2);text-wrap:balance}
+.more6>p{margin-top:14px;text-align:center;font-size:13.5px;color:var(--ink2)}
+@media(max-width:900px){.more6{margin-top:34px}.more6-grid{grid-template-columns:1fr;gap:16px}}
+</style>
+<style id="home-air2">
+.hero{padding:clamp(48px,9vh,104px) 0 clamp(56px,10vh,112px)}.hero .forwho{margin-top:clamp(24px,3.8vh,36px)}.hero .row{margin-top:clamp(32px,5.2vh,50px)}.hero .ticks{margin-top:clamp(32px,5.2vh,50px);padding-top:clamp(22px,3.2vh,30px);gap:14px 28px}
+.teamalso{text-align:center;font-size:clamp(21px,2.3vw,28px);margin:56px 0 4px}
+@media(max-width:900px){.hero{padding:40px 0 48px}.hero .forwho{margin-top:20px}.hero .row{margin-top:28px}.hero .ticks{margin-top:28px;padding-top:22px;gap:12px}.teamalso{margin-top:38px}}
+</style>
+<style id="home-fit2">.more6 img[src$="mic2.jpg"]{object-fit:contain;background:#f2f5f0}</style>
+<style id="home-free4">.games{grid-template-columns:repeat(4,1fr);gap:14px}.who.w4{background:#2f6f9f}.w4 i{color:#2f6f9f}.game .cover img[src$="more_story.jpg"]{object-fit:cover}.game .btn{margin-top:auto}@media(max-width:1100px){.games{grid-template-columns:1fr 1fr}}@media(max-width:700px){.games{grid-template-columns:1fr}}</style>
+<style id="home-gymcard">.gymcard{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 26px 16px 16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .25s}.gymcard:hover{transform:translateY(-4px)}.gymcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}.gymcard p{margin-top:6px;color:var(--ink2);font-size:15.5px;text-wrap:pretty}@media(max-width:900px){.gymcard{grid-template-columns:1fr;text-align:center;padding:14px 14px 18px;gap:14px}.gymcard .btn{width:100%}}</style>
 <link rel="stylesheet" href="/platform/platform.css">
 <style>footer .req2{width:100%;font-size:13px;line-height:1.6;margin:6px 0 0}</style>
-<meta name="description" content="Интерактивные игры для запуска и развития речи, в которые играют вместе с ребёнком: от первых звуков до рассказа по картинкам. Более 30 занятий, есть бесплатные. Открываются в браузере.">
+<meta name="description" content="Профессиональные игровые занятия для запуска и развития речи дома: от первых звуков и слов до фраз и рассказа по картинкам. Есть бесплатные занятия, всё открывается в браузере.">
 <link rel="canonical" href="https://igrovoylogoped.ru/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Игровой логопед"><meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://igrovoylogoped.ru/"><meta property="og:title" content="Игровой логопед: игры для запуска и развития речи у детей онлайн"><meta property="og:description" content="Интерактивные игры для запуска и развития речи, в которые играют вместе с ребёнком: от первых звуков до рассказа по картинкам. Более 30 занятий, есть бесплатные. Открываются в браузере.">
+<meta property="og:url" content="https://igrovoylogoped.ru/"><meta property="og:title" content="Игровой логопед: игры для запуска и развития речи у детей онлайн"><meta property="og:description" content="Профессиональные игровые занятия для запуска и развития речи дома: от первых звуков и слов до фраз и рассказа по картинкам. Есть бесплатные занятия, всё открывается в браузере.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -426,21 +1014,20 @@ body.notes header .why{display:none}
 <div class="ny">🎄 Новогодняя скидка на 3 и 12 месяцев до 31 декабря <a href="#ny">Посмотреть</a></div>
 <header><div class="w">
   <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все игры</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="#check">Проверка речи</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/games/kabinet/">Войти</a></nav>
-  <a class="btn main small" href="#free">Попробовать</a>
+  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="#price">Тарифы</a><a href="#faq">Вопросы</a><a href="/games/kabinet/">Войти</a></nav>
+  <a class="btn main small" href="#why">Попробовать задание</a>
 </div></header>
 
 <section class="hero">
   <div class="w">
     <div>
-      <span class="eyebrow">Для родителей и специалистов</span>
-      <h1><span>Игры для речи,</span> <span>в которые играют</span> <span>вместе с ребёнком</span></h1>
-      <p class="lead">От первых звуков до рассказа по картинкам. Выберите, что сейчас важно ребёнку, а игра подскажет, чем заняться вместе.</p>
+      <h1><span class="over">Профессиональные занятия</span> <span class="acc">для запуска</span> <span class="acc">и развития речи</span></h1>
+      <p class="forwho">Для родителей и&nbsp;специалистов: дома, очно и&nbsp;онлайн</p>
       <div class="row">
-        <a class="btn main wide" href="#free">Попробовать бесплатно</a>
-        <a class="btn line wide" href="#plan">Подобрать игры</a>
+        <a class="btn main" href="#why"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a>
+        <a class="golink" href="#free">К бесплатным занятиям ↓</a>
       </div>
-      <ul class="ticks"><li>Более 30 занятий</li><li>Регулярно пополняются</li><li>Открываются в браузере</li></ul>
+      <ul class="ticks"><li>Большая база занятий</li><li>Регулярное пополнение</li><li>Подсказки для взрослого</li><li>Есть бесплатные занятия</li></ul>
     </div>
     <div class="pic" id="talk">
       <svg viewBox="0 0 1536 1024" role="img" aria-label="Мальчик и девочка играют и разговаривают">
@@ -455,130 +1042,85 @@ body.notes header .why{display:none}
     </div>
   </div>
 </section>
-<section class="nyb" id="ny">
-  <div class="w"><div class="box">
-    <div class="tx">
-      <h2>Новогодние цены <span>до 31 декабря</span></h2>
-      <p><span class="ln">3 месяца: <b>799&nbsp;₽</b> вместо 999&nbsp;₽</span><span class="ln">12 месяцев: <b>2390&nbsp;₽</b> вместо 2990&nbsp;₽</span><span class="ln small">Скидка на первую оплату</span></p>
-      <a class="btn light" href="#price">Выбрать подписку</a>
-    </div>
-    <img src="/platform/img/ny_santa.jpg" alt="Дед Мороз с ёлкой и подарками">
-  </div></div>
-</section>
-<section id="stages">
+
+<section class="band" id="stages">
   <div class="w">
-    <div class="head"><h2>Что сейчас происходит с речью?</h2><p>Выберите фразу, похожую на вашу. Покажем игры, с которых можно начать.</p></div>
-    <div class="stages">
-      <a class="stage" href="/games/?stage=launch"><img src="/platform/img/imit.jpg" alt="Тёма показывает движения"><div><q>Пока не говорит или говорит очень мало</q><p>Слух, дыхание, голос, подражание и просьба.</p><b>Игры для запуска речи →</b></div></a>
-      <a class="stage" href="/games/?stage=syllables"><img src="/platform/img/syll.jpg" alt="Картинки для слов"><div><q>Есть слоги и первые слова</q><p>Слова по слогам, звукоподражания и первая фраза.</p><b>Игры для первых слов →</b></div></a>
-      <a class="stage" href="/games/?stage=develop"><img src="/platform/img/tell.jpg" alt="Картинка для рассказа"><div><q>Говорит, но фразы и рассказ даются трудно</q><p>Предлоги, окончания, понимание и связный рассказ.</p><b>Игры для развития речи →</b></div></a>
-    </div>
+    <div class="head center"><h2>Для родителей, которые хотят помочь ребёнку развивать речь</h2><p>От первых звуков и слов до фраз и рассказа. Занятия подобраны по этапам и навыкам: не нужно самостоятельно искать упражнения, а подсказки помогают взрослому понять, что делать во время занятия.</p></div>
+    <p class="ask">Как сейчас говорит ваш ребёнок? Нажмите на свой вариант</p>
+    <div class="picks"><button type="button" class="pick p1" data-pick="launch" aria-expanded="false" aria-controls="ans-launch"><img src="/platform/img/stage1.jpg" alt=""><span class="pt">Пока не говорит или говорит очень мало</span><span class="pb">Показать занятия</span></button><button type="button" class="pick p2" data-pick="syllables" aria-expanded="false" aria-controls="ans-syllables"><img src="/platform/img/stage2.jpg" alt=""><span class="pt">Есть слоги и&nbsp;первые слова</span><span class="pb">Показать занятия</span></button><button type="button" class="pick p3" data-pick="develop" aria-expanded="false" aria-controls="ans-develop"><img src="/platform/img/stage3.jpg" alt=""><span class="pt">Говорит, но фразы и&nbsp;рассказ даются трудно</span><span class="pb">Показать занятия</span></button></div>
+    <div class="ans a1" id="ans-launch" hidden>
+        <p class="what"><b>Тренируем:</b> слух, дыхание, голос, подражание и&nbsp;просьбу.</p>
+        <div class="shots"><figure><img src="/platform/img/t1a.jpg" alt="Слушает звук и&nbsp;выбирает картинку" loading="lazy"><figcaption>Слушает звук и&nbsp;выбирает картинку</figcaption></figure><figure><img src="/platform/img/t1b.jpg" alt="Выбирает, чего хочет герой, и&nbsp;учится просить" loading="lazy"><figcaption>Выбирает, чего хочет герой, и&nbsp;учится просить</figcaption></figure></div>
+        <div class="go"><a class="btn main" href="#why">Посмотреть, как проходит занятие ↓</a></div>
+      </div>
+      <div class="ans a2" id="ans-syllables" hidden>
+        <p class="what"><b>Тренируем:</b> слова по слогам, звукоподражания и&nbsp;первую фразу.</p>
+        <div class="shots"><figure><img src="/platform/img/t2a.jpg" alt="Учится просить словом" loading="lazy"><figcaption>Учится просить словом</figcaption></figure><figure><img src="/platform/img/t2b.jpg" alt="Повторяет слово по слогам" loading="lazy"><figcaption>Повторяет слово по слогам</figcaption></figure></div>
+        <div class="go"><a class="btn main" href="#why">Посмотреть, как проходит занятие ↓</a></div>
+      </div>
+      <div class="ans a3" id="ans-develop" hidden>
+        <p class="what"><b>Тренируем:</b> предлоги, окончания, понимание и&nbsp;связный рассказ.</p>
+        <div class="shots"><figure><img src="/platform/img/t3a.jpg" alt="Переносит мячик и&nbsp;называет, где он" loading="lazy"><figcaption>Переносит мячик и&nbsp;называет, где он</figcaption></figure><figure><img src="/platform/img/t3b.jpg" alt="Узнаёт и&nbsp;показывает эмоцию" loading="lazy"><figcaption>Узнаёт и&nbsp;показывает эмоцию</figcaption></figure></div>
+        <div class="go"><a class="btn main" href="#why">Посмотреть, как проходит занятие ↓</a></div>
+      </div>
   </div>
 </section>
 
-<section class="band" id="free">
+<section id="why">
   <div class="w">
-    <div class="head center"><h2>Попробуйте игры бесплатно</h2><p>Часть игр на сайте доступна без оплаты. Выберите игру, которая подходит вашему ребёнку.</p></div>
-    <div class="games">
-      <article class="game"><div class="who w1"><i>1</i><div><small>Этап 1</small>Не говорит или говорит очень мало</div></div><div class="cover"><img src="/platform/img/hear.jpg" alt="Что звучит?"></div><div class="body"><h3>Что звучит?</h3><p>Ребёнок слушает настоящие бытовые звуки и выбирает картинку.</p><p class="fit"><strong>Выберите, если</strong> хотите начать со слухового внимания и словаря.</p><a class="btn main small" href="/games/chto-zvuchit/">Играть бесплатно</a></div></article>
-      <article class="game"><div class="who w2"><i>2</i><div><small>Этап 2</small>Есть слоги и первые слова</div></div><div class="cover"><img src="/platform/img/word.jpg" alt="Первые слова"></div><div class="body"><h3>Первые слова</h3><p>Нужные в жизни слова: дай, ещё, помоги, открой, всё.</p><p class="fit"><strong>Выберите, если</strong> хотите, чтобы ребёнок учился просить.</p><a class="btn main small" href="/games/pervye-slova/">Играть бесплатно</a></div></article>
-      <article class="game"><div class="who w3"><i>3</i><div><small>Этап 3</small>Говорит словами и фразами</div></div><div class="cover"><img src="/platform/img/ball3.jpg" alt="Где мячик?"></div><div class="body"><h3>Где мячик?</h3><p>Предлоги «в», «на», «под», «за», «около».</p><p class="fit"><strong>Выберите, если</strong> ребёнок путает или пропускает предлоги.</p><a class="btn main small" href="/games/gde-myachik/">Играть бесплатно</a></div></article>
+    <div class="head center"><span class="eyebrow">Мини-обзор занятий</span><h2>Как заниматься на платформе</h2><p>Короткие примеры: ребёнок слушает, показывает, говорит и&nbsp;делает гимнастику для губ и&nbsp;языка.</p></div>
+    <div class="demo4" id="demo">
+      <div class="dm-tabs" role="tablist" aria-label="Выберите задание">
+        <button type="button" role="tab" data-t="hear" aria-selected="true"><i>👂</i>Слушает</button>
+        <button type="button" role="tab" data-t="show" aria-selected="false"><i>👉</i>Показывает</button>
+        <button type="button" role="tab" data-t="say" aria-selected="false"><i>💬</i>Говорит</button>
+        <button type="button" role="tab" data-t="gym" aria-selected="false"><i>👅</i>Гимнастика</button>
+      </div>
+      <div class="dm-box">
+        <span class="dm-tag">Попробуйте прямо здесь</span>
+        <div class="rf" id="rf">
+          <p class="gx-say dm-q" id="dmQ" aria-live="polite"></p>
+          <div class="dm-pane hear" data-p="hear">
+            <div class="he-top"><button type="button" class="he-play" id="dmPlay" aria-label="Послушать"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></svg></button><span class="he-q">Что звучит?</span></div>
+            <div class="he-choices"><button type="button" class="dm-c he-card" data-k="vacuum"><img src="/games/assets/hr_vacuum.png" alt="">Пылесос</button><button type="button" class="dm-c he-card" data-k="rain"><img src="/games/assets/hr_rain.png" alt="">Дождь</button><button type="button" class="dm-c he-card" data-k="door"><img src="/games/assets/hr_door.png" alt="">Стук в дверь</button></div>
+          </div>
+          <div class="dm-pane gx-choices" data-p="show" hidden><button type="button" class="dm-c gx-ch" data-k="surprise" aria-label="Лицо ребёнка 1" style="--i:0"><img src="/games/assets/sprite_p_olya_surprise.png" alt=""></button><button type="button" class="dm-c gx-ch" data-k="sad" aria-label="Лицо ребёнка 2" style="--i:1"><img src="/games/assets/sprite_p_misha_sad.png" alt=""></button><button type="button" class="dm-c gx-ch" data-k="angry" aria-label="Лицо ребёнка 3" style="--i:2"><img src="/games/assets/sprite_p_olya_angry.png" alt=""></button><button type="button" class="dm-c gx-ch" data-k="joy" aria-label="Лицо ребёнка 4" style="--i:3"><img src="/games/assets/sprite_p_misha_joy.png" alt=""></button></div>
+          <div class="dm-pane ng" data-p="say" id="ngR" hidden></div>
+          <div class="dm-pane gymp" data-p="gym" hidden>
+            <div class="gym-two"><figure><img id="gymA" src="/games/assets/gym/hippo_1.webp" alt=""></figure><figure><img id="gymG" src="/games/assets/gym/girl_1.webp" alt="Девочка показывает упражнение"></figure></div>
+            <button type="button" class="sy-clap gym-btn" id="gymDone">Повторили ✓</button>
+          </div>
+          <div class="dm-praise" id="dmPraise" hidden><span class="dm-rays" aria-hidden="true"></span><span class="dm-bigstar" aria-hidden="true">★</span><img src="/games/assets/narrator_thumbs.png" alt=""><b id="dmWord">Молодец!</b></div>
+          <div class="dm-conf" id="dmConf" aria-hidden="true"></div>
+        </div>
+        <p class="dm-msg" id="dmMsg" aria-live="polite"></p>
+        <div class="dm-stars" id="dmStars" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
+        <div class="dm-done" id="dmDone" hidden><button type="button" class="btn line" id="dmAgain">Ещё раз</button><a class="btn main" id="dmGo" href="#how">Что ещё есть на платформе ↓</a></div>
+      </div>
     </div>
-    <div class="under"><a class="btn line" href="/games/">Все занятия →</a></div>
+    <div class="ovw"><figure><img src="/platform/img/t1a.jpg" alt="" loading="lazy"><figcaption><b>Слушает</b><span>Слушает настоящий звук и выбирает картинку.</span></figcaption></figure><figure><img src="/platform/img/t3b.jpg" alt="" loading="lazy"><figcaption><b>Показывает</b><span>Находит и показывает нужную эмоцию, предмет или действие.</span></figcaption></figure><figure><img src="/platform/img/t2a.jpg" alt="" loading="lazy"><figcaption><b>Говорит первые слова</b><span>«Дай!», «Ещё!», «Открой!»: слово сразу что-то меняет.</span></figcaption></figure><figure><img src="/platform/img/gym.jpg" alt="" loading="lazy"><figcaption><b>Артикуляционная гимнастика</b><span>Зверята и девочка показывают упражнения для губ и языка, ребёнок повторяет.</span></figcaption></figure></div>
+    <div class="more6"><h3>А ещё в занятиях ребёнок</h3><div class="more6-grid"><figure><div><img src="/platform/img/t3a.jpg" alt="Отвечает на вопросы" loading="lazy"></div><figcaption><b>Отвечает на вопросы</b><span>«Где мячик?»: взрослый кладёт мячик и спрашивает, где он.</span></figcaption></figure><figure><div><img src="/platform/img/mic1.jpg" alt="Дует в микрофон" loading="lazy"></div><figcaption><b>Дует в микрофон</b><span>Пока ребёнок дует, кораблик плывёт.</span></figcaption></figure><figure><div><img src="/platform/img/mic2.jpg" alt="Подаёт голос" loading="lazy"></div><figcaption><b>Подаёт голос</b><span>От любого звука зверёк оживает.</span></figcaption></figure><figure><div><img src="/platform/img/more_oi.jpg" alt="Говорит «бах!» и «ой!»" loading="lazy"></div><figcaption><b>Говорит «бах!» и «ой!»</b><span>Что-то случается, и это хочется озвучить.</span></figcaption></figure><figure><div><img src="/platform/img/more_rhyme.jpg" alt="Договаривает словечко" loading="lazy"></div><figcaption><b>Договаривает словечко</b><span>Взрослый читает стишок, ребёнок заканчивает.</span></figcaption></figure><figure><div><img src="/platform/img/more_story.jpg" alt="Рассказывает по картинкам" loading="lazy"></div><figcaption><b>Рассказывает по картинкам</b><span>Составляет рассказ по эпизодам.</span></figcaption></figure></div><p>Звук с микрофона не записывается.</p></div>
+    <p class="basis">Занятия основаны на прикладном анализе поведения (ABA), логопедических и&nbsp;психологических методиках и&nbsp;рекомендациях специалистов.</p>
   </div>
 </section>
-<section id="how">
+
+<section class="band" id="how">
   <div class="w">
-    <div class="head"><h2>Не нужно придумывать занятие</h2><p>Игра подсказывает, что сделать взрослому, а ребёнок слушает, показывает, повторяет и отвечает.</p></div>
+    <div class="head center"><h2>Вы будете знать, что делать</h2><p>У занятий есть подсказки для взрослого: как предложить задание, когда подождать и как поддержать ребёнка.</p></div>
     <div class="steps">
-      <div class="step"><h3>Выберите, что важно</h3><p>Этап речи и навык: например, первые слова, звуки или рассказ.</p></div>
-      <div class="step"><h3>Играйте вместе</h3><p>Садитесь рядом. Называйте, ждите ответа ребёнка и радуйтесь каждой попытке.</p></div>
-      <div class="step"><h3>Перенесите в жизнь</h3><p>Повторите то же слово или действие на кухне, на прогулке и в игрушках.</p></div>
+      <div class="step"><img class="stepic" src="/platform/img/ic_target.webp" alt="" loading="lazy"><h3>Выберите, что важно</h3><p>Этап речи и навык: например, первые слова, звуки или рассказ.</p></div>
+      <div class="step"><img class="stepic" src="/platform/img/ic_hands.webp" alt="" loading="lazy"><h3>Занимайтесь вместе</h3><p>Садитесь рядом. Называйте, ждите ответа ребёнка и радуйтесь каждой попытке.</p></div>
+      <div class="step"><img class="stepic" src="/platform/img/ic_house.webp" alt="" loading="lazy"><h3>Перенесите в жизнь</h3><p>Повторите то же слово или действие на кухне, на прогулке и с игрушками.</p></div>
     </div>
-    <div class="path">
-      <div class="top"><div><span class="soon">Пробная версия</span> <h3 style="display:inline;margin-left:8px">Занятие на сегодня</h3><p style="margin-top:6px;color:var(--teal)">Укажите, как говорит ребёнок и что хотите развивать: сайт сам предложит 3&nbsp;игры на сегодня. Один пробный набор бесплатно, новые каждый день по подписке.</p></div><a class="btn main" href="/games/segodnya/">Подобрать 3 игры →</a></div>
-      <div class="road">
-        <div class="dot done"><i>★</i>день 1</div><div class="dot done"><i>★</i>день 2</div><div class="dot done"><i>★</i>день 3</div><div class="dot now"><i>▶</i>сегодня</div><div class="dot"><i>5</i>день 5</div><div class="dot"><i>6</i>день 6</div><div class="dot"><i>🎁</i>награда</div>
-      </div>
+    <div class="path" id="today">
+      <div class="top"><img class="cal" src="/platform/img/calendar.webp" alt="Календарь занятий" loading="lazy"><div><h3>Готовое занятие на каждый день</h3><p>Укажите, как говорит ребёнок и что хотите развивать, и получите «Занятие на сегодня». Оно рассчитано примерно на <span style="white-space:nowrap">20–30 минут</span>: всё зависит от того, сколько вопросов вы задаёте ребёнку.</p></div></div>
     </div>
   </div>
 </section>
 
-<section id="plan" style="padding-top:0">
+<section id="team">
   <div class="w">
-    <div class="quiz">
-      <div class="head"><h2>Три вопроса, чтобы понять,<br>с чего начать</h2></div>
-      <div class="qgrid">
-        <div class="q" data-q="0"><b><img class="ava" src="/platform/img/kid_head.png" alt="">Как ребёнок говорит сейчас?</b>
-          <button type="button" data-g="0">Совсем не говорит<small>пока без слов</small></button>
-          <button type="button" data-g="0">Почти не говорит<small>отдельные звуки, редкие слова</small></button>
-          <button type="button" data-g="1">Слоги и первые слова<small>«ма», «дай», «би-би»</small></button>
-          <button type="button" data-g="2">Говорит фразами<small>«мама, дай сок»</small></button></div>
-        <div class="q" data-q="1"><b><img src="/platform/img/balloon.png" alt="">Что сейчас важнее всего?</b>
-          <button type="button">Внимание и подражание<small>слушать и повторять за взрослым</small></button>
-          <button type="button">Новые слова<small>называть и просить</small></button>
-          <button type="button">Фразы и рассказ<small>строить предложения</small></button></div>
-        <div class="q" data-q="2"><b><img src="/platform/img/pyramid.png" alt="">Сколько времени есть на занятие?</b>
-          <button type="button">5 минут<small>коротко, но вместе</small></button>
-          <button type="button">10 минут<small>спокойное занятие</small></button>
-          <button type="button">15 минут<small>с паузами, если ребёнку интересно</small></button></div>
-      </div>
-      <div class="meter"><i id="meter"></i></div>
-      <div class="plan" id="planOut" hidden><b>Начните с игры «<span id="gname"></span>»</b><p>Это пробный совет по этапу речи. Полный план на день мы ещё разрабатываем.</p><a class="btn main small" id="glink" href="#free" target="_blank" rel="noopener">Играть бесплатно</a></div>
-    </div>
-  </div>
-</section>
-<section class="serious">
-  <div class="w">
-    <div class="head"><h2>Это не мультик, который можно включить и уйти</h2><p>Речь развивается в общении. Поэтому экран здесь служит поводом поговорить.</p></div>
-    <div class="vs">
-      <div class="a"><h3>Просто смотреть</h3><ul><li>Ребёнок молча смотрит</li><li>Ролик идёт дальше, даже если ребёнок не ответил</li><li>Взрослый может не участвовать</li></ul></div>
-      <div class="b"><h3>Заниматься вместе</h3><ul><li>Ребёнок выбирает, показывает, повторяет, отвечает</li><li>Задание можно не торопить и повторить</li><li>Взрослый рядом: говорит, ждёт и поддерживает</li></ul></div>
-    </div>
-    <div class="principles">
-      <div><b>Маленький шаг</b>Сложный навык делится на посильные задания.</div>
-      <div><b>Время на ответ</b>Взрослый делает паузу и даёт ребёнку проявить инициативу.</div>
-      <div><b>Поддержка сразу</b>Попытку замечают и хвалят.</div>
-      <div><b>Повтор в жизни</b>То, что получилось в игре, закрепляют в обычных делах.</div>
-    </div>
-  </div>
-</section>
-
-<section id="check">
-  <div class="w">
-    <div class="check">
-      <div>
-        <span class="soon">Готовим</span>
-        <h2>Проверка развития речи</h2>
-        <p>Вы отвечаете на вопросы о том, что ребёнок понимает, говорит и как общается. В конце получаете понятный ориентир и следующий шаг.</p>
-        <p class="note">Это не диагноз и не замена осмотра специалиста.</p>
-        <p style="margin-top:20px"><button type="button" class="btn main" onclick="document.getElementById('dlg').showModal()">Пройти проверку</button></p>
-      </div>
-      <div class="res">
-        <div class="r1"><i></i><p><b>Продолжайте поддерживать дома</b><span>Что развивать дальше и какие игры подойдут.</span></p></div>
-        <div class="r2"><i></i><p><b>Стоит показать специалисту</b><span>На что обратить внимание и к кому обратиться.</span></p></div>
-        <div class="r3"><i></i><p><b>Не откладывайте визит к врачу</b><span>Какие признаки обсудить и с кем.</span></p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="price">
-  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="w">
-    <div class="head center"><h2>Одна подписка на все игры</h2><p>Выберите только срок. Отключить продление можно в кабинете.</p></div>
-    <div class="prices">
-      <div class="price"><h3>1 месяц</h3><div class="sum">299&nbsp;₽</div><div class="per">первый месяц</div><p class="terms">Дальше 399&nbsp;₽ каждый месяц. Цена первого месяца для новых подписчиков.</p><a class="btn line" href="/games/kabinet/">Начать за 299&nbsp;₽</a></div>
-      <div class="price hit"><span class="flag">★ Советуем</span><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>3 месяца</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">799&nbsp;₽<s>999&nbsp;₽</s></div><div class="per">около 266&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 999&nbsp;₽ каждые 3 месяца.</p><a class="btn main" href="/games/kabinet/">Выбрать 3 месяца</a></div>
-      <div class="price"><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>12 месяцев</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">2390&nbsp;₽<s>2990&nbsp;₽</s></div><div class="per">около 199&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 2990&nbsp;₽ раз в год.</p><a class="btn line" href="/games/kabinet/">Выбрать год</a></div>
-    </div>
-    <ul class="incl"><li>Все занятия целиком: их уже более 30</li><li>Новые игры без доплаты</li><li>«Занятие на сегодня» каждый день</li><li>Ничего не нужно устанавливать</li><li>Оплата картой, СБП, SberPay, T-Pay</li></ul>
-  </div>
-</section>
-
-<section>
-  <div class="w">
-    <div class="head center"><h2>Кто стоит за проектом</h2><p>«Игровой логопед» создаёт команда специалистов. Основатель проекта: Александра Карачинцева.</p></div>
+    <div class="head center"><h2>Кто разрабатывает занятия</h2><p>Основатель проекта: Александра Карачинцева.</p></div>
     <div class="author">
       <div class="ph"><img src="/platform/img/alexandra.webp" alt="Александра Карачинцева"></div>
       <div class="tx">
@@ -588,59 +1130,130 @@ body.notes header .why{display:none}
         <div class="row"><a class="btn main" href="/aleksandra-karachintseva/">Консультации и услуги</a></div>
       </div>
     </div>
+    <h3 class="teamalso">А также команда специалистов</h3>
     <div class="teamgrid">
       <div><img src="/platform/img/t_aba.png" alt=""><b>ABA-специалисты</b><span>Поведение, общение и освоение навыков по шагам.</span></div>
       <div><img src="/platform/img/t_logo.png" alt=""><b>Логопеды</b><span>Речь и звукопроизношение.</span></div>
-      <div><img src="/platform/img/t_psy.png" alt=""><b>Клинический психолог</b><span>Психологические особенности развития ребёнка.</span></div>
+      <div><img src="/platform/img/t_psy.png" alt=""><b>Психологи</b><span>Клиническая и&nbsp;детская психология: особенности развития ребёнка.</span></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="benefits">
+  <div class="w">
+    <div class="head center"><span class="eyebrow">Что даёт подписка</span><h2>Не нужно покупать каждое занятие отдельно</h2></div>
+    <div class="gets">
+      <div><img class="getic" src="/platform/img/ic_box.webp" alt="" loading="lazy"><h3>Все занятия по одной подписке</h3><p>От первых звуков и слов до фраз и рассказа.</p></div>
+      <div><img class="getic" src="/platform/img/calendar.webp" alt="" loading="lazy"><h3>Занятие на каждый день</h3><p>Не нужно самостоятельно искать и подбирать упражнения.</p></div>
+      <div><img class="getic" src="/platform/img/ic_mouth.webp" alt="" loading="lazy"><h3>Артикуляционная гимнастика</h3><p>Все упражнения для губ и языка.</p></div>
+      <div><img class="getic" src="/platform/img/ic_bulb.webp" alt="" loading="lazy"><h3>Подсказки для взрослого</h3><p>Понятно, как проводить занятие.</p></div>
+      <div><img class="getic" src="/platform/img/ic_gift.webp" alt="" loading="lazy"><h3>Новые занятия без доплаты</h3><p>Набор пополняется, и всё новое входит в подписку.</p></div>
+      <div><img class="getic" src="/platform/img/ic_laptop.webp" alt="" loading="lazy"><h3>Без установки</h3><p>Всё открывается в браузере.</p></div>
+    </div>
+    <div class="save">
+      <img src="/platform/img/ic_piggy.webp" alt="Копилка" loading="lazy">
+      <div><h3>Год выгоднее, чем оплата по месяцам: <em id="saveSum">на 2298&nbsp;₽</em> в первый год</h3>
+      <p>12 месяцев помесячно: 299&nbsp;+ 11&nbsp;×&nbsp;399&nbsp;= 4688&nbsp;₽. Годовая подписка: <span id="saveYear">2390&nbsp;₽ по новогодней цене</span>. Расчёт для новых подписчиков.</p></div>
+      <a class="btn main" href="/games/kabinet/?plan=12">Выбрать год</a>
+    </div>
+  </div>
+</section>
+
+<section id="free">
+  <div class="w">
+    <div class="head center"><h2>Теперь попробуйте занятие целиком</h2><p>Выберите то, что подходит вашему ребёнку, и пройдите занятие вместе.</p></div>
+    <div class="games">
+      <article class="game"><div class="who w1"><i>1</i><div><small>Этап 1</small>Не говорит или говорит очень мало</div></div><div class="cover"><img src="/platform/img/hear.jpg" alt="Что звучит?"></div><div class="body"><h3>Что звучит?</h3><dl class="roles"><dt>Ребёнок</dt><dd>слушает настоящий бытовой звук и выбирает картинку.</dd><dt>Взрослый</dt><dd>спрашивает «Что звучит?», не торопит и называет звук вместе с ребёнком.</dd></dl><p class="fit"><strong>Выберите, если</strong> хотите начать со слухового внимания и словаря.</p><a class="btn main small" href="/games/chto-zvuchit/">Начать занятие</a></div></article>
+      <article class="game"><div class="who w2"><i>2</i><div><small>Этап 2</small>Есть слоги и первые слова</div></div><div class="cover"><img src="/platform/img/word.jpg" alt="Первые слова"></div><div class="body"><h3>Первые слова</h3><dl class="roles"><dt>Ребёнок</dt><dd>видит трудность героя и учится просить: дай, ещё, помоги, открой.</dd><dt>Взрослый</dt><dd>ждёт, подсказывает слово и принимает приближённое слово или жест.</dd></dl><p class="fit"><strong>Выберите, если</strong> хотите, чтобы ребёнок учился просить.</p><a class="btn main small" href="/games/pervye-slova/">Начать занятие</a></div></article>
+      <article class="game"><div class="who w3"><i>3</i><div><small>Этап 3</small>Говорит словами и фразами</div></div><div class="cover"><img src="/platform/img/ball3.jpg" alt="Где мячик?"></div><div class="body"><h3>Где мячик?</h3><dl class="roles"><dt>Ребёнок</dt><dd>переносит мячик и отвечает, где он: «в», «на», «под», «за», «около».</dd><dt>Взрослый</dt><dd>спрашивает «Где мячик?», а если трудно, даёт образец фразы.</dd></dl><p class="fit"><strong>Выберите, если</strong> ребёнок путает или пропускает предлоги.</p><a class="btn main small" href="/games/gde-myachik/">Начать занятие</a></div></article>
+      <article class="game"><div class="who w4"><i>4</i><div><small>Рассказ</small>Учится составлять рассказ</div></div><div class="cover"><img src="/platform/img/more_story.jpg" alt="Рассказываем по картинкам"></div><div class="body"><h3>Рассказываем по картинкам</h3><dl class="roles"><dt>Ребёнок</dt><dd>рассматривает картинки по эпизодам и рассказывает, что происходит.</dd><dt>Взрослый</dt><dd>спрашивает по одному вопросу и ждёт ответа.</dd></dl><p class="fit"><strong>Выберите, если</strong> ребёнку трудно связно рассказывать.</p><a class="btn main small" href="/games/rasskazyvaem-po-kartinkam/">Начать занятие</a></div></article>
+    </div>
+    <a class="gymcard" href="/games/lesson.html?l=32"><img src="/platform/img/gym.jpg" alt="Бегемотик и девочка показывают упражнение"><div><h3>Артикуляционная гимнастика</h3><p>«Разминка для язычка»: пять упражнений для губ и&nbsp;языка. Зверята и&nbsp;девочка показывают, ребёнок повторяет.</p></div><span class="btn main">Начать разминку</span></a>
+    <div class="trial trial-end"><div><h3>Начните с пробного занятия</h3><p>Три игровых задания под ваш запрос. Некоторые открыты частично, полностью - по подписке.</p></div><a class="btn main" href="/games/segodnya/">Подобрать пробное занятие</a></div>
+    <div class="under"><a class="btn line" href="/games/">Все занятия →</a><a class="buy" href="#price">Открыть все занятия по подписке</a></div>
+  </div>
+</section>
+
+<section class="nyb band" id="ny">
+  <div class="w"><div class="box">
+    <div class="tx">
+      <h2>Новогодние цены <span>до 31 декабря</span></h2>
+      <p><span class="ln">3 месяца: <b>799&nbsp;₽</b> вместо 999&nbsp;₽</span><span class="ln">12 месяцев: <b>2390&nbsp;₽</b> вместо 2990&nbsp;₽</span><span class="ln small">Скидка на первую оплату</span></p>
+      <a class="btn light" href="#price">Выбрать подписку</a>
+    </div>
+    <img src="/platform/img/ny_santa.jpg" alt="Дед Мороз с ёлкой и подарками">
+  </div></div>
+</section>
+
+<section class="band" id="price">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="w">
+    <div class="head center"><h2>Одна подписка на все занятия</h2><p>Выберите только срок. Отключить продление можно в кабинете.</p></div>
+    <div class="prices">
+      <div class="price"><h3>1 месяц</h3><div class="sum">299&nbsp;₽</div><div class="per">первый месяц</div><p class="terms">Дальше 399&nbsp;₽ каждый месяц. Цена первого месяца для новых подписчиков.</p><a class="btn line" href="/games/kabinet/?plan=1">Начать за 299&nbsp;₽</a></div>
+      <div class="price hit"><span class="flag">★ Советуем</span><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>3 месяца</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">799&nbsp;₽<s>999&nbsp;₽</s></div><div class="per">около 266&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 999&nbsp;₽ каждые 3 месяца.</p><a class="btn main" href="/games/kabinet/?plan=3">Выбрать 3 месяца</a></div>
+      <div class="price"><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>12 месяцев</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">2390&nbsp;₽<s>2990&nbsp;₽</s></div><div class="per">около 199&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 2990&nbsp;₽ раз в год.</p><a class="btn line" href="/games/kabinet/?plan=12">Выбрать год</a></div>
+    </div>
+    <p class="paynote">Оплата картой, СБП, SberPay, T-Pay</p>
+  </div>
+</section>
+
+<section id="pros">
+  <div class="w">
+    <div class="pros"><div><h2>Специалистам</h2><p><b>Готовые игровые занятия с разными задачами в одном месте.</b></p><p>Для очной работы за компьютером и онлайн-занятий с демонстрацией экрана. Не нужно искать и покупать материалы по отдельности: выберите навык и откройте занятие. По подписке можно заниматься со своими клиентами.</p><a class="btn main" href="/games/">Посмотреть занятия</a></div>
+      <div class="call" aria-label="Пример онлайн-занятия с демонстрацией экрана">
+        <div class="call-top"><i></i><i></i><i></i><span>Онлайн-занятие · демонстрация экрана</span></div>
+        <div class="call-body">
+          <div class="call-screen"><img src="/platform/img/t1a.jpg" alt="На общем экране занятие «Что звучит?»" loading="lazy"><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1 4 7-3 1.5-4-7-6 5z" fill="#193449" stroke="#fff" stroke-width="1.5"/></svg><span class="yay" aria-hidden="true">Молодец! ★</span></div>
+          <div class="call-people">
+            <figure class="who-a"><img src="/games/assets/narrator_thumbs.png" alt="" loading="lazy"><figcaption>Специалист</figcaption></figure>
+            <figure class="who-b"><img src="/games/assets/sprite_p_olya_joy.png" alt="" loading="lazy"><figcaption>Ребёнок</figcaption></figure>
+          </div>
+        </div>
+        <div class="call-bar" aria-hidden="true"><b>🎤</b><b>📷</b><b class="on">🖥</b><b class="end">✕</b></div>
+      </div></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="w faq">
+    <div class="head center"><h2>Частые вопросы</h2></div>
+    <details><summary>Заменяют ли игровые занятия работу со специалистом?</summary><p>Нет. Это материал для совместной практики дома и для занятий специалиста. Если речь ребёнка вас беспокоит, обратитесь к специалисту.</p></details>
+    <details><summary>С чего начать?</summary><p>Выберите описание, похожее на речь вашего ребёнка сейчас, и начните с бесплатных заданий. Ориентируйтесь на этап речи, а не только на возраст.</p></details>
+    <details><summary>Что делать взрослому во время занятия?</summary><p>Быть рядом: называть то, что на экране, делать паузу, ждать ответа и поддерживать попытки.</p></details>
+    <details><summary>На чём можно заниматься?</summary><p>В браузере. Удобнее всего на компьютере или планшете: картинки крупнее. В некоторых играх можно использовать микрофон.</p></details>
+    <details><summary>Как отключить подписку?</summary><p>Подписка продлевается автоматически. Продление отключается в личном кабинете.</p></details>
+  </div>
+</section>
+
+<section class="finsec">
+  <div class="w"><div class="final">
+    <div class="tx"><h2>Начните с пробного занятия</h2><p>Сядьте рядом с ребёнком и подберите занятие под ваш запрос.</p><a class="btn light" href="/games/segodnya/">Попробовать занятие</a><a class="buy light" href="#price">Выбрать подписку</a></div>
+    <div class="sc">
+      <svg viewBox="0 0 2172 724" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Глиняная Александра машет рукой в игровом уголке">
+        <image href="/platform/img/final_alex.jpg" width="2172" height="724"/>
+        <text class="say-t" x="1479" y="102">Привет!</text>
+        <text class="say-t sm" x="1891" y="152">Играем?</text>
+      </svg>
+    </div>
+  </div></div>
+</section>
+
+<section class="more band">
+  <div class="w">
+    <h3>Другая помощь семье</h3>
     <div class="serv">
-      <a href="/aleksandra-karachintseva/speech/"><b>Работа над речью</b><span>Когда игр дома недостаточно и нужна помощь специалиста.</span><em>Подробнее →</em></a>
+      <a href="/aleksandra-karachintseva/speech/"><b>Работа над речью</b><span>Когда домашних занятий недостаточно и нужна помощь специалиста.</span><em>Подробнее →</em></a>
       <a href="/aleksandra-karachintseva/products/"><b>Курс и руководства</b><span>Туалетный навык и поведение: материалы для родителей.</span><em>Посмотреть →</em></a>
       <a href="/aleksandra-karachintseva/behavior/"><b>Трудности с поведением</b><span>Разбор ситуации и план действий для семьи.</span><em>Подробнее →</em></a>
     </div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="w faq">
-    <div class="head center"><h2>Частые вопросы</h2></div>
-    <details><summary>Игры заменяют занятия со специалистом?</summary><p>Нет. Это материал для совместной практики дома и для занятий специалиста. Если речь ребёнка вас беспокоит, обратитесь к специалисту.</p></details>
-    <details><summary>С чего начать?</summary><p>Выберите описание, похожее на речь вашего ребёнка сейчас, и начните с бесплатных заданий. Ориентируйтесь на этап речи, а не только на возраст.</p></details>
-    <details><summary>Что делать взрослому во время игры?</summary><p>Быть рядом: называть то, что на экране, делать паузу, ждать ответа и поддерживать попытки.</p></details>
-    <details><summary>На чём можно заниматься?</summary><p>В браузере. Удобнее всего на компьютере или планшете: картинки крупнее. В некоторых играх можно использовать микрофон.</p></details>
-    <details><summary>Как отключить подписку?</summary><p>Подписка продлевается автоматически. Продление отключается в личном кабинете.</p></details>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="w"><div class="final">
-    <div class="tx"><h2>Начните с одной игры сегодня</h2><p>Сядьте рядом с ребёнком и выберите игру для вашего этапа.</p><a class="btn light" href="#free">Попробовать бесплатно</a></div>
-    <div class="sc">
-      <svg viewBox="0 0 2172 724" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Глиняная Александра машет рукой в игровом уголке">
-        <image href="/platform/img/final_alex.jpg" width="2172" height="724"/>
-        <text class="say-t" x="1479" y="112">Привет!</text>
-        <text class="say-t" x="1891" y="165">Играем?</text>
-      </svg>
-    </div>
-  </div></div>
-</section>
-
 <footer><div class="w"><span>© Игровой логопед</span><a href="/aleksandra-karachintseva/">Александра Карачинцева</a><a href="/aleksandra-karachintseva/">Консультации и услуги</a><a href="/aleksandra-karachintseva/products/">Курс и руководства</a><a href="/articles/">Статьи для родителей</a><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a><a href="/payment/">Оплата и возврат</a><p class="req2">© Александра Карачинцева, самозанятая, ИНН 910317008120. <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a> · <a href="tel:+79268669907">+7 926 866-99-07</a>. Материалы сайта не заменяют консультацию специалиста.</p></div></footer>
 
-<dialog id="dlg"><img src="/platform/img/narrator_wave.png" alt=""><h3>Проверка речи разрабатывается</h3><p>Мы готовим вопросы и рекомендации. Скоро её можно будет пройти.</p><form method="dialog"><button class="btn main">Понятно</button></form></dialog>
 <script>
 (function(){
-var games=[["Что звучит?","chto-zvuchit"],["Первые слова","pervye-slova"],["Где мячик?","gde-myachik"]];
-var picked={},stage=0;
-document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){
-  var q=b.parentNode;q.querySelectorAll('button').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
-  b.classList.add('on');b.setAttribute('aria-pressed','true');picked[q.dataset.q]=1;
-  if(b.dataset.g!==undefined)stage=+b.dataset.g;
-  var n=Object.keys(picked).length;document.getElementById('meter').style.width=(n/3*100)+'%';
-  document.getElementById('gname').textContent=games[stage][0];
-  document.getElementById('glink').href='/games/'+games[stage][1]+'/';
-  if(n===3)document.getElementById('planOut').hidden=false;
-})});
 /* короткие слова не остаются в конце строки */
 var re=/(^|[\s(«\u00a0])(в|во|на|с|со|к|ко|у|о|об|и|а|но|не|ни|по|за|из|от|до|для|без|под|при|про|или|что|чем|как|это)[ \n]+/gi;
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),t,list=[];
@@ -650,7 +1263,7 @@ list.forEach(function(t){var s=t.nodeValue,p;do{p=s;s=s.replace(re,'$1$2\u00a0')
 if('IntersectionObserver' in window){
   document.documentElement.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(function(){e.target.classList.remove('rv','in')},1400)}})},{threshold:.12});
-  document.querySelectorAll('.head,.stage,.game,.step,.path,.vs>div,.principles div,.quiz,.check,.price,.author,.serv a,.nyb .box,.final').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3*.09)+'s';io.observe(el)});
+  document.querySelectorAll('.head,.pick,.game,.step,.path,.demo4,.points li,.gets>div,.pros,.price,.author,.serv a,.nyb .box,.final').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3*.09)+'s';io.observe(el)});
 }
 /* снег на баннере */
 var box=document.querySelector('.nyb .box');
@@ -679,7 +1292,7 @@ function shut(k,v){kid[k].mouth.classList.toggle('on',v)}
 function speak(n){
   var k=lines[n][0],text=lines[n][1],me=kid[k];
   shut('b',true);shut('g',true);
-  me.bub.textContent=text.replace(/ (?=(Му-у|Би-би))/g,'\u00a0');me.bub.classList.add('on');
+  me.bub.textContent=text.replace(/ (?=(Му-у|Би-би))/g,'\u00a0').replace(/-/g,'\u2011');me.bub.classList.add('on');
   var syl=(text.match(/[аеёиоуыэюя]/gi)||[]).length,beats=syl*2,i=0;
   (function beat(){
     if(i>=beats){shut(k,true);
@@ -694,7 +1307,139 @@ setTimeout(function(){blink('g')},3400);
 })();
 </script>
 
-<div class="mbar"><a class="btn main" href="#free">Попробовать бесплатно</a></div>
+<script>
+/* выбор этапа: ответ открывается здесь же */
+(function(){
+var picks=[].slice.call(document.querySelectorAll('.pick'));
+picks.forEach(function(b){b.addEventListener('click',function(){
+  var open=b.getAttribute('aria-expanded')!=='true';
+  picks.forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById('ans-'+x.dataset.pick).hidden=true});
+  if(!open)return;
+  b.setAttribute('aria-expanded','true');
+  var a=document.getElementById('ans-'+b.dataset.pick),row=document.querySelector('.picks');
+  /* на телефоне ответ открывается сразу под нажатой карточкой */
+  if(window.matchMedia('(max-width:900px)').matches)row.insertBefore(a,b.nextSibling);else row.parentNode.appendChild(a);
+  a.hidden=false;
+  setTimeout(function(){a.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
+})});
+})();
+/* четыре коротких задания: картинки и звуки из самих занятий, звук только по нажатию */
+(function(){
+var root=document.getElementById('demo');if(!root)return;
+function $(i){return document.getElementById(i)}
+var q=$('dmQ'),msg=$('dmMsg'),stars=root.querySelectorAll('.dm-stars i'),done=$('dmDone'),praise=$('dmPraise'),conf=$('dmConf'),go=$('dmGo');
+var WORDS=['Молодец!','Отлично!','Получилось!'];
+var DATA={
+ hear:{rounds:['vacuum','rain','door'],ask:function(){return 'Нажмите на динамик и выберите, что звучит'}},
+ show:{rounds:['sad','joy','angry'],ask:function(r){return {sad:'Покажи, кто грустит',joy:'Покажи, кто радуется',angry:'Покажи, кто сердится'}[r]}},
+ say:{rounds:[{img:'w_dom',s:['ДОМ']},{img:'w_myach',s:['МЯЧ']},{img:'w_mashina',s:['МА','ШИ','НА']}],ask:function(){return 'Покажите слоги, пусть ребёнок повторит'}},
+ answer:{rounds:[0,1,2],ask:function(){return 'Перетащите мячик: в шкаф, на стол или под стол'}},
+ say:{rounds:[
+  {w:'Дай!',task:'Мяч у мамы. Тёма хочет мяч.',btn:'Дать мяч',before:[['L:mama_gives',70,16,66],['L:tm_ask',28,16,52]],after:[['A:mama',72,16,66],['L:tm_ball',30,16,54,'hop']]},
+  {w:'Ещё!',task:'Сок закончился.',btn:'Налить ещё',before:[['L:glass_empty',68,24,34],['L:tm_ask',30,16,56]],after:[['L:glass_full',68,24,34,'pop'],['L:tm_up_b',30,16,56,'hop']]},
+  {w:'Открой!',task:'Что в коробке?',btn:'Открыть',before:[['L:box_closed',50,20,46,'shake']],after:[['L:box_open',50,20,62,'pop']]}
+ ],ask:function(){return ''}},
+ gym:{rounds:[{who:'hippo',g:2,a:3,t:'Бегемотик: открой широко ротик!'},{who:'frog',g:3,a:2,t:'Лягушка: улыбнись и покажи зубки!'},{who:'elephant',g:4,a:3,t:'Слоник: вытяни губки трубочкой!'}],ask:function(r){return r.t}},
+ mic:{rounds:[],ask:function(){return 'Есть интерактивные занятия с микрофоном'}}
+};
+var mode='hear',n=0,heard=false,shown=false,wait=false,audio=null,timers=[];
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function sound(name){try{if(audio)audio.pause();audio=new Audio('/games/audio/'+name+'.mp3');var p=audio.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function round(){
+  heard=false;shown=false;wait=false;msg.textContent='';
+  var r=DATA[mode].rounds[n];q.textContent=DATA[mode].ask(r);
+  root.querySelectorAll('.dm-c').forEach(function(c){c.classList.remove('yes','no')});
+  if(mode==='gym')gymShow(r)
+  q.hidden=mode==='say';if(mode==='say')wordShow(r)
+}
+function start(m){
+  timers.forEach(clearTimeout);timers=[];mode=m;n=0;
+  root.querySelectorAll('[role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===m)});
+  root.querySelectorAll('.dm-pane').forEach(function(x){x.hidden=x.dataset.p!==m});$('rf').classList.toggle('wide',m==='answer');
+  stars.forEach(function(s){s.classList.remove('got')});done.hidden=true;praise.hidden=true;conf.innerHTML='';
+  round();
+}
+var ac=null;
+function tone(f,dur,vol,delay,type){
+  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  var t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}
+}
+var claps=null;
+function applause(){try{if(claps)claps.pause();claps=new Audio('/games/audio/h_clap.mp3');var p=claps.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+/* перелив из занятий (SFX.win) */
+function winSound(delay){[523,659,784,1047].forEach(function(f,i){tone(f,.9,.09,delay+i*.1);tone(f*2.01,.5,.03,delay+i*.1)});tone(1568,.6,.045,delay+.42)}
+/* фанфары в конце: «та-та-та-таам» */
+function fanfare(){[[523,0,.16],[523,.17,.16],[523,.34,.16],[784,.52,.9],[659,.52,.9],[1047,.52,.9]].forEach(function(n){tone(n[0],n[2],.07,n[1],'triangle');tone(n[0]*2,n[2],.018,n[1])});winSound(1.05)}
+function confetti(){
+  var colors=['#ff6b6b','#ffd23f','#4ecdc4','#5aa9ff','#b784f7','#7ed957','#ff9ff3'],h='';
+  for(var i=0;i<70;i++){var a=Math.random()*Math.PI*2,r=120+Math.random()*300,x=Math.round(Math.cos(a)*r),y=Math.round(Math.sin(a)*r*.75-60),star=i%6===0;
+    h+='<i style="--x:'+x+'px;--y:'+y+'px;--r:'+Math.round((Math.random()-.5)*900)+'deg;animation-delay:'+(Math.random()*.15).toFixed(2)+'s;'+(star?'color:#f7b500':'background:'+colors[i%7]+(i%3?'':';border-radius:50%'))+'">'+(star?'★':'')+'</i>'}
+  conf.innerHTML=h;
+}
+/* верный ответ: похвала, конфетти, звёздочка */
+function win(){
+  wait=true;var last=n===2;
+  stars[n].classList.add('got');$('dmWord').textContent=last?'Всё получилось!':WORDS[n];
+  praise.hidden=false;confetti();if(audio)audio.pause();if(last)fanfare();else winSound(0);applause();
+  later(function(){
+    praise.hidden=true;conf.innerHTML='';
+    if(last){q.textContent='Три звезды! Вот так занимается ребёнок';msg.textContent='';done.hidden=false}else{n++;round()}
+  },last?3400:2400);
+}
+function check(el,key){
+  if(wait||!done.hidden)return;
+  if(key!==DATA[mode].rounds[n]){msg.textContent='Попробуй ещё раз!';el.classList.add('no');later(function(){el.classList.remove('no')},700);return}
+  el.classList.add('yes');win();
+}
+root.querySelectorAll('[role=tab]').forEach(function(b){b.addEventListener('click',function(){start(b.dataset.t)})});
+$('dmPlay').addEventListener('click',function(){if(wait||!done.hidden)return;heard=true;msg.textContent='';sound('h_'+DATA.hear.rounds[n])});
+root.querySelectorAll('.dm-c').forEach(function(c){c.addEventListener('click',function(){
+  if(mode==='hear'&&!heard){msg.textContent='Сначала нажмите «Послушать».';return}
+  check(c,c.dataset.k);
+})});
+/* гимнастика: кадры из самой гимнастики, покой и движение по очереди */
+var gymTick=0;
+function gymShow(r){
+  clearInterval(gymTick);var on=false;
+  function draw(){$('gymA').src='/games/assets/gym/'+r.who+'_'+(on?r.a:1)+'.webp';$('gymG').src='/games/assets/gym/girl_'+(on?r.g:1)+'.webp'}
+  [1,r.g].forEach(function(n){new Image().src='/games/assets/gym/girl_'+n+'.webp'});[1,r.a].forEach(function(n){new Image().src='/games/assets/gym/'+r.who+'_'+n+'.webp'});
+  draw();gymTick=setInterval(function(){if(mode!=='gym'){clearInterval(gymTick);return}on=!on;draw()},1300);
+}
+$('gymDone').addEventListener('click',function(){if(wait||!done.hidden)return;clearInterval(gymTick);win()});
+/* «Первые слова», как в занятии (rWord): задание, «Что скажем?», слово, действие меняет картинку */
+var ngR=$('ngR');
+function ngSrc(k){var a=k.split(':');return a[0]==='L'?'/games/assets/lib/'+a[1]+'.webp':'/games/assets/'+a[1]+'.png'}
+DATA.say.rounds.forEach(function(r){r.before.concat(r.after).forEach(function(o){new Image().src=ngSrc(o[0])})});
+function ngEl(html){var d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+function ngDrop(sel){ngR.querySelectorAll(sel).forEach(function(e){e.remove()})}
+function ngLayer(list){var d=ngEl('<div class="pz"></div>');list.forEach(function(o){d.appendChild(ngEl('<div class="ng-s '+(o[4]||'')+'" style="left:'+o[1]+'%;bottom:'+o[2]+'%;height:'+o[3]+'%"><img src="'+ngSrc(o[0])+'" alt="" draggable="false"></div>'))});ngR.appendChild(d);return d}
+function ngWord(text,pulse){ngDrop('.ng-word,.ng-wait');if(text)ngR.appendChild(ngEl('<div class="ng-word'+(pulse?' pulse':'')+'">'+text+'</div>'))}
+function ngAct(label,fn){ngDrop('.ng-act');if(!label)return;var a=ngEl('<div class="ng-act"></div>'),b=ngEl('<button type="button" class="ng-btn pulse">'+label+'</button>');b.addEventListener('click',fn);a.appendChild(b);ngR.appendChild(a)}
+function wordShow(r){
+  ngR.innerHTML='<img class="ng-bg" src="/games/img/new/bg_room.jpg" alt="">';
+  ngR.appendChild(ngEl('<div class="ng-top">'+r.task+'<small>Сейчас скажем: «'+r.w+'»</small></div>'));
+  var Z=ngLayer(r.before);
+  later(function(){if(mode==='say'&&!ngR.querySelector('.ng-word'))ngR.appendChild(ngEl('<div class="ng-wait"><i></i><i></i><i></i></div>'))},900);
+  ngAct('🗣 Что скажем?',function(){
+    ngWord(r.w,true);sound('g_drum');
+    ngAct(r.btn+'!',function(){
+      if(wait||!done.hidden)return;wait=true;ngAct('');Z.remove();Z=ngLayer(r.after);ngWord(r.w);
+      later(function(){wait=false;win()},1700);   /* сначала видно, как слово всё изменило, потом похвала */
+    });
+  });
+}
+$('dmAgain').addEventListener('click',function(){start(mode)});
+start('hear');
+})();
+</script>
+
+<script>
+(function(){if(Date.now()<=Date.parse("2026-12-31T23:59:59+03:00"))return;
+var s=document.getElementById('saveSum'),y=document.getElementById('saveYear');if(s)s.textContent='на 1698\u00a0₽';if(y)y.textContent='2990\u00a0₽'})();
+</script>
+<div class="mbar"><a class="btn main" href="#why"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a></div>
 <script src="/platform/platform.js"></script>
 <script>
 (function(){

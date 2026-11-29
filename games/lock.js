@@ -120,14 +120,18 @@
      Действие = выполненное задание (звук успеха, звёздочки, похвала) или переход дальше. Окно не закрывается. */
   var LIMIT = 2, MAX_TAPS = 12, MAX_MS = 90000;
   var box = null, over = false, acts = 0, fresh = false, lastWin = 0, touched = false, taps = 0, wallTimer = 0;
+  /* «Рассказываем по картинкам» (30.11.2026): первая история открыта целиком, остальные по подписке */
+  var STORY = num === 1;
+  var GIVES = "<p style='font-size:14.5px;background:#eaf4f1;border-radius:12px;padding:10px 12px'>По подписке: все занятия целиком, занятие на каждый день, вся артикуляционная гимнастика и новые занятия без доплаты.</p>";
   function wall() {
     over = true;
     clearTimeout(wallTimer);
     if (box) return;
     box = document.createElement("div");
     box.className = "gate";
-    box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='Это только начало игры'><h2>Это только начало игры</h2>" +
-      "<p>Остальные задания открываются по подписке.</p>" +
+    var title = STORY ? "Эта история открывается по подписке" : "Это только начало игры";
+    box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='" + title + "'><h2>" + title + "</h2>" +
+      "<p>" + (STORY ? "Остальные истории и все занятия открываются по подписке." : "Остальные задания открываются по подписке.") + "</p>" + (selling ? GIVES : "") +
       (selling
         ? "<p>Первый месяц 299&nbsp;₽ для новых подписчиков, дальше 399&nbsp;₽ в&nbsp;месяц." + (Date.now() <= Date.parse("2026-12-31T23:59:59+03:00") ? "" : " На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.") + "</p>" +
           /* новогодняя скидка: после 31.12 блок пропадает сам */
@@ -138,6 +142,12 @@
         : "<p><b>Подписка сейчас в разработке</b>, оформить её пока нельзя.</p>") +
       "<a class='gb ln' href='index.html' target='_top'>Другие игры</a>" +
       "<small>Вопросы: <a href='mailto:igrovoylogoped@gmail.com'>igrovoylogoped@gmail.com</a></small></div>";
+    if (STORY) {
+      var holder = box.firstChild;
+      var back = document.createElement("button"); back.type = "button"; back.className = "gb ln"; back.textContent = "‹ Вернуться к первой истории";
+      back.onclick = function () { box.remove(); box = null; over = false; };
+      holder.insertBefore(back, holder.lastElementChild);   /* последним стоит блок «Вопросы» */
+    }
     document.body.appendChild(box);
     try { if (window.stopMic) window.stopMic(); } catch (e) {}
   }
@@ -178,6 +188,27 @@
   }, true);
 
   var go0 = window.go, set0 = window.setSub;
+  if (STORY) {
+    /* первая история = законченное мини-занятие: такой же финал, как в остальных бесплатных */
+    var storyFinale = function () {
+      openModal('<div class="nbox"><img class="nimg" src="assets/narrator_thumbs.png" alt="Александра"><div class="nsay"><b>Отлично! Занятие пройдено.</b><br>Вы большие молодцы. Спросите ребёнка, что ему понравилось больше всего, и похвалите за старание.</div></div>' +
+        '<div class="tip"><b>Совет</b>Повторите занятие через пару дней: так навык закрепляется.</div>' +
+        '<div class="mnav"><span></span><div><button class="btn" id="fa">Ещё раз</button> <a class="btn primary" href="index.html" style="text-decoration:none;display:inline-block">К другим упражнениям ›</a></div></div>');
+      try { burst(document.getElementById("modal")); } catch (e) {}
+      document.getElementById("fa").onclick = function () { closeModal(); go0(0); };
+    };
+    window.go = function (i, s, quiet) {
+      if (i <= 0) return go0(i, s, quiet);
+      var o = orderOf(0);
+      if (i === 1 && cur === 0 && sub === o[o.length - 1]) return storyFinale();   /* «Дальше» после последнего шага */
+      return wall();
+    };
+    window.showFinale = storyFinale;
+    var thumbs = document.getElementById("dots");
+    if (thumbs) [].forEach.call(thumbs.children, function (d, i) { if (i > 0) d.classList.add("locked"); });
+    window.IGL_GATE = { total: PICS.length, free: 1, first: 0, story: true };
+    return;
+  }
   window.go = function (i, s, quiet) {
     var j = Math.max(0, Math.min(PICS.length - 1, i));
     if (!okPic(j)) return wall();

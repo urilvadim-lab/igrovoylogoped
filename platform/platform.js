@@ -16,6 +16,6 @@ var nav=document.querySelector('header nav');if(!nav)return;
 var paid=(c.access&&c.paidUntil>Date.now())||(c.full&&c.fullUntil>Date.now());
 if(!paid){[].forEach.call(nav.querySelectorAll('a'),function(a){if(a.textContent.trim()==='Войти')a.textContent='Кабинет'});return}
 var here=location.pathname;
-nav.innerHTML=[['/games/','Все игры'],['/games/segodnya/','Занятие на сегодня'],['/games/kabinet/','Кабинет'],['/#faq','Помощь']].map(function(x){return '<a href="'+x[0]+'"'+(here===x[0]?' class="cur"':'')+'>'+x[1]+'</a>'}).join('');
+nav.innerHTML=[['/games/','Все занятия'],['/games/segodnya/','Занятие на сегодня'],['/games/kabinet/','Кабинет'],['/#faq','Помощь']].map(function(x){return '<a href="'+x[0]+'"'+(here===x[0]?' class="cur"':'')+'>'+x[1]+'</a>'}).join('');
 [].forEach.call(document.querySelectorAll('.ad,.sub,header .btn.small'),function(x){x.remove()});
 })();

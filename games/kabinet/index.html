@@ -218,7 +218,7 @@ main .cab .promo .consult{grid-column:1/-1;display:block;text-align:center;backg
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все игры</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/#faq">Помощь</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/#faq">Помощь</a></nav></div></header>
 <main class="s" id="m"></main>
 <script src="/platform/track.js"></script>
 <div class="sf"><a href="../../privacy/">Политика конфиденциальности</a> · <a href="../../oferta/">Публичная оферта</a><br>Поддержка: <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a></div>
@@ -249,7 +249,7 @@ function isCard(){return !st||!st.card||!st.card.type||st.card.type==='bank_card
 function offName(){return !isCard()?"Отключить автоплатёж":"Отвязать карту";}
 function cardBox(){return '<div class="cardbox"><div class="cardline">'+(isCard()?CARD:"")+'<div><b>'+(isCard()?"Банковская карта •••• "+esc(st.card.last4):"Оплата через "+(WAYS[st.card.type]||"ЮKassa"))+'</b><span>для автоматической оплаты</span></div></div><button class="b ln" id="unbind">'+offName()+'</button><p class="small" style="margin:10px 0 0">Это отменяет подписку: автосписания прекратятся, оплаченный доступ сохранится до конца срока.</p></div>';}
 /* тарифы: цены берём из ответа сервера */
-var TERMS={"1":{name:"1 месяц",every:"раз в месяц",months:1},"3":{name:"3 месяца",every:"раз в 3 месяца",months:3},"12":{name:"12 месяцев",every:"раз в 12 месяцев",months:12}}, ORDER=["1","3","12"], pick="3";
+var TERMS={"1":{name:"1 месяц",every:"раз в месяц",months:1},"3":{name:"3 месяца",every:"раз в 3 месяца",months:3},"12":{name:"12 месяцев",every:"раз в 12 месяцев",months:12}}, ORDER=["1","3","12"], pick=(/[?&]plan=(1|3|12)(&|$)/.exec(location.search)||[0,"3"])[1];
 function prices(){return (st&&st.plans)||{"1":st&&st.price||399};}   /* сервер без тарифов: только месяц */
 function sum(k){return prices()[k]+"&nbsp;₽";}
 /* скидка от сервера действует только на новое оформление; sale=false: обычные цены (смена тарифа) */
@@ -279,7 +279,7 @@ function planNote(){return st.nextPlan?'<p class="small" style="margin:12px 0 0"
 function planBtn(){return st.plans?'<button class="b ln" id="chg" style="margin-top:16px">Сменить тариф</button>':'';}
 /* что показать про подписку: только по ответу сервера */
 function subBox(v){
- if(v.full)return '<span class="badge">Служебный доступ</span><p style="margin:14px 0 0">Все игры открыты без оплаты, поэтому тарифы здесь не показываются. Чтобы увидеть кабинет покупателя или оформить подписку, нажмите «Выйти» внизу и войдите с другой почтой.</p>';
+ if(v.full)return '<span class="badge">Служебный доступ</span><p style="margin:14px 0 0">Все занятия открыты без оплаты, поэтому тарифы здесь не показываются. Чтобы увидеть кабинет покупателя или оформить подписку, нажмите «Выйти» внизу и войдите с другой почтой.</p>';
  if(!st)return '<p style="margin:0">Проверяем подписку…</p>';
  var open=st.access, till=st.paidUntil?day(st.paidUntil):"", test=st.mode==="test"&&(st.canPay||st.card||st.access)?'<p class="small" style="margin:0 0 12px"><b>Тестовый режим: деньги не списываются.</b></p>':"", h;
  if(st.pending&&!open&&st.status!=="retry")h='<span class="badge warn">Проверяем оплату</span><p style="margin:14px 0">Ждём подтверждение от ЮKassa. Если вы не закончили оплату, откройте её страницу снова.</p>'+(st.pendingPlan&&st.plans?'<p class="small">Выбран тариф: <b>'+TERMS[st.pendingPlan].name+', '+rub(st.pendingAmount||prices()[st.pendingPlan])+'</b>. Чтобы выбрать другой, не оплачивайте эту страницу: она закроется сама, и тарифы появятся снова.</p>':'')+'<div class="stack"><button class="b" id="again">Проверить ещё раз</button><button class="b ln" id="resume">Открыть страницу оплаты</button></div>';
@@ -313,7 +313,7 @@ email:function(){return '<div class="narrow"><div class="box"><h1>Личный �
 code:function(){return '<div class="narrow"><div class="box"><h1>Введите код</h1><p>Отправили 6 цифр на <b>'+esc(get().email)+'</b>. Если письма нет, проверьте папку «Спам».</p><form id="f"><input class="inp code-inp" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код из 6 цифр"><p class="err" id="er"></p><button class="b dk" id="go">Войти</button></form><p class="small center" style="margin-top:14px">Код действует 10 минут. <a href="#" id="back">Изменить почту или прислать новый</a></p><p class="small center" style="margin:0">Вход на этом устройстве запомним на 90 дней.</p></div></div>';},
 cab:function(){var v=get();return '<div class="cab"><h1>Мой кабинет</h1><p class="who2">'+esc(v.email)+'</p>'+
  '<div class="box" id="sb">'+subBox(v)+'</div>'+
- '<section class="go2"><h2>Занятие на сегодня</h2><p>Три игры, подобранные для вашего ребёнка.</p><div class="go2b"><a class="b" href="../segodnya/">Открыть занятие</a><a class="b ln" href="../">Все игры</a></div></section>'+
+ '<section class="go2"><h2>Занятие на сегодня</h2><p>Три игры, подобранные для вашего ребёнка.</p><div class="go2b"><a class="b" href="../segodnya/">Открыть занятие</a><a class="b ln" href="../">Все занятия</a></div></section>'+
  '<p class="err" id="er"></p>'+
  '<div class="acc"><label class="news"><input type="checkbox" id="nw2"'+(v.news?" checked":"")+'><span>Получать письма о подписке, реферальной программе, скидках и новых играх</span></label><p class="small" id="nws"></p><p class="accl"><button class="link" id="out">Выйти</button><button class="link" id="del">Удалить мой кабинет</button></p></div>'+
  '<aside class="promo"><img src="/platform/img/alex_face.png" alt="Александра Карачинцева"><div><b>Нужна помощь специалиста?</b><span>Консультации Александры Карачинцевой.</span></div><a class="consult" href="/aleksandra-karachintseva/">Консультации и услуги</a><button type="button" class="x" aria-label="Скрыть">✕</button></aside></div>';},
