@@ -86,7 +86,10 @@
     ".gate{position:fixed;inset:0;z-index:200;background:rgba(25,52,73,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}" +
     ".gate>div{background:#FAF5EB;border-radius:18px;max-width:440px;width:100%;max-height:100%;overflow:auto;padding:24px;text-align:center;font-family:Nunito,system-ui,sans-serif;color:#193449}" +
     ".gate h2{margin:0 0 10px;font-size:22px;line-height:1.25}.gate p{margin:0 0 12px;font-size:16px;line-height:1.5}.gate small{display:block;font-size:13px;color:#5b6b76;margin-top:12px}.gate small a{color:#194F52}" +
-    ".gate .gny{background:#17535b;color:#fff;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.55}.gate .gny b{display:block}.gate .gny s{opacity:.7}.gate .gny small{color:#d8ecea;margin-top:4px}" +
+    ".gate .gny{margin:12px 0 0;background:#FFF1CF;color:#5a3a00;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5}.gate .gny s{opacity:.65}.gate .gny small{color:#7a5a20;margin-top:4px;font-size:12.5px}" +
+    ".gate .gfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:12px}.gate .gfoot a,.gate .gfoot .gback{color:#194F52;font:800 15px Nunito,system-ui,sans-serif;padding:8px 2px}.gate .gfoot .gback{background:none;border:0;cursor:pointer;text-decoration:underline}" +
+    /* телефон горизонтально и другие низкие экраны: две колонки, чтобы кнопка была видна без прокрутки */
+    "@media (max-height:560px) and (min-width:600px){.gate{padding:8px}.gate>div{max-width:700px;padding:14px 20px}.gate h2{font-size:20px;margin-bottom:8px}.gate p{font-size:14.5px;margin-bottom:8px}.gate .gcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.gate .gcols .gb{margin-top:0}.gate .gny{margin-top:8px}.gate .gfoot{margin-top:2px}.gate small{margin-top:2px}}" +
     ".gate .gb{display:block;width:100%;box-sizing:border-box;border-radius:12px;padding:13px;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px;border:0}" +
     ".gate .gb.main{background:#194F52;color:#fff}.gate .gb.ln{background:#fff;color:#193449;border:1.5px solid rgba(25,52,73,.3)}";
   document.head.appendChild(st);
@@ -122,7 +125,7 @@
   var box = null, over = false, acts = 0, fresh = false, lastWin = 0, touched = false, taps = 0, wallTimer = 0;
   /* «Рассказываем по картинкам» (30.11.2026): первая история открыта целиком, остальные по подписке */
   var STORY = num === 1;
-  var GIVES = "<p style='font-size:14.5px;background:#eaf4f1;border-radius:12px;padding:10px 12px'>По подписке: все занятия целиком, занятие на каждый день, вся артикуляционная гимнастика и новые занятия без доплаты.</p>";
+  var GIVES = "По подписке открыты все занятия целиком, занятие на каждый день, вся артикуляционная гимнастика и новые занятия без доплаты.";
   function wall() {
     over = true;
     clearTimeout(wallTimer);
@@ -130,23 +133,22 @@
     box = document.createElement("div");
     box.className = "gate";
     var title = STORY ? "Эта история открывается по подписке" : "Это только начало игры";
+    var ny = Date.now() <= Date.parse("2026-12-31T23:59:59+03:00");   /* новогодняя скидка: после 31.12 блок пропадает сам */
     box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='" + title + "'><h2>" + title + "</h2>" +
-      "<p>" + (STORY ? "Остальные истории и все занятия открываются по подписке." : "Остальные задания открываются по подписке.") + "</p>" + (selling ? GIVES : "") +
       (selling
-        ? "<p>Первый месяц 299&nbsp;₽ для новых подписчиков, дальше 490&nbsp;₽ в&nbsp;месяц." + (Date.now() <= Date.parse("2026-12-31T23:59:59+03:00") ? "" : " На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.") + "</p>" +
-          /* новогодняя скидка: после 31.12 блок пропадает сам */
-          (Date.now() <= Date.parse("2026-12-31T23:59:59+03:00")
-            ? "<p class='gny'><b>🎄 Новогодняя скидка до&nbsp;31&nbsp;декабря</b>3&nbsp;месяца <s>1290</s> 799&nbsp;₽<br>12&nbsp;месяцев <s>3990</s> 2390&nbsp;₽<small>Скидка на&nbsp;первую оплату, дальше обычная цена.</small></p>"
-            : "") +
-          "<a class='gb main' href='kabinet/' target='_top'>Оформить подписку</a><a class='gb ln' href='kabinet/' target='_top'>Уже подписаны? Войти</a>"
-        : "<p><b>Подписка сейчас в разработке</b>, оформить её пока нельзя.</p>") +
-      "<a class='gb ln' href='index.html' target='_top'>Другие игры</a>" +
+        ? "<div class='gcols'><div><p>" + GIVES + "</p>" +
+          "<p class='gprice'><b>Первый месяц 299&nbsp;₽</b> для новых подписчиков, дальше 490&nbsp;₽ в&nbsp;месяц." + (ny ? "" : " На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.") + "</p></div>" +
+          "<div><a class='gb main' href='kabinet/?from=wall' target='_top'>Оформить подписку</a>" +
+          (ny ? "<p class='gny'>🎄 Скидка до&nbsp;31&nbsp;декабря<br>3&nbsp;месяца <s>1290</s> <b>799&nbsp;₽</b><br>12&nbsp;месяцев <s>3990</s> <b>2390&nbsp;₽</b><small>Скидка на&nbsp;первую оплату, дальше обычная цена.</small></p>" : "") + "</div></div>"
+        : "<p>Остальное открывается по подписке. <b>Подписка сейчас в разработке</b>, оформить её пока нельзя.</p>") +
+      "<div class='gfoot'>" + (selling ? "<a class='gin' href='kabinet/?from=wall_login' target='_top'>Уже подписаны? Войти</a>" : "") +
+      "<a href='index.html' target='_top'>Другие игры</a></div>" +
       "<small>Вопросы: <a href='mailto:igrovoylogoped@gmail.com'>igrovoylogoped@gmail.com</a></small></div>";
     if (STORY) {
       var holder = box.firstChild;
-      var back = document.createElement("button"); back.type = "button"; back.className = "gb ln"; back.textContent = "‹ Вернуться к первой истории";
+      var back = document.createElement("button"); back.type = "button"; back.className = "gback"; back.textContent = "‹ Вернуться к первой истории";
       back.onclick = function () { box.remove(); box = null; over = false; };
-      holder.insertBefore(back, holder.lastElementChild);   /* последним стоит блок «Вопросы» */
+      holder.querySelector(".gfoot").appendChild(back);   /* в одной строке со ссылками: помещается и на низком экране */
     }
     document.body.appendChild(box);
     try { if (window.stopMic) window.stopMic(); } catch (e) {}

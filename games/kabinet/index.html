@@ -212,13 +212,13 @@ main .narrow>.box:has(#em)::before,main .narrow>.box:has(#cd)::before{content:""
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
+    if(/(^|\.)igrovoylogoped\.ru$/.test(location.hostname)){(function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
         for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114300635', 'ym');
-    ym(114300635, 'init', {webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:true});
+    ym(114300635, 'init', {webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:true});}
 </script>
 <!-- /Yandex.Metrika counter -->
 </head>
@@ -243,7 +243,13 @@ function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
 function say(e){var x=$("er");if(x)x.textContent=ERR[e]||"Что-то пошло не так. Повторите позже.";}
 var st=null, more=false, changed=false, returned=/[?&]s=return/.test(location.search), polls=0, timer=0;   /* st = последний ответ сервера */
 /* отметки для статистики (platform/track.js); без почты и кода */
-function goal(n,p){if(window.iglGoal)window.iglGoal(n,p);}
+/* откуда пришли в кабинет: метка окна (?from=) или страница сайта; помним до оплаты, в том числе после возврата из банка */
+var FROM=(function(){var k="igl_from",f="",m=/[?&]from=(wall_login|wall)(&|$)/.exec(location.search);
+  if(m)f={wall:"окно в игре",wall_login:"окно в игре: войти"}[m[1]];
+  else try{var r=new URL(document.referrer);if(r.host===location.host&&r.pathname.indexOf("/kabinet/")<0)f=r.pathname==="/"?"главная":r.pathname.indexOf("/segodnya/")>=0?"занятие на сегодня":/lesson\.html$/.test(r.pathname)?"кнопка в игре":r.pathname==="/games/"?"каталог":"другая страница сайта";}catch(e){}
+  try{if(f)localStorage.setItem(k,f);else f=localStorage.getItem(k)||"";}catch(e){}
+  return f||"напрямую";})();
+function goal(n,p){if(!window.iglGoal)return;var d={"Откуда":FROM};for(var k in p||{})d[k]=p[k];window.iglGoal(n,d);}
 /* оплата считается один раз: после перехода к оплате с этого устройства сервер подтвердил доступ */
 function paid(r){var t=0;try{t=+localStorage.getItem("igl_pay_started")||0;}catch(e){}if(!t||!r.access||!r.card||r.pending)return;try{localStorage.removeItem("igl_pay_started");}catch(e){}if(Date.now()-t<864e5)goal("pay_done",{plan:String(r.plan||"1")});}
 function remember(r){paid(r);st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);}

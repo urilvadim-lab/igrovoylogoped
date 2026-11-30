@@ -15,7 +15,7 @@
   d.id = "iglbig";
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-modal", "true");
-  d.innerHTML = "<div><i>💻</i><h2>Упражнения лучше<br>на большом экране</h2><p>Мы рекомендуем заниматься с&nbsp;<b>компьютера или планшета</b>: картинки крупнее, а&nbsp;ребёнку удобнее нажимать и&nbsp;слушать.</p><button type=\"button\">Всё равно продолжить</button><small>Можно вернуться позже с&nbsp;компьютера</small></div>";
+  d.innerHTML = "<div><i>💻</i><h2>Игры сделаны<br>для компьютера</h2><p>Заниматься удобнее на&nbsp;<b>компьютере или планшете</b>. На&nbsp;телефоне игры могут отображаться некорректно.</p><button type=\"button\">Посмотреть с&nbsp;телефона</button><small>Для занятий с&nbsp;ребёнком откройте сайт на&nbsp;компьютере</small></div>";
   document.body.appendChild(d);
   d.querySelector("button").addEventListener("click", function () {
     d.remove();

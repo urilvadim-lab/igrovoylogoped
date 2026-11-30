@@ -308,10 +308,6 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .mem-say{min-height:4.4cqw;font-size:3cqw;font-weight:700;color:#8a6a45;opacity:.0;transition:.3s}.mem-say.show{opacity:1}
 .mem-say b{color:#e07a1a;font-size:4cqw;letter-spacing:.2cqw}
 .mem-praise{top:3%;right:3%}
-.rot{position:fixed;inset:0;z-index:80;background:rgba(60,40,20,.7);display:none;align-items:center;justify-content:center;padding:20px}
-.rot.show{display:flex}
-.rot-card{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;max-width:340px;color:var(--ink)}
-.rot-card svg{color:var(--accent)}
 @media (max-height:540px) and (orientation:landscape){
   header{padding:4px 12px 0}.brand p{display:none}.brand h1{font-size:14px}.lesson{display:none}
   .work{gap:8px;padding:0 10px}.side{width:clamp(210px,30vw,300px);padding:10px 10px 60px}
@@ -616,7 +612,6 @@ body.gxl .stage{min-width:0}
   .promo p{display:none}
   .keys{display:none}
   .mnav{position:sticky;bottom:-16px;background:var(--card);padding:10px 0 4px;margin-top:8px}
-  .rot{z-index:40}
   .mem-go,.gx-ch{min-height:48px}
   .sy-hint,.ch-hint,.bhint{display:none!important}
   .mem-word,.mem-say{font-size:13px!important;line-height:1.25}
@@ -628,13 +623,6 @@ body.gxl .stage{min-width:0}
   .ctrl .btn{padding:6px 12px}
   .author{display:none}
 }
-/* подсказка «поверните телефон»: плашка, не блокирует игру */
-.rot{inset:60px 10px auto 10px;background:none;padding:0;align-items:flex-end;pointer-events:none}
-.rot-card{flex-direction:row;gap:10px;padding:10px 14px;border-radius:18px;max-width:420px;text-align:left;pointer-events:auto;box-shadow:var(--shadow);animation:fadein .4s ease}
-.rot-card svg{width:32px;height:32px;flex:none}
-.rot-card b{font-size:14px}.rot-card span{display:none}
-#rotFs{display:none}
-#rotX{padding:6px 12px;font-size:13px}
 </style>
 <link rel="stylesheet" href="games2.css">
 <!--seo-->
@@ -644,13 +632,13 @@ body.gxl .stage{min-width:0}
 <meta name="google-site-verification" content="a8iCu7dg9j0U-8gw7BsdnLNioH6554VckiGDvdwuvAA">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
+    if(/(^|\.)igrovoylogoped\.ru$/.test(location.hostname)){(function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
         for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114300635', 'ym');
-    ym(114300635, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    ym(114300635, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});}
 </script>
 <!-- /Yandex.Metrika counter -->
 <!--/seo-->
@@ -691,7 +679,6 @@ body.gxl .stage{min-width:0}
   <div class="dots" id="dots"></div>
 </div>
 
-<div class="rot" id="rot"><div class="rot-card"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="18" y="6" width="28" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M52 18c6 4 8 12 4 20M56 38l-1-8 7 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><b>Поверните телефон: картинка станет крупнее</b><span></span><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn primary" id="rotFs">На весь экран</button><button class="btn" id="rotX">Ок</button></div></div></div>
 <div class="modal" id="modal"><div class="mcard" id="mcard"></div></div>
 
 <aside class="promo" id="promo" aria-label="Об Александре">
@@ -2340,7 +2327,6 @@ $("avatar").onclick=e=>{ e.stopPropagation(); au.classList.toggle("open"); au.cl
 document.addEventListener("click",e=>{ if(!au.contains(e.target)&&au.classList.contains("open")){ au.classList.remove("open"); SFX.close(); } });
 
 addEventListener("resize",fit);
-(function(){ const r=$("rot"); let off=false; try{ off=sessionStorage.getItem("rotx")==="1"; }catch(e){} const mq=matchMedia("(max-width:900px) and (orientation:portrait)"); const upd=()=>r.classList.toggle("show",mq.matches&&!off&&!modal.classList.contains("show")); mq.addEventListener?mq.addEventListener("change",upd):mq.addListener(upd); $("rotX").onclick=()=>{ off=true; try{sessionStorage.setItem("rotx","1");}catch(e){} upd(); }; $("rotFs").onclick=()=>{ toggleFS(); }; setTimeout(upd,900); setTimeout(()=>{ off=true; try{sessionStorage.setItem("rotx","1");}catch(e){} upd(); },8000); })();
 if("ResizeObserver" in window) new ResizeObserver(fit).observe($("stage"));
 setFx(fxOn);
 slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);

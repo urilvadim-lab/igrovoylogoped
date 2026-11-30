@@ -105,7 +105,7 @@
     if (t.closest("button, .frame, #frame, #side, .gx, .ng")) once("game_start");
   }, true);
   document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest && e.target.closest('.gate a[href="kabinet/"]');
+    var a = e.target && e.target.closest && e.target.closest('.gate a.gb.main');
     if (a) window.iglGoal("wall_subscribe", info);
   }, true);
   function check() {
