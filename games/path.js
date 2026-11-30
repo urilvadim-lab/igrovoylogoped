@@ -53,6 +53,7 @@ function render(){
     else later(()=>{ img.src=S.hero.joy; card.classList.add("away"); goal.classList.add("lit"); dusk.classList.add("on"); top(R,S.done); chime(); gxStars(R,S.goal.x,35,26); gxPraise(R);
       later(()=>acts(R,[["Пройти ещё раз","soft",()=>setSub(1)],[cur===PICS.length-1?"Завершить ✓":"Дальше ›","green",()=>next()]]),1400); },1000);
   }
+  later(()=>{ const b=R.querySelector(".ng-act .ng-btn"); if(b&&!done) b.dataset.ok="1"; },0);
   acts(R,[["⭐ Получилось!","pulse",good],["🔁 Ещё разок","soft",()=>{ card.classList.remove("wig"); void card.offsetWidth; card.classList.add("wig"); top(R,`Послушай и повтори: «${s.say}»`); }]]);
 }
 NG.render=()=>mine()?render():base.render();

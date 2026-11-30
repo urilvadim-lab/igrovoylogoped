@@ -1,0 +1,19 @@
+/* «покажи, где»: кадр 16:9 */
+.rm-item{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;transition:opacity .35s;animation:rmin .55s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
+@keyframes rmin{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.5)}}
+.rm-item img{height:100%;width:auto;max-width:none;display:block;transform-origin:50% 100%;filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.3));transition:transform .25s cubic-bezier(.3,1.7,.5,1),filter .25s}
+.rm-item:hover img{transform:scale(1.05)}
+.rm-item.dim{opacity:.4;pointer-events:none}
+.rm-item.good img{animation:rmhop .75s cubic-bezier(.3,1.4,.5,1) 3;filter:drop-shadow(0 0 1.6cqw rgba(255,196,40,.95))}
+@keyframes rmhop{35%{transform:translateY(-14%) scale(1.08,1.12)}70%{transform:translateY(0) scale(1.1,.94)}}
+.rm-item.wrong img{animation:rmno .5s ease-in-out 2}
+@keyframes rmno{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.rm-item.hint img{animation:rmhint 1s ease-in-out 3;filter:drop-shadow(0 0 1.8cqw rgba(255,196,40,1))}
+@keyframes rmhint{50%{transform:scale(1.14)}}
+.rm-table{position:absolute;transform:translateX(-50%);width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.28));animation:rmin .5s both}
+.rm-num{position:absolute;transform:translateX(-50%);z-index:6;display:none;place-items:center;width:4.4cqw;height:4.4cqw;border-radius:50%;border:.35cqw solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:2.4cqw;box-shadow:var(--shadow)}
+.rm-nums .rm-num{display:grid}
+.rm-away{opacity:0!important;pointer-events:none;transition:opacity .6s;animation:none!important}
+.rm-tree{left:64%;bottom:14%;height:70%;animation:rmgrow .8s cubic-bezier(.3,1.5,.5,1) .3s backwards}
+@keyframes rmgrow{from{opacity:0;transform:translateX(-50%) scale(.2);transform-origin:50% 100%}}
+.rm-hero{position:absolute;left:34%;bottom:13%;height:52%;transform:translateX(-50%);z-index:4;filter:drop-shadow(0 1cqh .9cqh rgba(30,30,70,.4));animation:rmin .6s cubic-bezier(.3,1.6,.5,1) .5s backwards}
