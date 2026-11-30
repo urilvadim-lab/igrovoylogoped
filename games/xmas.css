@@ -1,0 +1,70 @@
+/* игры l=36-39: широкий кадр 16:9, размеры в % кадра и cqw */
+.xm-s{position:absolute;transform:translateX(-50%);width:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 1cqh .9cqh rgba(60,50,60,.3));transition:left 1s cubic-bezier(.45,.05,.4,1),bottom 1s cubic-bezier(.5,-.3,.5,1),height 1s,opacity .5s .6s}
+.xm-in{animation:xmin .6s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes xmin{from{opacity:0;transform:translateX(-50%) translateY(12%) scale(.85)}}
+.xm-pop{animation:xmpop .6s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes xmpop{from{opacity:0;transform:translateX(-50%) scale(.2)}}
+.xm-float{animation:xmpop .6s cubic-bezier(.3,1.7,.5,1) backwards,xmfloat 2.6s ease-in-out .6s infinite}
+@keyframes xmfloat{50%{translate:0 -3cqh}}
+.xm-ghost{opacity:0}
+.xm-stay{opacity:.95}
+.xm-fly{filter:drop-shadow(0 0 1.6cqw rgba(255,214,80,.95));transition:left 1.05s cubic-bezier(.45,.05,.4,1),bottom 1.05s cubic-bezier(.5,-.7,.5,1),height 1.05s}
+
+.xm-b{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;font:inherit;transition:opacity .35s;animation:xmpop .55s cubic-bezier(.3,1.6,.5,1) backwards}
+.xm-b img{display:block;height:100%;width:auto;max-width:none;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+.xm-b:hover img{transform:scale(1.04)}
+.xm-b.wrong{animation:xmno .5s ease-in-out}
+@keyframes xmno{25%{transform:translateX(-50%) rotate(-7deg)}75%{transform:translateX(-50%) rotate(7deg)}}
+.xm-b.good{animation:xmyes .6s cubic-bezier(.3,1.6,.5,1) 2}
+@keyframes xmyes{45%{transform:translateX(-50%) scale(1.14)}}
+.xm-b.good img{filter:drop-shadow(0 0 1.6cqw rgba(255,196,40,.95))}
+.xm-b.dim{opacity:.4;pointer-events:none}
+.xm-card{aspect-ratio:1;background:#fffaf1;border-radius:3cqw;box-shadow:var(--shadow);display:grid;place-items:center}
+.xm-b.xm-card img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain}
+
+/* мешки: значок группы на мешке и подпись */
+.xm-sack .xm-b:not(.xm-card) .xm-sackimg{filter:drop-shadow(0 1cqh 1cqh rgba(70,50,30,.35))}
+.xm-b .xm-icon{position:absolute;left:50%;top:44%;height:38%;transform:translateX(-50%);background:#fffaf1;border-radius:50%;padding:6%;aspect-ratio:1;object-fit:contain;width:auto;box-shadow:0 .5cqh 1cqh rgba(70,40,10,.3)}
+.xm-b:hover .xm-icon{transform:translateX(-50%) scale(1.06)}
+.xm-b>b{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);white-space:nowrap;background:#fffaf1;border-radius:99px;padding:.4cqh 1.6cqw;font-weight:800;font-size:2.3cqw;color:#4a3b2e;box-shadow:var(--shadow)}
+
+/* снежинка */
+.xm-flake{position:absolute;left:50%;top:19%;width:30cqw;height:30cqw;margin-left:-15cqw;z-index:4;display:grid;place-items:center;animation:xmdrop 1.4s cubic-bezier(.2,.7,.3,1) backwards,xmsway 3.4s ease-in-out 1.4s infinite}
+.xm-flake svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1.4cqw rgba(210,235,255,.95));animation:xmspin 40s linear infinite}
+.xm-flake img{position:relative;width:46%;height:46%;object-fit:contain}
+.xm-flake b{position:relative;font-weight:800;font-size:7.4cqw;color:#35629a;white-space:nowrap}
+.xm-flake b.long{font-size:3.7cqw}
+/* крупное слово не закрывает великана: оно над подарками, правее */
+.ng.xm-giant .ng-word{left:64%;top:19%;font-size:5.4cqw;-webkit-text-stroke-width:.9cqw}
+@keyframes xmdrop{from{transform:translateY(-60cqh) rotate(-30deg);opacity:0}}
+@keyframes xmsway{50%{transform:translateY(2cqh) rotate(3deg)}}
+@keyframes xmspin{to{transform:rotate(360deg)}}
+.xm-flake.wob{animation:xmwob .6s ease-in-out}
+@keyframes xmwob{25%{transform:translateX(-3cqw) rotate(-6deg)}75%{transform:translateX(3cqw) rotate(6deg)}}
+.xm-flake.catch{animation:xmcatch 1s cubic-bezier(.5,-.2,.7,1) forwards}
+@keyframes xmcatch{30%{transform:scale(1.12)}to{transform:translate(40cqw,34cqh) scale(.08);opacity:0}}
+.xm-flake.fly{animation:xmaway 1.1s ease-in forwards}
+@keyframes xmaway{to{transform:translate(-30cqw,-50cqh) rotate(-60deg) scale(.5);opacity:0}}
+.xm-jar{position:absolute;right:2%;bottom:15%;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:.6cqw;background:rgba(255,250,241,.92);border-radius:2cqw;padding:1cqw 1.2cqw;box-shadow:var(--shadow)}
+.xm-jar i{font-style:normal;font-size:2.3cqw;line-height:1;color:#d5dbe6;text-align:center}
+.xm-jar i.on{color:#3b8fe0}
+.xm-jar i.new{animation:xmpop2 .7s cubic-bezier(.3,1.8,.5,1) .6s backwards}
+@keyframes xmpop2{from{transform:scale(2.4);opacity:0}}
+.xm-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,236,170,.55),rgba(255,236,170,0) 55%);z-index:2;animation:xmfade 1.2s backwards}
+@keyframes xmfade{from{opacity:0}}
+.xm-snow .ng-btn.xm-big{font-size:2.15cqw;padding:1.5cqh 2.8cqw}
+.xm-fall{position:absolute;top:-6%;width:calc(1.3cqw * var(--s));height:calc(1.3cqw * var(--s));border-radius:50%;background:radial-gradient(circle,#fff 0 40%,rgba(255,255,255,0) 72%);z-index:6;pointer-events:none;animation:xmfall linear infinite;opacity:0}
+@keyframes xmfall{10%{opacity:1}to{transform:translate(3cqw,112cqh);opacity:.7}}
+
+/* ёлка */
+.xm-orn{position:absolute;height:11.5%;width:auto;transform:translate(-50%,-50%);z-index:4;filter:drop-shadow(0 .6cqh .6cqh rgba(40,30,10,.35));pointer-events:none}
+.xm-travel{z-index:6;transition:left 1s cubic-bezier(.45,.05,.4,1),top 1s cubic-bezier(.5,-.6,.5,1),height 1s}
+.xm-dusk{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 68% 50%,rgba(60,40,90,.1) 0 16%,rgba(36,26,70,.55) 64%);pointer-events:none}
+.xm-dusk.on{opacity:1}
+.xm-light{position:absolute;width:11cqw;height:11cqw;margin:-5.5cqw 0 0 -5.5cqw;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle,rgba(var(--c),.95) 0 14%,rgba(var(--c),.45) 34%,rgba(var(--c),0) 70%);animation:xmfade .6s backwards,xmblink 1.6s ease-in-out infinite}
+.xm-light.c0{--c:255,214,70}.xm-light.c1{--c:255,120,100}.xm-light.c2{--c:120,195,255}.xm-light.c3{--c:210,160,255}
+@keyframes xmblink{50%{opacity:.5;transform:scale(.82)}}
+.xm-star{position:absolute;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;z-index:5;background:linear-gradient(160deg,#ffe98a,#f5b320);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 92%,50% 70%,21% 92%,32% 57%,2% 35%,39% 35%);animation:xmstar 1s cubic-bezier(.3,1.7,.5,1) .5s backwards}
+@keyframes xmstar{from{transform:scale(0) rotate(-180deg)}}
+@media (prefers-reduced-motion:reduce){.xm-fall{display:none}}
+@media (max-width:900px){.ng.xm-giant .ng-word{top:24%}}
