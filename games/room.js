@@ -46,10 +46,10 @@ function render(){
   }
   top(R,s.ask);
   let done=false;
-  const hint=()=>{ const e=choices[s.ok].el; e.classList.remove("hint"); void e.offsetWidth; e.classList.add("hint"); tone(660,990,.2,.05,"sine"); };
+  const hint=()=>{ const e=choices[s.ok].el; e.classList.remove("hint"); void e.offsetWidth; e.classList.add("hint"); fx("hint"); };
   const controls=()=>acts(R,[["💡 Подсказать","soft",hint],[numbers?"Убрать номера":"1·2·3 Для видеосвязи","soft",b=>{ numbers=!numbers; R.classList.toggle("rm-nums",numbers); b.textContent=numbers?"Убрать номера":"1·2·3 Для видеосвязи"; }]]);
   choices.forEach((c,i)=>{ c.el.onclick=ev=>{ ev.stopPropagation(); if(done) return;
-    if(i!==s.ok){ c.el.classList.remove("wrong"); void c.el.offsetWidth; c.el.classList.add("wrong"); tone(300,240,.16,.05); top(R,`Это ${c.is}. ${s.ask}`); return; }
+    if(i!==s.ok){ c.el.classList.remove("wrong"); void c.el.offsetWidth; c.el.classList.add("wrong"); fx("bad"); top(R,`Это ${c.is}. ${s.ask}`); return; }
     done=true; acts(R,[]); c.el.classList.remove("hint"); c.el.classList.add("good");
     choices.forEach((x,j)=>{ if(j!==i) x.el.classList.add("dim"); });
     top(R,s.answer); chime(); gxStars(R,parseFloat(c.el.style.left),45,16); gxPraise(R);

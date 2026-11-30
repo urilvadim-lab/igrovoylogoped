@@ -209,21 +209,8 @@ function forward(){ return [cur===PICS.length-1&&sub===PICS[cur].steps.length?"�
 const RA={};
 function REAL(k,ms){ if(muted) return; const a=(RA[k]||(RA[k]=new Audio("audio/"+k+".mp3"))).cloneNode(); a.volume=.9; a.play().catch(()=>{}); if(ms) later(()=>a.pause(),ms); }
 const CRED={g_clap:"Хлопок",g_stomp:"Топот",g_drum:"Барабан",g_pot:"Кастрюля",g_bell:"Колокольчик",h_door:"Стук в дверь",h_water:"Вода",h_rain:"Дождь"};
-/* звуки: синтез только для сигналов интерфейса; слова произносит взрослый */
-const SND={
-  drum(){ tone(190,70,.22,.22,"sine"); tone(330,120,.09,.07,"triangle"); },
-  bah(){ tone(150,45,.4,.2,"sine"); whoosh(.3,.07); [0,.09,.17].forEach((d,i)=>tone(420-i*70,200,.08,.06,"square",d)); },
-  oi(){ tone(700,380,.25,.07,"triangle"); },
-  uh(){ tone(950,260,.7,.07,"sine"); whoosh(.6,.04); },
-  tuk(){ tone(220,130,.08,.18,"triangle"); tone(220,130,.08,.18,"triangle",.24); },
-  am(){ tone(300,170,.12,.1,"triangle"); tone(300,170,.12,.1,"triangle",.28); },
-  bul(){ [0,.14,.27,.4].forEach((d,i)=>tone(320+i*60,760+i*60,.1,.07,"sine",d)); },
-  kap(){ [0,.3,.55,.9].forEach((d,i)=>tone(1500-i*90,800,.07,.06,"sine",d)); },
-  aa(){ tone(392,392,.8,.04,"sine"); tone(330,330,1.1,.04,"sine",.7); },
-  go(){ whoosh(.7,.09); tone(330,990,.6,.07,"sine"); },
-  tick(){ tone(520,520,.12,.07,"sine"); },
-  pop(){ tone(500,1100,.12,.08,"sine"); }
-};
+/* звуки сигналов: записи audio/ui (проигрыватель fx в lesson.html); слова произносит взрослый */
+const SND={ bah(){ fx("fall"); }, oi(){ fx("oi"); }, uh(){ fx("uh"); }, am(){ fx("am"); }, aa(){ fx("lullaby"); }, go(){ fx("go"); }, tick(){ fx("tick"); }, pop(){ fx("pop"); } };
 
 /* --- повтори за мной --- */
 function rImit(st,s){
@@ -297,7 +284,7 @@ function rEdible(st,s){
   const ask=()=>acts(R,[["😋 Ням! Едят","green pulse",()=>pick(true)],["🙅 Не едят","red",()=>pick(false)]]);
   function pick(v){
     if(done) return;
-    if(v!==s.yes){ img.src=L("bear_think"); top(R,"Давай подумаем ещё. Это едят?"); bear.classList.add("shake"); tone(300,240,.15,.05); later(()=>{ img.src=L("bear_calm"); bear.classList.remove("shake"); },1400); return; }
+    if(v!==s.yes){ img.src=L("bear_think"); top(R,"Давай подумаем ещё. Это едят?"); bear.classList.add("shake"); fx("bad"); later(()=>{ img.src=L("bear_calm"); bear.classList.remove("shake"); },1400); return; }
     done=true; acts(R,[]);
     if(s.yes){ img.src=L("bear_open"); top(R,"Ням-ням!"); word(R,"Ням!"); later(()=>item.classList.add("eat"),250); later(()=>{ item.classList.add("gone"); img.src=L("bear_chew"); SND.am(); bear.classList.add("hop"); },1100); later(()=>{ word(R,""); top(R,"Вкусно! "+s.n+" едят."); cheer(R,40); acts(R,[forward()]); },2400); }
     else { item.classList.add("near"); later(()=>{ img.src=L("bear_no"); word(R,"Не-ет!"); SND.oi(); bear.classList.add("shake"); item.classList.remove("near"); },850); later(()=>{ word(R,""); top(R,"Правильно! "+s.n+" не едят."); cheer(R,40); acts(R,[forward()]); },2400); }
@@ -313,7 +300,7 @@ function rSame(st,s){
   const smp=h(`<div class="fs-sample ${p.shadow?"shadow":""}"><img class="ng-pic" src="${s.sample}" alt=""></div>`); R.appendChild(smp);
   const box=h(`<div class="fs-opts"></div>`); R.appendChild(box); let done=false;
   ord.forEach((src,i)=>{ const b=h(`<button type="button" class="fs-o" style="--i:${i}"><img class="ng-pic" src="${src}" alt=""></button>`); b.onclick=()=>{ if(done) return;
-    if(src!==s.ok){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); later(()=>b.classList.remove("shake"),600); tone(300,260,.12,.04); return; }
+    if(src!==s.ok){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); later(()=>b.classList.remove("shake"),600); fx("bad"); return; }
     done=true; box.querySelectorAll(".fs-o").forEach(x=>{ if(x!==b) x.classList.add("dim"); }); b.classList.add("good"); smp.classList.add("solved"); word(R,s.n[0].toUpperCase()+s.n.slice(1)+"!"); cheer(R,40);
     later(()=>{ word(R,""); const f=forward(); R.querySelectorAll(".ng-act").forEach(e=>e.remove()); acts(R,[f]); R.querySelector(".ng-act").style.bottom="40%"; },1500); };
     box.appendChild(b); });
@@ -343,7 +330,7 @@ function rWhere(st,s){
   const peek=spr(R,{src:s.who,x:xs[s.at],b:40,h:20}); peek.style.zIndex=1;
   let done=false;
   s.places.forEach((pn,i)=>{ const e=spr(R,{src:L(pn),x:xs[i],b:18,h:n===2?38:32,c:"pop"}); e.style.pointerEvents="auto"; e.style.cursor="pointer";
-    e.onclick=()=>{ if(done) return; if(i!==s.at){ e.classList.remove("shake","pop"); void e.offsetWidth; e.classList.add("shake"); word(R,"Тут никого!"); tone(300,240,.15,.05); later(()=>word(R,""),1200); return; }
+    e.onclick=()=>{ if(done) return; if(i!==s.at){ e.classList.remove("shake","pop"); void e.offsetWidth; e.classList.add("shake"); word(R,"Тут никого!"); fx("bad"); later(()=>word(R,""),1200); return; }
       done=true; peek.remove(); who.style.opacity="1"; who.style.zIndex=4; who.style.bottom="40%"; who.style.transform="translateX(-50%) scale(1.15)"; SND.pop(); word(R,"Вот!"); top(R,"Вот "+s.name+"! Тут!"); cheer(R,45); later(()=>acts(R,[forward()]),900); }; });
 }
 
@@ -399,7 +386,7 @@ function rPhrase(st,s){
   let Z=layer(R,s.before), n=0;
   const cards=h(`<div class="ph-cards"></div>`); R.appendChild(cards);
   s.cards.forEach((c,i)=>{ const b=h(`<button type="button" class="ph-card" style="--i:${i}"><img src="${c.img}" alt=""><b>${c.t}</b></button>`); b.onclick=()=>{
-    if(i!==n){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); tone(300,260,.12,.04); return; }
+    if(i!==n){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); fx("bad"); return; }
     const sl=strip.children[n]; sl.innerHTML=b.innerHTML; sl.classList.add("full"); b.classList.add("used"); SND.pop(); n++;
     if(n===2){ later(()=>{ cards.remove(); Z.remove(); Z=layer(R,s.after); if(s.fx==="zzz") for(let k=0;k<3;k++){ const z=h(`<div class="ng-word" style="left:${64+k*7}%;top:${48-k*8}%;font-size:${4+k*1.6}cqw;animation-delay:${k*.45}s">z</div>`); Z.appendChild(z); }
         [0,1].forEach(k=>later(()=>{ const x=strip.children[k]; x.classList.remove("full","say"); x.style.cssText="border:0;background:#fff;box-shadow:var(--shadow)"; void x.offsetWidth; x.classList.add("say"); SND.tick(); },500+k*700));
@@ -453,7 +440,7 @@ NG.side=()=>{
   t+=`<button class="zbtn" id="ngAgain">🔁 Задание заново</button>`;
   if(["imit","drum","oi"].includes(p.t)) t+=`<details class="cred"><summary>Авторы звуков</summary><div id="ngCred">Загрузка…</div></details>`;
   $("side").innerHTML=t;
-  const cr=$("side").querySelector(".cred"); if(cr) cr.addEventListener("toggle",()=>{ fetch("audio/credits.json").then(r=>r.json()).then(j=>{ const box=$("ngCred"); if(box) box.innerHTML=j.filter(c=>CRED[c.key]).map(c=>`<div>${CRED[c.key]}: <a href="${c.page}" target="_blank" rel="noopener">${c.file}</a>, ${c.license}${c.artist?`, ${c.artist}`:""}</div>`).join("")+`<div style="margin-top:6px">Источник: Wikimedia Commons. Фрагменты обрезаны.</div>`; }).catch(()=>{}); });
+  const cr=$("side").querySelector(".cred"); if(cr) cr.addEventListener("toggle",()=>{ fetch("audio/credits.json").then(r=>r.json()).then(j=>{ const box=$("ngCred"); if(box) box.innerHTML=j.filter(c=>CRED[c.key]).map(c=>`<div>${CRED[c.key]}: <a href="${c.page}" target="_blank" rel="noopener">${c.file}</a>, ${c.license}${c.artist?`, ${c.artist}`:""}</div>`).join("")+`<div style="margin-top:6px">Источники: Wikimedia Commons, Mixkit. Фрагменты обрезаны.</div>`; }).catch(()=>{}); });
   $("ngAgain").onclick=()=>{ ngRender(); SFX.all(); };
   $("side").querySelectorAll(".q").forEach(b=>b.onclick=()=>{ b.classList.toggle("done"); SFX.panel(); });
   $("side").scrollTop=0;

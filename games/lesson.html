@@ -1209,14 +1209,18 @@ function whoosh(dur=.28,vol=.05){
   f.frequency.setValueAtTime(600,a.currentTime); f.frequency.exponentialRampToValueAtTime(2400,a.currentTime+dur);
   const g=a.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(a.destination); s.start();
 }
+/* записи сигналов: audio/ui/*.mp3 (Mixkit), выбраны автором 30.11.2026; число - громкость */
+const FXV={ok:.55,bad:.45,bigwin:.6,slide:.35,tap:.25,restart:.35,open:.22,close:.3,end:.35,pop:.45,tick:.4,go:.5,fall:.7,oi:.5,uh:.5,am:.6,lullaby:.45,jump:.4,hint:.45,step:.45,card:.35,grab:.25,drop:.45,gymtick:.6};
+const FXB={};
+function fxLoad(n){ return FXB[n]||(FXB[n]=fetch("audio/ui/"+n+".mp3").then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(b=>new Promise((ok,no)=>ctx().decodeAudioData(b,ok,no))).catch(()=>{ delete FXB[n]; return null; })); }
+function fx(n,rate=1){
+  if(muted) return; const a=ctx(); if(!a) return; const asked=Date.now();
+  fxLoad(n).then(buf=>{ if(!buf||muted||Date.now()-asked>1500) return; const s=a.createBufferSource(), g=a.createGain(); s.buffer=buf; s.playbackRate.value=rate; g.gain.value=FXV[n]||.4; s.connect(g).connect(a.destination); s.start(); });
+}
+addEventListener("pointerdown",()=>{ if(!muted) Object.keys(FXV).forEach(fxLoad); },{once:true,capture:true});
 const SFX={
-  slide(){ whoosh(.3,.045); tone(520,780,.14,.05,"sine",.05); },
-  panel(){ tone(660,990,.12,.06,"triangle"); tone(990,1320,.16,.04,"sine",.07); },
-  all(){ tone(880,520,.18,.05,"triangle"); },
-  open(){ tone(500,900,.1,.05); tone(750,1200,.12,.04,"sine",.06); tone(1000,1500,.14,.03,"sine",.12); },
-  close(){ tone(900,450,.15,.04); },
-  none(){ tone(260,200,.14,.04,"sine"); },
-  win(){ [523,659,784,1047].forEach((f,i)=>{ tone(f,f,.9,.06,"sine",i*.1); tone(f*2.01,f*2.01,.5,.02,"sine",i*.1); }); tone(1568,1568,.6,.03,"sine",.42); }
+  slide(){ fx("slide"); }, panel(){ fx("tap"); }, all(){ fx("restart"); }, open(){ fx("open"); },
+  close(){ fx("close"); }, none(){ fx("end"); }, win(){ fx("bigwin"); }
 };
 
 /* ============ Эффекты ============ */
@@ -1277,11 +1281,11 @@ function gxReward(st,x,y,text,face){ if(!gxLearn()) return; chime(); const host=
 function gxCheer(){ const st=GX[cur]; if(!st||!gxLearn()) return; chime(); const host=st.box||st.root; gxStars(host,50,45,14); gxPraise(host); gxSay(host,["Молодец!","Отлично!","Всё верно!","Так держать!"][Math.floor(Math.random()*4)],50,24,GXFACE.alex); }
 function gxDrag(st,el,start,hit,done){
   const box=st.box; let dx=0,dy=0;
-  el.addEventListener("pointerdown",e=>{ if(el.classList.contains("placed")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const er=el.getBoundingClientRect(); dx=e.clientX-er.left; dy=e.clientY-er.top; el.classList.add("dragging"); if(gxLearn()) tone(500,700,.08,.05,"triangle"); });
+  el.addEventListener("pointerdown",e=>{ if(el.classList.contains("placed")) return; e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); const er=el.getBoundingClientRect(); dx=e.clientX-er.left; dy=e.clientY-er.top; el.classList.add("dragging"); if(gxLearn()) fx("grab"); });
   el.addEventListener("pointermove",e=>{ if(!el.classList.contains("dragging")) return; const r=box.getBoundingClientRect(); el.style.left=((e.clientX-dx-r.left)/r.width*100)+"%"; el.style.top=((e.clientY-dy-r.top)/r.height*100)+"%"; });
   const up=()=>{ if(!el.classList.contains("dragging")) return; el.classList.remove("dragging"); const r=box.getBoundingClientRect(), er=el.getBoundingClientRect();
     const cx=(er.left+er.width/2-r.left)/r.width*100, cy=(er.top+er.height/2-r.top)/r.height*100; const ok=hit(cx,cy);
-    if(ok) done(ok); else { el.style.left=start.x+"%"; el.style.top=start.y+"%"; if(gxLearn()) tone(420,300,.1,.04,"sine"); } };
+    if(ok) done(ok); else { el.style.left=start.x+"%"; el.style.top=start.y+"%"; if(gxLearn()) fx("drop"); } };
   el.addEventListener("pointerup",up); el.addEventListener("pointercancel",up);
 }
 function gxRender(){
@@ -1337,7 +1341,7 @@ function gxPick(b,o){
   const all=st.root.querySelectorAll(".gx-ch");
   if(!gxLearn()){ all.forEach(x=>x.classList.remove("pick")); b.classList.add("pick"); return; }
   if(o.e===p.target){ st.solved=true; b.classList.add("good"); const r=b.getBoundingClientRect(), f=st.root.getBoundingClientRect(); chime(); gxStars(st.root,(r.left+r.width/2-f.left)/f.width*100,(r.top+r.height/2-f.top)/f.height*100,12); gxPraise(st.root); gxSay(st.root,"Верно! Так выглядит тот, кто "+EMW[p.target]+".",50,22,GXFACE.alex); }
-  else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); tone(300,260,.12,.04); }
+  else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); fx("bad"); }
 }
 function gxHint(){
   const st=GX[cur]; if(!st||!gxLearn()) return; const p=st.p; if(p.t==="who"||p.t==="meet") return; if(G_ROUND.includes(p.t)){ SFX.panel(); st.root.querySelectorAll(".tl-o,.pk-o").forEach(b=>b.classList.remove("cue")); const ob=[...st.root.querySelectorAll(".tl-o,.pk-o")]; const k=p.t==="hers"?p.hers.sex==="m"?"него":"неё":p.t==="many"?p.many.pl:null; ob.forEach((b,i)=>{ const okb=p.t==="pick"?st.ord[i]===p.pick.ok:(p.t==="hers"?st.ord[i]===k:st.ord[i]===k); if(okb) b.classList.add("cue"); }); return; } if(p.t==="tell"){ if(sub<1||sub>8) return; SFX.panel(); st.root.querySelectorAll(".tl-o").forEach((b,i)=>{ if(st.ord[sub][i]===p.tell.qs[sub-1][1]) b.classList.add("cue"); }); return; } st.hint=Math.min(3,st.hint+1); SFX.panel();
@@ -1404,7 +1408,7 @@ function tellPick(st,b,o){
     const dd=root.querySelectorAll(".tl-pr i")[k-1]; if(dd) dd.classList.add("ok");
     const key="gx:"+cur+":"+(k-1); doneQ.add(key); const sb=$("side").querySelector('.q[data-k="'+key+'"]'); if(sb) sb.classList.add("done");
     const at=cur; setTimeout(()=>{ if(cur===at&&sub===k&&!modal.classList.contains("show")) next(); },1600);
-  } else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); tone(300,260,.12,.04); }
+  } else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); fx("bad"); }
 }
 function tellReset(){
   const st=GX[cur]; if(!st) return; st.ans={}; st.pick={}; st.ord={}; st.told=false;
@@ -1454,7 +1458,7 @@ function gPickOpt(st,b,o){
     const dd=root.querySelectorAll(".tl-pr i")[cur]; if(dd) dd.classList.add("ok"); $("pos").textContent=gPos();
     const key="gx:"+cur+":0"; doneQ.add(key); const sb=$("side").querySelector('.q[data-k="'+key+'"]'); if(sb) sb.classList.add("done");
     const at=cur; setTimeout(()=>{ if(cur===at&&!modal.classList.contains("show")) next(); },1800);
-  } else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); tone(300,260,.12,.04); }
+  } else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); fx("bad"); }
 }
 function gReset(){
   PICS.forEach((q,i)=>{ const s=GX[i]; if(s){ s.solved=false; s.ord=null; } doneQ.delete("gx:"+i+":0"); });
@@ -1595,7 +1599,7 @@ function animalTap(b,a){
   if(sub===0){ setSub(p.animals.indexOf(a)+1); return; }
   if(quiz){
     if(a.k===quiz){ quiz=null; playAnimal(a.k); b.classList.add("say","good"); setTimeout(()=>b.classList.remove("say","good"),2200); burst(frame); renderSide(); setTimeout(()=>{ if(sub===N+1&&!quiz&&!quizStop&&PICS[cur]===p) startQuiz(); },2600); return; }
-    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); tone(300,260,.12,.04,"sine"); return;
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),600); fx("bad"); return;
   }
   playAnimal(a.k); b.classList.remove("say"); void b.offsetWidth; b.classList.add("say"); setTimeout(()=>b.classList.remove("say"),2400);
 }
@@ -1665,7 +1669,7 @@ function stopMic(){ if(MIC){ MIC.on=false; try{ MIC.stream.getTracks().forEach(t
 function resetBlow(){ const b=BL[cur]; if(!b) return; b.prog=0; b.done=false; b.force=0; b.t=0; setBlowStatus(MIC?"Дуйте или гудите!":blowMsg); }
 
 /* ============ Приятные звуки и поощрение (общие) ============ */
-function chime(){ [523,659,784,1047].forEach((f,i)=>{ tone(f,f,.9,.05,"sine",i*.11); tone(f*2.01,f*2.01,.5,.018,"sine",i*.11); }); }
+function chime(){ fx("ok"); }
 const PRAISE=["Молодец!","Отлично!","Здорово!","Умница!","Супер!"];
 function miniStars(host,n=12){
   for(let i=0;i<n;i++){ const e=document.createElement("i"); e.className="ms"; const a=Math.random()*Math.PI*2, r=40+Math.random()*90;
@@ -1700,7 +1704,7 @@ function sylRender(){
     w.s.map((t,i)=>({t,i})).sort(()=>Math.random()-.5).forEach(o=>{ const c=document.createElement("button"); c.className="cube"; c.style.setProperty("--c",SYC[o.i%5]); c.textContent=o.t; c.onclick=()=>sylCube(c,o.i); cubes.appendChild(c); });
   }
 }
-function sylTick(i){ const st=SY[cur]; const segs=st.root.querySelectorAll(".seg"); segs[i].classList.add("on"); tone(520+i*110,540+i*110,.2,.08,"sine"); tone((520+i*110)*2,(520+i*110)*2,.12,.02,"sine"); }
+function sylTick(i){ const st=SY[cur]; const segs=st.root.querySelectorAll(".seg"); segs[i].classList.add("on"); fx("step",1+i*.09); }
 function sylClap(){
   const st=SY[cur]; if(!st||st.mode!=="clap") return; sylStop(); const w=sylWord(), n=w.s.length;
   if(st.k>=n) sylRender();
@@ -1715,9 +1719,9 @@ function sylShow(){
 }
 function sylCube(c,i){
   const st=SY[cur], w=sylWord();
-  if(i!==st.placed){ c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); tone(300,250,.12,.04); return; }
+  if(i!==st.placed){ c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); fx("bad"); return; }
   const slot=st.root.querySelectorAll(".slot")[st.placed]; slot.textContent=c.textContent; slot.style.setProperty("--c",SYC[i%5]); slot.classList.add("fill");
-  c.remove(); st.placed++; tone(520+i*110,540+i*110,.2,.08,"sine");
+  c.remove(); st.placed++; fx("step",1+i*.09);
   if(st.placed===w.s.length) sylDone(st,w);
 }
 function sylDone(st,w){
@@ -1745,7 +1749,7 @@ function makeVoice(s,p){
     <div class="vo-stars"></div><div class="vo-pick"></div><img class="vo-smile" src="assets/smile_calm.png" alt="" draggable="false"><div class="sy-praise vo-praise"></div></div>`;
   const st=VO[idx]={p,k:p.animals[0].k,hits:0,t:0,quiet:1,lvl:0,root:s.querySelector(".voice")};
   const pick=st.root.querySelector(".vo-pick");
-  if(p.animals.length>1) p.animals.forEach(a=>{ const b=document.createElement("button"); b.className="vo-chip"; b.innerHTML=`<img src="assets/an_${a.k}.png" alt="${a.n}" draggable="false">`; b.onclick=()=>{ st.k=a.k; voiceRender(st); tone(500,700,.1,.05); }; pick.appendChild(b); });
+  if(p.animals.length>1) p.animals.forEach(a=>{ const b=document.createElement("button"); b.className="vo-chip"; b.innerHTML=`<img src="assets/an_${a.k}.png" alt="${a.n}" draggable="false">`; b.onclick=()=>{ st.k=a.k; voiceRender(st); fx("tap"); }; pick.appendChild(b); });
   voiceRender(st);
 }
 function voiceRender(st){
@@ -1765,7 +1769,7 @@ function voiceTick(ts){
   if(st.lvl>.28){ st.t+=dt; if(st.quiet>.5&&st.t>.12){ st.quiet=0; voiceHit(st); } } else { st.quiet+=dt; st.t=0; }
 }
 function voiceHit(st){
-  st.hits++; tone(500+st.hits*80,560+st.hits*80,.18,.07,"triangle"); miniStars(st.root.querySelector(".vo-stage"),6);
+  st.hits++; fx("step",1+(st.hits-1)*.09); miniStars(st.root.querySelector(".vo-stage"),6);
   if(st.hits>=3){ st.hits=0; const sm=st.root.querySelector(".vo-smile"); sm.src="assets/smile_happy.png"; const pr=st.root.querySelector(".vo-praise"); pr.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop"); chime(); burst(frame); setTimeout(()=>{ if(PICS[cur]===st.p) playAnimal(st.k); },700); setTimeout(()=>sm.src="assets/smile_calm.png",2200); }
   voiceRender(st);
 }
@@ -1790,7 +1794,7 @@ function wantRender(){
 }
 function wantPick(b,k){
   const st=WN[cur]; if(st.done) return; const it=st.p.items[k];
-  if(k!==st.target){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); tone(300,260,.12,.04); st.root.querySelector(".wn-bubble").textContent=st.p.who.other; return; }
+  if(k!==st.target){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); fx("bad"); st.root.querySelector(".wn-bubble").textContent=st.p.who.other; return; }
   st.done=true; { const tb=st.root.querySelector(".wn-think").getBoundingClientRect(), bb=b.getBoundingClientRect(); b.style.setProperty("--fx",(tb.left+tb.width/2-bb.left-bb.width/2)+"px"); b.style.setProperty("--fy",(tb.top+tb.height/2-bb.top-bb.height/2)+"px"); } b.classList.add("fly");
   [...st.root.querySelectorAll(".wn-item")].forEach(x=>{ if(x!==b) x.classList.add("fade"); });
   setTimeout(()=>{ const kk=st.root.querySelector(".wn-kid"); kk.src=st.p.who.happy; if(st.p.who.hop){ kk.classList.remove("hop"); void kk.offsetWidth; kk.classList.add("hop"); } st.root.classList.add("gave"); },700);
@@ -1816,7 +1820,7 @@ function hearStart(){
 function hearPick(b,o){
   const st=HE[cur]; if(st.solved) return;
   if(o.k===st.target){ st.solved=true; b.classList.add("good"); chime(); miniStars(b,10); const pr=st.root.querySelector(".he-praise"); pr.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop"); }
-  else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); tone(300,260,.12,.04); }
+  else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); fx("bad"); }
 }
 
 /* ============ Звуки и слоги (с логопедом) ============ */
@@ -1843,7 +1847,7 @@ function chainHit(i){
   const st=CH[cur], chips=st.root.querySelectorAll(".ch-chip"); chips.forEach(c=>c.classList.remove("on")); chips[i].classList.add("on");
   const ball=st.root.querySelector(".ch-ball"), rb=st.root.getBoundingClientRect(), cb=chips[i].getBoundingClientRect();
   ball.style.opacity=1; ball.style.left=((cb.left+cb.width/2-rb.left)/rb.width*100)+"%"; ball.style.top=((cb.top-rb.top)/rb.height*100-11)+"%";
-  tone(330+i*70,360+i*70,.16,.07,"triangle");
+  fx("step",.9+i*.09);
   const m=st.root.querySelector(".ch-mouth"); if(m.style.display!=="none"&&VOW[st.syl[i]]) m.innerHTML=mouthSvg(st.syl[i]);
 }
 function chainStart(){
@@ -1879,13 +1883,13 @@ function memRender(idx){
   st.root.querySelector(".mem-go").style.display=""; st.root.classList.toggle("nolabels",!st.labels);
 }
 function memClose(idx){
-  const st=MM[idx]; if(st.phase!=="show") return; st.phase="play"; tone(500,380,.2,.06,"triangle");
+  const st=MM[idx]; if(st.phase!=="show") return; st.phase="play"; fx("card");
   st.root.querySelectorAll(".mem-card").forEach(c=>c.classList.remove("up"));
   st.root.querySelector(".mem-go").style.display="none"; st.root.querySelector(".mem-word").textContent="Найдите две одинаковые картинки";
 }
 function memFlip(idx,b){
   const st=MM[idx]; if(st.phase!=="play"||st.lock||b.classList.contains("up")||b.classList.contains("ok")) return;
-  b.classList.add("up"); st.flip.push(b); tone(420,500,.08,.05,"triangle");
+  b.classList.add("up"); st.flip.push(b); fx("card");
   if(st.flip.length===2){
     st.lock=true; const [a,c]=st.flip;
     if(a.dataset.i===c.dataset.i){
@@ -1917,7 +1921,7 @@ function makeBall(s,p,i){
   let rect=null;
   el.addEventListener("pointerdown",e=>{
     e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); rect=frame.getBoundingClientRect();
-    el.classList.add("drag"); st.s=1; placeBall(st); tone(500,700,.08,.05,"triangle");
+    el.classList.add("drag"); st.s=1; placeBall(st); fx("grab");
   });
   el.addEventListener("pointermove",e=>{
     if(!el.classList.contains("drag")) return;
@@ -1929,7 +1933,7 @@ function makeBall(s,p,i){
     el.classList.remove("drag");
     let best=null,bd=1e9; p.zones.forEach(z=>{ const d=Math.hypot(st.x-z.x,(st.y-z.y)*9/16); if(d<bd){bd=d;best=z;} });
     if(best&&bd<=9){ st.x=best.x; st.y=best.y; st.s=best.s||1; placeBall(st); snapFx(st); SFX.panel(); }
-    else tone(420,300,.1,.04,"sine");
+    else fx("drop");
   };
   el.addEventListener("pointerup",drop); el.addEventListener("pointercancel",drop);
 }

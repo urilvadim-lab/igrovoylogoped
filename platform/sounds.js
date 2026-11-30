@@ -1,9 +1,9 @@
-/* Тихие звуки платформы: только в ответ на действие. Настоящие записи из games/audio (CC0 и общественное достояние).
+/* Тихие звуки платформы: только в ответ на действие. Записи из games/audio/ui (Mixkit Sound Effects Free License).
    Выбор «со звуком / без звука» запоминается на устройстве. */
 (function () {
   var KEY = "igl_sound", off = false, cache = {};
   try { off = localStorage.getItem(KEY) === "off"; } catch (e) {}
-  var SOUNDS = { tap: ["g_drum", 0.14, 1.7], star: ["g_bell", 0.28, 1.15], cheer: ["h_clap", 0.3, 1] };
+  var SOUNDS = { tap: ["ui/tap", 0.25, 1], star: ["ui/star", 0.45, 1], cheer: ["ui/cheer", 0.45, 1] };
 
   function play(name, limitMs) {
     if (off) return;
@@ -28,7 +28,7 @@
     if (b.hasAttribute("data-done")) {
       var last = document.querySelectorAll(".stars .got").length === 2;
       play("star");
-      if (last) setTimeout(function () { play("cheer", 1500); }, 450);
+      if (last) setTimeout(function () { play("cheer", 3500); }, 450);
     } else if (b.matches(".age, .sk, .opt, .qgrid .q button, .steps3 button, .mini button, .chip[data-g]")) {
       play("tap", 320);
     }

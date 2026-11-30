@@ -47,8 +47,8 @@ function render(){
   let done=false;
   function good(){
     if(done) return; done=true; acts(R,[]);
-    img.src=S.hero.jump; hero.classList.add("go"); place(hero,spot((k+1)/n)); whoosh(.45,.06);
-    later(()=>{ hero.classList.remove("go"); img.src=S.hero.stand; marks[k].classList.add("on"); tone(520,880,.18,.08,"sine"); },750);
+    img.src=S.hero.jump; hero.classList.add("go"); place(hero,spot((k+1)/n)); fx("jump");
+    later(()=>{ hero.classList.remove("go"); img.src=S.hero.stand; marks[k].classList.add("on"); },750);
     if(k+1<n) later(()=>{ gxStars(R,spot((k+1)/n)[0],45,14); chime(); gxPraise(R); acts(R,[["Ещё раз","soft",()=>render()],["Дальше ›","green",()=>next()]]); },900);
     else later(()=>{ img.src=S.hero.joy; card.classList.add("away"); goal.classList.add("lit"); dusk.classList.add("on"); top(R,S.done); chime(); gxStars(R,S.goal.x,35,26); gxPraise(R);
       later(()=>acts(R,[["Пройти ещё раз","soft",()=>setSub(1)],[cur===PICS.length-1?"Завершить ✓":"Дальше ›","green",()=>next()]]),1400); },1000);

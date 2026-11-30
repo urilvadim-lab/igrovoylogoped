@@ -192,7 +192,7 @@ function plan(st){
       if(e.ready) add(.55,()=>{ go(e.ready,260); big(st,""); });
       add(.8,()=>{ go(e.pose,320); big(st,e.word); beep(e.snd[0],e.snd[1],.35,.05); });
       if(holdN===0) a.push({d:Infinity,hold:true,run:()=>{ big(st,"1",true); st.count=1; }});
-      else for(let n=1;n<=holdN;n++) add(.82,()=>{ big(st,String(n),true); beep(440+n*30,0,.14,.05,"triangle"); if(n===holdN&&e.joy) go(e.joy,240); });
+      else for(let n=1;n<=holdN;n++) add(.82,()=>{ big(st,String(n),true); fx("tick"); if(n===holdN&&e.joy) go(e.joy,240); });
       add(.9,()=>{ go(e.rest,320); big(st,e.off); dots(st,r+1); beep(e.snd[1],e.snd[0],.3,.035); });
       add(.55,()=>big(st,""));
     }
@@ -216,7 +216,7 @@ function plan(st){
       const first=i%2===0, q=first?e.a:e.b;
       if(e.mid&&i>0) add(.22*k,()=>{ go(e.mid,170); lean(st,0); });
       add((e.mid?.82:1)*k,()=>{ go(q,e.fast?110:230); lean(st,first?-1:1); big(st,first?e.wa:e.wb);
-        const f=first?e.sa:e.sb; if(e.tick) beep(f,f*.6,.06,.07,"square"); else beep(f,f*1.1,.18,.045,"triangle");
+        const f=first?e.sa:e.sb; if(e.tick) fx("gymtick",first?1:.85); else beep(f,f*1.1,.18,.045,"triangle");
         dots(st,e.half?Math.floor(i/2)+1:i+1); });
     }
     add(.7,()=>{ go(e.mid||e.ready,220); lean(st,0); big(st,""); });
@@ -236,7 +236,7 @@ function step(st){
   const s=st.steps[st.i];
   if(!s){ finish(st); return; }
   s.run(); label(st);
-  if(s.hold){ timer=setInterval(()=>{ st.count++; big(st,String(st.count),true); beep(440+Math.min(st.count,8)*30,0,.14,.05,"triangle"); },900*tempo); return; }
+  if(s.hold){ timer=setInterval(()=>{ st.count++; big(st,String(st.count),true); fx("tick"); },900*tempo); return; }
   st.began=performance.now(); st.left=s.d;
   timer=setTimeout(()=>{ st.i++; step(st); },s.d*1000);
 }
@@ -275,7 +275,7 @@ function side(){
     <button class="zbtn" id="gyGo">▶ Начать</button>
     <div class="ask">Темп</div><div class="gy-opts">${btn(1.35,"Медленно",tempo,"t")}${btn(1,"Средне",tempo,"t")}${btn(.72,"Быстро",tempo,"t")}</div>
     ${e.type==="hold"?`<div class="ask">Сколько держать</div><div class="gy-opts">${btn(3,"До 3",holdN,"h")}${btn(5,"До 5",holdN,"h")}${btn(10,"До 10",holdN,"h")}${btn(0,"По кнопке",holdN,"h")}</div><div class="tip">«По кнопке»: счёт идёт, пока вы не нажмёте «Отпустили».</div>`:""}
-    <button class="zbtn" id="gyRe" style="margin-top:12px">🔁 Заново</button>`;
+    <button class="zbtn" id="gyRe" style="margin-top:12px">🔁 Заново</button>${e.tick?`<details class="cred"><summary>Автор звука</summary><div>Щелчок: <a href="https://commons.wikimedia.org/wiki/File:Clicking_tongue.ogg" target="_blank" rel="noopener">Clicking tongue</a>, CC BY-SA 3.0, автор по данным Wikimedia: Denelson83. Wikimedia Commons. Фрагмент обрезан.</div></details>`:""}`;
   $("gyGo").onclick=toggle; $("gyRe").onclick=()=>{ reset(st); SFX.all(); };
   const again=()=>{ reset(st); side(); addNar(); };
   $("side").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ tempo=+b.dataset.t; again(); });

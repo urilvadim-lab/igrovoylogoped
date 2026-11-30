@@ -1364,19 +1364,10 @@ function start(m){
   stars.forEach(function(s){s.classList.remove('got')});done.hidden=true;praise.hidden=true;conf.innerHTML='';
   round();
 }
-var ac=null;
-function tone(f,dur,vol,delay,type){
-  try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
-  var t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}
-}
 var claps=null;
 function applause(){try{if(claps)claps.pause();claps=new Audio('/games/audio/h_clap.mp3');var p=claps.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-/* перелив из занятий (SFX.win) */
-function winSound(delay){[523,659,784,1047].forEach(function(f,i){tone(f,.9,.09,delay+i*.1);tone(f*2.01,.5,.03,delay+i*.1)});tone(1568,.6,.045,delay+.42)}
-/* фанфары в конце: «та-та-та-таам» */
-function fanfare(){[[523,0,.16],[523,.17,.16],[523,.34,.16],[784,.52,.9],[659,.52,.9],[1047,.52,.9]].forEach(function(n){tone(n[0],n[2],.07,n[1],'triangle');tone(n[0]*2,n[2],.018,n[1])});winSound(1.05)}
+/* записи сигналов (Mixkit): верный ответ и фанфары в конце */
+function ui(name,vol){try{var a=new Audio('/games/audio/ui/'+name+'.mp3');a.volume=vol;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
 function confetti(){
   var colors=['#ff6b6b','#ffd23f','#4ecdc4','#5aa9ff','#b784f7','#7ed957','#ff9ff3'],h='';
   for(var i=0;i<70;i++){var a=Math.random()*Math.PI*2,r=120+Math.random()*300,x=Math.round(Math.cos(a)*r),y=Math.round(Math.sin(a)*r*.75-60),star=i%6===0;
@@ -1387,7 +1378,7 @@ function confetti(){
 function win(){
   wait=true;var last=n===2;
   stars[n].classList.add('got');$('dmWord').textContent=last?'Всё получилось!':WORDS[n];
-  praise.hidden=false;confetti();if(audio)audio.pause();if(last)fanfare();else winSound(0);applause();
+  praise.hidden=false;confetti();if(audio)audio.pause();if(last)ui('bigwin',.6);else ui('ok',.55);applause();
   later(function(){
     praise.hidden=true;conf.innerHTML='';
     if(last){q.textContent='Три звезды! Вот так занимается ребёнок';msg.textContent='';done.hidden=false}else{n++;round()}

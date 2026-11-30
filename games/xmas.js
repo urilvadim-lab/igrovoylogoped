@@ -23,7 +23,7 @@ const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* картинка в точке: x, низ и высота в % кадра */
 function img(R,src,x,b,hh,cls,z){ const e=h(`<img class="xm-s ${cls||""}" src="${src}" alt="" draggable="false">`); e.style.cssText=`left:${x}%;bottom:${b}%;height:${hh}%;z-index:${z||3}`; R.appendChild(e); return e; }
 function pick(R,x,b,hh,inner,label,z){ const e=h(`<button type="button" class="xm-b" aria-label="${label}">${inner}</button>`); e.style.cssText=`left:${x}%;bottom:${b}%;height:${hh}%;z-index:${z||4}`; R.appendChild(e); return e; }
-function shake(e){ e.classList.remove("wrong"); void e.offsetWidth; e.classList.add("wrong"); tone(300,240,.16,.05); }
+function shake(e){ e.classList.remove("wrong"); void e.offsetWidth; e.classList.add("wrong"); fx("bad"); }
 function praise(R,x,y){ chime(); gxStars(R,x,y||45,16); gxPraise(R); }
 function nextRow(R,k,n,again){ acts(R,[["Ещё раз","soft",again],["Дальше ›","green",()=>next()]]); }
 function endRow(R){ acts(R,[["Пройти ещё раз","soft",()=>setSub(1)],[cur===PICS.length-1?"Завершить ✓":"Дальше ›","green",()=>next()]]); }
@@ -114,7 +114,7 @@ function rDecor(R,S,p,s,k,n){
     const f=h(`<img class="xm-orn xm-travel" src="${toy.img}" alt="">`); f.style.left=from[0]+"%"; f.style.top=from[1]+"%"; f.style.height=from[2]+"%"; R.appendChild(f);
     const q=at(S.spots[k]);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ f.style.left=q.left+"%"; f.style.top=q.top+"%"; f.style.height=""; }));
-    hero.src=S.heroJoy; whoosh(.5,.05); later(()=>{ tone(660,990,.25,.07,"sine"); praise(R,q.left,q.top); },850);
+    hero.src=S.heroJoy; fx("jump"); later(()=>{ praise(R,q.left,q.top); },850);
     later(()=>{ if(k+1<n) nextRow(R,k,n,()=>{ st.hung.length=k; render(); }); else finish(); },k+1<n?1600:1900);
   }
   function finish(){ const dusk=h('<i class="xm-dusk"></i>'); R.appendChild(dusk);
