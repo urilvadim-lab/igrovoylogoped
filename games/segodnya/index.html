@@ -444,6 +444,20 @@ nav a{white-space:nowrap}
 .why2 em.extra{background:var(--cream);color:var(--ink2)}
 .chosen .btn{cursor:pointer;background:#fff}
 @media(max-width:760px){.task{grid-template-columns:1fr;gap:12px}.card{padding:22px 16px}.foot2 .btn{width:100%}}
+.task .fresh{display:inline-block;margin-left:8px;background:var(--yellow);color:var(--ink);font:800 12px Onest,sans-serif;border-radius:999px;padding:3px 10px}
+/* теплее: приветствие с картинками */
+body{background:linear-gradient(180deg,#fdeedd 0,#faf5eb 620px) no-repeat,var(--cream)}
+.title.hello{display:grid;grid-template-columns:150px 1fr 150px;gap:18px;align-items:end;background:radial-gradient(circle at 50% 0,#fff6e4,#fbe0c9);border-radius:34px;padding:22px 24px 0;box-shadow:var(--sh);overflow:hidden}
+.title.hello>div:not(.toys){align-self:center;padding:8px 0 28px}
+.title.hello .boy{height:200px;width:auto;justify-self:center;margin-bottom:12px}
+.toys{position:relative;height:210px}
+.toys img{position:absolute}
+.toys .bl{height:118px;right:10px;top:4px;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.toys .py{width:104px;left:4px;bottom:14px}
+@keyframes sway{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+.progress{background:#fcefc9}.progress .stars i:not(.got){color:#e2c777;box-shadow:0 6px 0 #ead9a0}
+@media(max-width:760px){.title.hello{grid-template-columns:1fr;gap:0;padding:22px 16px 0}.title.hello>div:not(.toys){padding:0 0 10px}.title.hello .boy{order:2;height:150px}.toys{display:none}}
+@media (prefers-reduced-motion:reduce){.toys .bl{animation:none}}
 </style>
 <link rel="stylesheet" href="/platform/platform.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -468,13 +482,13 @@ nav a{white-space:nowrap}
   <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/#price">Тарифы</a><a href="/#faq">Вопросы</a><a href="#">Войти</a></nav>
   <a class="btn main small" href="/games/?free=1">Попробовать</a>
 </div></header>
-<script>window.LESSONS={"chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "razminka-dlya-yazychka": 32, "artikulyacionnaya-gimnastika": 33, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21};</script>
+<script>window.LESSONS={"chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "razminka-dlya-yazychka": 32, "artikulyacionnaya-gimnastika": 33, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "zvuk-sh-dorozhka": 34, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21};</script>
 <main>
-  <div class="title"><h1>Занятие на сегодня</h1><p id="sub">Два вопроса, и покажем три игры. Регистрация для пробы не нужна.</p></div>
+  <div class="title hello"><img class="boy" src="/platform/img/toddler_happy.png" alt=""><div><h1>Занятие на сегодня</h1><p id="sub">Два вопроса, и покажем три игры. Регистрация для пробы не нужна.</p></div><div class="toys" aria-hidden="true"><img class="bl" src="/platform/img/balloon.png" alt=""><img class="py" src="/platform/img/pyramid.png" alt=""></div></div>
   <div class="steps3" id="steps" role="group" aria-label="Шаги"><button type="button" data-s="1"><i>1</i>Как говорит ребёнок</button><button type="button" data-s="2"><i>2</i>Что развивать</button><button type="button" data-s="3"><i>3</i>Три игры</button></div>
   <div id="view" aria-live="polite"></div>
 </main>
-<footer><div class="w"><span>© Игровой логопед</span><a href="/aleksandra-karachintseva/">Александра Карачинцева</a><a href="/aleksandra-karachintseva/">Консультации и услуги</a><a href="/aleksandra-karachintseva/products/">Курс и руководства</a><a href="/articles/">Статьи для родителей</a><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a><a href="/payment/">Оплата и возврат</a><p class="req2">© Александра Карачинцева, самозанятая, ИНН 910317008120. <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a> · <a href="tel:+79268669907">+7 926 866-99-07</a>. Материалы сайта не заменяют консультацию специалиста.</p></div></footer>
+<footer><div class="w"><span>© Игровой логопед</span><a href="/aleksandra-karachintseva/">Александра Карачинцева</a><a href="/aleksandra-karachintseva/">Консультации и услуги</a><a href="/aleksandra-karachintseva/products/">Курс и руководства</a><a href="/articles/">Статьи для родителей</a><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a><a href="/payment/">Оплата и возврат</a><a href="/games/pomosch/">Помощь и связь</a><p class="req2">© Александра Карачинцева, самозанятая, ИНН 910317008120. <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a> · <a href="tel:+79268669907">+7 926 866-99-07</a>. Материалы сайта не заменяют консультацию специалиста.</p></div></footer>
 <script>
 (function(){
 var STAGES={launch:['Не говорит или говорит очень мало','без слов, отдельные звуки','/platform/img/nav/an_cow.png'],syllables:['Слоги и первые слова','«ма», «дай», «би-би»','/platform/img/nav/an_duck.png'],develop:['Говорит фразами','«мама, дай сок»','/platform/img/nav/sprite_mt_a_read.png']};
@@ -528,7 +542,7 @@ function draw(){
   if(!s.stage)s.step=1;else if(!s.skills.length&&s.step===3)s.step=2;
   mark(s.step);
   if(s.step===1){
-    sub.textContent=nb(isSubscriber()?'Два вопроса, и покажем три игры.':'Начните с пробного занятия: три игровых задания под ваш запрос. Некоторые открыты частично, полностью - по подписке.');
+    sub.textContent=nb(isSubscriber()?'Два вопроса, и покажем три игры.':'Начните с пробного занятия: три игровых задания под ваш запрос. Некоторые открыты частично, полностью\u00a0- по\u00a0подписке.');
     h='<div class="card"><h2>Как ребёнок говорит сейчас?</h2><div class="opts">'+Object.keys(STAGES).map(function(k){var v=STAGES[k];return '<button type="button" class="opt'+(s.stage===k?' sel':'')+'" data-stage="'+k+'" aria-pressed="'+(s.stage===k)+'"><img src="'+v[2]+'" alt="">'+nb(v[0])+'<small>'+v[1]+'</small></button>'}).join('')+'</div></div>';
   }else if(s.step===2){
     sub.textContent=nb('Отметьте всё, что хотите развивать. Можно несколько.');
@@ -546,7 +560,7 @@ function draw(){
     if(isSubscriber()&&n===3)h+='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Отлично позанимались!</h2><p>'+nb('По звёздочке за каждую игру. Завтра будет новый набор.')+'</p><a class="btn line" href="/games/">Посмотреть все занятия</a></div><aside class="promo"><img src="/platform/img/alex_face.png" alt=""><div><b>Для родителей: нужна помощь с речью ребёнка?</b><span>Можно разобрать вашу ситуацию на консультации.</span></div><a class="btn line small" href="/aleksandra-karachintseva/">Узнать об Александре</a><button type="button" class="x" aria-label="Скрыть">✕</button></aside>';
     var warmDone=false;try{warmDone=localStorage.getItem('igl_warm')===today()}catch(e){}
     h+='<article class="task warm'+(warmDone?' done':'')+'"><img src="/platform/img/warm.jpg" alt=""><div><span class="n">Сначала разминка · 5 минут · бесплатно</span><h3>Разминка для язычка</h3><p>'+nb('Пять упражнений для губ и языка перед играми. Зверята и девочка показывают, ребёнок повторяет.')+'</p></div><div class="act"><a class="btn '+(warmDone?'line':'main')+' small" href="/games/lesson.html?l=32&today=warm">'+(warmDone?'Размяться ещё раз':'▶ Начать разминку')+'</a></div></article>';
-    h+='<div class="list">'+list.map(function(g,i){var d=s.done.indexOf(i)>-1,sm=sample.indexOf(i)>-1,why=g.skills.filter(function(k){return s.skills.indexOf(k)>-1}).map(function(k){return '<em>'+SKILLS[k][0]+'</em>'}).join('');return '<article class="task'+(d?' done':sm?' sampled':(i===next?' next':''))+'"><img src="'+g.img+'" alt=""><div><span class="n">Игра '+(i+1)+' из 3'+(i===next&&passed>0?' · следующая':'')+(sm?' · посмотрели пробу':'')+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(nb(g.desc))+'</p><div class="why2">'+(why||'<em class="extra">Дополнительно для этого этапа</em>')+'</div></div><div class="act">'+((d||sm)?'<a class="btn line small" href="'+playUrl(g)+'" data-play="'+i+'">'+(sm?'Посмотреть ещё раз':'Сыграть ещё раз')+'</a>':'<a class="btn '+(i===next?'main':'line')+' small" href="'+playUrl(g)+'" data-play="'+i+'">▶ Играть</a>'+(canTick(g)?'<button type="button" class="btn light small" style="border-color:var(--line)" data-done="'+i+'">✓ Сыграли</button>':'')+'<button type="button" class="link" data-swap="'+i+'">Заменить игру</button>')+'</div></article>'}).join('')+'</div>';
+    h+='<div class="list">'+list.map(function(g,i){var d=s.done.indexOf(i)>-1,sm=sample.indexOf(i)>-1,why=g.skills.filter(function(k){return s.skills.indexOf(k)>-1}).map(function(k){return '<em>'+SKILLS[k][0]+'</em>'}).join('');return '<article class="task'+(d?' done':sm?' sampled':(i===next?' next':''))+'"><img src="'+g.img+'" alt=""><div><span class="n">Игра '+(i+1)+' из 3'+(i===next&&passed>0?' · следующая':'')+(sm?' · посмотрели пробу':'')+'</span>'+(g.fresh?'<span class="fresh">Новая игра</span>':'')+'<h3>'+esc(g.title)+'</h3><p>'+esc(nb(g.desc))+'</p><div class="why2">'+(why||'<em class="extra">Дополнительно для этого этапа</em>')+'</div></div><div class="act">'+((d||sm)?'<a class="btn line small" href="'+playUrl(g)+'" data-play="'+i+'">'+(sm?'Посмотреть ещё раз':'Сыграть ещё раз')+'</a>':'<a class="btn '+(i===next?'main':'line')+' small" href="'+playUrl(g)+'" data-play="'+i+'">▶ Играть</a>'+(canTick(g)?'<button type="button" class="btn light small" style="border-color:var(--line)" data-done="'+i+'">✓ Сыграли</button>':'')+'<button type="button" class="link" data-swap="'+i+'">Заменить игру</button>')+'</div></article>'}).join('')+'</div>';
   }
   view.innerHTML=h;
 }
@@ -575,7 +589,7 @@ view.addEventListener('click',function(e){
 document.getElementById('steps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;s.step=+b.dataset.s;save();draw()});
 fetch('/games/').then(function(r){return r.text()}).then(function(t){
   var doc=new DOMParser().parseFromString(t,'text/html');
-  games=[].map.call(doc.querySelectorAll('.gc'),function(c){return {stage:c.dataset.stage,skills:c.dataset.skills.split(' '),title:c.querySelector('h3').textContent,desc:c.querySelector('.gb p').textContent,img:c.querySelector('.cv img').getAttribute('src'),url:c.querySelector('.gb a').getAttribute('href')}});
+  games=[].map.call(doc.querySelectorAll('.gc'),function(c){return {stage:c.dataset.stage,skills:c.dataset.skills.split(' '),title:c.querySelector('h3').textContent,desc:c.querySelector('.gb p').textContent,img:c.querySelector('.cv img').getAttribute('src'),url:c.querySelector('.gb a').getAttribute('href'),fresh:!!c.dataset.added&&Date.now()-Date.parse(c.dataset.added+'T00:00:00+03:00')<14*864e5}});
   draw();
   if(location.hash==='#go'){var el=document.querySelector('.finish')||document.querySelector('.task.next');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'center'})},250);history.replaceState(null,'',location.pathname)}
 });
@@ -583,5 +597,6 @@ fetch('/games/').then(function(r){return r.text()}).then(function(t){
 </script>
 <script src="/platform/platform.js"></script>
 <script src="/platform/sounds.js"></script>
+<script src="/platform/newyear.js"></script>
 </body>
 </html>
