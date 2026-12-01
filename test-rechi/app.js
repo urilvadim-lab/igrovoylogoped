@@ -45,7 +45,7 @@
         ["Время", "Около 5 минут, 12–15 вопросов."],
         ["Результат", "Что получается, чему уделить внимание и нужна ли консультация специалиста."]
       ];
-      h = '<div class="start"><div class="brand"><h2>Опросник речевого развития дошкольника</h2><p class="abbr">ОРР-Д</p></div>' +
+      h = '<div class="start"><div class="brand"><h2>Опросник речевого развития ребёнка</h2><p class="abbr">ОРР</p></div>' +
         '<p class="intro">Помогает оценить, как ребёнок понимает речь, говорит и общается.</p>' +
         '<dl class="passport">' + P.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
         '<div class="limits"><p><b>Важно:</b> опросник не ставит диагноз и не заменяет консультацию специалиста.</p></div>' +
@@ -132,7 +132,7 @@
     var unknown = s.a.filter(function (a) { return a === "x"; }).length;
     var slow = STAGE_ALARM[s.age].indexOf(s.stage) > -1;
     var alarm = slow || flags.length > 0 || spec.length > 0 || low.length >= 3;
-    var h = '<div class="rhead"><h2>Итоги опросника ОРР-Д</h2><p>Возрастная форма: ' + AGES[s.age].label + " · Речь сейчас: " + stagesFor(s.age)[s.stage][0].toLowerCase() +
+    var h = '<div class="rhead"><h2>Итоги опросника ОРР</h2><p>Возрастная форма: ' + AGES[s.age].label + " · Речь сейчас: " + stagesFor(s.age)[s.stage][0].toLowerCase() +
       " · Дата заполнения: " + new Date().toLocaleDateString("ru-RU") + " · Заполнил родитель · Ответы «не знаю»: " + s.a.filter(function (a) { return a === "x"; }).length + " из " + s.a.length + "</p></div>";
 
     var weakNames = res.filter(function (r) { return r.st === "play" || r.st === "spec"; }).map(function (r) { return areaName(r.k).toLowerCase(); });

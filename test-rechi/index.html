@@ -85,7 +85,7 @@ summary{cursor:pointer;font:700 17px Onest,sans-serif}
 .src{font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;font-size:14.5px;color:var(--ink2)}
 footer .w{display:flex;gap:20px;flex-wrap:wrap}
-@media(max-width:1000px){nav{display:none}header .w{justify-content:space-between}}
+@media(max-width:1060px){header nav:not(.open){display:none}header .w{justify-content:space-between}}
 @media(max-width:700px){
  .opts.four,.opts.ans{grid-template-columns:1fr 1fr}.opts.three,.games{grid-template-columns:1fr}
  #test{padding:22px 16px 24px;border-radius:24px}.n{padding:0 14px}.hero{padding-top:28px}.hero p{font-size:17px}
@@ -192,6 +192,11 @@ body{background:#f7f5f0}
 @media(max-width:700px){.passport div{grid-template-columns:1fr;gap:2px}}
 .start .intro{margin:18px 0 6px;text-align:center;font-size:17px}
 .passport{border-top:1px solid #e7e3da}.passport dt{line-height:2}
+/* кнопка меню на телефоне (как на остальных страницах; общий platform.css сюда не подключать: его .big перекрывает экран) */
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+@media(max-width:1060px){header .w{gap:10px;justify-content:flex-start}.burger{display:block;order:3;margin-left:0}header .logo{margin-right:auto}
+header nav.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;margin:0;background:#FFFDF8;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(25,52,73,.14);padding:6px 20px 14px}
+header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:17px}header nav.open a:last-child{border-bottom:0}header nav.open a.cur{color:var(--hl)}}
 </style>
 <!--seo-->
 <link rel="canonical" href="https://igrovoylogoped.ru/test-rechi/">
@@ -234,8 +239,7 @@ body{background:#f7f5f0}
 <noscript><div><img src="https://mc.yandex.ru/watch/114300635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header><div class="w">
   <a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-  <a class="btn main small" href="/games/?free=1">Попробовать</a>
+  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/" class="cur">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
 </div></header>
 
 <main class="n">
@@ -249,7 +253,7 @@ body{background:#f7f5f0}
   <article>
     <section>
       <h2>Об опроснике</h2>
-      <p>Опросник речевого развития дошкольника (ОРР-Д) помогает родителям оценить речь ребёнка 2–6 лет. Для каждого возраста есть свой набор из 12–15 вопросов о том, что ребёнок делает в обычной жизни. Специально проверять ребёнка и что-то готовить не нужно.</p>
+      <p>Опросник речевого развития ребёнка (ОРР) помогает родителям оценить речь ребёнка 2–6 лет. Для каждого возраста есть свой набор из 12–15 вопросов о том, что ребёнок делает в обычной жизни. Специально проверять ребёнка и что-то готовить не нужно.</p>
       <p>Это информационный инструмент, а не стандартизированная диагностическая методика: диагноз по нему не ставится. Он не заменяет консультацию врача, логопеда или психолога. Результаты помогают определить, каким речевым навыкам уделить внимание и когда обратиться к специалисту.</p>
       <h3>Что оценивает опросник</h3>
       <ul>
@@ -343,5 +347,6 @@ body{background:#f7f5f0}
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="/platform/platform.js"></script>
 </body>
 </html>
