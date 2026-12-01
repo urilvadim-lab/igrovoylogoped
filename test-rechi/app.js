@@ -1,6 +1,7 @@
 /* Тест речи. Всё считается в браузере, никуда не отправляется. Вопросы и таблица игр - в data.js. */
 (function () {
   var box = document.getElementById("test");
+  var BABY = window.TR_GROUP === "baby";   /* страница /test-rechi/do-2-let/ */
   var ANSWERS = [["y", "Да", "обычно получается самостоятельно"], ["m", "Иногда", "получается не всегда или только с подсказкой"], ["n", "Нет", "ребёнок этого не делает"], ["x", "Не знаю", "не было возможности это заметить"]];
   var s = fresh();
   /* Статистика: только шаги «начали / получили результат / открыли занятие». Ответы, возраст и итог не передаются. */
@@ -9,7 +10,7 @@
     try {
       if (sent[step] || location.hostname !== "igrovoylogoped.ru" || !window.ym) return;
       if (localStorage.getItem("igl_staff") || (JSON.parse(localStorage.getItem("igl_cab") || "{}") || {}).full === true) return;
-      sent[step] = 1; window.ym(114300635, "params", { "Тест речи": step });
+      sent[step] = 1; window.ym(114300635, "params", { "Тест речи": BABY ? step + " (до 2 лет)" : step });
     } catch (e) {}
   }
   function fresh() { return { step: "start", age: "", stage: "", two: false, i: 0, a: [], sig: [] }; }
@@ -17,10 +18,19 @@
   /* ссылка с результатом: ответы лежат после # и на сервер не уходят */
   (function () {
     var m = /^#r=(a[23456])\.(launch|syllables|develop)\.([ymnx]{12,16})\.([01]{8})\.([01])$/.exec(window.TR_HASH || location.hash);
-    if (!m || m[3].length !== AGES[m[1]].list.length) return;
+    if (BABY || !m || m[3].length !== AGES[m[1]].list.length) return;
     s.age = m[1]; s.stage = m[2]; s.a = m[3].split(""); s.two = m[5] === "1";
     s.sig = m[4].split("").map(function (v) { return v === "1"; }); s.step = "result";
   })();
+
+  /* ссылка с результатом у малышей: без уровня речи */
+  (function () {
+    var m = /^#r=(b(?:2|4|6|9|12|15|18))\.([ymnx]{6,12})\.([01]{1,10})\.([01])$/.exec(window.TR_HASH || location.hash);
+    if (!BABY || !m || m[2].length !== AGES[m[1]].list.length || m[3].length !== signalsFor(m[1]).length) return;
+    s.age = m[1]; s.a = m[2].split(""); s.pre = m[4] === "1";
+    s.sig = m[3].split("").map(function (v) { return v === "1"; }); s.step = "result";
+  })();
+  function signalsFor(age) { return BABY ? SIGNALS_BABY.filter(function (x) { return AGES[age].months >= x.from; }) : SIGNALS; }
 
   function areaName(k) { var own = AGES[s.age].names; return own && own[k] ? own[k] : AREAS[k][s.age === "a2" ? 1 : 0]; }
   function stagesFor(age) { return age === "a2" || age === "a3" ? STAGES : STAGES_OLDER; }
@@ -39,32 +49,47 @@
   function draw(move) {
     var h = "";
     if (s.step === "start") {
-      var P = [
+      var P = BABY ? [
+        ["Кто заполняет", "Родитель или близкий взрослый."],
+        ["Возраст ребёнка", "От 2 месяцев до 2 лет."],
+        ["Время", "Около 3 минут, 7–9 вопросов."],
+        ["Результат", "Что вы отметили, за чем понаблюдать и что обсудить с педиатром."]
+      ] : [
         ["Кто заполняет", "Родитель или близкий взрослый."],
         ["Возраст ребёнка", "От 2 до 6 лет."],
         ["Время", "Около 5 минут, 12–15 вопросов."],
         ["Результат", "Что получается, чему уделить внимание и нужна ли консультация специалиста."]
       ];
       h = '<div class="start"><div class="brand"><h2>Опросник речевого развития ребёнка</h2><p class="abbr">ОРР</p></div>' +
-        '<p class="intro">Помогает оценить, как ребёнок понимает речь, говорит и общается.</p>' +
+        '<p class="intro">' + (BABY ? "Помогает заметить, как малыш слышит, подаёт голос и общается с вами." : "Помогает оценить, как ребёнок понимает речь, говорит и общается.") + "</p>" +
         '<dl class="passport">' + P.map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>"; }).join("") + "</dl>" +
         '<div class="limits"><p><b>Важно:</b> опросник не ставит диагноз и не заменяет консультацию специалиста.</p></div>' +
         '<button type="button" class="btn main big" data-go="guide">Начать опрос</button>' +
         '<p class="free">Регистрация и оплата не требуются. Ответы никуда не отправляются.</p></div>';
     } else if (s.step === "guide") {
       h = '<h2>Как отвечать на вопросы</h2><p class="lede big">Чтобы результат был точнее, отвечайте о том, как ребёнок ведёт себя обычно.</p><ul class="rules">' +
-        "<li>Отвечает взрослый, который много общается с ребёнком и хорошо знает его речь.</li>" +
+        "<li>Отвечает взрослый, который много общается с ребёнком и хорошо его знает.</li>" +
         "<li>Оценивайте то, что ребёнок делает сейчас в обычной жизни. Специально проверять его и устраивать экзамен не нужно.</li>" +
         "<li>Примеры под вопросами только поясняют смысл. У ребёнка это могут быть другие слова и ситуации.</li>" +
-        "<li>Если ребёнок растёт с несколькими языками, учитывайте то, что он умеет на любом из них.</li>" +
+        (BABY ? "" : "<li>Если ребёнок растёт с несколькими языками, учитывайте то, что он умеет на любом из них.</li>") +
+        (BABY ? "<li>Вспомните последние одну-две недели. Сонный, голодный или нездоровый малыш может вести себя иначе.</li>" : "") +
         '</ul><h3 class="lh">Что означают варианты ответа</h3><dl class="legend">' +
         ANSWERS.map(function (a) { return "<div><dt>" + a[1] + "</dt><dd>" + a[2] + "</dd></div>"; }).join("") +
         "</dl>" + nav("start", "age", true, "Продолжить");
     } else if (s.step === "age") {
-      h = "<h2>Сколько лет ребёнку?</h2><p class=\"hint\">От возраста зависит набор вопросов.</p>" +
-        choices(Object.keys(AGES).map(function (k) { return row("age", k, AGES[k].label, AGES[k].sub, s.age === k); }).join(""), "Возраст ребёнка") +
-        '<p class="hint left">Ребёнку меньше двух лет? <a href="/articles/rebenok-ne-govorit-v-1-2-goda/" target="_blank">Прочитайте о речи в 1–2 года</a>.</p>' +
-        nav("guide", "stage", !!s.age);
+      var young = BABY ? row("age", "b0", "Младше 2 месяцев", "новорождённый", s.age === "b0") : "";
+      h = "<h2>Сколько лет ребёнку?</h2><p class=\"hint\">" + (BABY ? "Выберите полный возраст сегодня. От него зависят вопросы." : "От возраста зависит набор вопросов.") + "</p>" +
+        choices(young + Object.keys(AGES).map(function (k) { return row("age", k, AGES[k].label, AGES[k].sub, s.age === k); }).join(""), "Возраст ребёнка") +
+        (BABY ? '<label class="check two"><input type="checkbox" id="pre"' + (s.pre ? " checked" : "") + "><span>Ребёнок родился раньше срока</span></label>" +
+                '<p class="hint left">Ребёнку 2 года или больше? <a href="/test-rechi/">Опросник для детей 2–6 лет</a>.</p>'
+              : '<p class="hint left">Ребёнку меньше двух лет? <a href="/test-rechi/do-2-let/">Опросник для малышей до 2 лет</a>.</p>') +
+        nav("guide", BABY ? "babyage" : "stage", !!s.age);
+    } else if (s.step === "young") {
+      h = '<h2>Для малыша младше 2 месяцев опросника нет</h2><p class="summary">Ориентиры, на которых построены вопросы, начинаются с 2 месяцев.</p>' +
+        '<ul class="rules"><li>Узнайте результат проверки слуха, которую проводят новорождённым. Если проверки не было или есть вопросы, обсудите это с педиатром.</li>' +
+        "<li>Разговаривайте с малышом, смотрите на него, отвечайте на его звуки.</li>" +
+        "<li>Если вас что-то беспокоит, не ждите: обратитесь к педиатру.</li><li>Вернитесь к опроснику, когда малышу исполнится 2 месяца.</li></ul>" +
+        '<div class="nav2"><button type="button" class="back" data-go="age">‹ Назад</button></div>';
     } else if (s.step === "stage") {
       h = '<h2>Как ребёнок говорит сейчас?</h2><p class="hint">Это нужно, чтобы подобрать занятия по силам.</p>' +
         choices(Object.keys(STAGES).map(function (k) { return row("stage", k, stagesFor(s.age)[k][0], stagesFor(s.age)[k][1], s.stage === k); }).join(""), "Речь ребёнка сейчас") +
@@ -79,9 +104,9 @@
     } else if (s.step === "signals") {
       h = head(94, "Последний шаг", "Тревожные признаки") +
         '<h2 class="qt">Замечаете ли вы у ребёнка что-то из перечисленного?</h2><p class="ex">Отметьте всё, что есть. Если ничего из этого нет, нажмите «Показать результат».</p><div class="choices">' +
-        SIGNALS.map(function (x, i) { return '<label class="check"><input type="checkbox" data-sig="' + i + '"' + (s.sig[i] ? " checked" : "") + "><span>" + x.text + "</span></label>"; }).join("") +
+        signalsFor(s.age).map(function (x, i) { return '<label class="check"><input type="checkbox" data-sig="' + i + '"' + (s.sig[i] ? " checked" : "") + "><span>" + x.text + "</span></label>"; }).join("") +
         "</div>" + nav("lastq", "result", true, "Показать результат");
-    } else h = result();
+    } else h = BABY ? babyResult() : result();
     box.innerHTML = h;
     if (move) box.scrollIntoView({ block: "start", behavior: "smooth" });
   }
@@ -125,6 +150,112 @@
     return out;
   }
 
+  var WORD = { y: "Да", m: "Иногда", n: "Нет", x: "Не знаю" };
+  function answersTable(flags) {
+    return '<details class="answers"><summary>Все ответы (для специалиста)</summary><table>' +
+      AGES[s.age].list.map(function (q, i) { return "<tr><td>" + (i + 1) + ". " + q.text + "</td><td>" + WORD[s.a[i]] + "</td></tr>"; }).join("") +
+      "<tr><td>Отмеченные тревожные признаки: " + (flags.length ? flags.map(function (f) { return f.text.toLowerCase(); }).join("; ") : "нет") + "</td><td></td></tr></table></details>";
+  }
+  function tools() {
+    return '<div class="tools"><button type="button" class="btn line small" data-act="copy">Скопировать ссылку на результат</button><button type="button" class="btn line small" data-act="print">Распечатать для специалиста</button><button type="button" class="btn line small" data-act="again">Заполнить заново</button></div>';
+  }
+
+  /* что стоит за ответами: функции с пунктами «нет»/«иногда» и отмеченными признаками */
+  function analyse() {
+    var tags = TAGS[s.age].split(" "), has = {}, sides = {}, order = [];
+    function add(f, level, what) {
+      if (!has[f]) { has[f] = { level: 0, items: [] }; order.push(f); }
+      has[f].level = Math.max(has[f].level, level); has[f].items.push(what);
+    }
+    signalsFor(s.age).forEach(function (x, i) {
+      if (!s.sig[i]) return;
+      var all = BABY ? SIGNALS_BABY : SIGNALS, tag = (BABY ? SIGNAL_TAGS_BABY : SIGNAL_TAGS)[all.indexOf(x)];
+      add(tag, 3, "отмечен тревожный признак");
+    });
+    AGES[s.age].list.forEach(function (q, i) {
+      var a = s.a[i];
+      if (a === "n") add(tags[i], q.key ? 2 : 1.5, "нет");
+      else if (a === "m") add(tags[i], 1, "иногда");
+    });
+    var hit = {};
+    Object.keys(SIDES).forEach(function (side) {
+      var weight = 0, known = 0, flag = false;
+      AGES[s.age].list.forEach(function (q, i) {
+        if (SIDES[side].indexOf(tags[i]) < 0 || s.a[i] === "x") return;
+        known++; weight += s.a[i] === "n" ? 1 : (s.a[i] === "m" ? 0.5 : 0);
+        if (s.a[i] === "n" && q.key) flag = true;
+      });
+      SIDES[side].forEach(function (f) { if (has[f] && has[f].level === 3) flag = true; });
+      hit[side] = flag || (known > 0 && weight / known >= 0.34);
+    });
+    order.sort(function (a, b) { return has[b].level - has[a].level; });
+    return { has: has, hit: hit, order: order };
+  }
+
+  function interpretation(A) {
+    var h = "", pic = picture(A.hit, A.has, BABY);
+    if (pic.length) h += '<h3 class="part">Интерпретация: общая картина</h3><div class="pic">' +
+      pic.map(function (x) { return "<div><b>" + x[0] + "</b><p>" + x[1] + "</p></div>"; }).join("") + "</div>";
+    if (A.order.length) {
+      h += '<h3 class="part">На что обратить внимание</h3><p class="lede">О чём могут говорить ваши ответы. Это предположения, а не выводы о причине: их проверяет специалист.</p><div class="cards">' +
+        A.order.map(function (f) {
+          var F = FN[f], L = A.has[f].level;
+          var tag = L === 3 ? ["spec", "тревожный признак"] : (L >= 2 && BABY ? ["spec", "ответ «нет»"] : (L >= 1.5 ? ["play", "ответ «нет»"] : ["watch", "бывает не всегда"]));
+          return '<section class="card"><div class="ch"><h4>' + F[0] + '</h4><span class="tag ' + tag[0] + '">' + tag[1] + '</span></div><p class="what">' + F[1] + "</p><p><b>О чём это может говорить.</b> " + F[2] + "</p><p><b>На что обратить внимание.</b> " + F[3] + '</p><p class="who"><b>Кто поможет:</b> ' + F[4] + ".</p></section>";
+        }).join("") + "</div>";
+    }
+    return h;
+  }
+  function names(A) { return A.order.filter(function (f) { return A.has[f].level >= 1.5; }).map(function (f) { return FN[f][0].toLowerCase(); }); }
+
+  /* малыши: без занятий и без продажи; пункт по CDC, которого нет, - повод обсудить с педиатром */
+  function babyResult() {
+    var list = AGES[s.age].list, flags = signalsFor(s.age).filter(function (x, i) { return s.sig[i]; });
+    var res = Object.keys(AREAS).filter(function (k) { return list.some(function (q) { return q.area === k; }); }).map(function (k) {
+      var r = { k: k, n: { y: 0, m: 0, n: 0, x: 0 }, no: [], watch: [] };
+      list.forEach(function (q, i) {
+        if (q.area !== k) return;
+        var a = s.a[i]; r.n[a]++;
+        if (a === "n" && q.key) r.no.push(q); else if (a !== "y") r.watch.push(q);
+      });
+      r.st = r.no.length ? "spec" : (r.watch.length ? "watch" : "ok");
+      return r;
+    });
+    var talk = flags.length > 0 || res.some(function (r) { return r.st === "spec"; });
+    var look = res.some(function (r) { return r.st === "watch"; });
+    var h = '<div class="rhead"><h2>Итоги опросника ОРР: малыши до 2 лет</h2><p>Возраст: ' + AGES[s.age].label + (s.pre ? " · Родился раньше срока" : "") +
+      " · Дата заполнения: " + new Date().toLocaleDateString("ru-RU") + " · Заполнил родитель · Ответы «не знаю»: " + s.a.filter(function (a) { return a === "x"; }).length + " из " + s.a.length + "</p></div>";
+    h += '<h3 class="part">Общий вывод</h3>';
+    var A = analyse();
+    if (talk) {
+      var where = names(A);
+      h += '<div class="alert"><h3>Обсудите это с педиатром</h3><p>Это не диагноз: дети развиваются с разной скоростью. Но по вашим ответам с разговором лучше не откладывать.' + (where.length ? " Особого внимания требуют: <b>" + where.join(", ") + "</b>. Ниже объяснено, что это значит." : "") + "</p></div>";
+    } else if (look) {
+      h += '<p class="summary">Тревожных признаков по ответам нет. Часть навыков проявляется не всегда или вы пока не успели их заметить: понаблюдайте и заполните опросник снова через 2–3 недели.</p>';
+    } else {
+      h += '<p class="summary">Все навыки из опросника вы отметили. Если что-то всё же вызывает беспокойство, обратитесь к педиатру.</p>';
+    }
+    var LABEL = { ok: "Навыки отмечены", watch: "Понаблюдайте", spec: "Обсудите с педиатром" };
+    h += interpretation(A);
+    h += '<h3 class="part">Сводка по разделам</h3><div class="rows">' + res.map(function (r) {
+      return '<div class="row"><b>' + areaName(r.k) + '</b><span class="tag ' + r.st + '">' + LABEL[r.st] + '</span><p class="counts">Ответы: «да» - ' + r.n.y + ", «иногда» - " + r.n.m + ", «нет» - " + r.n.n + (r.n.x ? ", «не знаю» - " + r.n.x : "") + "</p></div>";
+    }).join("") + "</div>";
+    var rec = [];
+    if (talk) {
+      rec.push("Расскажите педиатру об отмеченном и возьмите с собой этот протокол. Спросите, нужны ли консультации других специалистов.");
+      if (flags.some(function (f) { return f.src[0] === "nidcd"; }) || res.some(function (r) { return r.k === "h" && r.st === "spec"; })) rec.push("Спросите о проверке слуха: её проводит ЛОР-врач или сурдолог.");
+      rec.push("Не ждите повторного заполнения опросника, чтобы обратиться за помощью.");
+    } else {
+      rec.push(look ? "Заполните опросник снова через 2–3 недели." : "Вернитесь к опроснику, когда ребёнок перейдёт в следующий возраст.");
+      rec.push("Если ребёнок перестанет делать то, что раньше умел, сразу обратитесь к педиатру.");
+    }
+    h += '<h3 class="part">Рекомендации</h3><ol class="rec">' + rec.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>";
+    if (s.pre) h += '<p class="hint">Ребёнок родился раньше срока: спросите педиатра, на какой возраст ориентироваться. От этого зависит, как читать результат.</p>';
+    h += '<h3 class="part">Что помогает речи дома</h3><ul class="rules"><li>Разговаривайте с малышом, когда кормите, одеваете, гуляете: называйте то, что он видит.</li><li>Отвечайте на его звуки, взгляды и жесты и оставляйте паузу, чтобы он мог «ответить».</li><li>Играйте лицом к лицу, пойте, рассматривайте вместе книжки.</li></ul>';
+    if (AGES[s.age].months >= 12) h += '<p class="hint">Подробнее: <a href="/articles/rebenok-ne-govorit-v-1-2-goda/" target="_blank">ребёнок в год или в 2 года не говорит</a>.</p>';
+    return h + answersTable(flags) + tools() + '<p class="hint">Опросник информационный: он не является диагностической методикой и не ставит диагноз.</p>';
+  }
+
   function result() {
     var res = score(), flags = SIGNALS.filter(function (x, i) { return s.sig[i]; });
     var spec = res.filter(function (r) { return r.st === "spec"; });
@@ -138,13 +269,12 @@
     var weakNames = res.filter(function (r) { return r.st === "play" || r.st === "spec"; }).map(function (r) { return areaName(r.k).toLowerCase(); });
     var noData = res.filter(function (r) { return r.st === "watch"; }).map(function (r) { return areaName(r.k).toLowerCase(); });
     h += '<h3 class="part">Общий вывод</h3>';
+    var A = analyse();
     if (alarm) {
-      var why = flags.map(function (f) { return f.text; });
-      if (slow) why.unshift("Речь сейчас: «" + stagesFor(s.age)[s.stage][0].toLowerCase() + "». В этом возрасте от детей обычно ждут большего.");
-      spec.forEach(function (r) { r.keyNo.forEach(function (q) { why.push("Ответ «нет» на вопрос: «" + q.text + "»"); }); });
-      if (low.length >= 3) why.push("Трудности отмечены сразу в нескольких разделах");
-      h += '<div class="alert"><h3>Рекомендуется очная консультация специалиста</h3><p>Это не диагноз. Но по вашим ответам консультацию лучше не откладывать.</p><p class="why-t"><b>Почему мы это советуем:</b></p><ul>' +
-        why.map(function (w) { return "<li>" + w + "</li>"; }).join("") + "</ul></div>";
+      var where = names(A);
+      var because = slow ? " Речь сейчас («" + stagesFor(s.age)[s.stage][0].toLowerCase() + "») заметно проще, чем обычно ожидают в этом возрасте." : "";
+      h += '<div class="alert"><h3>Рекомендуется очная консультация специалиста</h3><p>Это не диагноз. Но по вашим ответам консультацию лучше не откладывать.' + because +
+        (where.length ? " Особого внимания требуют: <b>" + where.join(", ") + "</b>. Ниже объяснено, о чём это может говорить." : "") + "</p></div>";
     } else if (weakNames.length) {
       h += '<p class="summary">Признаков, при которых нужно срочно идти к специалисту, по ответам нет. Обратите внимание на разделы: <b>' + weakNames.join(", ") + "</b>.</p>";
     } else if (noData.length) {
@@ -154,13 +284,12 @@
     }
 
     var LABEL = { ok: "Заметных трудностей нет", play: "Требует внимания", spec: "Рекомендуется консультация", watch: "Мало ответов" };
-    h += '<h3 class="part">Результаты по разделам</h3><div class="rows">' + res.map(function (r) {
+    h += interpretation(A);
+    h += '<h3 class="part">Сводка по разделам</h3><div class="rows">' + res.map(function (r) {
       var n = { y: 0, m: 0, n: 0, x: 0 };
       AGES[s.age].list.forEach(function (q, i) { if (q.area === r.k) n[s.a[i]]++; });
       var counts = '<p class="counts">Ответы: «да» - ' + n.y + ", «иногда» - " + n.m + ", «нет» - " + n.n + (n.x ? ", «не знаю» - " + n.x : "") + "</p>";
-      var note = r.st === "watch" ? "<p>Понаблюдайте за ребёнком несколько дней и ответьте повторно.</p>" :
-        (r.missed.length ? "<p>Не получается или получается не всегда:</p><ul>" + r.missed.map(function (q) { return "<li>" + q.text + "</li>"; }).join("") + "</ul>" : "");
-      return '<div class="row"><b>' + areaName(r.k) + '</b><span class="tag ' + r.st + '">' + LABEL[r.st] + "</span>" + counts + note + "</div>";
+      return '<div class="row"><b>' + areaName(r.k) + '</b><span class="tag ' + r.st + '">' + LABEL[r.st] + "</span>" + counts + "</div>";
     }).join("") + "</div>";
 
     var rec = [];
@@ -198,22 +327,22 @@
       h += '<div class="offer"><p><b>Регулярные занятия.</b> Раздел «Занятие на сегодня» составляет набор из трёх занятий под выбранные навыки. По подписке они открыты полностью. Занятия рассчитаны на компьютер.</p><a class="btn main" href="/games/segodnya/" target="_blank">Перейти к занятию на сегодня</a></div>' +
         '<p class="hint concern" style="margin-top:26px">Что ещё беспокоит?</p><div class="more"><a class="btn line small" target="_blank" href="/aleksandra-karachintseva/products/guide-toilet/">Горшок и туалет</a><a class="btn line small" target="_blank" href="/aleksandra-karachintseva/products/guide-behavior/">Истерики и протесты</a></div>';
     }
-    var word = { y: "Да", m: "Иногда", n: "Пока нет", x: "Не знаю" };
-    h += '<details class="answers"><summary>Все ответы (для специалиста)</summary><table>' +
-      AGES[s.age].list.map(function (q, i) { return "<tr><td>" + (i + 1) + ". " + q.text + "</td><td>" + word[s.a[i]] + "</td></tr>"; }).join("") +
-      "<tr><td>Отмеченные тревожные признаки: " + (flags.length ? flags.map(function (f) { return f.text.toLowerCase(); }).join("; ") : "нет") + "</td><td></td></tr></table></details>";
+    h += answersTable(flags);
     h += '<div class="tools"><button type="button" class="btn line small" data-act="copy">Скопировать ссылку на результат</button><button type="button" class="btn line small" data-act="print">Распечатать для специалиста</button><button type="button" class="btn line small" data-act="again">Заполнить заново</button></div>' +
       '<p class="hint">Откройте скопированную ссылку на компьютере, чтобы заниматься с большого экрана. Опросник информационный: он не является диагностической методикой и не ставит диагноз.</p>';
     return h;
   }
 
   function link() {
+    var bits = signalsFor(s.age).map(function (x, i) { return s.sig[i] ? 1 : 0; }).join("");
+    if (BABY) return location.href.split("#")[0] + "#r=" + s.age + "." + s.a.join("") + "." + bits + "." + (s.pre ? 1 : 0);
     return location.href.split("#")[0] + "#r=" + s.age + "." + s.stage + "." + s.a.join("") + "." +
       SIGNALS.map(function (x, i) { return s.sig[i] ? 1 : 0; }).join("") + "." + (s.two ? 1 : 0);
   }
 
   box.addEventListener("change", function (e) {
     if (e.target.id === "two") s.two = e.target.checked;
+    if (e.target.id === "pre") s.pre = e.target.checked;
     if (e.target.dataset.sig !== undefined) s.sig[+e.target.dataset.sig] = e.target.checked;
   });
   /* выбор отмечается на месте, дальше - только по кнопке «Далее» */
@@ -226,14 +355,15 @@
     if (a && a.closest && a.closest(".plan")) stat("3) открыли занятие");
     var b = e.target.closest("button");
     if (!b || b.disabled) return;
-    var d = b.dataset, last = s.age ? AGES[s.age].list.length - 1 : 0;
-    if (d.age) { if (s.age !== d.age) { s.a = []; s.i = 0; s.stage = ""; } s.age = d.age; mark(b); }
+    var d = b.dataset, last = AGES[s.age] ? AGES[s.age].list.length - 1 : 0;
+    if (d.age) { if (s.age !== d.age) { s.a = []; s.sig = []; s.i = 0; s.stage = ""; } s.age = d.age; mark(b); }
     else if (d.stage) { s.stage = d.stage; mark(b); }
     else if (d.ans) { s.a[s.i] = d.ans; mark(b); }
     else if (d.go === "guide") { stat("1) начали"); s.step = "guide"; draw(true); }
     else if (d.go === "result") { stat("2) получили результат"); s.step = "result"; draw(true); }
+    else if (d.go === "babyage") { s.i = 0; s.step = s.age === "b0" ? "young" : "q"; draw(true); }
     else if (d.go === "nextq") { if (s.i < last) s.i++; else s.step = "signals"; draw(false); }
-    else if (d.go === "prev") { if (s.i > 0) s.i--; else s.step = "stage"; draw(false); }
+    else if (d.go === "prev") { if (s.i > 0) s.i--; else s.step = BABY ? "age" : "stage"; draw(false); }
     else if (d.go === "lastq") { s.step = "q"; s.i = last; draw(false); }
     else if (d.go) { s.step = d.go; draw(true); }
     else if (d.act === "again") { s = fresh(); history.replaceState(null, "", location.pathname); draw(true); }

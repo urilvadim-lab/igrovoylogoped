@@ -22,8 +22,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,245,235,.94);border-
 header .w{display:flex;align-items:center;gap:22px;height:70px}
 .logo{display:flex;align-items:center;gap:10px;font:800 20px Onest,sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}
 .logo img{width:44px;height:44px;border-radius:13px}.logo em{font-style:normal;color:var(--hl)}
-nav{display:flex;gap:20px;margin-left:auto;font-size:15px;font-weight:600}
-nav a{text-decoration:none;color:var(--ink2);white-space:nowrap}nav a.cur{color:var(--ink);border-bottom:3px solid var(--hl)}
+header nav{display:flex;gap:20px;margin-left:auto;font-size:15px;font-weight:600}
+header nav a{text-decoration:none;color:var(--ink2);white-space:nowrap}header nav a.cur{color:var(--ink);border-bottom:3px solid var(--hl)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:11px 24px;border-radius:999px;border:2px solid transparent;font:700 16px Onest,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.main{background:var(--accent);color:#fff}.btn.line{border-color:var(--accent);color:var(--accent);background:#fff}
@@ -197,6 +197,25 @@ body{background:#f7f5f0}
 @media(max-width:1060px){header .w{gap:10px;justify-content:flex-start}.burger{display:block;order:3;margin-left:0}header .logo{margin-right:auto}
 header nav.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;margin:0;background:#FFFDF8;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(25,52,73,.14);padding:6px 20px 14px}
 header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:17px}header nav.open a:last-child{border-bottom:0}header nav.open a.cur{color:var(--hl)}}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:680px;margin:22px auto 0;padding:6px;background:#ebe7dd;border-radius:16px;margin-left:auto;font-size:inherit}
+.groups a{display:block;text-align:center;text-decoration:none;color:var(--ink);border-radius:12px;padding:11px 8px;line-height:1.3}
+.groups a b{display:block;font:700 17px Onest,sans-serif}.groups a span{display:block;font:500 13px Inter,sans-serif;color:var(--ink2)}
+.groups a:hover{background:#f6f4ee}.groups a.on{background:#194F52;color:#fff}.groups a.on span{color:#d8ecea}
+@media(max-width:1060px){nav.groups{display:grid}}
+#test{margin-top:14px}
+@media print{.groups{display:none}}
+
+/* интерпретация */
+.pic{margin-top:12px;border-left:3px solid var(--teal);background:#f4f2ec;border-radius:0 12px 12px 0}
+.pic div{padding:14px 18px;border-top:1px solid #e4e0d5}.pic div:first-child{border-top:0}
+.pic b{font:700 17px Onest,sans-serif}.pic p{margin-top:5px;font-size:16px}
+.cards{display:grid;gap:12px;margin-top:14px}
+.cards .card{border:1px solid #dcd8ce;border-radius:12px;background:#fff;padding:16px 18px;margin:0}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ch h4{margin:0;font:700 17.5px/1.3 Onest,sans-serif}
+.cards p{margin-top:9px;font-size:15.5px;line-height:1.6}.cards .what{margin-top:4px;color:var(--ink2)}
+.cards .who{border-top:1px solid #eeeae0;padding-top:9px;font-size:14.5px}
+@media print{.cards .card,.pic div{break-inside:avoid}}
 </style>
 <!--seo-->
 <link rel="canonical" href="https://igrovoylogoped.ru/test-rechi/">
@@ -221,7 +240,7 @@ header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="yandex-verification" content="fa10f2d1a342b924" />
 <meta name="google-site-verification" content="a8iCu7dg9j0U-8gw7BsdnLNioH6554VckiGDvdwuvAA">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужны ли регистрация и оплата?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Опросник можно заполнить бесплатно; телефон и электронная почта не нужны."}}, {"@type": "Question", "name": "Куда отправляются ответы?", "acceptedAnswer": {"@type": "Answer", "text": "Ответы никуда не отправляются: результат считается прямо на вашем устройстве."}}, {"@type": "Question", "name": "Можно ли по результатам установить диагноз, например задержку речевого развития?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Диагноз по опроснику не ставится. Результаты показывают, на что обратить внимание и когда обратиться к специалисту."}}, {"@type": "Question", "name": "Подходит ли опросник ребёнку, который растёт с двумя языками?", "acceptedAnswer": {"@type": "Answer", "text": "Заполнить его можно, но результат надо читать осторожнее: слова ребёнка делятся между языками. Отвечая, учитывайте оба языка. Если трудности заметны в обоих, обратитесь к специалисту."}}, {"@type": "Question", "name": "Когда заполнить опросник повторно?", "acceptedAnswer": {"@type": "Answer", "text": "Можно вернуться через 2–3 месяца занятий и сравнить ответы. Если что-то беспокоит сейчас, не откладывайте обращение к специалисту."}}, {"@type": "Question", "name": "Что, если ребёнку меньше двух лет?", "acceptedAnswer": {"@type": "Answer", "text": "Этот опросник для него не предназначен. Прочитайте статью о речи в 1–2 года."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://igrovoylogoped.ru/"}, {"@type": "ListItem", "position": 2, "name": "Тест речи", "item": "https://igrovoylogoped.ru/test-rechi/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужны ли регистрация и оплата?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Опросник можно заполнить бесплатно; телефон и электронная почта не нужны."}}, {"@type": "Question", "name": "Куда отправляются ответы?", "acceptedAnswer": {"@type": "Answer", "text": "Ответы никуда не отправляются: результат считается прямо на вашем устройстве."}}, {"@type": "Question", "name": "Можно ли по результатам установить диагноз, например задержку речевого развития?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Диагноз по опроснику не ставится. Результаты показывают, на что обратить внимание и когда обратиться к специалисту."}}, {"@type": "Question", "name": "Подходит ли опросник ребёнку, который растёт с двумя языками?", "acceptedAnswer": {"@type": "Answer", "text": "Заполнить его можно, но результат надо читать осторожнее: слова ребёнка делятся между языками. Отвечая, учитывайте оба языка. Если трудности заметны в обоих, обратитесь к специалисту."}}, {"@type": "Question", "name": "Когда заполнить опросник повторно?", "acceptedAnswer": {"@type": "Answer", "text": "Можно вернуться через 2–3 месяца занятий и сравнить ответы. Если что-то беспокоит сейчас, не откладывайте обращение к специалисту."}}, {"@type": "Question", "name": "Что, если ребёнку меньше двух лет?", "acceptedAnswer": {"@type": "Answer", "text": "Для малышей есть отдельный опросник до 2 лет."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://igrovoylogoped.ru/"}, {"@type": "ListItem", "position": 2, "name": "Тест речи", "item": "https://igrovoylogoped.ru/test-rechi/"}]}]}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     if(/(^|\.)igrovoylogoped\.ru$/.test(location.hostname)){(function(m,e,t,r,i,k,a){
@@ -247,6 +266,8 @@ header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size
     <h1>Тест речи</h1>
     <p class="lead">Опросник для родителей детей 2–6 лет, разработанный командой специалистов.</p>
   </div>
+
+  <nav class="groups" aria-label="Возраст ребёнка"><a href="/test-rechi/" class="on" aria-current="page"><b>Дети 2–6 лет</b><span>дошкольники и первоклассники</span></a><a href="/test-rechi/do-2-let/"><b>Малыши до 2 лет</b><span>от 2 месяцев</span></a></nav>
 
   <div id="test" aria-live="polite"><noscript>Чтобы пройти тест, включите JavaScript в браузере.</noscript></div>
 
@@ -307,7 +328,7 @@ header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size
 
     <section>
       <h2 id="read">Как понимать результат</h2>
-      <p>Результат показывается отдельно по каждому разделу. Общей оценки и баллов нет.</p>
+      <p>В результате есть общая картина по сочетанию ответов, объяснение отмеченных особенностей (о чём они могут говорить, на что обратить внимание и кто поможет) и сводка по разделам. Общей оценки и баллов нет. Диагнозы и причины опросник не называет.</p>
       <ul>
         <li><b>Заметных трудностей нет:</b> на большинство вопросов вы ответили «да».</li>
         <li><b>Требует внимания:</b> часть навыков не получается или получается не всегда.</li>
@@ -330,12 +351,13 @@ header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size
       <details><summary>Можно ли по результатам установить диагноз, например задержку речевого развития?</summary><p>Нет. Диагноз по опроснику не ставится. Результаты показывают, на что обратить внимание и когда обратиться к специалисту.</p></details>
       <details><summary>Подходит ли опросник ребёнку, который растёт с двумя языками?</summary><p>Заполнить его можно, но результат надо читать осторожнее: слова ребёнка делятся между языками. Отвечая, учитывайте оба языка. Если трудности заметны в обоих, обратитесь к специалисту.</p></details>
       <details><summary>Когда заполнить опросник повторно?</summary><p>Можно вернуться через 2–3 месяца занятий и сравнить ответы. Если что-то беспокоит сейчас, не откладывайте обращение к специалисту.</p></details>
-      <details><summary>Что, если ребёнку меньше двух лет?</summary><p>Этот опросник для него не предназначен. Прочитайте статью <a href="/articles/rebenok-ne-govorit-v-1-2-goda/">о речи в 1–2 года</a>.</p></details>
+      <details><summary>Что, если ребёнку меньше двух лет?</summary><p>Для малышей есть отдельный <a href="/test-rechi/do-2-let/">опросник до 2 лет</a>.</p></details>
     </section>
 
     <section>
       <h2>Статьи по теме</h2>
       <ul>
+        <li><a href="/test-rechi/do-2-let/">Тест речи для малышей до 2 лет</a></li>
         <li><a href="/articles/rebenok-ne-govorit-v-1-2-goda/">Ребёнок в год или в 2 года не говорит</a></li>
         <li><a href="/articles/rebenok-ne-govorit-v-3-goda/">Ребёнок не говорит в 3 года</a></li>
         <li><a href="/articles/rebenok-vse-ponimaet-no-ne-govorit/">Ребёнок всё понимает, но не говорит</a></li>
@@ -345,8 +367,9 @@ header nav.open a{padding:13px 4px;border-bottom:1px solid var(--line);font-size
 </main>
 <footer><div class="w"><span>© Игровой логопед</span><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a></div></footer>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="/test-rechi/data.js"></script>
+<script src="/test-rechi/interp.js"></script>
+<script src="/test-rechi/app.js"></script>
 <script src="/platform/platform.js"></script>
 </body>
 </html>
