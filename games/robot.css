@@ -1,0 +1,140 @@
+/* Игры про робота: кадр 16:9, размеры в cqw/cqh */
+.rb-root .ng-top{font-size:2.6cqw;max-width:62%}
+.rb-root .ng-btn{font-size:2.15cqw;padding:1.5cqh 2.8cqw}
+.rb-root .ng-btn.soft{font-size:1.75cqw;padding:1.2cqh 2cqw}
+.rb-root .gx-praise{top:22%}
+.rb-root .ng-btn.ready{animation:rbready .5s ease-in-out 3,ngbtn 1.5s ease-in-out 1.5s infinite}
+@keyframes rbready{50%{transform:scale(1.18);box-shadow:0 0 0 1.4cqw rgba(255,214,70,.55)}}
+
+.rb-s{position:absolute;transform:translateX(-50%);z-index:3;pointer-events:none}
+.rb-s>img{height:100%;width:auto;max-width:none;display:block;transform-origin:50% 100%;filter:drop-shadow(0 1cqh .8cqh rgba(60,70,110,.3))}
+.rb-hero{z-index:4;transition:left .35s ease}
+.rb-hero>img{animation:ngbreathe 3s ease-in-out infinite}
+.rb-s.breathe>img{animation:ngbreathe 2.8s ease-in-out infinite}
+.rb-s.snore>img{animation:rbsnore 2.6s ease-in-out infinite}
+@keyframes rbsnore{50%{transform:scale(1.035,.955)}}
+.rb-s.hop>img{animation:nghop .75s cubic-bezier(.3,1.4,.5,1) 3}
+.rb-s.jolt>img{animation:rbjolt .4s ease-out}
+@keyframes rbjolt{25%{transform:translateX(-2%) rotate(-3deg) scale(1.03,.97)}65%{transform:translateX(2%) rotate(3deg)}}
+.rb-s.lunge>img{animation:rblunge .42s ease-out}
+@keyframes rblunge{45%{transform:translateX(9%) rotate(6deg)}}
+.rb-s.march>img,.rb-s.stroll>img,.rb-s.rb-run>img{animation:rbstep .42s ease-in-out infinite}
+@keyframes rbstep{50%{transform:translateY(-3%) rotate(2.5deg)}}
+.rb-s.rb-tiptoe>img{animation:rbtip .7s ease-in-out infinite}
+@keyframes rbtip{50%{transform:translateY(-2.5%) rotate(-2deg)}}
+.rb-s.bigjump>img{animation:rbbig 1.3s cubic-bezier(.3,.1,.4,1)}
+@keyframes rbbig{15%{transform:scale(1.08,.86)}50%{transform:translateY(-34%) scale(.95,1.06)}80%{transform:translateY(0) scale(1.1,.88)}}
+.rb-s.swish>img{animation:rbswish .55s ease-in-out 3}
+@keyframes rbswish{50%{transform:translateX(12%) rotate(5deg)}}
+.rb-s.spin>img{animation:rbspin 1.1s ease-in}
+@keyframes rbspin{60%{transform:scale(.75) rotateY(540deg)}}
+.rb-s.rolling>img{animation:rbroll .25s linear infinite}
+@keyframes rbroll{50%{transform:translateY(-1.2%)}}
+.rb-hero.cold>img{filter:saturate(calc(1 - var(--cold,1)*.55)) brightness(calc(1 + var(--cold,1)*.06)) drop-shadow(0 0 calc(var(--cold,1)*1.2cqw) rgba(120,200,255,.95))}
+.rb-hero.cold>img{animation:rbshiver .22s linear infinite}
+@keyframes rbshiver{25%{transform:translateX(-.5%)}75%{transform:translateX(.5%)}}
+.rb-hero.cold.hum>img{animation:rbtip .5s ease-in-out infinite}
+.rb-hero.rb-listening>img{filter:drop-shadow(0 0 1.4cqw rgba(255,214,70,.95))}
+.rb-hidden{opacity:0}
+.rb-gift{z-index:5}
+.rb-s.toKid{animation:rbtokid 1.1s cubic-bezier(.4,.1,.4,1) forwards}
+@keyframes rbtokid{to{left:55%;bottom:19%;height:30%}}
+
+.rb-obs{position:absolute;transform:translateX(-50%);z-index:3;transition:transform .6s,opacity .6s}
+.rb-obs .rb-size{height:100%;width:auto;max-width:none;display:block;visibility:hidden}
+.rb-piece{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.5,1) var(--d),opacity .35s ease-in calc(var(--d) + .45s)}
+.rb-obs.gone .rb-piece{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.7);opacity:0}
+.rb-obs.toBin .rb-piece{transform:translate(21cqw,-3cqw) rotate(var(--r)) scale(.15);opacity:0;transition:transform .9s cubic-bezier(.5,-.3,.7,1) calc(var(--d)*4),opacity .15s calc(var(--d)*4 + .85s)}
+.rb-obs.swept{transform:translateX(60%) scale(.4);opacity:0;transition:transform 1.6s ease-in,opacity .5s 1.2s}
+.rb-obs.jolt{animation:rbobs .38s ease-out}
+@keyframes rbobs{25%{transform:translateX(-52%) scale(1.04,.96)}65%{transform:translateX(-48.5%)}}
+.rb-cracks{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:.8cqw;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rb-cracks path{vector-effect:non-scaling-stroke;opacity:0;transition:opacity .15s}
+.rb-cracks path.on{opacity:.95}
+.rb-obs.gone .rb-cracks,.rb-obs.toBin .rb-cracks{display:none}
+.rb-bit{position:absolute;z-index:6;width:1.5cqw;height:1.5cqw;border-radius:.4cqw;pointer-events:none;box-shadow:0 .2cqh .4cqh rgba(60,70,110,.35);animation:rbbit .9s cubic-bezier(.2,.7,.5,1) forwards}
+@keyframes rbbit{60%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}to{transform:translate(var(--dx),calc(var(--dy) + 9cqw)) rotate(var(--r));opacity:0}}
+
+/* крупное слово: слева сверху, не на герое */
+.rb-say{position:absolute;left:2.5%;top:14%;z-index:7;white-space:nowrap;max-width:44%;background:#fffaf1;border-radius:2.6cqw;padding:1.4cqh 2.4cqw;font-weight:800;font-size:5.6cqw;line-height:1.1;color:#c4561f;box-shadow:var(--shadow);pointer-events:none}
+.rb-say.long{font-size:3.3cqw}
+.rb-say.in{animation:ngpop .5s cubic-bezier(.3,1.6,.5,1) both}
+.rb-dots{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);z-index:6;display:flex;gap:1.4cqw}
+.rb-dots i{width:3cqw;height:3cqw;border-radius:50%;background:rgba(255,250,241,.9);box-shadow:0 .4cqh .8cqh rgba(60,70,110,.35);transition:.25s}
+.rb-dots i.on{background:#ffcf33;transform:scale(1.25)}
+.rb-bar{position:absolute;right:6%;top:24%;bottom:20%;width:3.6cqw;z-index:6;border-radius:99px;background:rgba(255,250,241,.92);box-shadow:var(--shadow);padding:.5cqw}
+.rb-bar i{position:absolute;left:.5cqw;right:.5cqw;bottom:.5cqw;max-height:calc(100% - 1cqw);border-radius:99px;background:linear-gradient(#ffe35c,#f59a23)}
+.rb-bar b{position:absolute;left:50%;bottom:105%;transform:translateX(-50%);font-size:3.2cqw}
+.rb-ring{position:absolute;left:50%;top:56%;width:46cqw;height:46cqw;transform:translate(-50%,-50%) scale(calc(.25 + var(--g,0)*.75));z-index:2;border-radius:50%;pointer-events:none;opacity:calc(var(--g,0));background:radial-gradient(circle,rgba(255,233,130,.9) 0 22%,rgba(255,190,70,.45) 45%,rgba(255,190,70,0) 70%)}
+.rb-zz{position:absolute;left:59%;top:34%;z-index:6;pointer-events:none}
+.rb-zz i{position:absolute;font-style:normal;font-weight:800;font-size:4cqw;color:#5b7bd0;-webkit-text-stroke:.5cqw #fffaf1;paint-order:stroke fill;animation:rbzz 2.4s ease-out infinite;opacity:0}
+.rb-zz i:nth-child(2){animation-delay:.8s}.rb-zz i:nth-child(3){animation-delay:1.6s}
+@keyframes rbzz{20%{opacity:1}to{transform:translate(7cqw,-9cqw) scale(1.5);opacity:0}}
+.rb-flake{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;font-size:4cqw;color:#fff;text-shadow:0 0 .8cqw #4f9fe0,0 0 .3cqw #4f9fe0;pointer-events:none}
+.rb-flake.fly{transition:all 1.1s ease-out;left:82%;top:16%;opacity:0}
+.rb-hush{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:7;white-space:nowrap;font-weight:800;font-size:3cqw;color:#fffaf1;background:rgba(74,88,150,.92);border-radius:99px;padding:1cqh 2.4cqw;pointer-events:none}
+.rb-hush:empty{display:none}
+/* части моста: все в одном месте, каждая показывает свой кусок картинки */
+.rb-seg{position:absolute;left:32.2%;bottom:31%;width:35.6%;height:auto;z-index:2;pointer-events:none}
+.rb-seg.air{animation:rbair 1.2s ease-in-out infinite;filter:drop-shadow(0 0 1cqw rgba(255,224,90,.95))}
+@keyframes rbair{0%,100%{transform:translateY(-15cqh)}50%{transform:translateY(-18cqh)}}
+.rb-seg.ready{filter:drop-shadow(0 0 1.6cqw rgba(255,224,90,1))}
+.rb-seg.land{animation:rbland .6s cubic-bezier(.4,1.5,.5,1) both}
+@keyframes rbland{from{transform:translateY(-16cqh)}to{transform:none}}
+.rb-bridge .rb-say{left:0;right:0;margin:0 auto;width:max-content;top:15%}
+/* что спрятано во льду: силуэт внутри ледяного шара */
+.rb-secret{position:absolute;left:64%;bottom:13%;width:25cqw;height:25cqw;transform:translateX(-50%);z-index:3;border-radius:44% 48% 40% 46%;background:radial-gradient(circle at 34% 28%,#fff 0 6%,rgba(214,242,255,.96) 22%,rgba(135,201,238,.94) 100%);box-shadow:inset 0 0 3cqw #fff,0 1cqh 2cqh rgba(60,70,110,.3);display:grid;place-items:center;transition:transform .4s,opacity .4s}
+.rb-secret img{width:72%;height:72%;object-fit:contain;opacity:.42;filter:blur(.35cqw) saturate(.6)}
+.rb-secret.rb-listening{transform:translateX(-50%) scale(1.07) rotate(3deg)}
+.rb-secret.open{transform:translateX(-50%) scale(1.5);opacity:0}
+
+/* микрофон */
+.rb-mic{position:absolute;right:1.6%;top:2.4%;z-index:9;display:flex;justify-content:flex-end}
+.rb-mic button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:99px;background:#fffaf1;color:#4a3b2e;box-shadow:var(--shadow)}
+.rb-micbtn{font-size:1.7cqw;padding:1.2cqh 1.6cqw}
+.rb-micon{display:none;gap:.9cqw;align-items:center;background:rgba(255,250,241,.95);border-radius:1.6cqw;padding:.9cqh 1.1cqw;box-shadow:var(--shadow)}
+.rb-mic.on .rb-micon{display:flex}
+.rb-meter{position:relative;width:1.4cqw;height:6.6cqh;border-radius:99px;background:#eadfcb;overflow:hidden}
+.rb-meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:#5bb36e}
+.rb-mictext{display:block;max-width:15cqw;font-weight:800;font-size:1.25cqw;line-height:1.2;color:#6d5c49}
+.rb-microw{display:flex;gap:.5cqw;margin-top:.5cqh}
+.rb-microw button{font-size:1.2cqw;padding:.4cqh .9cqw;min-width:2.8cqw;background:#f1e6d1;box-shadow:none}
+
+/* рассказ */
+.rb-storyroot{background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
+.rb-pic{position:absolute;left:0;right:0;margin:0 auto;top:13%;height:72%;aspect-ratio:16/9;border-radius:2cqw;box-shadow:var(--shadow);animation:ngpop .6s cubic-bezier(.3,1.4,.5,1) both;max-width:94%;object-fit:cover}
+.rb-storyroot .rb-say{white-space:normal;left:50%;top:auto;bottom:14%;transform:translateX(-50%);max-width:80%;width:max-content;text-align:center;font-size:2.8cqw}
+.rb-storyroot .rb-say.in{animation:none}
+.rb-storyroot .ng-top{max-width:92%}
+.rb-row{position:absolute;left:2%;right:2%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;align-content:center}
+.rb-row.slots{top:14%;height:31%}.rb-row.pool{top:51%;height:31%}
+.rb-row.many{grid-template-rows:1fr 1fr;gap:1cqh 1cqw;left:12%;right:12%}
+.rb-row.slots.many{top:12%;height:37%}.rb-row.pool.many{top:52%;height:37%}
+.rb-slot{position:relative;aspect-ratio:16/9;width:100%;align-self:center;border:.35cqw dashed #cda96c;border-radius:1.4cqw;background:rgba(255,250,241,.6);display:grid;place-items:center}
+.rb-slot b{font-size:3.4cqw;color:#cda96c}
+.rb-card{position:relative;border:0;padding:.35cqw;cursor:pointer;background:#fffaf1;border-radius:1.4cqw;box-shadow:var(--shadow);aspect-ratio:16/9;width:100%;align-self:center}
+.rb-card img{width:100%;height:100%;object-fit:cover;border-radius:1.1cqw;display:block}
+.rb-slot .rb-card{position:absolute;inset:0;height:100%;animation:ngpop .4s cubic-bezier(.3,1.6,.5,1) both}
+.rb-card:disabled{cursor:default}
+.rb-card.wrong{animation:ngshake .5s ease-in-out}
+.rb-card.hint{animation:rbready .55s ease-in-out 3}
+.rb-grid{position:absolute;left:3%;right:3%;top:14%;height:70%;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqh 1.4cqw;align-content:center}
+.rb-grid b{position:absolute;left:.8cqw;top:.8cqw;width:3cqw;height:3cqw;border-radius:50%;background:#f0a62b;color:#fff;font-size:1.8cqw;display:grid;place-items:center}
+.rb-grid .told b{background:#5b9d83}
+.rb-big{position:absolute;inset:11% 4% 13%;z-index:6;display:grid;place-items:center;cursor:pointer}
+.rb-big[hidden]{display:none}
+.rb-big img{max-width:100%;max-height:100%;height:100%;object-fit:contain;border-radius:2cqw;box-shadow:var(--shadow)}
+.rb-big img.film{animation:rbfilm 4.2s ease-out both}
+@keyframes rbfilm{from{opacity:0;transform:scale(.96)}12%{opacity:1}to{transform:scale(1.03)}}
+
+@media (max-width:900px){.rb-root .ng-btn{font-size:2.9cqw}.rb-root .ng-btn.soft{font-size:2.4cqw}.rb-root .ng-top{font-size:3.2cqw;max-width:56%}.rb-micbtn{font-size:2.4cqw}.rb-mictext{font-size:1.9cqw;max-width:20cqw}.rb-microw button{font-size:1.9cqw}}
+/* телефон: микрофон под подсказкой, а не поверх неё */
+@media (max-width:900px){.rb-mic{top:19%}.rb-bar{top:40%}.rb-root.rb-storyroot .ng-top{font-size:2.6cqw;max-width:96%;white-space:nowrap;top:1.2%}}
+/* картинки рассказа во весь кадр (замечание Александра 01.12): вопрос и кнопки лежат поверх */
+.rb-storyroot .rb-pic{left:0;top:0;margin:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;animation:rbfade .5s ease both}
+@keyframes rbfade{from{opacity:0}to{opacity:1}}
+.rb-big{inset:0;z-index:5;overflow:hidden}
+.rb-big img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
+.rb-big img.film{animation:rbfilm 4.2s ease-out both}
+@keyframes rbfilm{from{opacity:0;transform:scale(1)}12%{opacity:1}to{transform:scale(1.035)}}
+@media (min-width:901px){.rb-root.rb-storyroot .ng-top{top:1.2%;font-size:2.2cqw;padding:.6cqh 2.2cqw}}
