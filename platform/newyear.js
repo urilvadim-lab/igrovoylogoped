@@ -1,4 +1,4 @@
-/* Новогодний декор главной и раздела игр: гирлянда под шапкой, шапочка на птичке, редкий снег.
+/* Новогодний декор главной и раздела игр: гирлянда под шапкой, шапочка на птичке. Без снега (автору не понравился).
    Одна настройка: NY_ON = false убирает всё. Иначе декор сам показывается в даты FROM..TO.
    Посмотреть вне дат: добавить к адресу ?ny=1. В самих играх (lesson.html) файл не подключается. */
 (function () {
@@ -14,11 +14,8 @@
     ".nyg svg{display:block}.nyg .lamp{animation:nyg 3.6s ease-in-out infinite}" +
     "@keyframes nyg{0%,100%{opacity:1}50%{opacity:.55}}" +
     ".nyhat{position:absolute;pointer-events:none;overflow:visible;z-index:2}" +
-    ".nysnow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}" +
-    ".nysnow i{position:absolute;top:-14px;border-radius:50%;background:#9fc3cf;animation:nyfall linear infinite}" +
-    "@keyframes nyfall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(22px,52vh,0)}100%{transform:translate3d(-6px,106vh,0)}}" +
-    "@media (prefers-reduced-motion:reduce){.nysnow{display:none}.nyg .lamp{animation:none}}" +
-    "@media print{.nyg,.nysnow,.nyhat{display:none}}" +
+    "@media (prefers-reduced-motion:reduce){.nyg .lamp{animation:none}}" +
+    "@media print{.nyg,.nyhat{display:none}}" +
     (/^\/(index\.html)?$/.test(location.pathname) ? "@media (max-width:700px){header{margin-bottom:18px}}" : "");
   document.head.appendChild(css);
 
@@ -77,15 +74,4 @@
     if (logo.complete) place(); else logo.addEventListener("load", place);
     window.addEventListener("resize", place);
   }
-
-  /* редкий снег: нажатиям не мешает */
-  var snow = document.createElement("div"); snow.className = "nysnow"; snow.setAttribute("aria-hidden", "true");
-  var count = window.innerWidth < 700 ? 10 : 22, html = "";
-  for (var k = 0; k < count; k++) {
-    var size = 3 + (k % 4) * 1.4, dur = 14 + (k * 7) % 13;
-    html += '<i style="left:' + ((k + .5) / count * 100 + ((k * 37) % 7 - 3)) + "%;width:" + size + "px;height:" + size +
-      "px;opacity:" + (.35 + (k % 3) * .15) + ";animation-duration:" + dur + "s;animation-delay:-" + (k * 5.3 % dur).toFixed(1) + 's"></i>';
-  }
-  snow.innerHTML = html;
-  document.body.appendChild(snow);
 })();
