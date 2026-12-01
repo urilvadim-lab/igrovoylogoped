@@ -1,4 +1,4 @@
-/* Новогодний декор раздела игр: гирлянда под шапкой, шапочка на птичке, редкий снег.
+/* Новогодний декор главной и раздела игр: гирлянда под шапкой, шапочка на птичке, редкий снег.
    Одна настройка: NY_ON = false убирает всё. Иначе декор сам показывается в даты FROM..TO.
    Посмотреть вне дат: добавить к адресу ?ny=1. В самих играх (lesson.html) файл не подключается. */
 (function () {
@@ -18,7 +18,8 @@
     ".nysnow i{position:absolute;top:-14px;border-radius:50%;background:#9fc3cf;animation:nyfall linear infinite}" +
     "@keyframes nyfall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(22px,52vh,0)}100%{transform:translate3d(-6px,106vh,0)}}" +
     "@media (prefers-reduced-motion:reduce){.nysnow{display:none}.nyg .lamp{animation:none}}" +
-    "@media print{.nyg,.nysnow,.nyhat{display:none}}";
+    "@media print{.nyg,.nysnow,.nyhat{display:none}}" +
+    (/^\/(index\.html)?$/.test(location.pathname) ? "@media (max-width:700px){header{margin-bottom:18px}}" : "");
   document.head.appendChild(css);
 
   /* гирлянда: мягкие провисающие дуги и тёплые лампочки по всей ширине */
@@ -48,6 +49,14 @@
   garland();
   window.addEventListener("resize", garland);
 
+  /* на главной гирлянда видна только у верха страницы, чтобы при прокрутке не лежать на тексте */
+  if (/^\/(index\.html)?$/.test(location.pathname)) {
+    box.style.transition = "opacity .3s";
+    var fade = function () { box.style.opacity = window.pageYOffset > 40 ? "0" : "1"; };
+    fade();
+    window.addEventListener("scroll", fade, { passive: true });
+  }
+
   /* шапочка: сидит на голове птички (координаты в долях картинки логотипа) */
   if (logo) {
     var link = logo.parentNode;
@@ -69,7 +78,7 @@
     window.addEventListener("resize", place);
   }
 
-  /* редкий снег: только на страницах раздела, нажатиям не мешает */
+  /* редкий снег: нажатиям не мешает */
   var snow = document.createElement("div"); snow.className = "nysnow"; snow.setAttribute("aria-hidden", "true");
   var count = window.innerWidth < 700 ? 10 : 22, html = "";
   for (var k = 0; k < count; k++) {
