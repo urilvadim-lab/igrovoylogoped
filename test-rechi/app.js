@@ -4,13 +4,27 @@
   var BABY = window.TR_GROUP === "baby";   /* страница /test-rechi/do-2-let/ */
   var ANSWERS = [["y", "Да", "обычно получается самостоятельно"], ["m", "Иногда", "получается не всегда или только с подсказкой"], ["n", "Нет", "ребёнок этого не делает"], ["x", "Не знаю", "не было возможности это заметить"]];
   var s = fresh();
-  /* Статистика: только шаги «начали / получили результат / открыли занятие». Ответы, возраст и итог не передаются. */
+  /* Статистика: только шаги «начали / получили результат / открыли занятие». Ответы и итог не передаются; возраст уходит только в нашу таблицу (ageStat ниже). */
   var sent = {};
   function stat(step) {
     try {
       if (sent[step] || location.hostname !== "igrovoylogoped.ru" || !window.ym) return;
       if (localStorage.getItem("igl_staff") || (JSON.parse(localStorage.getItem("igl_cab") || "{}") || {}).full === true) return;
       sent[step] = 1; window.ym(114300635, "params", { "Тест речи": BABY ? step + " (до 2 лет)" : step });
+    } catch (e) {}
+  }
+  /* Счётчик возраста: когда человек дошёл до результата, в нашу таблицу уходит одна строка:
+     раздел («до 2 лет» или «2-6 лет») и возраст ребёнка. Ни ответов, ни итога, ни имён, ни почты.
+     Ссылку на таблицу-скрипт дать в STATS_URL (см. stats\README.md); пока она пуста, ничего не отправляется. */
+  var STATS_URL = "https://script.google.com/macros/s/AKfycbyfb0v-fUxu_h9cc5lSMkUl-vB1egxDNwq5Qxz5X0uRPJ9vSVFooCyk2gu8M6DRtLOVoA/exec";
+  var statSent = false;
+  function ageStat() {
+    try {
+      if (statSent || !STATS_URL || location.hostname !== "igrovoylogoped.ru" || !s.age || !AGES[s.age]) return;
+      if (localStorage.getItem("igl_staff") || (JSON.parse(localStorage.getItem("igl_cab") || "{}") || {}).full === true) return;
+      statSent = true;
+      fetch(STATS_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ g: BABY ? "до 2 лет" : "2-6 лет", a: AGES[s.age].label }) });
     } catch (e) {}
   }
   function fresh() { return { step: "start", age: "", stage: "", two: false, i: 0, a: [], sig: [] }; }
@@ -360,7 +374,7 @@
     else if (d.stage) { s.stage = d.stage; mark(b); }
     else if (d.ans) { s.a[s.i] = d.ans; mark(b); }
     else if (d.go === "guide") { stat("1) начали"); s.step = "guide"; draw(true); }
-    else if (d.go === "result") { stat("2) получили результат"); s.step = "result"; draw(true); }
+    else if (d.go === "result") { stat("2) получили результат"); ageStat(); s.step = "result"; draw(true); }
     else if (d.go === "babyage") { s.i = 0; s.step = s.age === "b0" ? "young" : "q"; draw(true); }
     else if (d.go === "nextq") { if (s.i < last) s.i++; else s.step = "signals"; draw(false); }
     else if (d.go === "prev") { if (s.i > 0) s.i--; else s.step = BABY ? "age" : "stage"; draw(false); }
