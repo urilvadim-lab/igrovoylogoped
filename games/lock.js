@@ -125,6 +125,9 @@
   var box = null, over = false, acts = 0, fresh = false, lastWin = 0, touched = false, taps = 0, wallTimer = 0;
   /* «Рассказываем по картинкам» (30.11.2026): первая история открыта целиком, остальные по подписке */
   var STORY = num === 1;
+  /* «Разбуди робота» (02.12.2026): гостю открыта только первая часть, «Проснись», целиком, без счётчика пробных действий.
+     Число = сколько заданий уровня открыто. */
+  var PARTLY = num === 40, OPEN = [99];
   var GIVES = "По подписке открыты все занятия целиком, занятие на каждый день, вся артикуляционная гимнастика и новые занятия без доплаты.";
   function wall() {
     over = true;
@@ -132,6 +135,7 @@
     if (box) return;
     box = document.createElement("div");
     box.className = "gate";
+    var back2 = PARTLY ? "‹ Вернуться к открытым заданиям" : "‹ Вернуться к первой истории";
     var title = STORY ? "Эта история открывается по подписке" : "Это только начало игры";
     var ny = Date.now() <= Date.parse("2026-12-31T23:59:59+03:00");   /* новогодняя скидка: после 31.12 блок пропадает сам */
     box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='" + title + "'><h2>" + title + "</h2>" +
@@ -144,16 +148,32 @@
       "<div class='gfoot'>" + (selling ? "<a class='gin' href='kabinet/?from=wall_login' target='_top'>Уже подписаны? Войти</a>" : "") +
       "<a href='index.html' target='_top'>Другие игры</a></div>" +
       "<small>Вопросы: <a href='mailto:igrovoylogoped@gmail.com'>igrovoylogoped@gmail.com</a></small></div>";
-    if (STORY) {
+    if (STORY || PARTLY) {
       var holder = box.firstChild;
-      var back = document.createElement("button"); back.type = "button"; back.className = "gback"; back.textContent = "‹ Вернуться к первой истории";
-      back.onclick = function () { box.remove(); box = null; over = false; };
+      var back = document.createElement("button"); back.type = "button"; back.className = "gback"; back.textContent = back2;
+      back.onclick = function () { box.remove(); box = null; over = false; if (PARTLY) window.go(0); };
       holder.querySelector(".gfoot").appendChild(back);   /* в одной строке со ссылками: помещается и на низком экране */
     }
     document.body.appendChild(box);
     try { if (window.stopMic) window.stopMic(); } catch (e) {}
   }
   function wallSoon() { over = true; if (!box && !wallTimer) wallTimer = setTimeout(wall, 1800); }
+
+  if (PARTLY) {
+    var opened = function (i, s) { return i < OPEN.length && !(s > OPEN[i]); };
+    var goP = window.go, setP = window.setSub;
+    window.go = function (i, s, quiet) {
+      var j = Math.max(0, Math.min(PICS.length - 1, i));
+      return opened(j, s) ? goP(j, s, quiet) : wall();
+    };
+    window.setSub = function (s) { return opened(cur, s) ? setP(s) : wall(); };
+    window.addEventListener("keydown", function (e) { if (box) e.stopImmediatePropagation(); }, true);
+    var marks = document.getElementById("dots");
+    if (marks) [].forEach.call(marks.children, function (d, i) { if (i >= OPEN.length) d.classList.add("locked"); });
+    window.showFinale = function () { return wall(); };
+    window.IGL_GATE = { total: PICS.length, free: OPEN.length, first: 0, partly: OPEN };
+    return;
+  }
 
   /* выполненное задание: несколько реакций подряд считаются за одну */
   function success() {

@@ -92,14 +92,54 @@
 .rb-mic{position:absolute;right:1.6%;top:2.4%;z-index:9;display:flex;justify-content:flex-end}
 .rb-mic button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:99px;background:#fffaf1;color:#4a3b2e;box-shadow:var(--shadow)}
 .rb-micbtn{font-size:1.7cqw;padding:1.2cqh 1.6cqw}
-.rb-micon{display:none;gap:.9cqw;align-items:center;background:rgba(255,250,241,.95);border-radius:1.6cqw;padding:.9cqh 1.1cqw;box-shadow:var(--shadow)}
+.rb-micon{display:none;flex-direction:column;align-items:stretch;gap:.5cqh;width:19cqw;background:rgba(255,250,241,.95);border-radius:1.4cqw;padding:.8cqh .9cqw;box-shadow:var(--shadow)}
 .rb-mic.on .rb-micon{display:flex}
-.rb-meter{position:relative;width:1.4cqw;height:6.6cqh;border-radius:99px;background:#eadfcb;overflow:hidden}
-.rb-meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:#5bb36e}
-.rb-mictext{display:block;max-width:15cqw;font-weight:800;font-size:1.25cqw;line-height:1.2;color:#6d5c49}
-.rb-microw{display:flex;gap:.5cqw;margin-top:.5cqh}
-.rb-microw button{font-size:1.2cqw;padding:.4cqh .9cqw;min-width:2.8cqw;background:#f1e6d1;box-shadow:none}
-
+/* полоска громкости: черта = порог, розовая зона справа = громко (видна у совят) */
+.rb-meter{position:relative;height:1.8cqh;min-height:7px;border-radius:99px;background:#eadfcb;overflow:hidden}
+.rb-meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:#b9ab93}
+.rb-meter.rb-hear i{background:#5bb36e}
+.rb-meter u{position:absolute;top:0;bottom:0;width:.3cqw;min-width:2px;margin-left:-.15cqw;background:#4a3b2e}
+.rb-meter s{position:absolute;top:0;bottom:0;right:0;background:#f4c3b4;display:none}
+.rb-root:has(.rb-owls) .rb-meter s{display:block}
+.rb-root:has(.rb-owls) .rb-meter.rb-loud i{background:#e0724f}
+.rb-mictext{display:block;font-weight:800;font-size:1.05cqw;line-height:1.2;color:#6d5c49;text-align:center}
+.rb-microw{display:flex;gap:.5cqw}
+.rb-microw button{flex:1;font-size:1.15cqw;padding:.4cqh .4cqw;background:#f1e6d1;box-shadow:none;white-space:nowrap}
+/* у совят полоска внизу справа, чтобы не закрывать их */
+.rb-root:has(.rb-owls) .rb-mic{top:auto;bottom:13%}
+.rb-root:has(.rb-owls) .rb-hush{left:36%;top:30%}
+/* пробуждение: комната из ночи в утро, кровать и вставший робот */
+.rb-morning{pointer-events:none;opacity:0;transition:opacity .25s linear}
+.rb-night{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(18,24,78,.5),rgba(30,30,90,.38));transition:opacity .25s linear}
+.rb-bedr>img,.rb-up>img{filter:brightness(calc(.82 + var(--l,1)*.18)) drop-shadow(0 1cqh .8cqh rgba(40,40,80,.35))}
+.rb-bedr>img{animation:rbsleep 3.2s ease-in-out infinite}
+@keyframes rbsleep{50%{transform:scale(1.006,1.018)}}
+.rb-up>img{animation:ngbreathe 3s ease-in-out infinite}
+.rb-s.rb-bedr.stir>img{animation:rbstir .5s ease-in-out infinite}
+@keyframes rbstir{25%{transform:rotate(-.9deg) scale(1.012,1.03)}75%{transform:rotate(.9deg) scale(1.012,1.03)}}
+.rb-s.rb-up.stir>img{animation:rbreach .8s ease-in-out infinite}
+@keyframes rbreach{50%{transform:scale(.97,1.07) rotate(1.5deg)}}
+.rb-s.pop>img{animation:rbpop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rbpop{0%{transform:scale(1.04,.9)}60%{transform:scale(.98,1.05)}}
+.rb-zz.rb-zbed{left:47%;top:30%;transition:opacity .2s}
+/* окно настройки микрофона */
+.rb-setup{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(40,45,80,.45)}
+.rb-sbox{width:62%;box-sizing:border-box;background:#fffaf1;border-radius:2cqw;padding:2.4cqw 3cqw;box-shadow:var(--shadow);text-align:center;color:#4a3b2e;animation:ngpop .4s cubic-bezier(.3,1.4,.5,1) both}
+.rb-sbox h4{margin:0 0 .8cqw;font-size:2.5cqw}
+.rb-sbox p{margin:0 0 1.6cqw;font-size:1.8cqw;line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;font-weight:700}
+.rb-sbox .rb-meter{height:3.4cqw}
+.rb-sbox label{display:flex;align-items:center;gap:1cqw;margin:1.4cqw 0;font-size:1.3cqw;font-weight:800;color:#6d5c49}
+.rb-sbox input{flex:1;min-width:0;accent-color:#4a3b2e;height:2.4cqw;cursor:pointer}
+.rb-sbtns{display:flex;justify-content:center;gap:1.2cqw}
+.rb-sbtns button{font:inherit;font-weight:800;font-size:1.65cqw;border:0;cursor:pointer;border-radius:99px;padding:.9cqw 2cqw;background:#f1e6d1;color:#4a3b2e}
+.rb-sbtns button.main{background:#4f9b6b;color:#fff}
+/* совята открывают глаза от громкого голоса */
+.rb-owls{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.rb-owls g,.rb-owls text{opacity:0;transition:opacity .15s}
+.rb-owls.on g{opacity:1;animation:rbblink 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.rb-owls text{font:800 46px Nunito,system-ui,sans-serif;fill:#fffaf1;stroke:#4a5896;stroke-width:9;paint-order:stroke;text-anchor:middle}
+.rb-owls.on text{opacity:1}
+@keyframes rbblink{0%,86%,100%{transform:none}92%{transform:scaleY(.15)}}
 /* рассказ */
 .rb-storyroot{background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
 .rb-pic{position:absolute;left:0;right:0;margin:0 auto;top:13%;height:72%;aspect-ratio:16/9;border-radius:2cqw;box-shadow:var(--shadow);animation:ngpop .6s cubic-bezier(.3,1.4,.5,1) both;max-width:94%;object-fit:cover}
@@ -127,7 +167,7 @@
 .rb-big img.film{animation:rbfilm 4.2s ease-out both}
 @keyframes rbfilm{from{opacity:0;transform:scale(.96)}12%{opacity:1}to{transform:scale(1.03)}}
 
-@media (max-width:900px){.rb-root .ng-btn{font-size:2.9cqw}.rb-root .ng-btn.soft{font-size:2.4cqw}.rb-root .ng-top{font-size:3.2cqw;max-width:56%}.rb-micbtn{font-size:2.4cqw}.rb-mictext{font-size:1.9cqw;max-width:20cqw}.rb-microw button{font-size:1.9cqw}}
+@media (max-width:900px){.rb-root .ng-btn{font-size:2.9cqw}.rb-root .ng-btn.soft{font-size:2.4cqw}.rb-root .ng-top{font-size:3.2cqw;max-width:56%}.rb-micbtn{font-size:2.4cqw}.rb-micon{width:30cqw}.rb-mictext{display:none}.rb-microw button{font-size:1.8cqw}.rb-sbox{width:84%}.rb-sbox h4{font-size:3.6cqw}.rb-sbox p{font-size:2.8cqw}.rb-sbox label{font-size:2.1cqw}.rb-sbtns button{font-size:2.6cqw}}
 /* телефон: микрофон под подсказкой, а не поверх неё */
 @media (max-width:900px){.rb-mic{top:19%}.rb-bar{top:40%}.rb-root.rb-storyroot .ng-top{font-size:2.6cqw;max-width:96%;white-space:nowrap;top:1.2%}}
 /* картинки рассказа во весь кадр (замечание Александра 01.12): вопрос и кнопки лежат поверх */

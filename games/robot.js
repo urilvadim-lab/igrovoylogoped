@@ -16,8 +16,15 @@ const base={make:NG.make,render:NG.render,side:NG.side,stop:NG.stop,pos:NG.pos};
 const mine=()=>PICS[cur]&&PICS[cur].t==="robot";
 
 /* ---------- микрофон ---------- */
-let M=null, deafUntil=0, holdDeaf=false, sens=1.6;
-try{ sens=+localStorage.getItem("rbsens")||1.6; }catch(e){}
+/* громкость меряется в долях шкалы 0..1 (от -60 до -10 дБ); черта th настраивается по голосу или ползунком */
+let M=null, deafUntil=0, holdDeaf=false, setup=null;
+const cfg={th:.42,gap:.34,done:false};
+try{ Object.assign(cfg,JSON.parse(localStorage.getItem("rbmic")||"{}")); }catch(e){}
+const save=()=>{ try{ localStorage.setItem("rbmic",JSON.stringify(cfg)); }catch(e){} };
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scale=rms=>clamp((20*Math.log10(rms+1e-6)+60)/50,0,1);
+const thr=()=>Math.max(cfg.th,(M&&M.noise||0)+.06);
+const loudAt=()=>Math.min(.97,thr()+cfg.gap);
 /* собственные звуки игры микрофон не должен принимать за голос */
 const deaf=ms=>{ deafUntil=Math.max(deafUntil,performance.now()+ms); };
 const snd=(n,ms)=>{ deaf(ms||650); fx(n); };
@@ -30,49 +37,93 @@ async function micOn(){
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     const ac=new (window.AudioContext||window.webkitAudioContext)(), an=ac.createAnalyser(); an.fftSize=1024; ac.createMediaStreamSource(stream).connect(an);
-    M={stream,ac,an,buf:new Float32Array(an.fftSize),cal:[],base:0,voiced:false,on:0,off:0,lvl:0,last:performance.now()};
+    M={stream,ac,an,buf:new Float32Array(an.fftSize),cal:[],base:0,noise:0,voiced:false,on:0,off:0,lvl:0,last:performance.now()};
     requestAnimationFrame(tick);
   }catch(e){ micText("Микрофон не включился. Играйте кнопками."); return; }
   micUI();
+  if(!cfg.done) openSetup(true);
 }
-function micOff(){ if(!M) return; try{ M.stream.getTracks().forEach(t=>t.stop()); M.ac.close(); }catch(e){} M=null; }
+function micOff(){ if(!M) return; try{ M.stream.getTracks().forEach(t=>t.stop()); M.ac.close(); }catch(e){} M=null; closeSetup(); }
 function tick(now){
   if(!M) return; if(!mine()){ micOff(); return; }
   requestAnimationFrame(tick);
   const dt=Math.min(.06,(now-M.last)/1000); M.last=now;
   M.an.getFloatTimeDomainData(M.buf); let sum=0; for(let i=0;i<M.buf.length;i++) sum+=M.buf[i]*M.buf[i];
   const rms=Math.sqrt(sum/M.buf.length); M.rms=rms; M.frames=(M.frames||0)+1;
-  if(M.cal.length<45){ M.cal.push(rms); if(M.cal.length===45){ const q=M.cal.slice().sort((a,b)=>a-b); M.base=q[33]; micUI(); } return; }
-  const quietNow=holdDeaf||now<deafUntil;
-  const lvl=quietNow?0:Math.max(0,Math.min(1.6,(rms-M.base*1.5-.004)*sens*12));
-  M.lvl+=(lvl-M.lvl)*Math.min(1,dt*18);
-  const m=document.querySelector(".slide.active .rb-meter i"); if(m) m.style.height=Math.min(100,M.lvl*85)+"%";
-  /* начало и конец одного «звучания»: так считаются слоги, сказанные с паузами */
+  if(M.cal.length<45){ M.cal.push(rms); if(M.cal.length===45){ const q=M.cal.slice().sort((a,b)=>a-b); M.base=q[22]; M.noise=Math.min(.6,scale(M.base)); micUI(); setupText(); paintMeters(); } return; }
+  const quietNow=holdDeaf||now<deafUntil, raw=quietNow?0:scale(rms);
+  M.lvl+=(raw-M.lvl)*Math.min(1,dt*25);
+  paintMeters();
+  if(setup){ listenSetup(raw,dt); return; }
+  /* начало и конец одного «звучания»: так считаются слоги, сказанные с паузами; щелчок короче порога по времени */
   let onset=false;
-  if(M.lvl>.09){ M.off=0; M.on+=dt; if(!M.voiced&&M.on>.06){ M.voiced=true; onset=true; } }
-  else if(M.lvl<.05){ M.on=0; M.off+=dt; if(M.voiced&&M.off>.12) M.voiced=false; }
-  if(task) task(M.voiced&&!quietNow,M.lvl,dt,onset);
+  if(M.lvl>thr()){ M.off=0; M.on+=dt; if(!M.voiced&&M.on>.08){ M.voiced=true; onset=true; } }
+  else if(M.lvl<thr()-.05){ M.on=0; M.off+=dt; if(M.voiced&&M.off>.12) M.voiced=false; }
+  if(task) task(M.voiced&&!quietNow,M.lvl,dt,onset,!quietNow&&M.lvl>loudAt());
 }
 const ready=()=>M&&M.cal.length>=45;
-window.RB_MIC=()=>M&&{lvl:+M.lvl.toFixed(3),base:+M.base.toFixed(4),frames:M.frames||0,rms:+(M.rms||0).toFixed(4)};
+window.RB_MIC=()=>M&&{lvl:+M.lvl.toFixed(3),noise:+M.noise.toFixed(3),th:+thr().toFixed(3),loud:+loudAt().toFixed(3),frames:M.frames||0,rms:+(M.rms||0).toFixed(4)};
 function micText(t){ const e=document.querySelector(".slide.active .rb-mictext"); if(e) e.textContent=t; }
 function micUI(){
   const box=document.querySelector(".slide.active .rb-mic"); if(!box) return;
   box.classList.toggle("on",!!M);
   box.querySelector(".rb-micbtn").hidden=!!M;
-  micText(!M?"":!ready()?"Тишина секунду, настраиваюсь…":holdDeaf?"Не слушаю: говорит взрослый":"Слушаю");
+  micText(!M?"":!ready()?"Тишина секунду…":holdDeaf?"Не слушаю: говорит взрослый":"Слышит то, что правее черты");
+  paintMeters();
+}
+const METER='<div class="rb-meter"><s></s><i></i><u></u></div>';
+function paintMeters(){
+  if(!M) return;
+  document.querySelectorAll(".slide.active .rb-meter").forEach(m=>{ const s=m.children[0], i=m.children[1], u=m.children[2];
+    i.style.width=M.lvl*100+"%"; u.style.left=thr()*100+"%"; s.style.left=loudAt()*100+"%";
+    m.classList.toggle("rb-hear",M.lvl>thr()); m.classList.toggle("rb-loud",M.lvl>loudAt()); });
 }
 function micBox(R){
   const e=h(`<div class="rb-mic"><button type="button" class="rb-micbtn">🎤 Включить микрофон</button>
-    <div class="rb-micon"><div class="rb-meter"><i></i></div><div><span class="rb-mictext"></span>
-    <div class="rb-microw"><button type="button" data-a="less" aria-label="Слушать хуже">−</button><button type="button" data-a="more" aria-label="Слушать лучше">+</button><button type="button" data-a="hold">${holdDeaf?"👂 Слушать":"🙊 Пауза"}</button></div></div></div></div>`);
+    <div class="rb-micon">${METER}<div class="rb-microw"><button type="button" data-a="setup">⚙ Настроить</button><button type="button" data-a="hold">${holdDeaf?"👂 Слушать":"🙊 Пауза"}</button></div><span class="rb-mictext"></span></div></div>`);
   R.appendChild(e);
   e.querySelector(".rb-micbtn").onclick=ev=>{ ev.stopPropagation(); micOn(); };
-  e.querySelectorAll("[data-a]").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); const a=b.dataset.a;
-    if(a==="hold"){ holdDeaf=!holdDeaf; b.textContent=holdDeaf?"👂 Слушать":"🙊 Пауза"; micUI(); return; }
-    sens=Math.max(.5,Math.min(5,sens*(a==="more"?1.3:1/1.3))); try{ localStorage.setItem("rbsens",sens); }catch(x){}
-    micText(a==="more"?"Слушаю чутче":"Слушаю строже"); });
+  e.querySelectorAll("[data-a]").forEach(b=>b.onclick=ev=>{ ev.stopPropagation();
+    if(b.dataset.a==="hold"){ holdDeaf=!holdDeaf; b.textContent=holdDeaf?"👂 Слушать":"🙊 Пауза"; micUI(); return; }
+    openSetup(false); });
   micUI();
+}
+/* окно настройки: auto = сразу подбирать черту по спокойному голосу */
+function openSetup(auto){
+  const R=document.querySelector(".slide.active .rb-root"); if(!R||!M) return;
+  closeSetup();
+  if(holdDeaf){ holdDeaf=false; const b=R.querySelector('[data-a="hold"]'); if(b) b.textContent="🙊 Пауза"; micUI(); }
+  const el=h(`<div class="rb-setup"><div class="rb-sbox" role="dialog" aria-label="Настройка микрофона"><h4>Настроим микрофон</h4><p></p>${METER}
+    <label><span>Слышит тихое</span><input type="range" min="0.12" max="0.85" step="0.01" aria-label="Черта чувствительности"><span>Только голос</span></label>
+    <div class="rb-sbtns"><button type="button" data-a="again">Подобрать по голосу</button><button type="button" data-a="ok" class="main">Готово</button></div></div></div>`);
+  R.appendChild(el);
+  setup={el,phase:auto?"voice":"hand",got:[],t:0,wait:0};
+  const range=el.querySelector("input"); range.value=cfg.th;
+  range.oninput=()=>{ cfg.th=+range.value; cfg.done=true; save(); paintMeters(); };
+  ["click","pointerdown","keydown"].forEach(n=>el.addEventListener(n,ev=>ev.stopPropagation()));
+  el.querySelector('[data-a="again"]').onclick=()=>{ setup.phase="voice"; setup.got=[]; setup.t=0; setup.wait=0; setupText(); };
+  el.querySelector('[data-a="ok"]').onclick=()=>{ cfg.done=true; save(); closeSetup(); deaf(500); };
+  setupText(); paintMeters();
+}
+function closeSetup(){ if(!setup) return; setup.el.remove(); setup=null; }
+function setupText(){
+  if(!setup) return;
+  setup.el.querySelector("p").innerHTML=!ready()?"Секунду тишины…":
+    setup.phase==="voice"?"Скажите спокойно, обычным голосом: <b>«А-а-а»</b>":
+    setup.phase==="done"?"<b>Готово!</b> Скажите ещё раз: полоска должна заходить за черту. А от шороха нет.":
+    "Двигайте черту: от шороха полоска не должна до неё доходить, а от спокойного голоса должна.";
+}
+function setupHint(x){ const p=setup.el.querySelector("p"); if(p.textContent!==x) p.textContent=x; }
+function listenSetup(raw,dt){
+  if(setup.phase!=="voice"||!ready()) return;
+  /* шорох тише голоса: сначала берём только уверенный звук, а если микрофон тихий и за 6 с его нет, то и слабее */
+  setup.wait+=dt; if(setup.wait>6&&!setup.got.length) setupHint("Плохо слышу. Скажите чуть ближе к микрофону");
+  if(raw<Math.max(M.noise+.12,setup.wait>6?.2:.34)) return;
+  setup.got.push(raw); setup.t+=dt; if(setup.t<1.2) return;
+  const q=setup.got.sort((a,b)=>a-b), voice=q[Math.floor(q.length/2)];
+  cfg.th=+clamp(voice-.16,Math.max(.12,M.noise+.08),.85).toFixed(2);
+  cfg.gap=+clamp(voice+.17-cfg.th,.22,.5).toFixed(2);            /* «громко» = заметно громче спокойного голоса */
+  cfg.done=true; save(); setup.phase="done"; setup.el.querySelector("input").value=cfg.th; setupText();
 }
 
 /* ---------- общие детали кадра ---------- */
@@ -90,7 +141,7 @@ function spr(R,name,x,b,ht,cls){ const e=h(`<div class="rb-s ${cls||""}" style="
 function hero(R,pose,x,b){ const e=spr(R,S.pose[pose],x,b===undefined?13:b,S.H1,"rb-hero"); setPose(e,pose); return e; }
 function setPose(e,pose){ e.dataset.pose=pose; e.firstChild.src=IMG(S.pose[pose]); e.style.height=(S.sheet1.includes(pose)?S.H1:S.H2)+"%"; }
 /* разовые движения не должны копиться: иначе старое (например кручение) запускается второй раз */
-const ONCE=["hop","jolt","lunge","bigjump","swish","spin","drop"];
+const ONCE=["pop","hop","jolt","lunge","bigjump","swish","spin","drop"];
 function anim(e,c){ if(ONCE.includes(c)) e.classList.remove(...ONCE); else e.classList.remove(c); void e.offsetWidth; e.classList.add(c); }
 function move(e,x,ms){ e.style.transition=`left ${ms}ms cubic-bezier(.45,.05,.55,.95)`; void e.offsetWidth; e.style.left=x+"%"; }
 const stars=(R,x,y,n)=>gxStars(R,x,y,n||14);
@@ -126,16 +177,34 @@ function cheer(R,text){ top(R,text||"Получилось!"); wordCard(R,""); ya
 /* ---------- задания ---------- */
 const TYPES={};
 
+/* пробуждение по шагам: нужен тянущийся звук; шорох и короткий выкрик не в счёт, в тишине робот снова задрёмывает */
 TYPES.wake=(R,st,s,k,n)=>{
-  const e=hero(R,"sleep",50); anim(e,"snore");
-  const z=h('<div class="rb-zz"><i>z</i><i>z</i><i>z</i></div>'); R.appendChild(z);
-  const flake=s.flake?R.appendChild(h('<div class="rb-flake">❄</div>')):null;
-  let done=false;
-  function good(){ if(done) return; done=true; task=null; acts(R,[]); z.remove(); e.classList.remove("snore");
-    setPose(e,"sneeze"); anim(e,"jolt"); if(flake) flake.classList.add("fly"); bits(R,50,48,"#fff",14); snd("rb_sneeze",700);
-    later(()=>{ setPose(e,"happy"); anim(e,"hop"); snd("rb_wake",1800); cheer(R,s.done); },1000); after(R,k,n,2200); }
-  speech(R,s,good);
-  task=(v,l,dt,onset)=>{ if(onset) good(); };
+  const room=!!s.light, bed=s.from!=="w_stretch"&&s.from!=="w_stand";
+  const morning=room?R.appendChild(h(`<img class="ng-bg rb-morning" src="${S.bg("bg_room_morning")}" alt="">`)):null;
+  const night=room?R.appendChild(h('<div class="rb-night"></div>')):null;
+  const ring=R.appendChild(h('<i class="rb-ring"></i>'));
+  const e=spr(R,s.from,50,bed?13:12,bed?58:s.from==="w_stand"?56:57,bed?"rb-bedr":"rb-up");
+  const img=e.firstChild, pic=x=>{ img.src=IMG(x); };
+  [s.to].forEach(x=>{ new Image().src=IMG(x); });
+  const z=s.zz?R.appendChild(h('<div class="rb-zz rb-zbed"><i>z</i><i>z</i><i>z</i></div>')):null;
+  const bar=R.appendChild(h('<div class="rb-bar"><i></i><b>☀️</b></div>'));
+  let t=0, run=0, idle=0, bitT=0, peeked=false, done=false;
+  const paint=()=>{ const f=Math.min(1,t/s.sec); bar.firstChild.style.height=f*100+"%"; ring.style.setProperty("--g",f*.85);
+    if(room){ const l=s.light[0]+(s.light[1]-s.light[0])*f; morning.style.opacity=l; night.style.opacity=1-l; e.style.setProperty("--l",l); }
+    if(z) z.style.opacity=1-f*1.3; };
+  function good(){ if(done) return; done=true; task=null; t=s.sec; paint(); acts(R,[]); wordCard(R,""); if(z) z.remove(); e.classList.remove("stir");
+    pic(s.to); if(s.to==="p_jump") e.style.height="56%"; anim(e,s.to==="p_jump"?"bigjump":"pop");
+    snd(k+1<n?"rb_wake":"rb_charge",1900); bits(R,50,45,"#ffd653",20); cheer(R,s.done); if(k+1===n) burst(R); after(R,k,n,1500); }
+  paint(); speech(R,s,good,()=>{ t=0; run=0; peeked=false; pic(s.from); paint(); });
+  task=(v,l,dt,onset)=>{
+    if(v){ idle=0; const was=run; run+=dt;
+      if(run>=.35){ t+=was<.35?run:dt; e.classList.add("stir"); bitT+=dt; if(bitT>.22){ bitT=0; bits(R,50,52,"#ffd653",2); } } }
+    else { run=0; idle+=dt; e.classList.remove("stir"); if(idle>2.5&&t>0){ t=Math.max(0,t-dt*.35); if(t<s.sec*.3) peeked=false; } }
+    paint();
+    /* на середине робот на миг «почти проснулся»: видно, что надо тянуть дальше */
+    if(!peeked&&t>s.sec*.55){ peeked=true; pic(s.to==="p_jump"?"w_stretch":s.to); anim(e,"jolt"); later(()=>{ if(!done) pic(s.from); },420); }
+    if(t>=s.sec) good();
+  };
 };
 
 TYPES.hold=(R,st,s,k,n)=>{
@@ -151,16 +220,22 @@ TYPES.hold=(R,st,s,k,n)=>{
 
 TYPES.quiet=(R,st,s,k,n)=>{
   const e=hero(R,"tiptoe",14,13); const hush=h('<div class="rb-hush"></div>'); R.appendChild(hush);
-  let t=0, loud=0, done=false;
+  /* глаза поверх спящих совят на фоне bg_owls (координаты картинки 1672x941) */
+  const eye=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="17" fill="#fffdf6" stroke="#6b4331" stroke-width="3"/><circle cx="${x}" cy="${y+1}" r="9.5" fill="#2e1c14"/><circle cx="${x+3.5}" cy="${y-3}" r="3.2" fill="#fff"/></g>`;
+  const owls=h(`<svg class="rb-owls" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[[1139,148],[1188,159],[1242,167],[1294,167],[1343,165],[1390,154]].map(p=>eye(p[0],p[1])).join("")}<text x="1250" y="68">У-ху!</text></svg>`); R.insertBefore(owls,e);
+  let t=0, loud=0, done=false, awake=false, calm=0, since=0;
   const paint=()=>{ e.style.left=(14+Math.min(1,t/s.sec)*42)+"%"; };
-  function good(){ if(done) return; done=true; task=null; t=s.sec; e.style.transition="left .8s"; paint(); acts(R,[]); hush.textContent=""; e.classList.remove("rb-tiptoe"); cheer(R,"Прошли тихо. Совята спят!"); after(R,k,n); }
-  speech(R,s,good,()=>{ t=0; paint(); });
-  task=(v,l,dt)=>{
-    if(l>1.15){ loud+=dt; if(loud>.25){ hush.textContent="Тс-с! Тише, совята спят"; anim(hush,"in"); e.classList.remove("rb-tiptoe"); } return; }
-    loud=0; e.classList.toggle("rb-tiptoe",v);
-    if(v){ hush.textContent=""; t+=dt; paint(); if(t>=s.sec) good(); } };
+  const say=x=>{ hush.textContent=x; if(x) anim(hush,"in"); };
+  const sleepOwls=()=>{ awake=false; loud=0; owls.classList.remove("on"); };
+  function good(){ if(done) return; done=true; task=null; t=s.sec; sleepOwls(); e.style.transition="left .8s"; paint(); acts(R,[]); say(""); e.classList.remove("rb-tiptoe"); cheer(R,"Прошли тихо. Совята спят!"); after(R,k,n); }
+  speech(R,s,good,()=>{ t=0; sleepOwls(); say(""); paint(); });
+  task=(v,l,dt,onset,isLoud)=>{
+    if(awake){ since+=dt; calm=v?0:calm+dt; if(since>2&&calm>1.2){ sleepOwls(); say("Уснули. Теперь потише"); } return; }
+    loud=isLoud?loud+dt:Math.max(0,loud-dt);
+    if(loud>.25){ awake=true; since=0; calm=0; owls.classList.add("on"); e.classList.remove("rb-tiptoe"); t=Math.max(0,t-.6); paint(); say("Ой, совята проснулись! Тс-с…"); snd("hint",500); return; }
+    e.classList.toggle("rb-tiptoe",v&&!isLoud);
+    if(v&&!isLoud){ say(""); t+=dt; paint(); if(t>=s.sec) good(); } };
 };
-
 TYPES.call=(R,st,s,k,n)=>{
   const e=hero(R,"listen",34); let done=false;
   function good(){ if(done) return; done=true; task=null; acts(R,[]); const dog=spr(R,"puppy",112,12,27,"rb-run"); snd("jump"); later(()=>snd("rb_move",1300),1200);
@@ -300,7 +375,7 @@ TYPES.retell=(R,st,s,k,n)=>{
 };
 
 function render(){
-  NG.stop(); const st=ST[cur]; if(!st) return; preload();
+  closeSetup(); NG.stop(); const st=ST[cur]; if(!st) return; preload();
   const R=st.root, p=st.p, n=p.steps.length, k=Math.max(1,sub)-1, s=p.steps[k];
   R.innerHTML=""; R.className="ng rb-root";
   const voice=!["tell","order","retell"].includes(s.type);
@@ -314,6 +389,7 @@ NG.side=()=>{
   const p=PICS[cur], d=INFO[cur];
   $("side").innerHTML=`<h3>Отрабатываем</h3><p class="skill">${d.skill}</p>
    <div class="tip"><b>Как играть</b>1) Скажите образец сами (можно нажать «Пауза», чтобы игра не слушала вас). 2) Дайте ребёнку сказать. 3) Получилось: нажмите «Получилось!». 4) Трудно: «Проще» или «Другое слово». Без микрофона всё работает кнопками.</div>
+   <div class="tip"><b>Реагирует на шорохи или не слышит</b>Нажмите «Настроить» у микрофона: скажите спокойно «А-а-а» или подвиньте черту.</div>
    <div class="tip"><b>Что слышит микрофон</b>Только есть ли голос, сколько он длится и насколько он громкий. Тот ли звук или слово, решаете вы. Звук не записывается и никуда не отправляется.</div>
    <div class="tip"><b>Берегите голос</b>Кричать не нужно. Занимайтесь недолго и делайте паузы. Игра не ставит звуки и не заменяет специалиста.</div>`;
   $("side").scrollTop=0;
