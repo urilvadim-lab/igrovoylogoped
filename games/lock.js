@@ -89,9 +89,10 @@
     ".gate .gny{margin:12px 0 0;background:#FFF1CF;color:#5a3a00;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.5}.gate .gny s{opacity:.65}.gate .gny small{color:#7a5a20;margin-top:4px;font-size:12.5px}" +
     ".gate .gfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:12px}.gate .gfoot a,.gate .gfoot .gback{color:#194F52;font:800 15px Nunito,system-ui,sans-serif;padding:8px 2px}.gate .gfoot .gback{background:none;border:0;cursor:pointer;text-decoration:underline}" +
     /* телефон горизонтально и другие низкие экраны: две колонки, чтобы кнопка была видна без прокрутки */
-    "@media (max-height:560px) and (min-width:600px){.gate{padding:8px}.gate>div{max-width:700px;padding:14px 20px}.gate h2{font-size:20px;margin-bottom:8px}.gate p{font-size:14.5px;margin-bottom:8px}.gate .gcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.gate .gcols .gb{margin-top:0}.gate .gny{margin-top:8px}.gate .gfoot{margin-top:2px}.gate small{margin-top:2px}}" +
+    "@media (max-height:560px) and (min-width:600px){.gate{padding:8px}.gate>div{max-width:700px;padding:14px 20px}.gate h2{font-size:20px;margin-bottom:8px}.gate p{font-size:14.5px;margin-bottom:8px}.gate .gcols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.gate .gcols .gb{margin-top:0}.gate .gny{margin-top:8px}.gate .gfoot{margin-top:2px}.gate small{margin-top:2px}.gate h2 br{display:none}.gate .gcols .gb.main{padding:12px}.gate .gcols .gb.ln{margin-top:8px;padding:9px}.gate .gcols p.gsub{margin-top:5px}}" +
     ".gate .gb{display:block;width:100%;box-sizing:border-box;border-radius:12px;padding:13px;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px;border:0}" +
-    ".gate .gb.main{background:#194F52;color:#fff}.gate .gb.ln{background:#fff;color:#193449;border:1.5px solid rgba(25,52,73,.3)}";
+    ".gate .gb.main{background:#194F52;color:#fff;font-size:19px;padding:16px 12px}.gate .gb.ln{background:#fff;color:#193449;border:1.5px solid rgba(25,52,73,.3)}" +
+    ".gate p.gsub{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:#5b6b76}.gate .gny span{display:inline-block;margin:0 6px}";
   document.head.appendChild(st);
 
   /* в собранном каталоге ссылки ведут на страницы игр, а не на lesson.html */
@@ -128,7 +129,21 @@
   /* «Разбуди робота» (02.12.2026): гостю открыта только первая часть, «Проснись», целиком, без счётчика пробных действий.
      Число = сколько заданий уровня открыто. */
   var PARTLY = num === 40, OPEN = [99];
-  var GIVES = "По подписке открыты все занятия целиком, занятие на каждый день, вся артикуляционная гимнастика и новые занятия без доплаты.";
+  var GIVES = "Запуск речи, первые слова, развитие речи и&nbsp;гимнастика. Новые занятия без&nbsp;доплаты.";
+  /* адрес этой игры без служебных частей; метка utm видна в Метрике */
+  function sendLink(btn) {
+    var l = (location.search.match(/[?&]l=\d+/) || [""])[0].slice(1);
+    var url = location.origin + location.pathname + "?" + (l ? l + "&" : "") + "utm_source=phone_link";
+    var done = function (text) { btn.textContent = text; };
+    var copy = function () {
+      var fail = function () { window.prompt("Скопируйте ссылку", url); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { done("Ссылка скопирована"); }, fail);
+      else fail();
+    };
+    if (navigator.share) navigator.share({ title: "Игровой логопед", text: "Открыть игру на компьютере", url: url })
+      .catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+    else copy();
+  }
   function wall() {
     over = true;
     clearTimeout(wallTimer);
@@ -136,14 +151,18 @@
     box = document.createElement("div");
     box.className = "gate";
     var back2 = PARTLY ? "‹ Вернуться к открытым заданиям" : "‹ Вернуться к первой истории";
-    var title = STORY ? "Эта история открывается по подписке" : "Это только начало игры";
+    var title = STORY ? "Эта история открывается по подписке" : "Продолжите игру и откройте все остальные";
+    var head = STORY ? title : "Продолжите игру <br>и&nbsp;откройте все остальные";
     var ny = Date.now() <= Date.parse("2026-12-31T23:59:59+03:00");   /* новогодняя скидка: после 31.12 блок пропадает сам */
-    box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='" + title + "'><h2>" + title + "</h2>" +
+    /* телефон: игры сделаны для компьютера, поэтому даём отправить себе ссылку */
+    var phone = window.matchMedia && matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600;
+    box.innerHTML = "<div role='dialog' aria-modal='true' aria-label='" + title + "'><h2>" + head + "</h2>" +
       (selling
-        ? "<div class='gcols'><div><p>" + GIVES + "</p>" +
-          "<p class='gprice'><b>Первый месяц 299&nbsp;₽</b> для новых подписчиков, дальше 490&nbsp;₽ в&nbsp;месяц." + (ny ? "" : " На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее.") + "</p></div>" +
-          "<div><a class='gb main' href='kabinet/?from=wall' target='_top'>Оформить подписку</a>" +
-          (ny ? "<p class='gny'>🎄 Скидка до&nbsp;31&nbsp;декабря<br>3&nbsp;месяца <s>1290</s> <b>799&nbsp;₽</b><br>12&nbsp;месяцев <s>3990</s> <b>2390&nbsp;₽</b><small>Скидка на&nbsp;первую оплату, дальше обычная цена.</small></p>" : "") + "</div></div>"
+        ? "<div class='gcols'><div><p>" + GIVES + "</p></div>" +
+          "<div><a class='gb main' href='kabinet/?from=wall' target='_top'>Открыть все за 299&nbsp;₽</a>" +
+          "<p class='gsub'>Первый месяц для новых подписчиков,<br>дальше 490&nbsp;₽ в&nbsp;месяц" + (ny ? "" : ". На&nbsp;3&nbsp;и&nbsp;12&nbsp;месяцев выгоднее") + "</p>" +
+          (phone ? "<button type='button' class='gb ln gsend'>Отправить ссылку на&nbsp;компьютер</button>" : "") +
+          (ny ? "<p class='gny'>🎄 До&nbsp;31&nbsp;декабря<br><span>3&nbsp;месяца <s>1290</s> <b>799&nbsp;₽</b></span> <span>год <s>3990</s> <b>2390&nbsp;₽</b></span><small>Скидка на&nbsp;первую оплату, дальше обычная цена.</small></p>" : "") + "</div></div>"
         : "<p>Остальное открывается по подписке. <b>Подписка сейчас в разработке</b>, оформить её пока нельзя.</p>") +
       "<div class='gfoot'>" + (selling ? "<a class='gin' href='kabinet/?from=wall_login' target='_top'>Уже подписаны? Войти</a>" : "") +
       "<a href='index.html' target='_top'>Другие игры</a></div>" +
@@ -154,6 +173,8 @@
       back.onclick = function () { box.remove(); box = null; over = false; if (PARTLY) window.go(0); };
       holder.querySelector(".gfoot").appendChild(back);   /* в одной строке со ссылками: помещается и на низком экране */
     }
+    var send = box.querySelector(".gsend");
+    if (send) send.onclick = function () { sendLink(send); };
     document.body.appendChild(box);
     try { if (window.stopMic) window.stopMic(); } catch (e) {}
   }
