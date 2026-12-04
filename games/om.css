@@ -4,14 +4,16 @@
 .om-gap{display:inline-block;min-width:8cqw;color:#b79a70;border-bottom:.4cqw dashed #c4a77d}
 .om-gap.on{color:#3f7a52;border-bottom-color:#7ed957;animation:gxpop .5s cubic-bezier(.3,1.5,.5,1) both}
 .om-gap em{font-style:normal;color:#d0621f}
-.om-card{position:absolute;top:18%;height:64%;background:rgba(255,253,248,.96);border-radius:3cqw;box-shadow:var(--shadow);animation:gxpop .5s cubic-bezier(.3,1.5,.5,1) both}
+/* предметы лежат прямо на столе, без белых карточек (решение Александра 04.12) */
+.om-card{position:absolute;top:18%;height:64%;animation:gxpop .5s cubic-bezier(.3,1.5,.5,1) both}
 .om-one{left:4%;width:29%}
-.om-one img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.25))}
-.om-many{left:36%;width:60%;transition:box-shadow .3s}
-.om-many.yes{box-shadow:0 0 0 .6cqw #7ed957,var(--shadow)}
+.om-one img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 1.6cqh 1cqh rgba(70,40,10,.4))}
+.om-many{left:36%;width:60%}
+.om-many.yes .om-row{animation:omhop2 .7s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes omhop2{40%{transform:translateY(-4%) scale(1.04)}}
 .om-in{position:absolute;inset:6% 4%}
-.om-row{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.25))}
-.om-cp{position:absolute;width:30%;height:48%;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(0 1cqh .9cqh rgba(90,55,20,.25));animation:omin .5s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
+.om-row{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1.6cqh 1cqh rgba(70,40,10,.4))}
+.om-cp{position:absolute;width:30%;height:48%;object-fit:contain;transform:rotate(var(--r));filter:drop-shadow(0 1.6cqh 1cqh rgba(70,40,10,.4));animation:omin .5s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
 @keyframes omin{from{opacity:0;transform:scale(.3) rotate(var(--r))}}
 .om-many.yes .om-cp{animation:omhop .7s cubic-bezier(.3,1.4,.5,1) 2}
 @keyframes omhop{40%{transform:translateY(-10%) rotate(var(--r)) scale(1.08)}}
