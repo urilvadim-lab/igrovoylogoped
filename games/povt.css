@@ -1,0 +1,108 @@
+/* «Повторюшка»: кадр 16:9, размеры в cqw/cqh, все классы с приставкой pv- */
+.pv-root .ng-top{font-size:2.8cqw;max-width:52%}
+.pv-root .ng-top small{font-size:2cqw}
+.pv-root .ng-btn{font-size:2.15cqw;padding:1.5cqh 2.8cqw}
+.pv-root .ng-btn.soft{font-size:1.75cqw;padding:1.2cqh 2cqw}
+.pv-root .gx-praise{top:22%}
+.pv-bg{object-position:center bottom}
+
+/* герой: кадры на общем холсте, меняется только картинка */
+.pv-hero{position:absolute;transform:translateX(-50%);z-index:4;pointer-events:none;transition:left .4s ease}
+.pv-hero>img{position:relative;z-index:1;height:100%;width:auto;max-width:none;display:block;pointer-events:auto;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(0 1cqh .9cqh rgba(60,80,40,.28));animation:pvbreathe 3.2s ease-in-out infinite}
+@keyframes pvbreathe{50%{transform:scale(1.015,.985)}}
+/* слушает: мягкое свечение растёт от голоса (--g ставит povt.js), лёгкий наклон */
+.pv-halo{position:absolute;left:50%;top:48%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.7 + var(--g,0)*.35));border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95) 0 34%,rgba(255,232,150,.6) 52%,rgba(255,232,150,0) 70%);opacity:0;transition:opacity .2s;pointer-events:none}
+.pv-hero.ear .pv-halo{opacity:calc(.55 + var(--g,0)*.45)}
+.pv-hero.ear>img{animation:pvear 1.6s ease-in-out infinite}
+@keyframes pvear{50%{transform:rotate(-3deg) scale(1.01,.99)}}
+.pv-hero.talk>img{animation:pvtalk .3s ease-in-out infinite}
+@keyframes pvtalk{50%{transform:scale(1.02,.985)}}
+.pv-hero.joy>img{animation:pvjoy .7s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes pvjoy{40%{transform:translateY(-9%) scale(.97,1.04)}75%{transform:translateY(0) scale(1.04,.96)}}
+.pv-hero.hop>img{animation:pvjoy .7s cubic-bezier(.3,1.4,.5,1)}
+.pv-hero::before{content:"";position:absolute;left:10%;right:10%;bottom:-1.4cqh;height:3.4cqh;border-radius:50%;background:radial-gradient(closest-side,rgba(70,50,20,.32),rgba(70,50,20,0));z-index:0}
+/* по очереди: под тем, кто повторяет сейчас, светлый овал */
+.pv-hero::after{content:"";position:absolute;left:12%;right:12%;bottom:-2.2cqh;height:4.4cqh;border-radius:50%;background:rgba(255,250,225,.75);opacity:0;transition:opacity .3s;z-index:0}
+.pv-hero.next::after{opacity:1}
+
+/* облачко речи у головы героя: волны или слово */
+.pv-bub{position:absolute;z-index:6;min-width:8cqw;height:8cqw;box-sizing:border-box;padding:0 2.2cqw;border-radius:4cqw;background:#fffaf1;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:pvbub .35s cubic-bezier(.3,1.6,.5,1) both}
+.pv-bub.r{transform-origin:0 100%;border-bottom-left-radius:.8cqw}
+.pv-bub.l{transform-origin:100% 100%;border-bottom-right-radius:.8cqw}
+@keyframes pvbub{from{opacity:0;transform:scale(.3)}}
+.pv-bub b{font-weight:800;font-size:4.2cqw;line-height:1;color:#c4561f;white-space:nowrap}
+.pv-bub b.note{color:#5b9d83}
+.pv-wave{display:flex;align-items:center;gap:.7cqw;height:5cqw}
+.pv-wave i{width:.9cqw;height:30%;border-radius:99px;background:#5b9d83;animation:pvwave .6s ease-in-out infinite}
+.pv-wave i:nth-child(2){animation-delay:.1s}.pv-wave i:nth-child(3){animation-delay:.2s}.pv-wave i:nth-child(4){animation-delay:.3s}.pv-wave i:nth-child(5){animation-delay:.4s}
+@keyframes pvwave{50%{height:100%}}
+
+/* три звезды задания */
+.pv-stars{position:absolute;left:50%;top:17.5%;transform:translateX(-50%);z-index:5;display:flex;gap:1.2cqw;pointer-events:none}
+.pv-stars i{width:3.6cqw;height:3.6cqw;background:rgba(255,250,241,.85);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .3s}
+.pv-stars i.on{background:#ffc93c;animation:pvstar .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pvstar{40%{transform:scale(1.5) rotate(20deg)}}
+
+/* переключатель героя слева сверху */
+.pv-switch{position:absolute;left:1.6%;top:2.4%;z-index:9;display:flex;gap:.5cqw;background:rgba(255,250,241,.95);border-radius:99px;padding:.5cqw;box-shadow:var(--shadow)}
+.pv-switch button{border:0;cursor:pointer;background:transparent;border-radius:99px;height:4.6cqw;min-width:4.6cqw;padding:0 .5cqw;display:flex;align-items:center;justify-content:center;opacity:.55;transition:opacity .2s,background .2s}
+.pv-switch button img{height:85%;width:auto}
+.pv-switch button.on{background:#f3e6cc;opacity:1}
+.pv-switch button:hover{opacity:1}
+
+/* микрофон справа сверху */
+.pv-mic{position:absolute;right:1.6%;top:2.4%;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:.6cqh}
+.pv-mic button{font:inherit;font-weight:800;border:0;cursor:pointer;border-radius:99px;background:#fffaf1;color:#4a3b2e;box-shadow:var(--shadow)}
+.pv-micbtn{font-size:1.7cqw;padding:1.2cqh 1.6cqw}
+.pv-mic.on .pv-micbtn{display:none}
+.pv-micon{display:none;flex-direction:column;gap:.5cqh;width:19cqw;background:rgba(255,250,241,.95);border-radius:1.4cqw;padding:.8cqh .9cqw;box-shadow:var(--shadow)}
+.pv-mic.on .pv-micon{display:flex}
+.pv-meter{position:relative;height:1.8cqh;min-height:7px;border-radius:99px;background:#eadfcb;overflow:hidden}
+.pv-meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:#b9ab93}
+.pv-meter.on i{background:#5bb36e}
+.pv-meter u{position:absolute;top:0;bottom:0;width:.3cqw;min-width:2px;margin-left:-.15cqw;background:#4a3b2e}
+.pv-microw{display:flex;gap:.5cqw}
+.pv-microw button{flex:1;font-size:1.15cqw;padding:.4cqh .4cqw;background:#f1e6d1;box-shadow:none;white-space:nowrap}
+.pv-mictext{font-weight:800;font-size:1.3cqw;line-height:1.2;color:#4a3b2e;background:rgba(255,250,241,.9);border-radius:99px;padding:.3cqh 1cqw;max-width:24cqw;text-align:center}
+.pv-mictext:empty{display:none}
+
+/* окно настройки микрофона */
+.pv-setup{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(40,60,50,.4)}
+.pv-sbox{width:62%;box-sizing:border-box;background:#fffaf1;border-radius:2cqw;padding:2.4cqw 3cqw;box-shadow:var(--shadow);text-align:center;color:#4a3b2e;animation:pvbub .4s cubic-bezier(.3,1.4,.5,1) both}
+.pv-sbox h4{margin:0 0 .8cqw;font-size:2.5cqw}
+.pv-sbox p{margin:0 0 1.6cqw;font-size:1.8cqw;line-height:1.35;min-height:2.7em;display:flex;align-items:center;justify-content:center;gap:.4em;flex-wrap:wrap;font-weight:700}
+.pv-sbox .pv-meter{height:3.4cqw}
+.pv-sbox label{display:flex;align-items:center;gap:1cqw;margin:1.4cqw 0;font-size:1.3cqw;font-weight:800;color:#6d5c49}
+.pv-sbox input{flex:1;min-width:0;accent-color:#4a3b2e;height:2.4cqw;cursor:pointer}
+.pv-sbtns{display:flex;justify-content:center;gap:1.2cqw}
+.pv-sbtns button{font:inherit;font-weight:800;font-size:1.65cqw;border:0;cursor:pointer;border-radius:99px;padding:.9cqw 2cqw;background:#f1e6d1;color:#4a3b2e}
+.pv-sbtns button.main{background:#4f9b6b;color:#fff}
+
+/* экран выбора героя */
+.pv-pick{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqh;background:rgba(255,250,236,.35)}
+.pv-pick h3{margin:0;font-size:3.6cqw;font-weight:800;color:#4a3b2e;background:rgba(255,250,241,.96);border-radius:2.4cqw;padding:1cqh 3cqw;box-shadow:var(--shadow);animation:ngdown .45s cubic-bezier(.3,1.5,.5,1) both}
+.pv-cards{display:flex;gap:4cqw}
+.pv-card{border:0;cursor:pointer;font:inherit;width:27cqw;height:56cqh;border-radius:3cqw;background:rgba(255,250,241,.96);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2cqh 1.5cqw 2.6cqh;color:#4a3b2e;transition:transform .25s,box-shadow .25s;animation:pvbub .5s cubic-bezier(.3,1.5,.5,1) both}
+.pv-card+.pv-card{animation-delay:.12s}
+.pv-card:hover{transform:translateY(-1cqh) scale(1.03);box-shadow:0 0 0 .5cqw #ffd36b,var(--shadow)}
+.pv-card.was{box-shadow:0 0 0 .4cqw #9fd3b5,var(--shadow)}
+.pv-cimg{flex:1;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.pv-cimg img{max-height:100%;max-width:100%;height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 1cqh .9cqh rgba(60,80,40,.22))}
+.pv-card b{font-size:3.4cqw;margin-top:1cqh}
+.pv-card small{font-size:1.6cqw;color:#8a7560;font-weight:700}
+.pv-both{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:2cqw;color:#5b7a6a;background:rgba(255,250,241,.96);border-radius:99px;padding:1.1cqh 2.6cqw;box-shadow:var(--shadow)}
+.pv-both:hover{background:#fff}
+
+/* «Как играть» */
+.pv-intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(40,55,45,.45)}
+.pv-intro-box{width:min(460px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#fffaf1;border-radius:22px;padding:20px 24px;box-shadow:0 18px 50px rgba(30,40,30,.35);color:#4a3b2e;text-align:center;animation:pvbub .35s both}
+.pv-intro h3{margin:0 0 10px;font-size:22px}
+.pv-intro p{margin:9px 0;font-size:16px;line-height:1.4}
+.pv-intro .pv-priv{font-size:14px;color:#5b7a6a}
+.pv-intro .ng-btn{margin-top:8px;font-size:17px;padding:10px 30px}
+@media (max-height:480px){.pv-intro-box{padding:10px 18px}.pv-intro h3{font-size:18px;margin-bottom:4px}.pv-intro p{margin:4px 0;font-size:14px}.pv-intro .ng-btn{font-size:15px;padding:7px 24px;margin-top:4px}}
+
+@media (max-width:900px){.pv-root .ng-btn{font-size:2.9cqw}.pv-root .ng-btn.soft{font-size:2.4cqw}.pv-root .ng-top{font-size:3.2cqw;max-width:46%}.pv-root .ng-top small{font-size:2.4cqw}
+  .pv-micbtn{font-size:2.4cqw}.pv-micon{width:26cqw}.pv-microw button{font-size:1.8cqw}.pv-mictext{font-size:1.9cqw}
+  .pv-sbox{width:84%}.pv-sbox h4{font-size:3.6cqw}.pv-sbox p{font-size:2.8cqw}.pv-sbox label{font-size:2.1cqw}.pv-sbtns button{font-size:2.6cqw}
+  .pv-card small{font-size:2.2cqw}.pv-both{font-size:2.8cqw}}
