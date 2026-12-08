@@ -166,6 +166,11 @@ a.b{text-decoration:none !important;color:#fff !important}
 .about-sub .asp span{font-weight:700}.about-sub .asp small{display:block;font-weight:500;font-size:12.5px;color:#5b6b76;line-height:1.35}
 .about-sub .asp em{font:800 17px Onest,sans-serif;font-style:normal;color:#194F52;white-space:nowrap}.about-sub .asp s{font:600 13px Inter,sans-serif;color:#8a959d;margin-right:4px}
 .about-sub p{margin:8px 0 0;font-size:12.5px;color:#5b6b76}
+.lavaor{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:13px;color:#5b6b76}
+.lavaor:before,.lavaor:after{content:"";flex:1;height:1px;background:rgba(25,52,73,.18)}
+.lavab{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 18px;border:2px solid #194F52;border-radius:999px;background:#fff;color:#194F52;font:700 16px/1.25 Onest,sans-serif;cursor:pointer;text-align:left}
+.lavab:hover{background:#EEF6F3}.lavab svg{width:24px;height:24px;flex:none}
+.lavab small{display:block;font:500 13px/1.35 Inter,sans-serif;color:#5b6b76}
 </style>
 <link rel="stylesheet" href="/platform/platform.css">
 <style>
@@ -292,7 +297,7 @@ function chosen(){return prices()[pick]?pick:"1";}
 function offer(more){var k=chosen();return (more?'':'<p>Все интерактивные занятия и игры, без рекламы и ссылок на соцсети. До 3 устройств.</p><p class="small"><b>Для компьютера или планшета.</b> На телефоне картинки мелкие, и заниматься неудобно.</p>')+
  saleBar()+plansBox("Выберите срок",k,null,true)+consent(k,true)+
  '<p class="fine">Тариф продлевается сам на такой же срок. При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. Если очередное списание не пройдёт, повторим через 1, 3 и 7 дней, затем списания прекратятся. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" style="min-height:0">'+(changed?ERR.price_changed:"")+'</p><button class="b" id="start" disabled>Перейти к оплате</button><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты ЮKassa, там выбирается способ оплаты.</p>'+
- (st.lavaPlans?'<p class="center" style="margin:16px 0 0"><button class="link" id="lava">Оплата картой зарубежных банков</button></p>':'');}
+ (st.lavaPlans?'<div class="lavaor">или</div><button class="lavab" id="lava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Оплата картой зарубежных банков<small>Visa, Mastercard не из России · '+usd(st.lavaPlans["1"])+' / '+usd(st.lavaPlans["3"])+' / '+usd(st.lavaPlans["12"])+'</small></span></button>':'');}
 function nextPlan(){return st.nextPlan||st.plan||"1";}
 function nextSum(){return (st.nextPrice||st.price)+"&nbsp;₽";}
 function planRows(){var k=st.plan||"1";return row("Тариф",TERMS[k].name+" · "+st.price+"&nbsp;₽");}

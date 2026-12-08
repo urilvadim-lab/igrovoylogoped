@@ -803,6 +803,19 @@ html,body{overflow-x:hidden}
 .paymodal .pm-go:disabled{opacity:.6;cursor:wait}
 .paymodal .pm-small{font-size:13px;color:#4b5f6c;margin:12px 0 0}
 .paymodal .pm-legal a{color:#194F52;text-decoration:underline}
+.paymodal .pm-usd{font-size:17px;font-weight:600;color:#4b5f6c}
+.paymodal .pm-or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:13px;color:#4b5f6c}
+.paymodal .pm-or:before,.paymodal .pm-or:after{content:"";flex:1;height:1px;background:rgba(25,52,73,.18)}
+.paymodal .pm-lava{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border:2px solid #194F52;border-radius:999px;background:#fff;color:#194F52;font:700 16px/1.25 Onest,Inter,sans-serif;cursor:pointer}
+.paymodal .pm-lava:hover{background:#EEF6F3}
+.paymodal .pm-lava:disabled{opacity:.6;cursor:wait}
+.paymodal .pm-lava svg{width:22px;height:22px;flex:none}
+.paymodal .pm-lava small{display:block;font-weight:500;font-size:13px;color:#4b5f6c}
+/* цены в долларах и кнопки «Купить» на страницах услуг */
+small.usd{font-size:.62em;font-weight:600;color:#4b5f6c;white-space:nowrap}
+.buyrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.band .buyrow.rv{margin-top:22px;justify-content:center}
+.buynote{text-align:center;margin-top:10px}
 /* ссылка на материалы на первом экране */
 .hero-mat{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;color:#194F52;font-size:16px;font-weight:600;text-decoration:none}
 .hero-mat svg{width:22px;height:22px;flex:none;color:#C4561F}

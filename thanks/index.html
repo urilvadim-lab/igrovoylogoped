@@ -114,7 +114,7 @@
     var v=document.getElementById("th-em").value.trim(),res=document.getElementById("th-res");
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){res.textContent="Проверьте адрес почты.";return;}
     res.textContent="Отправляем…";
-    fetch(API+"?action=resend&email="+encodeURIComponent(v)).then(function(r){return r.json();}).then(function(){
+    fetch(API,{method:"POST",body:JSON.stringify({action:"resend",email:v})}).then(function(r){return r.json();}).then(function(){
       res.textContent="Если по этому адресу была оплата, мы отправили письмо со ссылками. Проверьте входящие и «Спам».";
     }).catch(function(){res.textContent="Не получилось отправить. Напишите нам в мессенджер.";});
   });
