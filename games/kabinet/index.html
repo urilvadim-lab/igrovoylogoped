@@ -247,6 +247,10 @@ function $(id){return document.getElementById(id);}
 function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
 function say(e){var x=$("er");if(x)x.textContent=ERR[e]||"Что-то пошло не так. Повторите позже.";}
 var st=null, more=false, changed=false, returned=/[?&]s=return/.test(location.search), polls=0, timer=0;   /* st = последний ответ сервера */
+/* Lava.top: оплата картой зарубежного банка в долларах; цены присылает сервер (lavaPlans), иначе строки нет */
+var lpick="3", lskip=false;
+function usd(v){return String(v).replace(".",",")+"&nbsp;$";}
+function lavaAgree(k){return "Согласен(на) на автоматическое списание "+usd(st.lavaPlans[k])+" "+TERMS[k].every+" через Lava.top. Отменить можно в любой момент в личном кабинете.";}
 /* отметки для статистики (platform/track.js); без почты и кода */
 /* откуда пришли в кабинет: метка окна (?from=) или страница сайта; помним до оплаты, в том числе после возврата из банка */
 var FROM=(function(){var k="igl_from",f="",m=/[?&]from=(wall_login|wall)(&|$)/.exec(location.search);
@@ -256,7 +260,7 @@ var FROM=(function(){var k="igl_from",f="",m=/[?&]from=(wall_login|wall)(&|$)/.e
   return f||"напрямую";})();
 function goal(n,p){if(!window.iglGoal)return;var d={"Откуда":FROM};for(var k in p||{})d[k]=p[k];window.iglGoal(n,d);}
 /* оплата считается один раз: после перехода к оплате с этого устройства сервер подтвердил доступ */
-function paid(r){var t=0;try{t=+localStorage.getItem("igl_pay_started")||0;}catch(e){}if(!t||!r.access||!r.card||r.pending)return;try{localStorage.removeItem("igl_pay_started");}catch(e){}if(Date.now()-t<864e5)goal("pay_done",{plan:String(r.plan||"1")});}
+function paid(r){var t=0;try{t=+localStorage.getItem("igl_pay_started")||0;}catch(e){}if(!t||!r.access||!(r.card||r.lava&&r.lava.status==="active")||r.pending)return;try{localStorage.removeItem("igl_pay_started");}catch(e){}if(Date.now()-t<864e5)goal("pay_done",{plan:String(r.plan||"1")});}
 function remember(r){paid(r);st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);}
 function day(t){return new Date(t).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"")+" года";}
 function row(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>';}
@@ -287,7 +291,8 @@ function consent(k,sale){return '<div class="consent" id="cbox"><label class="ag
 function chosen(){return prices()[pick]?pick:"1";}
 function offer(more){var k=chosen();return (more?'':'<p>Все интерактивные занятия и игры, без рекламы и ссылок на соцсети. До 3 устройств.</p><p class="small"><b>Для компьютера или планшета.</b> На телефоне картинки мелкие, и заниматься неудобно.</p>')+
  saleBar()+plansBox("Выберите срок",k,null,true)+consent(k,true)+
- '<p class="fine">Тариф продлевается сам на такой же срок. При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. Если очередное списание не пройдёт, повторим через 1, 3 и 7 дней, затем списания прекратятся. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" style="min-height:0">'+(changed?ERR.price_changed:"")+'</p><button class="b" id="start" disabled>Перейти к оплате</button><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты ЮKassa, там выбирается способ оплаты.</p>';}
+ '<p class="fine">Тариф продлевается сам на такой же срок. При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. Если очередное списание не пройдёт, повторим через 1, 3 и 7 дней, затем списания прекратятся. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" style="min-height:0">'+(changed?ERR.price_changed:"")+'</p><button class="b" id="start" disabled>Перейти к оплате</button><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты ЮKassa, там выбирается способ оплаты.</p>'+
+ (st.lavaPlans?'<p class="center" style="margin:16px 0 0"><button class="link" id="lava">Оплата картой зарубежных банков</button></p>':'');}
 function nextPlan(){return st.nextPlan||st.plan||"1";}
 function nextSum(){return (st.nextPrice||st.price)+"&nbsp;₽";}
 function planRows(){var k=st.plan||"1";return row("Тариф",TERMS[k].name+" · "+st.price+"&nbsp;₽");}
@@ -298,7 +303,10 @@ function subBox(v){
  if(v.full)return '<span class="badge">Служебный доступ</span><p style="margin:14px 0 0">Все занятия открыты без оплаты, поэтому тарифы здесь не показываются. Чтобы увидеть кабинет покупателя или оформить подписку, нажмите «Выйти» внизу и войдите с другой почтой.</p>';
  if(!st)return '<p style="margin:0">Проверяем подписку…</p>';
  var open=st.access, till=st.paidUntil?day(st.paidUntil):"", test=st.mode==="test"&&(st.canPay||st.card||st.access)?'<p class="small" style="margin:0 0 12px"><b>Тестовый режим: деньги не списываются.</b></p>':"", h;
- if(st.pending&&!open&&st.status!=="retry")h='<span class="badge warn">Проверяем оплату</span><p style="margin:14px 0">Ждём подтверждение от ЮKassa. Если вы не закончили оплату, откройте её страницу снова.</p>'+(st.pendingPlan&&st.plans?'<p class="small">Выбран тариф: <b>'+TERMS[st.pendingPlan].name+', '+rub(st.pendingAmount||prices()[st.pendingPlan])+'</b>. Чтобы выбрать другой, не оплачивайте эту страницу: она закроется сама, и тарифы появятся снова.</p>':'')+'<div class="stack"><button class="b" id="again">Проверить ещё раз</button><button class="b ln" id="resume">Открыть страницу оплаты</button></div>';
+ var lv=st.lava;
+ if(open&&lv&&lv.status==="active")h='<span class="badge">Подписка активна</span><div class="sb-rows">'+row("Тариф",TERMS[lv.plan].name+" · "+usd(lv.usd))+row("Следующее списание",day(lv.end))+row("Оплата","карта зарубежного банка, Lava.top")+row("Устройства",st.devices+" из "+st.maxDevices)+'</div><div class="cardbox"><button class="b ln" id="lunbind">Отменить подписку</button><p class="small" style="margin:10px 0 0">Списания прекратятся, оплаченный доступ сохранится до конца срока.</p></div>';
+ else if(st.lavaPending&&!open&&!lskip)h='<span class="badge warn">Проверяем оплату</span><p style="margin:14px 0">Ждём подтверждение от Lava.top. Обычно это несколько секунд.</p><div class="stack"><button class="b" id="again">Проверить ещё раз</button></div><p class="small" style="margin:14px 0 0">Не закончили оплату? <button class="link" id="lava">Выбрать срок заново</button> или <button class="link" id="lskip">оплатить российской картой</button>.</p>';
+ else if(st.pending&&!open&&st.status!=="retry")h='<span class="badge warn">Проверяем оплату</span><p style="margin:14px 0">Ждём подтверждение от ЮKassa. Если вы не закончили оплату, откройте её страницу снова.</p>'+(st.pendingPlan&&st.plans?'<p class="small">Выбран тариф: <b>'+TERMS[st.pendingPlan].name+', '+rub(st.pendingAmount||prices()[st.pendingPlan])+'</b>. Чтобы выбрать другой, не оплачивайте эту страницу: она закроется сама, и тарифы появятся снова.</p>':'')+'<div class="stack"><button class="b" id="again">Проверить ещё раз</button><button class="b ln" id="resume">Открыть страницу оплаты</button></div>';
  else if(st.status==="retry"&&st.card)h='<span class="badge warn">Списание не прошло</span><p style="margin:14px 0">Не получилось списать '+nextSum()+'. '+(open?"Занятия открыты до "+till+".":"Доступ закрыт до успешной оплаты. За дни без доступа деньги не берём.")+'</p><div class="sb-rows">'+row("Следующая попытка",day(st.retryAt))+'</div><p class="small">Пробуем ещё через 1, 3 и 7 дней после первого отказа, потом списания прекращаются.</p>'+planNote()+planBtn()+cardBox();
  else if(st.status==="review")h='<span class="badge warn">Платёж проверяется</span><p style="margin:14px 0">Мы вручную проверяем последнее списание. Напишите в <a href="mailto:igrovoylogoped@gmail.com">поддержку</a>.</p>'+(st.card?cardBox():"");
  else if(open&&st.card)h='<span class="badge">Подписка активна</span><div class="sb-rows">'+planRows()+row("Следующее списание",till)+row("Сумма списания",nextSum())+row("Устройства",st.devices+" из "+st.maxDevices)+'</div>'+planNote()+planBtn()+cardBox();
@@ -312,8 +320,8 @@ function subBox(v){
 }
 function draw(){if($("sb"))show("cab");}
 /* ждём подтверждение оплаты: несколько проверок с паузой */
-function watch(){clearTimeout(timer);if(!st||!st.pending||polls>=8)return;timer=setTimeout(function(){polls++;call("check").then(function(r){if(!r.ok)return;remember(r);draw();watch();});},4000);}
-function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r);draw();if(r.pending){call("check").then(function(c){if(c.ok){remember(c);draw();watch();}});}}else if(r.error==="auth"){set({email:get().email});st=null;show("email");}else say(r.error);});}
+function watch(){clearTimeout(timer);if(!st||!(st.pending||st.lavaPending&&!st.access)||polls>=8)return;timer=setTimeout(function(){polls++;call("check").then(function(r){if(!r.ok)return;remember(r);draw();watch();});},4000);}
+function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r);draw();if(r.pending||r.lavaPending&&!r.access){call("check").then(function(c){if(c.ok){remember(c);draw();watch();}});}}else if(r.error==="auth"){set({email:get().email});st=null;show("email");}else say(r.error);});}
 /* до входа: что даёт подписка и сколько стоит. Цены здесь записаны вручную (сервер без входа их не присылает);
    новогодний блок после 31.12 пропадает сам */
 var NY_END=Date.parse("2026-12-31T23:59:59+03:00");
@@ -339,6 +347,10 @@ cab:function(){var v=get();return '<div class="cab"><h1>Мой кабинет</h
  '</div></section></div>';},
 planAsk:function(){var mine=st.plan||"1",k=chosen();return '<div class="narrow"><div class="box"><h1>Сменить тариф</h1><p>Сейчас ничего не спишется. Новый тариф начнёт действовать со следующего списания'+(st.status==="retry"?' (с ближайшей повторной попытки)':': '+day(st.paidUntil))+'.</p>'+plansBox("Выберите срок",k,mine,false)+consent(k,false)+'<p class="fine">При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. <a href="../../oferta/#subscription">Условия подписки</a>.</p><p class="err" id="er"></p><div class="stack"><button class="b" id="psave" disabled>Сохранить тариф</button><button class="b ln" id="no">Назад</button></div></div></div>';},
 unbindAsk:function(){return '<div class="narrow"><div class="box"><h1>'+offName()+'?</h1><p>Автоматические списания прекратятся.</p>'+(st&&st.access?'<p>Занятия и игры останутся открытыми до <b>'+day(st.paidUntil)+'</b>.</p>':'')+'<p class="err" id="er"></p><div class="stack"><button class="b" id="uyes">Да, '+offName().toLowerCase()+'</button><button class="b ln" id="no">Оставить как есть</button></div></div></div>';},
+lavaAsk:function(){var p=st.lavaPlans,k=p[lpick]?lpick:"3";lpick=k;return '<div class="narrow"><div class="box"><h1>Оплата картой зарубежного банка</h1><p>Visa или Mastercard, выпущенная не в России. Оплата в долларах США через сервис Lava.top.</p><fieldset class="plans"><legend>Выберите срок</legend>'+
+ ORDER.filter(function(x){return p[x];}).map(function(x){return '<label class="pl'+(x===k?" on":"")+'"><input type="radio" name="lp" value="'+x+'"'+(x===k?" checked":"")+'><b>'+TERMS[x].name+'</b><em>'+usd(p[x])+'</em></label>';}).join("")+'</fieldset>'+
+ '<div class="consent"><label class="agree"><input type="checkbox" id="lag"><i></i><span id="lagt">'+lavaAgree(k)+'</span></label></div><p class="fine">Подписка продлевается сама на такой же срок, списание делает Lava.top. Отменить можно в личном кабинете, оплаченный доступ сохранится до конца срока. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" id="er"></p><div class="stack"><button class="b" id="lstart" disabled>Перейти к оплате</button><button class="b ln" id="no">Назад</button></div><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты Lava.top.</p></div></div>';},
+lavaOff:function(){return '<div class="narrow"><div class="box"><h1>Отменить подписку?</h1><p>Lava.top больше не будет списывать оплату.</p>'+(st&&st.access?'<p>Занятия и игры останутся открытыми до <b>'+day(st.lava&&st.lava.end||st.paidUntil)+'</b>.</p>':'')+'<p class="err" id="er"></p><div class="stack"><button class="b" id="lyes">Да, отменить</button><button class="b ln" id="no">Оставить как есть</button></div></div></div>';},
 ask:function(){return '<div class="narrow"><div class="box"><h1>Удалить кабинет?</h1><p>Адрес <b>'+esc(get().email)+'</b> и настройки писем будут удалены из списка.</p><p class="err" id="er"></p><div class="stack"><button class="b" id="yes">Да, удалить</button><button class="b ln" id="no">Оставить</button></div></div></div>';}
 };
 /* повторный код: сервер даёт новый не раньше чем через минуту, поэтому на кнопке отсчёт */
@@ -363,6 +375,14 @@ function show(n){
  on("resume","click",function(){toPay(this,{plan:st.pendingPlan||"1",amount:st.pendingAmount||undefined});});
  on("again","click",function(){var b=this;b.disabled=true;polls=0;call("check").then(function(r){b.disabled=false;if(r.ok){remember(r);draw();watch();}else say(r.error);});});
  on("unbind","click",function(){clearTimeout(timer);show("unbindAsk");});
+ /* Lava.top */
+ on("lava","click",function(){clearTimeout(timer);lskip=false;show("lavaAsk");});
+ on("lskip","click",function(){lskip=true;draw();});
+ [].forEach.call(m.querySelectorAll('input[name="lp"]'),function(r){r.addEventListener("change",function(){lpick=r.value;[].forEach.call(m.querySelectorAll(".pl"),function(l){l.classList.toggle("on",l.contains(r));});$("lagt").innerHTML=lavaAgree(lpick);$("lag").checked=false;$("lstart").disabled=true;});});
+ on("lag","change",function(){$("lstart").disabled=!this.checked;});
+ on("lstart","click",function(){var b=this,k=lpick;b.disabled=true;call("lavapay",{plan:k,consent:true}).then(function(r){if(r.ok&&r.url){goal("pay_click",{plan:k,"Способ":"Lava"});try{localStorage.setItem("igl_pay_started",String(Date.now()));}catch(e){}setTimeout(function(){location.href=r.url;},300);return;}b.disabled=false;say(r.error);});});
+ on("lunbind","click",function(){clearTimeout(timer);show("lavaOff");});
+ on("lyes","click",function(){var b=this;b.disabled=true;call("lavacancel").then(function(r){if(r.ok){goal("sub_cancel",{plan:String((st&&st.lava&&st.lava.plan)||"1"),"Способ":"Lava"});remember(r);show("cab");}else{b.disabled=false;say(r.error);}});});
  on("uyes","click",function(){var b=this;b.disabled=true;call("unbind").then(function(r){if(r.ok){goal("sub_cancel",{plan:String((st&&st.plan)||"1")});returned=false;remember(r);show("cab");}else{b.disabled=false;say(r.error);}});});
  on("back","click",function(e){e.preventDefault();show("email");});
  on("resend","click",function(){var b=this;b.disabled=true;$("er").textContent="";$("rs").textContent="";call("code",{again:true}).then(function(r){if(!$("rs"))return;if(r.ok){sentAt=Date.now();$("rs").textContent="Отправили ещё раз. Введите код из нового письма.";}else{say(r.error);if(r.error==="wait")sentAt=Date.now();}resendTick();});});
