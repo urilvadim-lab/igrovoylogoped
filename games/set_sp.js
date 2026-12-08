@@ -35,6 +35,7 @@ const OBJ={
   socks:O(A("socks"),"носки",2,12), stroller:O(A("stroller"),"коляску",3,24,{big:1}), barrow:O(A("barrow"),"тачку",2,18,{big:1}),
   salad:O(A("salad"),"салат",2,11,{bowl:1}), pancakes:O(A("pancakes"),"блины",2,11,{bowl:1,pan:1}), cutlets:O(A("cutlets"),"котлеты",3,11,{bowl:1,pan:1}),
   rball:O(A("ball"),"мяч",1,11,{big:1,roll:1}),
+  doll:O(M("doll"),"куклу",2,14), bear:O(L("bear_calm"),"мишку",2,14), bunny:O("assets/sprite_rabbit.png","зайку",2,14), puppy:O(A("dog"),"собачку",3,14),
   pear:O(OM("pear"),"грушу",2,11), knifeo:O(A("knife"),"нож",1,12), spoono:O(OM("spoon"),"ложку",2,11), poto:O(A("pot"),"кастрюлю",3,13)
 };
 /* Что делает: n - слово, s - слогов, img - картинка-действие, a - анимация, room - фон, o - предметы по слогам [1, 2, 3] */
@@ -52,7 +53,7 @@ const V={
   draw:{n:"рисует",s:3,a:"draw",p:"table",room:"r",o:[["house","ball"],["flower","sun"],["toycar","pdog"]]},
   launder:{n:"стирает",s:3,a:"launder",p:"squat",room:"r",o:[["scarf"],["socks","dress"],["shirt","tshirt"]]},
   roll:{n:"катает",s:3,a:"roll",p:"walk",room:"r",o:[["rball"],["barrow"],["toycar","stroller"]]},
-  cook:{n:"готовит",s:3,a:"cook",p:"table",room:"k",o:[["soup","borscht"],["porridge","salad","pancakes"],["cutlets","dumplings"]]}
+  bathe:{n:"купает",s:3,a:"bathe",room:"r",o:[[],["doll","bear","bunny"],["baby","puppy"]]}
 };
 Object.keys(V).forEach(k=>V[k].img=A("v_"+k));
 const ROOM={k:"img/new/bg_sp_kitchen.jpg",r:"img/new/bg_sp_room.jpg"};
@@ -65,12 +66,12 @@ window.SP_SET={
   name:"Составь предложение",
   title:"Слоги и первые слова: составь предложение",
   aim:"фраза из трёх слов: кто, что делает и что",
-  plan:[["Действие в 1 слог","Мама пьёт сок, папа ест кашу"],["Действие в 2 слога","Моет, режет, варит, гладит, чистит, кормит, несёт"],["Действие в 3 слога","Читает, рисует, стирает, катает, готовит"]],
+  plan:[["Действие в 1 слог","Мама пьёт сок, папа ест кашу"],["Действие в 2 слога","Моет, режет, варит, гладит, чистит, кормит, несёт"],["Действие в 3 слога","Читает, рисует, стирает, катает, купает"]],
   who:WHO,obj:OBJ,verb:V,room:ROOM,tool:TOOL,pose:POSE,
   tasks:[
     T("mama","drink"),T("papa","eat"),
     T("babushka","wash"),T("papa","cut"),T("mama","boil"),T("tetya","iron"),T("dedushka","peel"),T("sestra","feed"),T("dyadya","carry"),
-    T("dedushka","read"),T("brat","draw"),T("babushka","launder"),T("sestra","roll"),T("mama","cook")
+    T("dedushka","read"),T("brat","draw"),T("babushka","launder"),T("sestra","roll"),T("mama","bathe")
   ]
 };
 })();

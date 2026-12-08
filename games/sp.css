@@ -72,7 +72,7 @@
 .sp-line .a{color:#8a4f7d}.sp-line .b{color:#2f7f78}.sp-line .c{color:#d0621f}
 .sp-line.yes{box-shadow:0 0 0 .4cqw #7ed957,var(--shadow)}
 .sp-line.peek{top:auto;bottom:15%}
-.sp-root .gx-praise{top:30%;left:74%}
+.sp-root .gx-praise{top:13%;left:57%}
 .sp-root .ng-btn{font-size:2.15cqw;padding:1.5cqh 2.8cqw}.sp-root .ng-btn.soft{font-size:1.75cqw;padding:1.2cqh 2cqw}
 @media (max-width:900px){.sp-root .ng-btn{font-size:2.9cqw}.sp-root .ng-btn.soft{font-size:2.4cqw}}
 /* сцена по позам */
@@ -110,3 +110,4 @@
 .sp-line.seq b{opacity:0;animation:spWord .45s cubic-bezier(.3,1.5,.5,1) forwards}
 .sp-line.seq b.a{animation-delay:.05s}.sp-line.seq b.b{animation-delay:.35s}.sp-line.seq b.c{animation-delay:.65s}
 @keyframes spWord{from{opacity:0;translate:0 1.5cqh;scale:.7}to{opacity:1;translate:0 0;scale:1}}
+.sp-line.yes{top:auto;bottom:19.5%}
