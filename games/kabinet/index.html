@@ -365,7 +365,10 @@ function show(n){
  m.innerHTML=views[n]();window.scrollTo(0,0);
  on("f","submit",function(e){e.preventDefault();var b=$("go");
   if(n==="email"){if($("hp").value)return;b.disabled=true;var em=$("em").value.trim().toLowerCase();set({email:em});
-   call("code").then(function(r){b.disabled=false;if(r.ok){goal("cab_code");sentAt=Date.now();show("code");}else say(r.error);});}
+   call("code").then(function(r){b.disabled=false;
+    /* «wait»: код уже отправлен прошлым нажатием; «network»: ответ мог потеряться, а письмо уйти. В обоих случаях даём ввести код (рядом есть «Отправить ещё раз») */
+    if(r.ok||r.error==="wait"||r.error==="network"){if(r.ok)goal("cab_code");sentAt=Date.now();show("code");if(!r.ok&&$("rs"))$("rs").textContent=r.error==="wait"?"Код уже отправлен. Введите код из последнего письма.":"Связь прервалась. Если письмо с кодом пришло, введите код. Если нет, нажмите «Отправить код ещё раз».";}
+    else say(r.error);});}
   else{b.disabled=true;call("login",{code:$("cd").value.trim(),news:true}).then(function(r){b.disabled=false;if(!r.ok)return say(r.error);goal("cab_login");remember(r);show("cab");if(r.pending)load();});}});
  function toPay(b,data){b.disabled=true;data.consent=true;call("pay",data).then(function(r){if(r.ok&&r.url){goal("pay_click",{plan:String(data.plan)});try{localStorage.setItem("igl_pay_started",String(Date.now()));}catch(e){}setTimeout(function(){location.href=r.url;},300);return;}b.disabled=false;say(r.error);if(r.error==="price_changed"){changed=true;load();}else if(r.error==="pending"||r.error==="already"||r.error==="pending_plan")load();});}
  function arm(){var b=$("start")||$("psave");if(!b)return;var same=n==="planAsk"&&pick===nextPlan();if(n==="planAsk"){var mine=pick===(st.plan||"1");$("cbox").style.display=mine?"none":"";b.disabled=same||(!mine&&!$("ag").checked);}else b.disabled=!$("ag").checked;}
