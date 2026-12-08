@@ -64,8 +64,8 @@ function board(st){
   const B=h(`<div class="sp-board"><div class="sp-title">Составь предложение</div>
     <svg class="sp-arrows" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
       <defs><marker id="spHead" markerWidth="6" markerHeight="6" refX="4.6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7a5545"/></marker></defs>
-      <line x1="398" y1="392" x2="488" y2="392"/>
-      ${OY.map(y=>`<line x1="852" y1="${392+(y*9-392)*.12}" x2="${1150}" y2="${y*9}"/>`).join("")}
+      <line x1="438" y1="392" x2="512" y2="392"/>
+      ${OY.map(y=>`<line class="to" x1="876" y1="${392+(y*9-392)*.12}" x2="${1150}" y2="${y*9}"/>`).join("")}
     </svg></div>`);
   R.appendChild(B);
   const who=h(`<button type="button" class="sp-card big who" aria-label="Кто: ${w.n}. Нажмите, чтобы выбрать"><span class="sp-lab">${w.n}</span><img src="${w.img}" alt="" draggable="false"><em class="sp-ch">сменить</em></button>`);
@@ -76,13 +76,29 @@ function board(st){
   st.objs.forEach((k,i)=>{
     const o=S.obj[k], c=h(`<button type="button" class="sp-card obj" style="top:calc(${OY[i]}% - 10.5cqh);--d:${(.15+i*.12).toFixed(2)}s" aria-label="Ребёнок сказал: ${phrase(st,k)}"><img src="${o.img}" alt="" draggable="false"><span class="sp-syl" title="слогов: ${o.s}">${dots(o.s)}</span></button>`);
     if(st.said.has(k)) c.appendChild(h('<b class="sp-ok">✓</b>'));
-    c.onclick=e=>{ e.stopPropagation(); if(st.busy) return; st.busy=true; c.classList.add("go"); fx("hint"); later(()=>{ st.busy=false; play(st,k); },380); };
+    c.onclick=e=>{ e.stopPropagation(); if(st.busy) return; said(st,k,c,i); };
     R.appendChild(c);
   });
   acts(R,[["👂 Образец","soft",()=>{ const k=pick(st.objs); line(R,st,k,"peek"); gSay(phrase(st,k)); }],
           ["↻ Другие картинки","soft",()=>{ choose(st,st.objs); board(st); SFX.all(); }]]);
 }
-/* выбор «кто» или «что делает»: выбирает взрослый, окно закрывается само */
+/* ребёнок сказал фразу, взрослый нажал на предмет: путь кто -> что делает -> что подсвечивается, слова фразы загораются по очереди */
+function said(st,k,c,i){
+  const R=st.root; st.busy=true; NG.stop();
+  R.querySelectorAll(".sp-card.obj").forEach(e=>{ if(e!==c) e.classList.add("dim"); });
+  const ls=R.querySelectorAll(".sp-arrows line"); ls[0].classList.add("on"); if(ls[i+1]) ls[i+1].classList.add("on");
+  R.querySelector(".sp-card.who").classList.add("lit"); later(()=>R.querySelector(".sp-card.verb").classList.add("lit"),300); later(()=>c.classList.add("lit"),600);
+  line(R,st,k,"yes seq"); fx("hint");
+  later(()=>{ chime(); const b=c.getBoundingClientRect(), r=R.getBoundingClientRect();
+    gxStars(R,(b.left+b.width/2-r.left)/r.width*100,(b.top+b.height/2-r.top)/r.height*100,14); gxPraise(R);
+    if(!c.querySelector(".sp-ok")) c.appendChild(h('<b class="sp-ok">✓</b>'));
+    st.said.add(k); doneQ.add("sp:"+cur); },900);
+  later(()=>{ st.busy=false;
+    R.querySelectorAll(".dim,.lit,.on").forEach(e=>e.classList.remove("dim","lit","on"));
+    acts(R,[["👂 Образец","soft",()=>{ const q=pick(st.objs); line(R,st,q,"peek"); gSay(phrase(st,q)); }],
+            ["↻ Другие картинки","soft",()=>{ choose(st,st.objs); board(st); SFX.all(); }],
+            [cur===PICS.length-1?"Завершить ✓":"Дальше ›","green",()=>next()]]); },2600);
+}/* выбор «кто» или «что делает»: выбирает взрослый, окно закрывается само */
 function picker(st,kind){
   const R=st.root; R.querySelectorAll(".sp-pick").forEach(e=>e.remove()); SFX.panel();
   const P=h(`<div class="sp-pick" role="dialog" aria-label="${kind==="who"?"Кто?":"Что делает?"}"><div class="sp-pbox"><div class="sp-phead"><b>${kind==="who"?"Кто?":"Что делает?"}</b><button type="button" class="sp-x" aria-label="Закрыть">✕</button></div><div class="sp-pbody"></div></div></div>`);
@@ -347,33 +363,133 @@ async function playPose(st,k){
 /* ---------- сцена крупным планом: цельный глиняный фон + рука в 2 кадрах, предмет лежит на поверхности ----------
    Координаты - % сцены 16:9 (l,t,w - рамка руки; slot - где стоит предмет: x центр, b низ, h высота). */
 const SCN={
-  cut:{bg:"img/new/sc_cut.jpg",a:{img:"assets/sp/sc/h_cut_a.webp",l:45.6,t:-19.8,w:54.4},b:{img:"assets/sp/sc/h_cut_b.webp",l:43.2,t:21.3,w:56.8},slot:{x:58,b:24,h:36},snd:"audio/sp/chop.mp3",n:3}
+  /* bg - фон; hand - руки из sp_scene.js (кроме cut: там рамки заданы вручную); P - куда в кадре A попадает рабочая точка руки (x,y % сверху);
+     slot - где стоит предмет на поверхности (x центр, b низ, h высота, % сцены); snd - звук на каждый такт; n - тактов */
+  cut:{bg:"img/new/sc_cut.jpg",a:{img:"assets/sp/sc/h_cut_a.webp",l:45.6,t:-19.8,w:54.4},b:{img:"assets/sp/sc/h_cut_b.webp",l:43.2,t:21.3,w:56.8},slot:{x:58,b:24,h:36},snd:"audio/sp/chop.mp3",n:3},
+  drink:{bg:"img/new/sc_table.jpg",hand:"drink",hs:45,P:[56,52],obj:"grip",oh:1.25,snd:"audio/sp/drink.mp3",n:2},
+  eat:{bg:"img/new/sc_table.jpg",hand:"eat",hs:60,P:[56,55],obj:"grip",oh:1.35,snd:"audio/sp/eat.mp3",n:3},
+  wash:{bg:"img/new/sc_sink.jpg",hand:"wash",hs:50,slot:{x:52,b:14,h:30},snd:"audio/sp/wash.mp3",n:6,fxk:"bub"},
+  boil:{bg:"img/new/sc_pot.jpg",hand:"ladle",hs:62,pot:[29,44],slot:{x:74,b:18,h:30},snd:"audio/sp/boil.mp3",n:6,fxk:"steam"},
+  cook:{bg:"img/new/sc_pan.jpg",hand:"spat",hs:58,pot:[31,57],slot:{x:76,b:18,h:30},snd:"audio/sp/cook.mp3",n:6,fxk:"steam"},
+  iron:{bg:"img/new/sc_ironb.jpg",hand:"iron",hs:45,slot:{x:46,b:33,h:26},snd:"audio/sp/iron.mp3",n:6,fxk:"steam"},
+  peel:{bg:"img/new/sc_cut.jpg",hand:"peel",hs:45,slot:{x:52,b:24,h:34},snd:"audio/sp/peel.mp3",n:5,fxk:"peel",shoe:{bg:"img/new/sc_floor.jpg",hand:"brush",hs:45,slot:{x:64,b:22,h:30},snd:"audio/sp/brush.mp3",n:6,fxk:"bub"}},
+  feed:{bg:"img/new/sc_floor.jpg",hand:"feed",hs:35,P:[62,40],obj:"grip",oh:1.2,snd:"audio/sp/bowl.mp3",n:1},
+  carry:{bg:"img/new/sc_floor.jpg",hand:"carry",hs:60,edge:"b",P:[50,46],obj:"grip",oh:1.3,snd:"audio/ui/step.mp3",n:8,pan:true},
+  read:{bg:"img/new/sc_floor.jpg",hand:"read",hs:55,edge:"b",P:[50,48],obj:"grip",oh:1.15,snd:"audio/sp/read.mp3",n:4,blur:true},
+  draw:{bg:"img/new/sc_paper.jpg",hand:"crayon",hs:45,slot:{x:53,b:12,h:34},snd:"audio/sp/draw.mp3",n:7},
+  launder:{bg:"img/new/sc_basin.jpg",hand:"wring",hs:60,edge:"b",P:[50,46],obj:"grip",oh:1.3,snd:"audio/sp/launder.mp3",n:5,fxk:"bub"},
+  roll:{bg:"img/new/sc_floor.jpg",hand:"push",hs:40,slot:{x:72,b:22,h:30},snd:"audio/sp/roll.mp3",n:8}
 };
+const ANIMAL={cat:"audio/cat.mp3",dog:"audio/dog.mp3",hens:"audio/hen.mp3",bird:"audio/duck.mp3"};
 function sfx(src,vol){ if(muted||!src) return; try{ const a=new Audio(src); a.volume=vol||1; a.play().catch(()=>{}); }catch(e){} }
+/* рука: клетка листа ставится так, чтобы рабочая точка кадра A попала в P, а срез предплечья - на край сцены */
+function handBox(M,P,wp,hs){          /* hs - высота клетки листа в % сцены; рабочая точка кадра A -> P */
+  const A=M.a, ar=A.ch/A.cw, Sh=hs, Sw=Sh/ar*9/16;
+  return {L:P[0]-wp[0]*Sw,T:P[1]-wp[1]*Sh,Sw,Sh};
+}
 async function playScene(st,k){
-  NG.stop(); const run=++st.run, R=st.root, w=S.who[st.who], v=S.verb[st.verb], o=S.obj[k], C=SCN[v.a];
+  NG.stop(); const run=++st.run, R=st.root, w=S.who[st.who], v=S.verb[st.verb], o=S.obj[k];
+  let C=SCN[v.a]; if(C.shoe&&k==="shoes") C=C.shoe;
   st.act=k; R.innerHTML="";
   const alive=()=>run===st.run&&ST[cur]===st;
-  R.appendChild(h(`<img class="sp-bg sc" src="${C.bg}" alt="" draggable="false">`));
+  const bg=h(`<img class="sp-bg sc${C.blur?" blur":""}" src="${C.bg}" alt="" draggable="false">`); R.appendChild(bg);
   R.appendChild(h(`<div class="sp-who"><img src="${w.img}" alt="" draggable="false"><span>${w.n}</span></div>`));
-  const it=h(`<img class="sp-p sc-obj" src="${o.img}" alt="" draggable="false" style="left:${C.slot.x}%;bottom:${C.slot.b}%;height:${C.slot.h}%">`); R.appendChild(it);
-  const hd=h(`<img class="sc-hand" src="${C.a.img}" alt="" draggable="false">`); R.appendChild(hd);
-  [C.a.img,C.b.img].forEach(s=>{ const i=new Image(); i.src=s; });
-  const fr=f=>{ const q=C[f]; hd.src=q.img; hd.style.left=q.l+"%"; hd.style.top=q.t+"%"; hd.style.width=q.w+"%"; };
-  fr("a"); await A(hd,[{translate:"30cqw -20cqh"},{translate:"0 0"}],650,{easing:"cubic-bezier(.3,1.2,.5,1)"});
+  const beat=()=>{ sfx(C.snd,.9); };
+  let end=[50,50];
   try{
-    if(v.a==="cut"){
-      for(let i=0;i<C.n&&alive();i++){ await wait(i?380:250); fr("b"); sfx(C.snd); puff(R,"crumb",C.slot.x,C.slot.b+4,3);
-        A(it,[{scale:"1 1"},{scale:"1.03 .95"},{scale:"1 1"}],220); await wait(330); if(i<C.n-1) fr("a"); }
-      if(alive()){ halves(R,it); fx("hint"); await wait(250); await A(hd,[{translate:"0 0"},{translate:"35cqw -25cqh"}],600,{easing:"ease-in"}); hd.style.opacity="0"; }
+  if(!C.hand){                                              /* режет: рамки руки заданы вручную */
+    const it=h(`<img class="sp-p sc-obj" src="${o.img}" alt="" draggable="false" style="left:${C.slot.x}%;bottom:${C.slot.b}%;height:${C.slot.h}%">`); R.appendChild(it);
+    const hd=h(`<img class="sc-hand" src="${C.a.img}" alt="" draggable="false">`); R.appendChild(hd);
+    const fr=f=>{ const q=C[f]; hd.src=q.img; hd.style.left=q.l+"%"; hd.style.top=q.t+"%"; hd.style.width=q.w+"%"; };
+    fr("a"); await A(hd,[{translate:"30cqw -20cqh"},{translate:"0 0"}],650,{easing:"cubic-bezier(.3,1.2,.5,1)"});
+    for(let i=0;i<C.n&&alive();i++){ await wait(i?380:250); fr("b"); beat(); puff(R,"crumb",C.slot.x,C.slot.b+4,3);
+      A(it,[{scale:"1 1"},{scale:"1.03 .95"},{scale:"1 1"}],220); await wait(330); if(i<C.n-1) fr("a"); }
+    if(alive()){ halves(R,it); fx("hint"); await wait(250); await A(hd,[{translate:"0 0"},{translate:"35cqw -25cqh"}],600,{easing:"ease-in"}); hd.style.opacity="0"; }
+    end=[C.slot.x,100-C.slot.b-C.slot.h/2];
+  } else {
+    const M=(window.SP_SC||{})[C.hand]; if(!M) throw new Error("нет руки "+C.hand);
+    const edge=M.a.edge||"r";
+    const oc=r=>[r.o[0]+r.o[2]/2,r.o[1]+r.o[3]/2];
+    const pal=q=>[q.bb[0]+q.bb[2]*.22,q.bb[1]+q.bb[3]*.8];   /* ладонь без метки (катает) */
+    const wp=M.a.t||(M.a.o?oc(M.a):pal(M.a));
+    let P=C.P;
+    if(!P&&C.slot) P=C.hand==="push"?[C.slot.x+o.h*.12,100-C.slot.b-C.slot.h*.8]:C.pot?C.pot:[C.slot.x,100-C.slot.b-C.slot.h*(C.hand==="crayon"?.5:.55)];
+    const B=handBox(M,P,wp,C.hs||50);
+    const grp=h('<div class="sc-grp"></div>'); R.appendChild(grp);        /* рука и то, что в ней, двигаются вместе */
+    let it=null;
+    const food=k==="baby"?S.obj.porridge.img:k==="hens"?S.tool.grain:S.tool.petbowl;
+    if(C.obj==="grip"){ it=h(`<img class="sc-held" src="${v.a==="feed"?food:o.img}" alt="" draggable="false">`); grp.appendChild(it); }
+    else if(C.slot&&!C.pot){ it=h(`<img class="sp-p sc-obj${v.a==="iron"?" flat":""}" src="${o.img}" alt="" draggable="false" style="left:${C.slot.x}%;bottom:${C.slot.b}%;height:${C.slot.h}%">`);
+      (C.hand==="push"?grp:R).appendChild(it); }
+    if(v.a==="draw"&&it) it.style.clipPath="inset(0 100% 0 0)";
+    const hd=h(`<img class="sc-hand" src="${M.a.img}" alt="" draggable="false">`); grp.appendChild(hd);
+    const arm=h(`<img class="sc-hand sc-arm" src="${M.a.arm}" alt="" draggable="false">`); grp.appendChild(arm);
+    [M.a.img,M.b.img].forEach(s=>{ const i=new Image(); i.src=s; });
+    const fr=f=>{ const q=M[f]; hd.src=q.img;
+      const hl=B.L+q.bb[0]*B.Sw, ht=B.T+q.bb[1]*B.Sh, hw=q.bb[2]*B.Sw, hh=q.bb[3]*B.Sh;
+      hd.style.left=hl+"%"; hd.style.top=ht+"%"; hd.style.width=hw+"%"; hd.style.height=hh+"%"; arm.src=q.arm;
+      if(edge==="b") Object.assign(arm.style,{left:hl+"%",width:hw+"%",top:(ht+hh-.4)+"%",height:Math.max(0,101-ht-hh)+"%"});
+      else Object.assign(arm.style,{top:ht+"%",height:hh+"%",left:(hl+hw-.4)+"%",width:Math.max(0,101-hl-hw)+"%"});
+      if(C.obj==="grip"&&q.o){ const s=C.oh||1.2, cx=B.L+(q.o[0]+q.o[2]/2)*B.Sw, cy=B.T+(q.o[1]+q.o[3]/2)*B.Sh;
+        const side=Math.max(q.o[2]*B.Sw*16/9,q.o[3]*B.Sh)*s;
+        it.style.left=cx+"%"; it.style.top=cy+"%"; it.style.width=(side*9/16)+"%"; it.style.height=side+"%"; } };
+    const wpt=f=>{ const q=M[f], p=q.t||(q.o?oc(q):pal(q)); return [B.L+p[0]*B.Sw,B.T+p[1]*B.Sh]; };
+    fr("a"); const inFrom=edge==="b"?"0 40cqh":"40cqw -10cqh";
+    await A(grp,[{translate:inFrom},{translate:"0 0"}],650,{easing:"cubic-bezier(.3,1.1,.5,1)"});
+    const step=async(f,ms)=>{ if(!alive()) return; fr(f); await wait(ms); };
+    switch(v.a){
+      case "drink":
+        for(let i=0;i<C.n&&alive();i++){ await wait(350); await step("b",150); beat(); await wait(1100); await step("a",500); }
+        break;
+      case "eat":
+        for(let i=0;i<C.n&&alive();i++){ await wait(300); await step("b",250); beat(); const p=wpt("b"); puff(R,"crumb",p[0],100-p[1],4);
+          it.style.setProperty("--bite",(28+i*22)+"%"); it.classList.add("bitten"); await wait(450); await step("a",350); }
+        it.style.opacity="0"; break;
+      case "feed":{
+        await wait(400); await step("b",500); beat();
+        const p=wpt("b"); const bowl=put(R,food,"",p[0],Math.max(6,100-p[1]-6),14,4);
+        it.style.opacity="0"; await A(grp,[{translate:"0 0"},{translate:"40cqw 0"}],500,{easing:"ease-in"});
+        const n=o.many||1, xs=n>1?[p[0]+8,p[0]+20,p[0]+32]:[p[0]+16];
+        const pets=xs.map((x,i)=>{ const e=put(R,o.img,"pet",x,6,(o.h||20)*1.6*(i===1?1:.9),5+i); return e; });
+        await Promise.all(pets.map((e,i)=>A(e,[{translate:"60cqw 0"},{translate:"0 0"}],900,{delay:i*150,easing:"ease-out"})));
+        sfx(ANIMAL[k]||null,.8);
+        for(let i=0;i<3&&alive();i++){ await Promise.all(pets.map((e,j)=>A(e,[{rotate:"0deg"},{rotate:(j%2?6:-6)+"deg",scale:"1 .94"},{rotate:"0deg"}],460,{delay:j*90}))); }
+        puff(R,"heart",xs[0],30,6); end=[xs[0],50]; break; }
+      case "carry":
+        if(C.pan) A(bg,[{translate:"0 0",scale:"1.12"},{translate:"-6% 0",scale:"1.12"}],C.n*330,{easing:"linear"});
+        for(let i=0;i<C.n&&alive();i++){ await step(i%2?"a":"b",330); if(i%2) beat(); }
+        fr("a"); break;
+      case "read":
+        for(let i=0;i<C.n&&alive();i++){ await step("b",700); beat(); await step("a",700); }
+        break;
+      case "roll":{
+        const ball=k==="rball";
+        A(grp,[{translate:"0 0"},{translate:ball?"-12cqw 0":"-38cqw 0"}],ball?900:C.n*300,{easing:ball?"ease-in":"linear"});
+        if(ball&&it){ it.remove(); grp.parentNode.appendChild(it); }
+        if(ball) A(it,[{translate:"0 0",rotate:"0deg"},{translate:"-50cqw 0",rotate:"-540deg"}],1900,{delay:500,easing:"ease-out"});
+        for(let i=0;i<C.n&&alive();i++){ await step(i%2?"a":"b",300); if(i%3===0) beat(); }
+        end=[ball?C.slot.x-50:C.slot.x-38,60]; break; }
+      default:{   /* инструмент над предметом: моет, варит, готовит, гладит, чистит, рисует, стирает */
+        for(let i=0;i<C.n&&alive();i++){
+          await step(i%2?"a":"b",v.a==="draw"?330:380);
+          if(i%2===0||C.n<4) beat();
+          const p=wpt(i%2?"a":"b");
+          if(C.fxk) puff(R,C.fxk,p[0],100-p[1]+(C.fxk==="steam"?4:0),C.fxk==="peel"?2:3);
+          if(v.a==="draw"&&it) it.style.clipPath=`inset(0 ${Math.max(0,100-(i+1)*100/C.n).toFixed(0)}% 0 0)`;
+        }
+        fr("a");
+        if(C.pot){ const d=put(R,o.img,"pop",C.slot.x,C.slot.b,C.slot.h,6); A(d,[{scale:".3",opacity:0},{scale:"1",opacity:1}],450,{easing:"cubic-bezier(.3,1.5,.5,1)"}); end=[C.slot.x,100-C.slot.b-C.slot.h/2]; }
+        else if(C.slot) end=[C.slot.x,100-C.slot.b-C.slot.h/2];
+      }
     }
+    if(alive()&&v.a!=="feed"&&v.a!=="roll"&&v.a!=="eat"){ if(C.obj==="grip"){ end=wpt("a"); } }
+  }
   }catch(e){ console.error(e); }
   if(!alive()) return;
   st.said.add(k); doneQ.add("sp:"+cur);
-  line(R,st,k,"yes"); chime(); gxStars(R,C.slot.x,100-C.slot.b-C.slot.h/2,14); gxPraise(R);
+  line(R,st,k,"yes"); chime(); gxStars(R,end[0],end[1],14); gxPraise(R);
   later(()=>acts(R,[["‹ К доске","soft",()=>{ st.act=null; board(st); }],["↻ Ещё раз","soft",()=>play(st,k)],[cur===PICS.length-1?"Завершить ✓":"Дальше ›","green",()=>next()]]),700);
-}
-function bubble(R,t,x,b){ const e=h(`<div class="sp-bubble" style="left:${x}%;bottom:${b}%">${t}</div>`); R.appendChild(e); }
+}function bubble(R,t,x,b){ const e=h(`<div class="sp-bubble" style="left:${x}%;bottom:${b}%">${t}</div>`); R.appendChild(e); }
 function shine(R,x,b){ gxStars(R,x,100-b,8); }
 function halves(R,el){
   const css=el.getAttribute("style"), src=el.getAttribute("src"); el.remove();
