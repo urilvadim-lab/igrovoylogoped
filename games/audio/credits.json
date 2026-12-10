@@ -229,5 +229,68 @@
   "license": "Mixkit Sound Effects Free License",
   "artist": "Mixkit",
   "page": "https://mixkit.co/free-sound-effects/bell/"
+ },
+ {
+  "key": "dc-dryer",
+  "file": "Hairdryer on and off",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/appliances/"
+ },
+ {
+  "key": "dc-washer",
+  "file": "Washing machine working",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/appliances/"
+ },
+ {
+  "key": "dc-vacuum",
+  "file": "Home vacuum engine hum",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/appliances/"
+ },
+ {
+  "key": "dc-ready",
+  "file": "Appliance ready beep",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/appliances/"
+ },
+ {
+  "key": "dc-fridge",
+  "file": "Fridge soft motor hum",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/appliances/"
+ },
+ {
+  "key": "dc-kettle",
+  "file": "Kettle boiling",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/kitchen/"
+ },
+ {
+  "key": "dc-rain",
+  "file": "Rain on umbrella",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/rain/"
+ },
+ {
+  "key": "dc-scissors",
+  "file": "Scissors cutting paper",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/paper/"
+ },
+ {
+  "key": "dc-brush",
+  "file": "Soap bubble sound",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/bubble/"
  }
 ]
