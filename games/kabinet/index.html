@@ -231,6 +231,13 @@ main .narrow>.box:has(#em)::before,main .narrow>.box:has(#cd)::before{content:""
     ym(114300635, 'init', {webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:true});}
 </script>
 <!-- /Yandex.Metrika counter -->
+<style>
+/* Payment method is chosen before a tariff; existing billing logic is preserved. */
+.payment-steps{display:flex;justify-content:center;gap:14px;color:#607673;font:500 13px Inter,sans-serif;margin:0 0 24px}.payment-steps strong{color:#1b756e}.payment-intro{text-align:center}.payment-intro h1{font-size:clamp(25px,4vw,34px)!important;margin:0 0 12px!important}.payment-intro p{color:#627573!important;margin:0 0 28px!important}.payment-ways{display:grid;grid-template-columns:1fr 1fr;gap:20px}.payment-way{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #d5e2d9;background:#fffdf7;color:#193f43;border-radius:26px;padding:26px;cursor:pointer;transition:border-color .15s,box-shadow .15s}.payment-way:hover{border-color:#1b756e;box-shadow:0 8px 26px #244c4210}.payment-way:focus-visible{outline:3px solid #1b756e;outline-offset:3px}.payment-way .icon{width:56px;height:56px;background:#e2eee6;border-radius:18px;display:grid;place-items:center;color:#1b756e;margin-bottom:24px}.payment-way svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.payment-way h2{font:700 22px/1.3 Onest,sans-serif!important;margin:0 0 10px!important;letter-spacing:-.3px}.payment-way p{color:#627573!important;font:400 14px/1.6 Inter,sans-serif;margin:0 0 24px!important}.payment-way footer{width:100%;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0 0!important;background:none!important;border-top:1px solid #dce6df;font:600 14px Inter,sans-serif}.payment-way .currency{color:#627573;font-weight:400}.payment-support{text-align:center;color:#627573!important;font-size:13px!important;margin:24px 0 0!important}.payment-method{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #dce6df;padding-bottom:18px;margin-bottom:20px;font-size:14px}.payment-method small{display:block;color:#627573;font-size:12px;margin-bottom:5px}.payment-method button{border:0;background:none;color:#1b756e;text-decoration:underline;text-underline-offset:3px;font:500 13px Inter,sans-serif;cursor:pointer}.payment-flow .plans{margin-top:22px}.payment-flow .b{width:100%}.payment-flow h1{font-size:28px!important}.payment-flow .tag,.payment-flow .shine{display:none!important}.payment-choice-box{padding:30px!important}.payment-choice-box .box{box-shadow:none}.payment-steps span{white-space:nowrap}
+@media(max-width:600px){.payment-ways{grid-template-columns:1fr;gap:14px}.payment-way{padding:22px;display:grid;grid-template-columns:48px 1fr;column-gap:16px}.payment-way .icon{grid-row:1/3;width:48px;height:48px;margin:0;border-radius:15px}.payment-way h2{font-size:20px!important}.payment-way p{margin-bottom:18px!important}.payment-way footer{grid-column:1/-1}.payment-choice-box{padding:22px 16px!important}.payment-method{align-items:flex-start}.payment-method button{max-width:110px;text-align:right}.payment-steps{font-size:12px;gap:8px}}
+
+.payment-way footer>span:last-child{color:#1b756e!important}
+</style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/games/pomosch/">Помощь</a></nav></div></header>
@@ -296,8 +303,7 @@ function consent(k,sale){return '<div class="consent" id="cbox"><label class="ag
 function chosen(){return prices()[pick]?pick:"1";}
 function offer(more){var k=chosen();return (more?'':'<p>Все интерактивные занятия и игры, без рекламы и ссылок на соцсети. До 3 устройств.</p><p class="small"><b>Для компьютера или планшета.</b> На телефоне картинки мелкие, и заниматься неудобно.</p>')+
  saleBar()+plansBox("Выберите срок",k,null,true)+consent(k,true)+
- '<p class="fine">Тариф продлевается сам на такой же срок. При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. Если очередное списание не пройдёт, повторим через 1, 3 и 7 дней, затем списания прекратятся. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" style="min-height:0">'+(changed?ERR.price_changed:"")+'</p><button class="b" id="start" disabled>Перейти к оплате</button><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты ЮKassa, там выбирается способ оплаты.</p>'+
- (st.lavaPlans?'<div class="lavaor">или</div><button class="lavab" id="lava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Оплата картой зарубежных банков<small>Visa, Mastercard не из России · '+usd(st.lavaPlans["1"])+' / '+usd(st.lavaPlans["3"])+' / '+usd(st.lavaPlans["12"])+'</small></span></button>':'');}
+ '<p class="fine">Тариф продлевается сам на такой же срок. При возврате денег использованное время считается по цене без скидки: '+sum("1")+' в месяц. Если очередное списание не пройдёт, повторим через 1, 3 и 7 дней, затем списания прекратятся. Оформляя подписку, вы принимаете <a href="../../oferta/">публичную оферту</a>, в том числе <a href="../../oferta/#subscription">условия подписки</a>.</p><p class="err" style="min-height:0">'+(changed?ERR.price_changed:"")+'</p><button class="b" id="start" disabled>Перейти к оплате</button><p class="fine center" style="margin:10px 0 0">Откроется страница оплаты ЮKassa, там выбирается способ оплаты.</p>';}
 function nextPlan(){return st.nextPlan||st.plan||"1";}
 function nextSum(){return (st.nextPrice||st.price)+"&nbsp;₽";}
 function planRows(){var k=st.plan||"1";return row("Тариф",TERMS[k].name+" · "+st.price+"&nbsp;₽");}
@@ -323,19 +329,14 @@ function subBox(v){
  }
  return test+h;
 }
-function draw(){if($("sb"))show("cab");}
+function draw(){if($("sb")||m.querySelector("[data-payment-flow]"))show("cab");}
 /* ждём подтверждение оплаты: несколько проверок с паузой */
 function watch(){clearTimeout(timer);if(!st||!(st.pending||st.lavaPending&&!st.access)||polls>=8)return;timer=setTimeout(function(){polls++;call("check").then(function(r){if(!r.ok)return;remember(r);draw();watch();});},4000);}
 function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r);draw();if(r.pending||r.lavaPending&&!r.access){call("check").then(function(c){if(c.ok){remember(c);draw();watch();}});}}else if(r.error==="auth"){set({email:get().email});st=null;show("email");}else say(r.error);});}
 /* до входа: что даёт подписка и сколько стоит. Цены здесь записаны вручную (сервер без входа их не присылает);
    новогодний блок после 31.12 пропадает сам */
 var NY_END=Date.parse("2026-12-31T23:59:59+03:00");
-function about(){var ny=Date.now()<=NY_END;return '<div class="about-sub"><b>Что даёт подписка</b><ul><li>все игры и артикуляционная гимнастика целиком</li><li>новое «Занятие на сегодня» каждый день</li><li>до&nbsp;3&nbsp;устройств, без рекламы</li></ul>'+
- (ny?'<div class="nyline"><b>🎄 Новогодняя скидка до&nbsp;31&nbsp;декабря</b><span>на первую оплату за&nbsp;3 и&nbsp;12&nbsp;месяцев</span></div>':'')+
- '<div class="asp"><div><span>1&nbsp;месяц<small>первый для новых, дальше 490&nbsp;₽</small></span><em>299&nbsp;₽</em></div>'+
- '<div><span>3&nbsp;месяца'+(ny?'<small>дальше 1290&nbsp;₽</small>':'')+'</span><em>'+(ny?'<s>1290</s> 799&nbsp;₽':'1290&nbsp;₽')+'</em></div>'+
- '<div><span>12&nbsp;месяцев'+(ny?'<small>дальше 3990&nbsp;₽</small>':'')+'</span><em>'+(ny?'<s>3990</s> 2390&nbsp;₽':'3990&nbsp;₽')+'</em></div></div>'+
- '<p>Подписка продлевается сама. Отключить можно в&nbsp;кабинете.</p></div>';}
+function about(){return '<div class="about-sub"><b>Что даёт подписка</b><ul><li>все игры и артикуляционная гимнастика целиком</li><li>новое «Занятие на сегодня» каждый день</li><li>до&nbsp;3&nbsp;устройств, без рекламы</li></ul><p>После входа выберите способ оплаты — покажем подходящие тарифы и стоимость подписки.</p></div>';}
 var views={
 email:function(){return '<div class="narrow"><div class="box"><h1>Личный кабинет</h1>'+about()+'<p>Введите почту: пришлём письмо с кодом из 6 цифр. Пароль придумывать не нужно. Если кабинета ещё нет, он создастся сам.</p><form id="f"><label class="lbl" for="em">Ваша почта</label><input class="inp" id="em" type="email" autocomplete="email" value="'+esc(get().email)+'"><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
  '<p class="err" id="er"></p><button class="b dk" id="go">Получить код</button></form><p class="fine" style="margin:12px 0 0">Регистрируясь, вы соглашаетесь получать на эту почту письма о подписке, о реферальной программе, скидках и новых играх, а также на обработку адреса по <a href="../../privacy/">политике конфиденциальности</a>. Отписаться можно в кабинете.</p></div></div>';},
@@ -358,11 +359,22 @@ lavaAsk:function(){var p=st.lavaPlans,k=p[lpick]?lpick:"3";lpick=k;return '<div 
 lavaOff:function(){return '<div class="narrow"><div class="box"><h1>Отменить подписку?</h1><p>Lava.top больше не будет списывать оплату.</p>'+(st&&st.access?'<p>Занятия и игры останутся открытыми до <b>'+day(st.lava&&st.lava.end||st.paidUntil)+'</b>.</p>':'')+'<p class="err" id="er"></p><div class="stack"><button class="b" id="lyes">Да, отменить</button><button class="b ln" id="no">Оставить как есть</button></div></div></div>';},
 ask:function(){return '<div class="narrow"><div class="box"><h1>Удалить кабинет?</h1><p>Адрес <b>'+esc(get().email)+'</b> и настройки писем будут удалены из списка.</p><p class="err" id="er"></p><div class="stack"><button class="b" id="yes">Да, удалить</button><button class="b ln" id="no">Оставить</button></div></div></div>';}
 };
+
+views.paymentChoice=function(){var options="\n<button type=\"button\" class=\"payment-way\" id=\"pay-ru\"><span class=\"icon\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M4 12 16 5l12 7M5 13h22M7 16v9m6-9v9m6-9v9m6-9v9M4 28h24\"/></svg></span><h2>Через российский банк</h2><p>СБП, банковская карта<br>и другие доступные способы.</p><footer><span class=\"currency\">Оплата в рублях · ₽</span><span>Выбрать →</span></footer></button>\n<button type=\"button\" class=\"payment-way\" id=\"pay-world\"><span class=\"icon\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"26\" height=\"18\" rx=\"4\"/><path d=\"M3 13h26M8 20h5M21 19h3\"/></svg></span><h2>Картой зарубежного банка</h2><p>Visa или Mastercard,<br>выпущенная за пределами России.</p><footer><span class=\"currency\">Оплата в долларах · $</span><span>Выбрать →</span></footer></button>\n";if(!st.lavaPlans)options=options.replace(/<button[^>]*id="pay-world"[\s\S]*?<\/button>/,'');return '<div class="narrow" style="max-width:880px"><div class="box payment-choice-box" data-payment-flow><div class="payment-steps"><strong>1 · Способ оплаты</strong><span>—</span><span>2 · Срок подписки</span></div><div class="payment-intro"><h1>Выберите способ оплаты</h1><p>Покажем подходящие тарифы и стоимость подписки.</p></div><div class="payment-ways">'+options+'</div><p class="payment-support">Полный доступ ко всем играм и гимнастике. До 3 устройств.</p></div></div>';};
+views.ruAsk=function(){return '<div class="narrow"><div class="box payment-flow" data-payment-flow><div class="payment-steps"><span>1 · Способ оплаты</span><span>—</span><strong>2 · Срок подписки</strong></div><h1>Выберите срок подписки</h1><div class="payment-method"><div><small>Способ оплаты</small><b>Через российский банк</b></div><button type="button" id="change-method">Изменить способ оплаты</button></div>'+offer(true)+'<p class="err" id="er"></p></div></div>';};
+var originalLavaView=views.lavaAsk;
+views.lavaAsk=function(){return originalLavaView().replace('class="box"','class="box payment-flow" data-payment-flow').replace('<h1>Оплата картой зарубежного банка</h1>','<div class="payment-steps"><span>1 · Способ оплаты</span><span>—</span><strong>2 · Срок подписки</strong></div><h1>Выберите срок подписки</h1><div class="payment-method"><div><small>Способ оплаты</small><b>Картой зарубежного банка</b></div><button type="button" id="change-method">Изменить способ оплаты</button></div>').replace('<button class="b ln" id="no">Назад</button>','').replace('disabled>Перейти к оплате</button>','disabled>Перейти к оплате — '+usd(st.lavaPlans[lpick])+'</button>');};
+
 /* повторный код: сервер даёт новый не раньше чем через минуту, поэтому на кнопке отсчёт */
 var sentAt=0, rtimer=0;
 function resendTick(){clearTimeout(rtimer);var b=$("resend");if(!b)return;var left=Math.min(60,Math.ceil((sentAt+61000-Date.now())/1000));b.disabled=left>0;b.textContent="Отправить код ещё раз"+(left>0?" (через "+left+" с)":"");if(left>0)rtimer=setTimeout(resendTick,1000);}
 function show(n){
+ if(n==="cab"&&st&&st.canPay&&!st.full&&!st.access&&!st.card&&!st.pending&&!st.lavaPending&&st.status!=="review"&&st.status!=="retry"&&!(st.lava&&st.lava.status==="active"))n="paymentChoice";
+
  m.innerHTML=views[n]();window.scrollTo(0,0);
+ on("pay-ru","click",function(){pick="3";show("ruAsk");});
+ on("pay-world","click",function(){lpick="3";show("lavaAsk");});
+ on("change-method","click",function(){show("paymentChoice");});
  on("f","submit",function(e){e.preventDefault();var b=$("go");
   if(n==="email"){if($("hp").value)return;b.disabled=true;var em=$("em").value.trim().toLowerCase();set({email:em});
    call("code").then(function(r){b.disabled=false;
@@ -371,14 +383,14 @@ function show(n){
     else say(r.error);});}
   else{b.disabled=true;call("login",{code:$("cd").value.trim(),news:true}).then(function(r){b.disabled=false;if(!r.ok)return say(r.error);goal("cab_login");remember(r);show("cab");if(r.pending)load();});}});
  function toPay(b,data){b.disabled=true;data.consent=true;call("pay",data).then(function(r){if(r.ok&&r.url){goal("pay_click",{plan:String(data.plan)});try{localStorage.setItem("igl_pay_started",String(Date.now()));}catch(e){}setTimeout(function(){location.href=r.url;},300);return;}b.disabled=false;say(r.error);if(r.error==="price_changed"){changed=true;load();}else if(r.error==="pending"||r.error==="already"||r.error==="pending_plan")load();});}
- function arm(){var b=$("start")||$("psave");if(!b)return;var same=n==="planAsk"&&pick===nextPlan();if(n==="planAsk"){var mine=pick===(st.plan||"1");$("cbox").style.display=mine?"none":"";b.disabled=same||(!mine&&!$("ag").checked);}else b.disabled=!$("ag").checked;}
+ function arm(){if(n==="ruAsk"&&$("start"))$("start").innerHTML="Перейти к оплате — "+rub(payNow(chosen(),true));var b=$("start")||$("psave");if(!b)return;var same=n==="planAsk"&&pick===nextPlan();if(n==="planAsk"){var mine=pick===(st.plan||"1");$("cbox").style.display=mine?"none":"";b.disabled=same||(!mine&&!$("ag").checked);}else b.disabled=!$("ag").checked;}
  on("ag","change",arm);
  /* согласие даётся на конкретную сумму: при смене тарифа отметка снимается */
  [].forEach.call(m.querySelectorAll('input[name="pl"]'),function(r){r.addEventListener("change",function(){pick=r.value;[].forEach.call(m.querySelectorAll(".pl"),function(l){l.classList.toggle("on",l.contains(r));});$("agt").innerHTML=agreeText(pick,n!=="planAsk");$("ag").checked=false;arm();});});
- if(n==="planAsk")arm();
+ if(n==="planAsk"||n==="ruAsk")arm();
  on("chg","click",function(){clearTimeout(timer);pick=nextPlan();show("planAsk");});
  on("psave","click",function(){var b=this;b.disabled=true;call("plan",{plan:pick,consent:pick===(st.plan||"1")||$("ag").checked}).then(function(r){if(r.ok){remember(r);pick="3";show("cab");}else{b.disabled=false;say(r.error);}});});
- on("more","click",function(){more=true;draw();});
+ on("more","click",function(){more=true;show("paymentChoice");});
  on("start","click",function(){var k=chosen();changed=false;toPay(this,{plan:k,amount:payNow(k,true),then:payThen(k,true)});});
  on("resume","click",function(){toPay(this,{plan:st.pendingPlan||"1",amount:st.pendingAmount||undefined});});
  on("again","click",function(){var b=this;b.disabled=true;polls=0;call("check").then(function(r){b.disabled=false;if(r.ok){remember(r);draw();watch();}else say(r.error);});});
@@ -386,7 +398,7 @@ function show(n){
  /* Lava.top */
  on("lava","click",function(){clearTimeout(timer);lskip=false;show("lavaAsk");});
  on("lskip","click",function(){lskip=true;draw();});
- [].forEach.call(m.querySelectorAll('input[name="lp"]'),function(r){r.addEventListener("change",function(){lpick=r.value;[].forEach.call(m.querySelectorAll(".pl"),function(l){l.classList.toggle("on",l.contains(r));});$("lagt").innerHTML=lavaAgree(lpick);$("lag").checked=false;$("lstart").disabled=true;});});
+ [].forEach.call(m.querySelectorAll('input[name="lp"]'),function(r){r.addEventListener("change",function(){lpick=r.value;[].forEach.call(m.querySelectorAll(".pl"),function(l){l.classList.toggle("on",l.contains(r));});$("lagt").innerHTML=lavaAgree(lpick);$("lag").checked=false;$("lstart").disabled=true;$("lstart").innerHTML="Перейти к оплате — "+usd(st.lavaPlans[lpick]);});});
  on("lag","change",function(){$("lstart").disabled=!this.checked;});
  on("lstart","click",function(){var b=this,k=lpick;b.disabled=true;call("lavapay",{plan:k,consent:true}).then(function(r){if(r.ok&&r.url){goal("pay_click",{plan:k,"Способ":"Lava"});try{localStorage.setItem("igl_pay_started",String(Date.now()));}catch(e){}setTimeout(function(){location.href=r.url;},300);return;}b.disabled=false;say(r.error);});});
  on("lunbind","click",function(){clearTimeout(timer);show("lavaOff");});
