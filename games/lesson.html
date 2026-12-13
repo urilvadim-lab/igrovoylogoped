@@ -1194,7 +1194,7 @@ const LAIM=["связный рассказ, предлоги, грамматик
 const keepIdx=PICS_ALL.map((p,i)=>i).filter(i=>grp(PICS_ALL[i])===LESSON);
 const PICS=keepIdx.map(i=>PICS_ALL[i]), INFO=keepIdx.map(i=>PICS_ALL[i].info||INFO_ALL[i]);
 document.title=LTITLE[LESSON]+" — Запуск речи";
-if(PICS[0]?.t==="oy-smotri"){document.title="Ой, смотри! — Запуск речи";document.querySelector("header h1").textContent="Ой, смотри!";}
+if(PICS[0]?.t==="oy-smotri"){document.title="Ой, смотри! — Развитие речи";document.querySelector("header h1").textContent="Ой, смотри!";}
 if(PICS[0]?.t==="dlya-chego"){
   document.title=LTITLE[LESSON]+" — Развитие речи";
   document.querySelector("header h1").textContent="Для чего это нужно?";
