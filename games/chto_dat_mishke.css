@@ -1,0 +1,61 @@
+/* «Что дать Мишке?» — сцена 16:9: стартовый кадр, предмет летит в лапу, готовый кадр. */
+.cd-root .cd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease;filter:brightness(1.03) saturate(.95) contrast(.98)}
+.cd-root .cd-start{z-index:1}
+.cd-root .cd-done{z-index:2}
+.cd-world{position:absolute;inset:0;z-index:1}
+.cd-eye{position:absolute;pointer-events:none;transition:opacity .5s ease;filter:brightness(1.03) saturate(.95) contrast(.98);transform:scaleY(0);transform-origin:50% 0;border-radius:50% 50% 52% 52%/58% 58% 42% 42%;box-shadow:inset 0 -0.6cqh 0.7cqh rgba(80,42,14,.5),inset 0 0.4cqh 0.6cqh rgba(255,230,200,.28);background-image:linear-gradient(180deg,rgba(255,255,255,.13),transparent 42%,rgba(90,45,15,.22))}
+.cd-eye-s{z-index:2}
+.cd-eye-d{z-index:3}
+.cd-eye.on{animation:cd-blink .24s ease-in-out}
+@keyframes cd-blink{0%{transform:scaleY(0)}40%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.cd-steam{position:absolute;z-index:4;width:9cqw;height:12cqh;transform:translate(-50%,-100%);pointer-events:none}
+.cd-steam i{position:absolute;bottom:0;width:2.8cqw;height:6cqh;border-radius:50%;background:rgba(255,255,255,.8);filter:blur(.55cqw);opacity:0;animation:cd-rise 3.2s ease-in-out infinite}
+.cd-steam i:nth-child(1){left:10%}
+.cd-steam i:nth-child(2){left:42%;animation-delay:1.05s}
+.cd-steam i:nth-child(3){left:72%;animation-delay:2.1s}
+@keyframes cd-rise{0%{transform:translateY(0) scale(.75);opacity:0}22%{opacity:1}100%{transform:translateY(-7cqh) scale(1.8);opacity:0}}
+.cd-sun{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--sx,20%) var(--sy,20%),rgba(255,236,170,.45),rgba(255,236,170,.12) 34%,transparent 62%),linear-gradient(115deg,transparent 55%,rgba(255,240,190,.10) 74%,transparent 90%);animation:cd-sun 7s ease-in-out infinite alternate}
+@keyframes cd-sun{from{opacity:.5}to{opacity:.9}}
+.cd-chest{position:absolute;z-index:4;width:36cqw;height:26cqh;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .6s ease}
+.cd-chest::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.55) 0,rgba(255,196,80,.28) 42%,transparent 72%);animation:cd-chestpulse 2.2s ease-in-out infinite alternate}
+@keyframes cd-chestpulse{from{transform:scale(.92);opacity:.75}to{transform:scale(1.1);opacity:1}}
+.cd-chest i{position:absolute;bottom:16%;width:1.1cqw;height:1.1cqw;background:#ffd76a;transform:rotate(45deg);border-radius:22%;box-shadow:0 0 1cqw #ffce54;opacity:0;animation:cd-spark 2.8s ease-in-out infinite}
+.cd-chest i:nth-child(1){left:18%}
+.cd-chest i:nth-child(2){left:42%;animation-delay:.7s}
+.cd-chest i:nth-child(3){left:63%;animation-delay:1.4s}
+.cd-chest i:nth-child(4){left:82%;animation-delay:2.1s}
+@keyframes cd-spark{0%{transform:translateY(0) rotate(45deg) scale(.6);opacity:0}30%{opacity:.95}100%{transform:translateY(-9cqh) rotate(225deg) scale(1.15);opacity:0}}
+.cd-blinkimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;pointer-events:none;transition:opacity .06s linear;filter:brightness(1.03) saturate(.95) contrast(.98)}
+.cd-rain{position:absolute;left:0;right:0;top:-22%;bottom:-22%;z-index:3;pointer-events:none;background-image:url("assets/chto_dat_mishke/rain.webp");background-size:100% 100%;mix-blend-mode:screen;opacity:.8;animation:cd-rainfall .85s linear infinite}
+@keyframes cd-rainfall{from{transform:translateY(-11%)}to{transform:translateY(11%)}}
+.cd-item{position:absolute;height:auto;z-index:6;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 .8cqh .8cqh rgba(66,85,71,.28))}
+.cd-glow{position:absolute;z-index:5;width:22cqw;height:22cqw;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.9) 0,rgba(255,232,142,.42) 42%,transparent 72%);transform:translate(-50%,-50%) scale(.45);transition:opacity .35s ease,transform .45s ease}
+.cd-glow.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cd-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:8;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
+.cd-root .ng-act{z-index:10}
+.cd-root .ng-btn{font-size:2.5cqw}
+.cd-root .ng-btn.soft{font-size:2.2cqw}
+
+/* подсказка для взрослого: слово видно только взрослому и не отмечает успех само */
+.cd-hint{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:4%;background:rgba(42,30,20,.46);backdrop-filter:blur(2px);animation:cd-fade .2s ease both}
+.cd-hint-card{background:#fffaf1;border-radius:3.4cqw;box-shadow:0 1.4cqh 4cqh rgba(60,35,10,.35);padding:3cqh 4cqw;max-width:min(80%,620px);text-align:center;animation:cd-pop .3s cubic-bezier(.3,1.4,.5,1) both}
+.cd-hint-label{margin:0 0 1.2cqh;font-size:1.9cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b08a5c}
+.cd-hint-word{margin:0 0 1.6cqh;font-size:5.6cqw;font-weight:800;line-height:1.15;color:#c4561f}
+.cd-hint-note{margin:0 0 2.4cqh;font-size:2.2cqw;line-height:1.45;color:#6b5744}
+.cd-hint .ng-act{position:static;left:auto;right:auto;bottom:auto;padding:0;gap:1.8cqw}
+.cd-hint .ng-btn{font-size:2.2cqw}
+@keyframes cd-fade{from{opacity:0}}
+@keyframes cd-pop{from{opacity:0;transform:scale(.86)}}
+
+@media (prefers-reduced-motion:reduce){
+  .cd-root .cd-img,.cd-glow,.cd-eye,.cd-chest,.cd-blinkimg{transition:none}
+  .cd-hint,.cd-hint-card,.cd-world,.cd-eye.on,.cd-steam i,.cd-sun,.cd-chest::before,.cd-chest i,.cd-rain{animation:none}
+  .cd-steam i{opacity:.35}
+}
+@media (max-width:760px){
+  .cd-root .ng-btn{font-size:3.5cqw}
+  .cd-root .ng-btn.soft{font-size:3.1cqw}
+  .cd-status{font-size:3.6cqw;padding:1.1cqh 3cqw}
+  .cd-hint-word{font-size:7cqw}
+  .cd-hint-note{font-size:2.9cqw}
+}
