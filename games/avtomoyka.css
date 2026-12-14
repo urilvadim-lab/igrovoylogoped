@@ -1,0 +1,53 @@
+/* «Автомойка» — плоская сцена сбоку: фон мойки, машина слоями, душевые струи, щётка и полотенце. */
+.am-root .am-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.am-carwrap{position:absolute;left:28%;bottom:11.5%;width:44%;z-index:5;pointer-events:none;will-change:transform}
+.am-carwrap::after{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:9%;background:radial-gradient(ellipse,rgba(35,50,40,.35),rgba(35,50,40,0) 70%);filter:blur(.3cqw);z-index:-1}
+.am-carwrap.arrive{animation:am-arrive 1.1s cubic-bezier(.3,.8,.4,1) both}
+@keyframes am-arrive{from{transform:translateX(-52cqw)}to{transform:translateX(0)}}
+.am-car-img{display:block;width:100%;height:auto;filter:drop-shadow(0 .7cqh .7cqh rgba(66,85,71,.25))}
+.am-carwrap.moving .am-car-img{animation:am-bob .22s ease-in-out infinite alternate}
+@keyframes am-bob{from{transform:translateY(0)}to{transform:translateY(-1.4%)}}
+.am-layer{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.1s ease}
+.am-foam{transition-duration:1.4s}
+.am-shine{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.75) 48%,transparent 64%);background-size:260% 100%;background-position:120% 0}
+.am-shine.on{animation:am-shine 1.6s ease-in-out both}
+@keyframes am-shine{0%{opacity:0;background-position:120% 0}25%{opacity:1}70%,100%{opacity:0;background-position:-70% 0}}
+.am-streams{position:absolute;inset:0;z-index:6;pointer-events:none}
+.am-streams i{position:absolute;top:30%;width:1.5cqw;height:26%;border-radius:999px;opacity:0;background:repeating-linear-gradient(180deg,rgba(140,205,255,.95) 0 8%,rgba(190,230,255,.55) 8% 16%);animation:am-flow .45s linear infinite}
+.am-streams.on i{opacity:.85}
+@keyframes am-flow{from{background-position:0 0}to{background-position:0 16%}}
+.am-spray{position:absolute;left:15%;top:52%;width:20%;height:22%;z-index:6;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75) 75%,rgba(255,255,255,.25));clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
+.am-spray.on{opacity:1}
+.am-brush{position:absolute;top:40%;width:16%;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 .6cqh .6cqh rgba(66,85,71,.3))}
+.am-towel{position:absolute;top:47%;width:14%;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 .6cqh .6cqh rgba(66,85,71,.3))}
+.am-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:8;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
+.am-dots{position:absolute;left:3.2%;top:4.6%;z-index:8;display:flex;gap:1.1cqw}
+.am-dot{width:1.7cqw;height:1.7cqw;border-radius:50%;background:rgba(255,249,237,.75);border:.35cqw solid rgba(122,102,78,.35);box-sizing:border-box}
+.am-dot.done{background:#5b9d83;border-color:#5b9d83}
+.am-dot.now{border-color:#c4561f;animation:am-pulse 1.2s ease-in-out infinite}
+@keyframes am-pulse{50%{transform:scale(1.25)}}
+.am-root .ng-act{z-index:10}
+.am-root .ng-btn{font-size:2.5cqw}
+.am-root .ng-btn.soft{font-size:2.2cqw}
+
+/* подсказка для взрослого */
+.am-hint{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:4%;background:rgba(42,30,20,.46);backdrop-filter:blur(2px);animation:am-fade .2s ease both}
+.am-hint-card{background:#fffaf1;border-radius:3.4cqw;box-shadow:0 1.4cqh 4cqh rgba(60,35,10,.35);padding:3cqh 4cqw;max-width:min(84%,620px);text-align:center;animation:am-pop .3s cubic-bezier(.3,1.4,.5,1) both}
+.am-hint-label{margin:0 0 1.2cqh;font-size:1.9cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b08a5c}
+.am-hint-word{margin:0 0 1.6cqh;font-size:5.4cqw;font-weight:800;line-height:1.15;color:#c4561f}
+.am-hint-note{margin:0;font-size:2.2cqw;line-height:1.45;color:#6b5744}
+@keyframes am-fade{from{opacity:0}}
+@keyframes am-pop{from{opacity:0;transform:scale(.86)}}
+
+@media (prefers-reduced-motion:reduce){
+  .am-carwrap.arrive,.am-hint,.am-hint-card,.am-shine.on{animation:none}
+  .am-carwrap.moving .am-car-img,.am-streams i,.am-dot.now{animation:none}
+  .am-layer{transition:none}
+}
+@media (max-width:760px){
+  .am-root .ng-btn{font-size:3.5cqw}
+  .am-root .ng-btn.soft{font-size:3.1cqw}
+  .am-status{font-size:3.6cqw;padding:1.1cqh 3cqw}
+  .am-hint-word{font-size:7cqw}
+  .am-hint-note{font-size:2.9cqw}
+}

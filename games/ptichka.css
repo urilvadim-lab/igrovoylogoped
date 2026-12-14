@@ -1,0 +1,134 @@
+/* «Птичка за голосом» — луг, летящая птичка, искры и облака мимо. */
+.pt-bgstrip{position:absolute;top:0;left:0;height:100%;width:400%;display:flex;z-index:1;
+  animation:pt-bgscroll 80s linear infinite;will-change:transform}
+.pt-bgstrip .pt-bg{position:relative;inset:auto;flex:0 0 25%;width:25%;height:100%;object-fit:cover;transition:filter 1s ease}
+.pt-bgstrip .pt-bg.flip{transform:scaleX(-1)}
+@keyframes pt-bgscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pt-root.tint-soft .pt-bg{filter:saturate(.95) brightness(1.02)}
+.pt-root.tint-warm .pt-bg{filter:saturate(1.05) brightness(1.02)}
+
+/* мягкое затемнение по краям, чтобы птичка и звёзды читались */
+.pt-root::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%,rgba(255,255,255,0) 55%,rgba(60,74,58,.16) 100%)}
+
+.pt-world{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+
+/* ---------- птичка: кадры взмаха ---------- */
+.pt-birdwrap{position:absolute;left:22%;top:52%;width:min(24cqw,34cqh);z-index:6;pointer-events:none;will-change:top,transform;
+  --voice:0;transition:filter .3s}
+.pt-birdwrap::before{content:"";position:absolute;left:50%;top:50%;width:120%;height:120%;transform:translate(-50%,-50%);
+  border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,240,190,calc(var(--voice)*.55)) 0%,rgba(255,240,190,0) 62%)}
+.pt-birdimg{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 .9cqh 1cqh rgba(66,85,71,.22))}
+.pt-birdwrap.done .pt-birdimg{filter:drop-shadow(0 0 2cqh rgba(255,210,90,.8))}
+.pt-birdwrap.bump .pt-birdimg{animation:pt-bump .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pt-bump{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-11deg) scale(1.06)}60%{transform:rotate(8deg)}100%{transform:rotate(0) scale(1)}}
+
+/* ---------- цветочки: лента едет влево, ближние гнутся ---------- */
+.pt-flowers{position:absolute;left:0;right:0;bottom:0;height:24%;overflow:hidden;z-index:5;pointer-events:none}
+.pt-flowtrack{position:absolute;left:0;bottom:0;height:100%;display:flex;align-items:flex-end;width:max-content;
+  animation:pt-scroll 10s linear infinite;will-change:transform}
+@keyframes pt-scroll{to{transform:translateX(-50%)}}
+.pt-flower{flex:0 0 18cqw;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;
+  transform-origin:50% 100%;transition:transform .55s cubic-bezier(.25,1.8,.45,1)}
+.pt-flower:nth-child(odd){--px:-14px}
+.pt-flower:nth-child(even){--px:16px}
+.pt-flower img{display:block;width:100%;height:var(--h,100%);object-fit:contain;object-position:50% 100%;
+  transform-origin:50% 100%;animation:pt-sway var(--sway,4.4s) ease-in-out var(--delay,0s) infinite alternate}
+@keyframes pt-sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.pt-flower.bendL{transform:rotate(-22deg) scaleY(.92)}
+.pt-flower.bendR{transform:rotate(22deg) scaleY(.92)}
+.pt-pollen{position:absolute;left:50%;top:12%;width:1.1cqw;height:1.1cqw;border-radius:50%;background:#ffd76a;opacity:0;pointer-events:none}
+.pt-flower.bump .pt-pollen{animation:pt-pollen .8s ease-out both}
+@keyframes pt-pollen{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--px,0),-48px) scale(.4)}}
+
+.pt-puff{position:absolute;left:28%;top:70%;z-index:9;width:0;height:0;pointer-events:none}
+.pt-puff i{position:absolute;left:0;top:0;width:1.8cqw;height:1.8cqw;border-radius:50%;background:rgba(255,250,235,.95);
+  box-shadow:0 0 1.2cqw rgba(255,240,200,.95);opacity:0}
+.pt-puff.show i{animation:pt-puff .7s ease-out both}
+.pt-puff i:nth-child(2){--dx:2.4cqw;animation-delay:.05s;width:1.3cqw;height:1.3cqw}
+.pt-puff i:nth-child(3){--dx:-2.6cqw;animation-delay:.1s;width:1.5cqw;height:1.5cqw}
+.pt-puff i:nth-child(4){--dx:.6cqw;animation-delay:.15s;width:1.1cqw;height:1.1cqw}
+@keyframes pt-puff{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx,1.6cqw),-4.5cqh) scale(1.7)}}
+
+/* пузыри */
+.pt-bubble{--hue:200;position:absolute;aspect-ratio:1;border-radius:50%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.96),hsla(var(--hue),90%,82%,.38) 42%,hsla(var(--hue),85%,70%,.22) 70%,rgba(255,255,255,.55));
+  border:.18cqw solid hsla(var(--hue),85%,84%,.9);
+  box-shadow:inset -.3cqw -.4cqw .8cqw hsla(var(--hue),80%,65%,.35),0 .2cqh .8cqh hsla(var(--hue),80%,60%,.25)}
+.pt-bubble.pop{animation:pt-pop .34s ease-out forwards}
+.pt-bubble.pop::after{content:"";position:absolute;inset:-18%;border-radius:50%;border:.32cqw solid hsla(var(--hue),90%,78%,.85);animation:pt-pop-ring .34s ease-out forwards}
+@keyframes pt-pop{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
+@keyframes pt-pop-ring{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* маленькая кнопка демо-полёта */
+.pt-nomic{position:absolute;left:2.5%;bottom:2%;z-index:12;font:700 1.6cqw Nunito,system-ui;
+  padding:.8cqh 1.6cqw;border:0;border-radius:999px;background:rgba(255,249,237,.9);color:#8a7560;cursor:pointer;
+  box-shadow:0 .3cqh 1cqw rgba(35,61,44,.15);opacity:.85}
+.pt-nomic:hover{opacity:1}
+
+/* ---------- искры и облака ---------- */
+.pt-spark{position:absolute;width:4.4cqw;color:#ffd76a;transform:translate(-50%,-50%);pointer-events:none;
+  filter:drop-shadow(0 .3cqh .7cqh currentColor);animation:pt-twinkle 1.6s ease-in-out infinite}
+.pt-spark svg{display:block;width:100%;height:auto}
+@keyframes pt-twinkle{0%,100%{filter:drop-shadow(0 .3cqh .5cqh currentColor) brightness(1)}50%{filter:drop-shadow(0 .3cqh 1.3cqh currentColor) brightness(1.2)}}
+@keyframes pt-twinkle{0%,100%{filter:drop-shadow(0 .3cqh .5cqh rgba(255,190,60,.4)) brightness(1)}50%{filter:drop-shadow(0 .3cqh 1.3cqh rgba(255,190,60,.9)) brightness(1.2)}}
+.pt-cloud{position:absolute;transform:translateX(-50%);pointer-events:none;will-change:left}
+.pt-cloud img{display:block;width:100%;height:auto}
+
+/* ---------- интерфейс ---------- */
+.pt-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:8;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14);transition:opacity .3s}
+.pt-status.hide{opacity:0;pointer-events:none}
+.pt-hud{position:absolute;right:3%;top:4%;z-index:8;display:flex;gap:.8cqw;align-items:center;background:rgba(255,249,237,.55);border-radius:999px;padding:.7cqh 1.2cqw}
+.pt-hud i{width:2.1cqw;height:2.1cqw;background:#e9dcc0;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .3s}
+.pt-hud i.got{background:#ffc12e}
+.pt-root .ng-act{z-index:10}
+.pt-root .ng-btn{font-size:2.5cqw}
+.pt-root .ng-btn.soft{font-size:2.2cqw}
+
+/* панель микрофона */
+.pt-mic{position:absolute;left:2.5%;bottom:2%;z-index:12;background:rgba(255,249,237,.92);border-radius:2cqw;padding:1cqh 1.2cqw;box-shadow:0 .5cqh 1.6cqw rgba(35,61,44,.18);min-width:12cqw;transition:box-shadow .2s}
+.pt-mic.pt-hearing{box-shadow:0 .5cqh 1.6cqw rgba(35,61,44,.18),0 0 0 .5cqw rgba(232,168,28,.45)}
+.pt-micbtn{font:800 2.2cqw Nunito,system-ui;padding:.8cqh 1.6cqw;border:0;border-radius:999px;background:#5b9d83;color:#fff;cursor:pointer;line-height:1}
+.pt-micon{display:flex;flex-direction:column;gap:.8cqh}
+.pt-meter{position:relative;height:1.7cqh;border-radius:999px;background:#ead9bd;overflow:hidden}
+.pt-meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:#5b9d83;border-radius:999px;transition:width .08s linear}
+.pt-mic.pt-hearing .pt-meter i{background:#e8a81c}
+.pt-meter s{position:absolute;top:-2px;bottom:-2px;width:.45cqw;background:#c4561f;border-radius:2px}
+.pt-microw{display:flex;gap:1cqw}
+.pt-microw button{font:700 1.7cqw Nunito,system-ui;padding:.7cqh 1.8cqw;border:0;border-radius:999px;background:#efe3cb;color:#6b5744;cursor:pointer}
+.pt-microw button.on{background:#c4561f;color:#fff}
+.pt-mictext{font-size:1.7cqw;font-weight:700;color:#8a7560}
+
+/* настройка микрофона */
+.pt-tune{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:4%;background:rgba(42,30,20,.46);backdrop-filter:blur(2px)}
+.pt-tune-card{background:#fffaf1;border-radius:3.4cqw;box-shadow:0 1.4cqh 4cqh rgba(60,35,10,.35);padding:3cqh 4cqw;max-width:min(86%,560px);width:100%;text-align:center}
+.pt-tune-card h4{margin:0 0 1cqh;font-size:2.7cqw;color:#4a3b2e}
+.pt-tune-card p{margin:0 0 1.8cqh;font-size:2cqw;line-height:1.45;color:#6b5744}
+.pt-tune-card label{display:flex;align-items:center;gap:1.6cqw;font-size:1.8cqw;font-weight:700;color:#8a7560;margin:1.6cqh 0}
+.pt-tune-card input[type=range]{flex:1}
+.pt-tune-btns .main{font:800 2.2cqw Nunito,system-ui;padding:1cqh 3.4cqw;border:0;border-radius:999px;background:#5b9d83;color:#fff;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  .pt-spark,.pt-birdwrap.bump .pt-birdimg,.pt-flower.bump .pt-pollen{animation:none}
+}
+@media (max-width:760px){
+  .pt-root .ng-btn{font-size:3.5cqw}
+  .pt-root .ng-btn.soft{font-size:3.1cqw}
+  .pt-status{font-size:3.6cqw;padding:1.1cqh 3cqw;max-width:70%}
+  .pt-hud i{width:2.8cqw;height:2.8cqw}
+  .pt-mic{left:2%;bottom:11%;min-width:20cqw}
+  .pt-micbtn{font-size:3cqw}
+  .pt-microw button{font-size:2.6cqw}
+  .pt-tune-card h4{font-size:4cqw}
+  .pt-tune-card p{font-size:3cqw}
+  .pt-tune-card label{font-size:2.8cqw}
+  .pt-tune-btns .main{font-size:3.2cqw}
+  .pt-birdwrap{width:min(30cqw,38cqh)}
+  .pt-spark{width:6.4cqw}
+  .pt-puff{left:32%}
+  .pt-flower{flex-basis:26cqw}
+  .pt-nomic{font-size:2.4cqw}
+}
