@@ -1,32 +1,51 @@
-/* «Автомойка» — плоская сцена сбоку: фон мойки, машина слоями, душевые струи, щётка и полотенце. */
+/* «Автомойка» v2 — неподвижный пустой фон, машина состояниями, инструменты и частицы кодом. */
 .am-root .am-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.am-carwrap{position:absolute;left:28%;bottom:11.5%;width:44%;z-index:5;pointer-events:none;will-change:transform}
-.am-carwrap::after{content:"";position:absolute;left:4%;right:4%;bottom:-4%;height:9%;background:radial-gradient(ellipse,rgba(35,50,40,.35),rgba(35,50,40,0) 70%);filter:blur(.3cqw);z-index:-1}
-.am-carwrap.arrive{animation:am-arrive 1.1s cubic-bezier(.3,.8,.4,1) both}
-@keyframes am-arrive{from{transform:translateX(-52cqw)}to{transform:translateX(0)}}
-.am-car-img{display:block;width:100%;height:auto;filter:drop-shadow(0 .7cqh .7cqh rgba(66,85,71,.25))}
-.am-carwrap.moving .am-car-img{animation:am-bob .22s ease-in-out infinite alternate}
-@keyframes am-bob{from{transform:translateY(0)}to{transform:translateY(-1.4%)}}
-.am-layer{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.1s ease}
-.am-foam{transition-duration:1.4s}
-.am-shine{position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.75) 48%,transparent 64%);background-size:260% 100%;background-position:120% 0}
-.am-shine.on{animation:am-shine 1.6s ease-in-out both}
-@keyframes am-shine{0%{opacity:0;background-position:120% 0}25%{opacity:1}70%,100%{opacity:0;background-position:-70% 0}}
-.am-streams{position:absolute;inset:0;z-index:6;pointer-events:none}
-.am-streams i{position:absolute;top:30%;width:1.5cqw;height:26%;border-radius:999px;opacity:0;background:repeating-linear-gradient(180deg,rgba(140,205,255,.95) 0 8%,rgba(190,230,255,.55) 8% 16%);animation:am-flow .45s linear infinite}
-.am-streams.on i{opacity:.85}
-@keyframes am-flow{from{background-position:0 0}to{background-position:0 16%}}
-.am-spray{position:absolute;left:15%;top:52%;width:20%;height:22%;z-index:6;pointer-events:none;opacity:0;transition:opacity .4s;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75) 75%,rgba(255,255,255,.25));clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
-.am-spray.on{opacity:1}
-.am-brush{position:absolute;top:40%;width:16%;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 .6cqh .6cqh rgba(66,85,71,.3))}
-.am-towel{position:absolute;top:47%;width:14%;z-index:7;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 .6cqh .6cqh rgba(66,85,71,.3))}
-.am-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:8;max-width:88%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
-.am-dots{position:absolute;left:3.2%;top:4.6%;z-index:8;display:flex;gap:1.1cqw}
-.am-dot{width:1.7cqw;height:1.7cqw;border-radius:50%;background:rgba(255,249,237,.75);border:.35cqw solid rgba(122,102,78,.35);box-sizing:border-box}
+.am-fan{position:absolute;left:82.2%;top:9.7%;width:14%;aspect-ratio:1;z-index:3;pointer-events:none;animation:am-spin 7s linear infinite}
+.am-fan.fast{animation-duration:.8s}
+.am-fan img{width:100%;height:100%;display:block}
+@keyframes am-spin{to{transform:rotate(360deg)}}
+.am-faucet{position:absolute;z-index:3;pointer-events:none;transition:opacity .5s ease}
+.am-faucet img{width:100%;height:100%;display:block;filter:drop-shadow(0 .6cqh .8cqh rgba(66,85,71,.3))}
+.am-faucet.closed,.am-faucet.open{left:2%;top:32%;width:13%;aspect-ratio:635/544}
+.am-faucet.hose{left:-.3%;top:31.4%;width:15.7%;aspect-ratio:725/846}
+.am-shadow{position:absolute;left:19%;bottom:5.5%;width:64%;height:9%;z-index:2;background:radial-gradient(ellipse at center,rgba(25,35,32,.5),rgba(25,35,32,0) 68%);filter:blur(.6cqw);border-radius:50%}
+.am-puddle{position:absolute;left:27%;bottom:5%;width:50%;height:9%;z-index:2;background:radial-gradient(ellipse at center,rgba(96,168,205,.55),rgba(96,168,205,0) 70%);border-radius:50%;transform:scaleX(.35);opacity:0;transition:transform 2.2s ease,opacity .8s ease}
+.am-puddle.on{transform:scaleX(1);opacity:1}
+.am-cars{position:absolute;inset:0;z-index:3;pointer-events:none}
+.am-cars.shake{animation:am-shake .6s ease-in-out}
+@keyframes am-shake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-.5cqw) rotate(-.5deg)}40%{transform:translateX(.5cqw) rotate(.5deg)}60%{transform:translateX(-.4cqw) rotate(-.4deg)}80%{transform:translateX(.3cqw) rotate(.3deg)}}
+.am-carstate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.am-carstate.on{opacity:1}
+#amCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.am-tool{position:absolute;z-index:6;opacity:0;transform:translateX(-45%);transition:transform .7s ease,opacity .45s ease;pointer-events:none}
+.am-tool.in{transform:translateX(0);opacity:1}
+.am-tool img{width:100%;height:100%;display:block;filter:drop-shadow(0 1cqh 1.4cqw rgba(40,55,50,.25))}
+.am-tool-inner{position:absolute;inset:0}
+.am-tool-inner.bobbing{animation:am-bob .55s ease-in-out infinite alternate}
+@keyframes am-bob{from{transform:translateY(0)}to{transform:translateY(.7cqh)}}
+#toolShower{left:10%;top:0%;width:31%;aspect-ratio:409/400}
+#toolFoam{left:-4%;top:27%;width:35%;aspect-ratio:485/312}
+#toolBrush{left:-4%;top:52%;width:39%;aspect-ratio:486/163}
+#toolBrush .am-tool-inner.scrubbing{animation:am-scrub .5s ease-in-out infinite alternate}
+@keyframes am-scrub{from{margin-left:0;transform:rotate(-2deg)}to{margin-left:5cqw;transform:rotate(2deg)}}
+#toolRinse{left:-8%;top:31%;width:28%;aspect-ratio:446/438}
+#toolTowel{left:-4%;top:18%;width:34%;aspect-ratio:980/1093}
+#toolTowel .am-tool-inner.wiping{animation:am-wipe .7s ease-in-out infinite alternate}
+@keyframes am-wipe{from{margin-left:0;transform:rotate(-3deg)}to{margin-left:6cqw;transform:rotate(3deg)}}
+#toolBlower{left:-3%;top:15%;width:32%;aspect-ratio:461/317}
+#toolBlower.aiming{transform:translateX(0) rotate(5deg)}
+.am-sparkles{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.am-sparkles.on{opacity:1}
+.am-sparkles i{position:absolute;color:#fff7c9;text-shadow:0 0 10px rgba(255,214,64,.95);animation:am-twinkle 1s ease-in-out infinite alternate}
+@keyframes am-twinkle{from{transform:scale(.7) rotate(0deg);opacity:.65}to{transform:scale(1.25) rotate(18deg);opacity:1}}
+.am-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:12;max-width:88%;text-align:center;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;line-height:1.25;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
+.am-status.praise{background:#e6f5ec;color:#1d5c40}
+.am-dots{position:absolute;left:3.2%;top:14%;z-index:12;display:flex;gap:1.1cqw}
+.am-dot{width:1.7cqw;height:1.7cqw;border-radius:50%;background:rgba(255,249,237,.8);border:.35cqw solid rgba(122,102,78,.35);box-sizing:border-box}
 .am-dot.done{background:#5b9d83;border-color:#5b9d83}
 .am-dot.now{border-color:#c4561f;animation:am-pulse 1.2s ease-in-out infinite}
 @keyframes am-pulse{50%{transform:scale(1.25)}}
-.am-root .ng-act{z-index:10}
+.am-root .ng-act{z-index:14}
 .am-root .ng-btn{font-size:2.5cqw}
 .am-root .ng-btn.soft{font-size:2.2cqw}
 
@@ -40,9 +59,9 @@
 @keyframes am-pop{from{opacity:0;transform:scale(.86)}}
 
 @media (prefers-reduced-motion:reduce){
-  .am-carwrap.arrive,.am-hint,.am-hint-card,.am-shine.on{animation:none}
-  .am-carwrap.moving .am-car-img,.am-streams i,.am-dot.now{animation:none}
-  .am-layer{transition:none}
+  .am-cars.shake,.am-hint,.am-hint-card{animation:none}
+  .am-tool-inner.bobbing,.am-tool-inner.scrubbing,.am-tool-inner.wiping,.am-dot.now,.am-fan{animation:none}
+  .am-carstate{transition:none}
 }
 @media (max-width:760px){
   .am-root .ng-btn{font-size:3.5cqw}
