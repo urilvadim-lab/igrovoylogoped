@@ -1,0 +1,96 @@
+/* «Какой?» — глиняные сценки целиком, эффекты кодом по измеренным якорям (ANCHORS.md).
+   Базовые классы ng-* и размеры — games2.css, шрифт и оболочка — lesson.html. */
+.kr-scene{position:absolute;inset:0;z-index:1;animation:krbreathe 9s ease-in-out infinite alternate}
+@keyframes krbreathe{from{transform:scale(1)}to{transform:scale(1.008)}}
+.kr-scene.punch{animation:krpunch .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes krpunch{0%{transform:scale(1.008)}35%{transform:scale(1.1)}100%{transform:scale(1.008)}}
+.kr-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.kr-bg.swap{opacity:0}
+.kr-fxl{position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden;z-index:2}
+.kr-fxl .rays{width:var(--s,17cqw)}
+.kr-dust{position:absolute;width:3cqw;aspect-ratio:1;border-radius:50%;background:rgba(238,218,186,.9);filter:blur(.35cqw);opacity:0;animation:krdust 3.4s ease-out infinite}
+@keyframes krdust{0%{opacity:.85;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% - 9cqw),-170%) scale(2.2)}}
+.kr-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,214,120,.4),rgba(255,214,120,0) 55%);opacity:0;transition:opacity .5s ease}
+.kr-glow.on{opacity:1}
+
+/* живой фон по смыслу кадра: свет окна, пар, дыхание, снег, круги в лужах */
+.kr-glowsoft{position:absolute;width:26cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,244,190,.65),rgba(255,244,190,0) 65%);transform:translate(-50%,-50%);mix-blend-mode:screen;animation:krpulseSoft 4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes krpulseSoft{from{opacity:.5}to{opacity:1}}
+.kr-fxl .rays{opacity:.95}
+.kr-glints{position:absolute;width:16cqw;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.kr-glints i{position:absolute;width:1.6cqw;aspect-ratio:1;background:#ffe27a;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:.2;animation:krglint 2.8s ease-in-out infinite}
+@keyframes krglint{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.6) rotate(0)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.3) rotate(45deg)}}
+.kr-flame{position:absolute;width:9cqw;aspect-ratio:2.6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 80%,rgba(140,220,255,.95),rgba(60,140,255,.75) 45%,rgba(60,140,255,0) 72%);transform:translate(-50%,-50%);animation:krflame .16s ease-in-out infinite alternate;filter:blur(.15cqw);pointer-events:none}
+@keyframes krflame{from{transform:translate(-50%,-50%) scale(1,.82);opacity:.75}to{transform:translate(-50%,-58%) scale(1.08,1.18);opacity:1}}
+.kr-steam{position:absolute;width:20cqw;height:20cqw;transform:translate(-50%,-100%);pointer-events:none}
+.kr-steam i{position:absolute;bottom:0;width:3.2cqw;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(.5cqw);opacity:0;animation:krsteamF 3.6s ease-out infinite}
+@keyframes krsteamF{0%{opacity:0;transform:translate(-50%,6%) scale(.5)}20%{opacity:.8}100%{opacity:0;transform:translate(calc(-50% + var(--dx,1cqw)),-16cqw) scale(1.8)}}
+.kr-breath{width:7cqw;height:7cqw;transform:translate(-50%,-50%)}
+.kr-breath i{width:3cqw;animation-name:krbreathF;animation-duration:2.4s}
+@keyframes krbreathF{0%{opacity:0;transform:translate(-50%,0) scale(.5)}25%{opacity:.9}100%{opacity:0;transform:translate(5cqw,-3.5cqw) scale(2)}}
+.kr-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.kr-snow i{position:absolute;top:-4%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(.12cqw);animation:krfall linear infinite}
+@keyframes krfall{0%{transform:translate(0,-5%)}50%{transform:translate(1.2cqw,55cqh)}100%{transform:translate(-.8cqw,112cqh)}}
+.kr-snowwin{position:absolute;overflow:hidden;pointer-events:none}
+.kr-ripple{position:absolute;width:10cqw;aspect-ratio:2.2;border-radius:50%;border:.55cqw solid rgba(255,255,255,.85);transform:translate(-50%,-50%) scale(.4);opacity:0;animation:kripple 2.4s ease-out infinite;pointer-events:none}
+@keyframes kripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.kr-rain{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .3s ease}
+.kr-rain.on{opacity:1}
+.kr-rain .rn{opacity:.75}
+
+/* моргание: веки по измеренным глазам героя, % кадра из set_kakoy.js;
+   у двухкадровых раундов свой набор век на каждый кадр (голова между кадрами стоит по-разному) */
+.kr-lids{position:absolute;inset:0;pointer-events:none}
+.kr-lids.off{display:none}
+.kr-lid{position:absolute;transform:translate(-50%,-50%) scaleY(0);transform-origin:50% 0;background:#f5c298;border-radius:52% 52% 48% 48%;opacity:0;animation:krblink 5.8s infinite;box-shadow:inset 0 -.4cqh .6cqh rgba(160,100,60,.35)}
+@keyframes krblink{0%,91%,100%{opacity:0;transform:translate(-50%,-50%) scaleY(0)}93%,96%{opacity:1;transform:translate(-50%,-50%) scaleY(1)}}
+
+/* звёзды при событии, если движок не нарисовал свои */
+.kr-stars{position:absolute;inset:0;pointer-events:none;z-index:3}
+.kr-stars i{position:absolute;width:var(--s,2.6cqw);aspect-ratio:1;background:var(--c,#ffe27a);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:krtw 1.1s ease-in-out forwards;animation-delay:var(--d)}
+@keyframes krtw{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(45deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9) rotate(90deg)}}
+
+/* подпись «после»: мельче обычной плашки, чтобы не перекрывала кадр */
+.kr-root .ng-top.kr-top-result{font-size:2.5cqw;line-height:1.2;padding:.8cqh 2.2cqw;max-width:84%}
+.kr-dots{position:absolute;left:3.2%;top:14%;z-index:12;display:flex;gap:1.1cqw}
+.kr-dot{width:1.7cqw;height:1.7cqw;border-radius:50%;background:rgba(255,249,237,.8);border:.35cqw solid rgba(122,102,78,.35);box-sizing:border-box}
+.kr-dot.done{background:#5b9d83;border-color:#5b9d83}
+.kr-dot.now{border-color:#c4561f;animation:krpulse 1.2s ease-in-out infinite}
+@keyframes krpulse{50%{transform:scale(1.25)}}
+
+/* подсказка для взрослого поверх сцены, как в «Автомойке» */
+.kr-hint{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:4%;background:rgba(42,30,20,.46);backdrop-filter:blur(2px);animation:krfade .2s ease both}
+.kr-hint-card{background:#fffaf1;border-radius:3.4cqw;box-shadow:0 1.4cqh 4cqh rgba(60,35,10,.35);padding:3cqh 4cqw;max-width:min(84%,620px);text-align:center;animation:krpop .3s cubic-bezier(.3,1.4,.5,1) both}
+.kr-hint-label{margin:0 0 1.2cqh;font-size:1.9cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b08a5c}
+.kr-hint-word{margin:0 0 1.6cqh;font-size:5.4cqw;font-weight:800;line-height:1.15;color:#c4561f}
+.kr-hint-note{margin:0;font-size:2.2cqw;line-height:1.45;color:#6b5744}
+.kr-hint-opts{display:flex;gap:1.6cqw;justify-content:center;margin:0 0 1.6cqh;flex-wrap:wrap}
+.kr-hint-opts span{background:#fff6df;border:2px dashed #e4b64a;color:#7a5a12;border-radius:999px;padding:.8cqh 2.4cqw;font-weight:800;font-size:2.4cqw}
+.kr-hint-opts span.alt{background:#eaf5ff;border-color:#8bbfe8;color:#2c5d86}
+@keyframes krfade{from{opacity:0}}
+@keyframes krpop{from{opacity:0;transform:scale(.86)}}
+
+/* сетка для проверки якорей (?grid=1) */
+.kr-grid{position:absolute;inset:0;z-index:25;display:none;pointer-events:none;
+  background-image:repeating-linear-gradient(to right,rgba(214,40,40,.22) 0 1px,transparent 1px 10%),
+                   repeating-linear-gradient(to bottom,rgba(214,40,40,.22) 0 1px,transparent 1px 10%)}
+.kr-root.debug .kr-grid{display:block}
+.kr-grid .mark{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #d22828;border-radius:50%}
+.kr-grid .mark::after{content:attr(data-name);position:absolute;left:16px;top:-3px;font:11px/1.4 Consolas,monospace;color:#a00;background:rgba(255,255,255,.75);padding:1px 4px;border-radius:4px;white-space:nowrap}
+.kr-grid .lbl{position:absolute;font:10px/1 Consolas,monospace;color:#b00;background:rgba(255,255,255,.75);padding:1px 3px}
+
+.kr-root .ng-act{z-index:14}
+.kr-root .ng-btn{font-size:2.5cqw}
+.kr-root .ng-btn.soft{font-size:2.2cqw}
+
+@media (prefers-reduced-motion:reduce){
+  .kr-scene,.kr-scene.punch,.kr-lid,.kr-dot.now,.kr-dust,.kr-snow i,.kr-steam i,.kr-ripple,.kr-glowsoft,.kr-glints i,.kr-flame{animation:none}
+  .kr-bg{transition:none}
+}
+@media (max-width:760px){
+  .kr-root .ng-btn{font-size:3.5cqw}
+  .kr-root .ng-btn.soft{font-size:3.1cqw}
+  .kr-hint-word{font-size:7cqw}
+  .kr-hint-note{font-size:2.9cqw}
+  .kr-hint-opts span{font-size:3.4cqw}
+}
