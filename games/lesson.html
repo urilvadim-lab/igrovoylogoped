@@ -120,7 +120,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
   filter:drop-shadow(0 .6cqw .5cqw rgba(80,50,20,.35));
   transition:left .65s cubic-bezier(.3,1.25,.5,1),top .65s cubic-bezier(.3,1.25,.5,1),transform .3s}
 .ball .in{width:100%;height:100%;animation:bob 2.6s ease-in-out infinite;transition:transform .2s}
-.ball svg{width:100%;height:100%;display:block}
+.ball img{width:100%;height:100%;display:block;pointer-events:none}
 .ball:hover .in{transform:scale(1.1)}
 .ball.drag{cursor:grabbing;z-index:3;transition:transform .15s;filter:drop-shadow(0 1.2cqw 1cqw rgba(80,50,20,.35)) drop-shadow(0 0 1.6cqw rgba(255,210,90,.95))}
 .ball.drag .in{animation:none;transform:scale(1.15)}
@@ -776,8 +776,8 @@ const PICS_ALL = [
   {file:"img/06_park_scooter.jpg",     title:"Прогулка в парке", level:"Повышенный",
    fx:[{t:"sun",x:71.8,y:8.5}]},
   /* ---- Блок 2: «Где мячик?» (kind:"ball"; зоны x,y в % кадра, s — размер мячика в зоне) ---- */
-  {kind:"ball", file:"img/ball/b1_wardrobe_table.jpg", title:"Шкаф и стол", level:"Предлоги: в, на, под", home:{x:50,y:14},
-   zones:[{l:"в шкафу",x:24.6,y:49},{l:"в шкафу",x:24.6,y:68.5},{l:"в шкафу",x:24.6,y:31},{l:"на столе",x:71.8,y:45},{l:"под столом",x:73,y:85}]},
+  {kind:"ball", file:"img/ball/b1_wardrobe_table.jpg", title:"Шкаф и стол", level:"Предлоги: в, на, под", home:{x:47,y:82},
+   zones:[{l:"в шкафу",x:22.5,y:52.3,s:.9},{l:"в шкафу",x:22.5,y:21},{l:"в шкафу",x:22.5,y:36.7,s:.9},{l:"на столе",x:71,y:40},{l:"под столом",x:71,y:70.5,s:.85}]},
   {kind:"ball", file:"img/ball/b2_box.jpg", title:"Коробка", level:"Предлоги: в, за", home:{x:62,y:60},
    zones:[{l:"в коробке",x:30,y:63,s:.75},{l:"за коробкой",x:32,y:46.5,s:.8}]},
   {kind:"ball", file:"img/ball/b3_sofa.jpg", title:"Диван", level:"Предлоги: на, под", home:{x:88,y:55},
@@ -1945,26 +1945,18 @@ function memFlip(idx,b){
   }
 }
 /* ============ Мячик ============ */
-function ballSvg(i){
-  return `<svg viewBox="0 0 100 100"><defs>
-    <radialGradient id="bg${i}" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#ff9b8c"/><stop offset=".5" stop-color="#ea4a40"/><stop offset="1" stop-color="#a92d2b"/></radialGradient>
-    <clipPath id="bc${i}"><circle cx="50" cy="50" r="47"/></clipPath></defs>
-    <circle cx="50" cy="50" r="47" fill="url(#bg${i})"/>
-    <g clip-path="url(#bc${i})"><path d="M0 40 Q50 22 100 40 L100 55 Q50 38 0 55Z" fill="#ffd23f"/><path d="M0 62 Q50 46 100 62 L100 70 Q50 54 0 70Z" fill="#fff3d6"/></g>
-    <ellipse cx="33" cy="26" rx="14" ry="8" fill="#fff" opacity=".4" transform="rotate(-30 33 26)"/>
-    <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(120,30,25,.35)" stroke-width="2"/></svg>`;
-}
+function ballSfx(f,rate,vol){ if(muted) return; try{ const a=new Audio("audio/ui/"+f+".mp3"); a.playbackRate=rate||1; a.volume=vol||.85; a.play().catch(()=>{}); }catch(e){} }
 function placeBall(st){ st.el.style.left=st.x+"%"; st.el.style.top=st.y+"%"; st.el.style.setProperty("--k",st.s); }
 function snapFx(st){ st.el.classList.remove("snap"); void st.el.offsetWidth; st.el.classList.add("snap"); setTimeout(()=>st.el.classList.remove("snap"),950); }
 function makeBall(s,p,i){
   const lay=document.createElement("div"); lay.className="balllay";
-  const el=document.createElement("div"); el.className="ball"; el.innerHTML=`<div class="in">${ballSvg(i)}</div>`;
+  const el=document.createElement("div"); el.className="ball"; el.innerHTML=`<div class="in"><img src="assets/pervye_slova/ps2_ball.webp" alt="" draggable="false"></div>`;
   lay.appendChild(el); s.appendChild(lay);
   const st={el,x:p.home.x,y:p.home.y,s:1,p}; balls[i]=st; placeBall(st);
   let rect=null;
   el.addEventListener("pointerdown",e=>{
     e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId); rect=frame.getBoundingClientRect();
-    el.classList.add("drag"); st.s=1; placeBall(st); fx("grab");
+    el.classList.add("drag"); st.s=1; placeBall(st); ballSfx("pop",.85,.85);
   });
   el.addEventListener("pointermove",e=>{
     if(!el.classList.contains("drag")) return;
@@ -1975,12 +1967,12 @@ function makeBall(s,p,i){
     if(!el.classList.contains("drag")) return;
     el.classList.remove("drag");
     let best=null,bd=1e9; p.zones.forEach(z=>{ const d=Math.hypot(st.x-z.x,(st.y-z.y)*9/16); if(d<bd){bd=d;best=z;} });
-    if(best&&bd<=9){ st.x=best.x; st.y=best.y; st.s=best.s||1; placeBall(st); snapFx(st); SFX.panel(); }
-    else fx("drop");
+    if(best&&bd<=9){ st.x=best.x; st.y=best.y; st.s=best.s||1; placeBall(st); snapFx(st); ballSfx("pop",1.15,.9); }
+    else { ballSfx("drop",1,.75); }
   };
   el.addEventListener("pointerup",drop); el.addEventListener("pointercancel",drop);
 }
-function ballTo(i,z){ const st=balls[i]; st.x=z.x; st.y=z.y; st.s=z.s||1; placeBall(st); setTimeout(()=>snapFx(st),500); SFX.panel(); }
+function ballTo(i,z){ const st=balls[i]; st.x=z.x; st.y=z.y; st.s=z.s||1; placeBall(st); setTimeout(()=>snapFx(st),500); ballSfx("pop",1.15,.9); }
 function resetBall(){ const st=balls[cur]; if(!st) return; st.x=st.p.home.x; st.y=st.p.home.y; st.s=1; placeBall(st); SFX.all(); }
 const dots=$("dots"); if(PICS.length>12) dots.classList.add("many");
 PICS.forEach((p,i)=>{

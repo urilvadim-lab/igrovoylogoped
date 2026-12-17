@@ -25,9 +25,9 @@
   fanAudio.loop = true; fanAudio.volume = 0.16;
   let engineStarted = false, fanPlaying = false;
   document.addEventListener("pointerdown", () => {
-    if (engineStarted) return;
+    if (engineStarted || !active()) return;
     engineStarted = true;
-    if (!isMuted()) engineAudio.play().catch(() => {});
+    // звук мотора отключён по требованию владельца 17.12 (был слышен в чужих играх)
   });
   function setFanSound(on) {
     if (on && !fanPlaying && !isMuted()) { fanAudio.play().catch(() => {}); fanPlaying = true; }
