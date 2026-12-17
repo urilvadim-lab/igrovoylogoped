@@ -1,0 +1,41 @@
+/* «Разминка» v2: один абстрактный фон серии + нормализованные головы в одинаковых боксах;
+   верхний текст одного размера на всех фазах. Только transform/opacity на спрайтах. */
+.rz-scene{position:absolute;inset:0;z-index:1}
+.rz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rz-halo{position:absolute;width:38cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(255,252,238,.72) 0%,rgba(255,246,219,.42) 52%,rgba(255,246,219,.16) 66%,transparent 74%);box-shadow:inset 0 0 0 .32cqw rgba(255,255,255,.38)}
+.rz-face{position:absolute;pointer-events:none;transform:translateX(-50%);animation:rzfade .18s ease-out}
+.rz-face-in{position:relative;width:100%;height:100%;transform-origin:50% 100%;animation:rzbreath 3.6s ease-in-out infinite alternate}
+.rz-face-in img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 .8cqw .7cqw rgba(90,55,20,.22))}
+@keyframes rzbreath{from{transform:scale(1)}to{transform:scale(1.008)}}
+@keyframes rzfade{from{opacity:0}to{opacity:1}}
+.rz-root .ng-top{font-size:2.5cqw;line-height:1.2;padding:.8cqh 2.2cqw;max-width:84%}
+.rz-root .ng-btn{font-size:2.5cqw}
+.rz-root .ng-btn.soft{font-size:2.2cqw}
+.rz-dots{position:absolute;left:3.2%;top:14%;z-index:12;display:flex;gap:1cqw;flex-wrap:wrap;max-width:30%}
+.rz-dot{width:1.5cqw;height:1.5cqw;border-radius:50%;background:rgba(255,249,237,.85);border:.3cqw solid rgba(122,102,78,.35);box-sizing:border-box}
+.rz-dot.done{background:#5b9d83;border-color:#5b9d83}
+.rz-dot.now{border-color:#c4561f;animation:rzpulse 1.2s ease-in-out infinite}
+@keyframes rzpulse{50%{transform:scale(1.25)}}
+.rz-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);z-index:6;pointer-events:none;font-family:inherit;font-weight:800;font-size:5.2cqw;line-height:1.05;color:#8a4b16;text-align:center;text-shadow:0 .3cqw 0 rgba(255,255,255,.75),0 0 2.2cqw rgba(255,214,120,.65);opacity:0;max-width:86%}
+.rz-big.num{font-size:7.5cqw;color:#c4561f}
+.rz-big.pop{animation:rzpop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rzpop{0%{opacity:0;transform:translateX(-50%) scale(.6)}55%{opacity:1;transform:translateX(-50%) scale(1.12)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+#side .gy-opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+#side .ask{font-weight:700;margin-top:10px}
+#side .tip{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.rz-stars{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rz-stars i{position:absolute;width:var(--s,2.6cqw);aspect-ratio:1;background:var(--c,#ffe27a);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:krtw 1.1s ease-in-out forwards;animation-delay:var(--d)}
+.rz-hint{position:absolute;inset:0;z-index:20;display:grid;place-items:center;padding:4%;background:rgba(42,30,20,.46);backdrop-filter:blur(2px)}
+.rz-hint-card{background:#fffaf1;border-radius:3.4cqw;box-shadow:0 1.4cqh 4cqh rgba(60,35,10,.35);padding:3cqh 4cqw;max-width:min(84%,620px);text-align:center}
+.rz-hint-label{margin:0 0 1.2cqh;font-size:1.9cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b08a5c}
+.rz-hint-word{margin:0 0 1.6cqh;font-size:3.4cqw;font-weight:800;line-height:1.2;color:#c4561f}
+.rz-hint-note{margin:0;font-size:2.2cqw;line-height:1.45;color:#6b5744}
+@media (prefers-reduced-motion:reduce){
+  .rz-face-in,.rz-dot.now{animation:none}
+}
+@media (max-width:760px){
+  .rz-root .ng-btn{font-size:3.5cqw}
+  .rz-root .ng-btn.soft{font-size:3.1cqw}
+  .rz-hint-word{font-size:5cqw}
+  .rz-hint-note{font-size:2.9cqw}
+}

@@ -154,6 +154,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Four_Years_Old_child_laughing.ogg"
  },
  {
+  "key": "laugh",
+  "file": "Short child laugh fragment trimmed from Four Years Old child laughing.ogg (1.4s, fades) for «Первые слова» happy moments",
+  "license": "CC BY 3.0",
+  "artist": "morgantj",
+  "page": "https://commons.wikimedia.org/wiki/File:Four_Years_Old_child_laughing.ogg"
+ },
+ {
   "key": "h_kettle",
   "file": "WWS Whistlingkettle.ogg",
   "license": "CC BY 4.0",
@@ -163,6 +170,20 @@
  {
   "key": "h_water",
   "file": "Faucet water into sink.ogg",
+  "license": "Public domain",
+  "artist": "stephan",
+  "page": "https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg"
+ },
+ {
+  "key": "bite",
+  "file": "Human bites a juicy sausage (Mixkit sfx 117 preview)",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/bite/"
+ },
+ {
+  "key": "pour",
+  "file": "Short pour fragment trimmed from Faucet water into sink.ogg (1.5s, fades) for «Первые слова» sok/kasha pouring",
   "license": "Public domain",
   "artist": "stephan",
   "page": "https://commons.wikimedia.org/wiki/File:Faucet_water_into_sink.ogg"
