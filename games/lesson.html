@@ -1540,18 +1540,19 @@ function mtPick(st,b,grp,multi){
   const mb=root.querySelector(".mt-more"); if(mb) mb.classList.toggle("pulse",st.sel.size>0);
 }
 const MT_STEP_VOICE=["intro","name","age","family","games","animal","do","food","color","walk","ask_intro"];
-const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant","У меня есть кошка! Она мурлычет: мур-мур!":"ans_cat","Я люблю играть в мяч и в куклы!":"ans_ball","У меня сегодня солнечно!":"ans_sunny","Мне нравится красный!":"ans_red","Я люблю пиццу и мороженое!":"ans_pizza","Мне нравятся мультики про животных!":"ans_tv","У меня есть мама, папа и братик!":"ans_family","Мне шесть лет!":"ans_star"};
+const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant","Расскажи подробнее!":"r_more","У меня есть кошка! Она мурлычет: мур-мур!":"ans_cat","Я люблю играть в мяч и в куклы!":"ans_ball","У меня сегодня солнечно!":"ans_sunny","Мне нравится красный!":"ans_red","Я люблю пиццу и мороженое!":"ans_pizza","Мне нравятся мультики про животных!":"ans_tv","У меня есть мама, папа и братик!":"ans_family","Мне шесть лет!":"ans_star"};
 let mtVoiceOff=false; try{ mtVoiceOff=localStorage.getItem("mtVoiceOff")==="1"; }catch(e){}
 let mtAudio=null, mtVoiceSeq=0;
 function mtVoiceStop(){ mtVoiceSeq++; mtTalkStop(); try{ if(mtAudio){ mtAudio.pause(); mtAudio=null; } }catch(e){} }
 function mtVoicePlay(list,retry){
   if(muted||mtVoiceOff||!gxLearn()) return;
+  if(mtAudioEl&&!mtAudioEl.paused&&mtAudioEl.src&&mtAudioEl.src.indexOf("/"+list[0]+".mp3")>=0&&(performance.now()-(mtLastPlayAt||0))<2000){ mtTalkStart(); return; }
   mtVoiceStop(); const seq=++mtVoiceSeq; let i=0;
   const next=()=>{
     if(seq!==mtVoiceSeq||muted||mtVoiceOff) return;
     if(i>=list.length){ mtTalkStop(); return; }
     try{
-      const a=mtAudioGet(); a.onended=null; a.src="audio/meet/"+list[i]+".mp3"; mtAudio=a; i++;
+      const a=mtAudioGet(); a.onended=null; a.src="audio/meet/"+list[i]+".mp3"; mtAudio=a; mtLastPlayAt=performance.now(); i++;
       a.onended=()=>{ if(seq===mtVoiceSeq) next(); };
       const p=a.play();
       if(p&&p.then) p.then(()=>{ if(seq===mtVoiceSeq) mtTalkStart(); }).catch(()=>{ if(seq===mtVoiceSeq) mtTalkStop(); });
@@ -1560,7 +1561,7 @@ function mtVoicePlay(list,retry){
   next();
 }
 function mtVoiceForStep(sub){ const ix=Math.min(Math.max(sub,1),11)-1; const vk=MT_STEP_VOICE[ix]; if(!vk) return null; return vk==="animal"?["animal","home"]:[vk]; }
-let mtAudioEl=null, mtVoiceUnlocked=false;
+let mtAudioEl=null, mtVoiceUnlocked=false, mtLastPlayAt=0;
 function mtAudioGet(){ if(!mtAudioEl) mtAudioEl=new Audio(); return mtAudioEl; }
 document.addEventListener("pointerdown",e=>{
   if(mtVoiceUnlocked) return; mtVoiceUnlocked=true;
@@ -1574,6 +1575,15 @@ document.addEventListener("pointerdown",e=>{
     } else {
       const v=mtVoiceForStep(sub); if(v) mtVoicePlay(v);
     }
+  }catch(err){}
+},{capture:true});
+document.addEventListener("click",e=>{
+  try{
+    if(muted||mtVoiceOff||!gxLearn()) return;
+    if(!e.target.closest||!e.target.closest(".mt2-next,#next")) return;
+    if(!document.querySelector(".mt2")) return;
+    const o=orderOf(cur), ix=o.indexOf(sub); if(ix<0||ix>=o.length-1) return;
+    const v=mtVoiceForStep(o[ix+1]); if(v) mtVoicePlay(v);
   }catch(err){}
 },{capture:true});
 const MT_POSE_FILES={"olya_wave":["olya_wave","olya_wave_closed"],"olya_point":["olya_point","olya_point_closed"],"olya_cheer":["olya_cheer","olya_cheer_closed"],"olya_think":["olya_think_open","olya_think"]};
