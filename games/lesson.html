@@ -1546,7 +1546,7 @@ function mtVoiceLabelUpdate(){ const b=document.querySelector(".mt2-voice"); if(
 let mtAudio=null, mtVoiceSeq=0;
 function mtVoiceStop(){ mtVoiceSeq++; mtTalkStop(); try{ if(mtAudio){ mtAudio.pause(); mtAudio=null; } }catch(e){} }
 function mtVoicePlay(list,retry){
-  if(muted||mtVoiceOff||!gxLearn()) return;
+  if(muted||mtVoiceOff) return;
   if(mtAudioEl&&!mtAudioEl.paused&&mtAudioEl.src&&mtAudioEl.src.indexOf("/"+list[0]+".mp3")>=0&&(performance.now()-(mtLastPlayAt||0))<2000){ mtTalkStart(); return; }
   mtVoiceStop(); const seq=++mtVoiceSeq; let i=0;
   const next=()=>{
@@ -1580,7 +1580,7 @@ document.addEventListener("pointerdown",e=>{
 },{capture:true});
 document.addEventListener("click",e=>{
   try{
-    if(muted||mtVoiceOff||!gxLearn()) return;
+    if(muted||mtVoiceOff) return;
     if(!e.target.closest||!e.target.closest(".mt2-next,#next")) return;
     if(!document.querySelector(".mt2")) return;
     const o=orderOf(cur), ix=o.indexOf(sub); if(ix<0||ix>=o.length-1) return;
