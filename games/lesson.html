@@ -563,12 +563,13 @@ body.noru .tl-sp{display:none}
 .mt2{position:absolute;inset:0;container-type:size;overflow:hidden}
 .mt2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mt2-olya{position:absolute;left:2.5%;bottom:0;height:76%;z-index:8;pointer-events:auto;cursor:pointer}
-.mt2-olwrap{position:relative;height:100%;width:auto;aspect-ratio:324/599;animation:mtsway 4.6s ease-in-out infinite;transform-origin:50% 100%}
-.mt2-ol{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 1.2cqh 1cqh rgba(120,80,30,.22))}
+.mt2-olwrap{position:relative;height:100%;width:auto;aspect-ratio:324/599;animation:mtsway 4.6s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 1.2cqh 1cqh rgba(120,80,30,.22));transition:filter .25s}
+.mt2-olya.talking .mt2-olwrap{filter:drop-shadow(0 0 1.4cqh rgba(255,183,77,.55)) drop-shadow(0 0 3.2cqh rgba(255,183,77,.28))}
+.mt2-ol{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .mt2-olya.hop .mt2-olwrap{animation:mthop .6s cubic-bezier(.3,1.6,.5,1)}
 .mt2-ol-open{visibility:hidden}
 .mt2-olya.mt-open .mt2-ol-open{visibility:visible}
-.mt2-sp{position:absolute;left:34%;top:34%;width:23cqw;background:#fffdf6;border-radius:2cqw;padding:1.1cqh 1.4cqw;font-weight:800;font-size:2.5cqw;line-height:1.12;color:#4a3b2e;text-align:center;box-shadow:var(--shadow);opacity:0;transform:translateY(8px) scale(.85);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:6}
+.mt2-sp{position:absolute;left:34%;top:34%;width:23cqw;background:#fffdf6;border-radius:2cqw;padding:1.1cqh 1.4cqw;font-weight:800;font-size:2cqw;line-height:1.12;color:#4a3b2e;text-align:center;box-shadow:var(--shadow);opacity:0;transform:translateY(8px) scale(.85);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:6}
 .mt2-rows .mt-o{overflow:hidden;padding:.8cqh .5cqw .8cqh}
 .mt2-rows .mt-o img{flex:0 1 auto;min-height:0;max-height:80%}
 .mt2-rows .mt-o span{font-size:1.35cqw;line-height:1.02;max-width:100%}
@@ -594,7 +595,7 @@ body.noru .tl-sp{display:none}
 .mt2-next{position:absolute;left:50%;bottom:3.2%;transform:translateX(-50%);z-index:7;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:2.8cqw;color:#fff;background:#f0a62b;border-radius:99px;padding:1.6cqh 4.2cqw;box-shadow:0 1.2cqh 2.6cqh rgba(240,166,43,.5)}
 .mt2-next:hover{transform:translateX(-50%) scale(1.05)}
 .mt2-voice{position:absolute;right:3%;top:3%;z-index:7;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.7cqw;color:#8a6a45;background:rgba(255,253,246,.92);border-radius:99px;padding:.8cqh 1.6cqw;box-shadow:var(--shadow)}
-@media (max-width:900px) and (orientation:portrait){.mt2-bub{font-size:4.2cqw}.mt2-sp{font-size:3cqw}.mt2-next{font-size:3.6cqw}.mt2-count{font-size:2.8cqw}.mt2-voice{font-size:2.6cqw}}
+@media (max-width:900px) and (orientation:portrait){.mt2-bub{font-size:4.2cqw}.mt2-sp{font-size:2.4cqw}.mt2-next{font-size:3.6cqw}.mt2-count{font-size:2.8cqw}.mt2-voice{font-size:2.6cqw}}
 body.gxdiag .mt-sp{display:none}
 @media (max-width:900px) and (orientation:portrait){.mt-o span{font-size:3.3cqw}.mt-q{font-size:5cqw}.mt-lead{font-size:3.2cqw}.mt-skip,.mt-more{font-size:3cqw}.mt-chip{display:none}.mt{grid-template-columns:22% minmax(0,1fr);gap:1.4cqh 2cqw}.mt.intro{grid-template-columns:34% minmax(0,1fr)}.mt-more{font-size:2.5cqw;padding:1cqh 1cqw}.mt-sp{font-size:3cqw;top:auto;bottom:34%;left:-4%;right:auto;width:150%;max-width:36cqw}.mt-q2{font-size:3cqw!important}.mt-cloud b{font-size:4.6cqw}.mt-cloud p{font-size:3.4cqw}.mt-go{font-size:3.6cqw}.mt-bub{font-size:3.4cqw}.mt-done{font-size:3cqw}}
 
@@ -1140,7 +1141,7 @@ add({g:20,t:"meet",wide:true,alpha:true,title:"Давай познакомимс
  {pose:"olya_point",q:"Какая еда тебе нравится больше?",opts:[["fruit","фрукты"],["soup","суп"],["pizza","пицца"],["icecream","мороженое"],["porridge","каша"],["pasta","макароны"]],multi:true,cols:3,skill:"Словарь по теме «еда», рассказ о любимых блюдах.",say:"Можно выбрать несколько любимых блюд. Любое блюдо подходит.",qs:["Какая еда тебе нравится больше?","Почему?"],more:["Что было сегодня на завтрак?","Что ты не любишь есть?"]},
  {pose:"olya_think",q:"Какой цвет тебе нравится больше?",opts:[["red","красный"],["yellow","жёлтый"],["green","зелёный"],["blue","синий"],["orange","оранжевый"],["purple","фиолетовый"]],cols:3,skill:"Названия цветов, ответ полным предложением.",say:"Ребёнок выбирает цвет и называет предметы такого цвета, которые есть у него дома.",qs:["Какой цвет тебе нравится больше?","А что у тебя есть такого цвета?"],more:["Какого цвета небо? А трава?","Какого цвета твоя любимая игрушка?"]},
  {pose:"olya_cheer",q:"Что на прогулке тебе нравится больше?",opts:[["swing","качели"],["slide","горка"],["bike","велосипед"],["sandbox","песочница"],["park","парк"],["kite","воздушный змей"]],multi:true,cols:3,skill:"Рассказ о прогулке, словарь по теме «площадка».",say:"Можно выбрать несколько. Попросите рассказать о любимой прогулке.",qs:["Что на прогулке тебе нравится больше?","Куда вы ходите гулять?"],more:["С кем ты гуляешь?","Что ты берёшь с собой на прогулку?"]},
- {pose:"olya_wave",askMode:true,topics:[["cat","Животные","А у тебя есть кошка или собака?","У меня есть кошка! Она мурлычет: мур-мур!"],["ball","Игрушки","Во что ты любишь играть?","Я люблю играть в мяч и в куклы!"],["sunny","Погода","Какая у тебя сегодня погода?","У меня сегодня солнечно!"],["red","Цвета","Какой цвет тебе нравится?","Мне нравится красный!"],["pizza","Еда","Что ты любишь кушать?","Я люблю пиццу и мороженое!"],["tv","Мультики","Какие мультики тебе нравятся?","Мне нравятся мультики про животных!"],["mama","Семья","А у тебя большая семья?","У меня есть мама, папа и сестрёнка!"],["star","Про Олю","Сколько тебе лет, Оля?","Мне шесть лет!"]],skill:"Задавание вопросов собеседнику: ребёнок учится самостоятельно начинать разговор.",say:"Ребёнок нажимает на картинку темы, повторяет вопрос из пузыря за взрослым (или задаёт свой), потом нажимает «Оля, ответь!» — Оля отвечает в своём пузыре. Похвалите за каждый заданный вопрос.",note:"Самое важное в этом задании: вопрос задаёт сам ребёнок. Ответьте полным предложением, как образец.",qs:["Нажми на картинку темы","Повтори вопрос из пузыря","Нажми «Оля, ответь!»"],more:[]}
+ {pose:"olya_wave",askMode:true,topics:[["cat","Животные","А у тебя есть кошка или собака?","У меня есть кошка! Она мурлычет: мур-мур!"],["ball","Игрушки","Во что ты любишь играть?","Я люблю играть в мяч и в куклы!"],["sunny","Погода","Какая у тебя сегодня погода?","У меня сегодня солнечно!"],["red","Цвета","Какой цвет тебе нравится?","Мне нравится красный!"],["pizza","Еда","Что ты любишь кушать?","Я люблю пиццу и мороженое!"],["tv","Мультики","Какие мультики тебе нравятся?","Мне нравятся мультики про животных!"],["mama","Семья","А у тебя большая семья?","У меня есть мама, папа и братик!"],["d6","Возраст","Сколько тебе лет, Оля?","Мне шесть лет!"]],skill:"Задавание вопросов собеседнику: ребёнок учится самостоятельно начинать разговор.",say:"Ребёнок нажимает на картинку темы, повторяет вопрос из пузыря за взрослым (или задаёт свой), потом нажимает «Оля, ответь!» — Оля отвечает в своём пузыре. Похвалите за каждый заданный вопрос.",note:"Самое важное в этом задании: вопрос задаёт сам ребёнок. Ответьте полным предложением, как образец.",qs:["Нажми на картинку темы","Повтори вопрос из пузыря","Нажми «Оля, ответь!»"],more:[]}
 ]},info:{skill:"Установление контакта и готовность общаться и играть вместе.",say:"Сначала поздоровайтесь с Олей вместе с ребёнком."}});
 })();
 /* ---- 2026-11-25: дополнительные сцены. Добавлять ТОЛЬКО в конец: INFO_ALL привязан к порядку PICS_ALL ---- */
@@ -1538,8 +1539,8 @@ function mtPick(st,b,grp,multi){
   else { st.sel.delete(k); b.classList.remove("sel"); }
   const mb=root.querySelector(".mt-more"); if(mb) mb.classList.toggle("pulse",st.sel.size>0);
 }
-const MT_STEP_VOICE=["intro","name","age","family","games","animal","do","food","color","walk",null];
-const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant"};
+const MT_STEP_VOICE=["intro","name","age","family","games","animal","do","food","color","walk","ask_intro"];
+const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant","У меня есть кошка! Она мурлычет: мур-мур!":"ans_cat","Я люблю играть в мяч и в куклы!":"ans_ball","У меня сегодня солнечно!":"ans_sunny","Мне нравится красный!":"ans_red","Я люблю пиццу и мороженое!":"ans_pizza","Мне нравятся мультики про животных!":"ans_tv","У меня есть мама, папа и братик!":"ans_family","Мне шесть лет!":"ans_star"};
 let mtVoiceOff=false; try{ mtVoiceOff=localStorage.getItem("mtVoiceOff")==="1"; }catch(e){}
 let mtAudio=null, mtVoiceSeq=0;
 function mtVoiceStop(){ mtVoiceSeq++; mtTalkStop(); try{ if(mtAudio){ mtAudio.pause(); mtAudio=null; } }catch(e){} }
@@ -1623,6 +1624,7 @@ function meet2Render(st){
     nextBtn.onclick=()=>next(); return;
   }
   if(S.askMode){
+    mtVoicePlay(["ask_intro"]);
     bodyEl.className="mt2-grid c4";
     bodyEl.innerHTML=S.topics.map((a,i)=>`<button class="mt-o ${st.asked.has(a[0])?"asked":""}" type="button" data-k="${a[0]}" style="--i:${i}"><img src="${mtSpr(a[0])}" alt="" draggable="false"><span>${a[1]}</span></button>`).join("");
     let curAsk=null;
