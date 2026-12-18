@@ -114,21 +114,21 @@ game("Ку-ку! Кто там?","Слоги и первые слова: ку-к
    steps:[{who:A("an_cat"),name:"киса",places:["basket","bush"],at:0},{who:A("mama"),name:"мама",places:["curtain","blanket"],at:1},{who:A("an_dog"),name:"собачка",places:["cardboard","toyhouse","basket"],at:1},{who:A("sprite_mt_papa"),name:"папа",places:["blanket","curtain","bush"],at:2},{who:A("an_duck"),name:"уточка",places:["bush","basket","cardboard"],at:0}]}]);
 
 /* ---------- 28. Ой! Бах! Ням! (каждое действие в своём месте, видно сразу) ---------- */
-const O=(word,line,scene,snd,o)=>Object.assign({word,line,scene:scene?BG(scene):null,snd},o||{});
-const OG=(title,level,thumb,btn,steps)=>({t:"oi",title,level,thumb,btn,steps,skill:"Лепетные слова и восклицания в понятной ситуации.",
+const O=(word,line,scene,snd,o)=>Object.assign({word,line,scene:scene?(scene.startsWith("assets/")?scene:BG(scene)):null,snd},o||{});
+const OG=(title,level,thumb,btn,steps)=>({t:"oi",wide:true,title,level,thumb,btn,steps,skill:"Лепетные слова и восклицания в понятной ситуации.",
   say:"Покажите на картинку: что делает герой? Нажмите кнопку, скажите слово с выражением и подождите, пока попробует ребёнок."});
 game("Ой! Бах! Ням!","Слоги и первые слова: ой! бах! ням!","короткие слова: «бах», «ой», «ух», «тук-тук», «ням-ням», «буль-буль», «кап-кап», «бай-бай»",
  [["Смотрим","Что делает Тёма?"],["Озвучиваем","Взрослый говорит с выражением"],["Теперь ты","Пауза, и говорит ребёнок"]],
  [OG("Бах, ой, ух","Что случилось",L("cubes_fallen"),"▶ Что случилось?",[
-   O("Бах!","Стоит башня… и вдруг —",null,"g_stomp",{before:[it(L("tower"),50,16,66,"tense")],after:[it(L("cubes_fallen"),50,16,34,"pop")]}),
-   O("Ой!","Тёма споткнулся и сел —","sc_knee","oi"),
-   O("Ух!","Тёма катится с горки —","sc_slide","uh"),
-   O("Тук-тук!","Тёма стучит в дверь —","sc_knock","h_door",{ms:2200})]),
+   O("Бах!","Стоит башня… и вдруг —",null,"g_stomp",{bg:"assets/oi2/plate_room.webp",before:[it(L("tower"),50,16,66,"tense")],after:[it("assets/oi2/cubes_fallen2.webp",50,16,34,"pop")]}),
+   O("Ой!","Тёма споткнулся и сел —",null,"oi",{animStep:{plate:"assets/oi2/plate_yard.webp",boy:"assets/oi2/tema_knee.webp",anim:"hop",dur:800,pos:[50,12,60],burst:[52,69],spark:[[8,86,0],[92,38,1]]}}),
+   O("Ух!","Тёма катится с горки —",null,"uh",{slide:true}),
+   O("Тук-тук!","Тёма стучит в дверь —",null,"h_door",{ms:2200,animStep:{plate:"assets/oi2/plate_door.webp",boy:"assets/oi2/tema_knock.webp",anim:"knock",dx:2,dur:950,pos:[49,18,62],burst:[57,36],spark:[[14,16,0],[88,20,1]]}})]),
   OG("Ням, буль, кап","Каждый день",L("food_cookie"),"▶ Скажем вместе",[
-   O("Ням-ням!","Тёма ест кашу —","sc_eat","am",{move:"nod"}),
-   O("Буль-буль!","Тёма купается —","sc_bath","h_water",{ms:2600,fx:"bubbles"}),
-   O("Кап-кап!","Идёт дождик —","sc_rain","h_rain",{ms:3500,fx:"rain"}),
-   O("Бай-бай!","Тёма спит в кроватке. Тихо —","sc_sleep","aa",{fx:"zzz",move:"slow"})])]);
+   O("Ням-ням!","Тёма ест кашу —",null,"am",{animStep:{plate:"assets/oi2/plate_eat.webp",boy:"assets/oi2/tema_eat.webp",anim:"nod",dur:1100,pos:[47,30,62],front:"assets/oi2/table_front.webp",frontPos:[50,4,46],steam:[47,52],glow:[86,22,22],spark:[[14,24,0],[86,32,1]]}}),
+   O("Буль-буль!","Тёма купается —",null,"h_water",{ms:2600,fx:"bubbles",animStep:{plate:"assets/oi2/plate_bath.webp",boy:"assets/oi2/tema_bath.webp",anim:"bob",dur:1200,pos:[50,46,40],spark:[[16,18,0],[86,16,1]]}}),
+   O("Кап-кап!","Идёт дождик —",null,"h_rain",{ms:3500,fx:"rain",animStep:{plate:"assets/oi2/plate_rain.webp",boy:"assets/oi2/tema_rain.webp",anim:"jump",dur:850,pos:[50,28,58],rings:[50,74],spark:[[10,88,0],[92,90,1]]}}),
+   O("Бай-бай!","Тёма спит в кроватке. Тихо —","assets/oi2/scene_sleep.webp","aa",{fx:"zzz",move:"slow",zzz:[44,30],glow:[78,22,18],spark:[[74,16,0],[85,30,1],[10,40,2]]})])]);
 
 /* ---------- 29. Барабанчик ---------- */
 const D=(syl,img,title)=>({syl,img,title});
@@ -336,16 +336,58 @@ function rWhere(st,s){
 
 /* --- ой бах ням --- */
 function rOi(st,s){
-  const R=st.root; let Z=null, pic=null;
-  if(s.scene){ pic=h(`<img class="ng-bg ng-scene ${s.move||""}" src="${s.scene}" alt="" draggable="false">`); R.appendChild(pic); }
-  else { bg(R,ROOM); Z=layer(R,s.before); }
+  const R=st.root; R.classList.add("oi2"); let Z=null, pic=null; st._boy=null;
+  if(s.slide){ bg(R,"assets/oi2/plate_slide.webp");
+    R.appendChild(h(`<i class="sl-glow"></i>`));
+    [[26,9,0],[38,68,1],[93,93,2]].forEach(([x,y,i])=>{ const sp=h(`<i class="sl-spark"></i>`); sp.style.left=x+"%"; sp.style.top=y+"%"; sp.style.animationDelay=(i*.9)+"s"; R.appendChild(sp); });
+    const boy=h(`<div class="sl-boy"><img src="assets/oi2/tema_slide.webp" alt="" draggable="false"></div>`); boy.style.height="48%"; R.appendChild(boy); st._boy=boy; }
+  else if(s.animStep){ const A=s.animStep; bg(R,A.plate);
+    if(A.glow){ const g=h(`<i class="sl-glow"></i>`); g.style.left=A.glow[0]+"%"; g.style.top=A.glow[1]+"%"; if(A.glow[2]){ g.style.width=A.glow[2]+"cqw"; g.style.height=A.glow[2]+"cqw"; g.style.margin=(-A.glow[2]/2)+"cqw 0 0 "+(-A.glow[2]/2)+"cqw"; } R.appendChild(g); }
+    (A.spark||[]).forEach(([x,y,i])=>{ const sp=h(`<i class="sl-spark"></i>`); sp.style.left=x+"%"; sp.style.top=y+"%"; sp.style.animationDelay=((i||0)*.9)+"s"; R.appendChild(sp); });
+    const boy=h(`<div class="sl-boy aboy${A.anim==="breathe"?" breathe":""}"><img src="${A.boy}" alt="" draggable="false"></div>`);
+    boy.style.left=A.pos[0]+"%"; boy.style.bottom=A.pos[1]+"%"; boy.style.height=A.pos[2]+"%"; R.appendChild(boy); st._boy=boy;
+    if(A.front){ const fr=h(`<div class="sl-front"><img src="${A.front}" alt="" draggable="false"></div>`); fr.style.left=A.frontPos[0]+"%"; fr.style.bottom=A.frontPos[1]+"%"; fr.style.height=A.frontPos[2]+"%"; R.appendChild(fr); }
+    if(A.steam) for(let i=0;i<3;i++){ const w=h(`<i class="sl-wisp"></i>`); w.style.left=(A.steam[0]-1.5)+"%"; w.style.top=A.steam[1]+"%"; w.style.animationDelay=(i*.85)+"s"; R.appendChild(w); } }
+  else if(s.scene){ pic=h(`<img class="ng-bg ng-scene ${s.move||""}" src="${s.scene}" alt="" draggable="false">`); R.appendChild(pic);
+    if(s.glow){ const g=h(`<i class="sl-glow"></i>`); g.style.left=s.glow[0]+"%"; g.style.top=s.glow[1]+"%"; if(s.glow[2]){ g.style.width=s.glow[2]+"cqw"; g.style.height=s.glow[2]+"cqw"; g.style.margin=(-s.glow[2]/2)+"cqw 0 0 "+(-s.glow[2]/2)+"cqw"; } R.appendChild(g); }
+    (s.spark||[]).forEach(([x,y,i])=>{ const sp=h(`<i class="sl-spark"></i>`); sp.style.left=x+"%"; sp.style.top=y+"%"; sp.style.animationDelay=((i||0)*.9)+"s"; R.appendChild(sp); }); }
+  else { bg(R,s.bg||ROOM); Z=layer(R,s.before);
+    if(s.bg){ [[18,20,0],[82,18,1]].forEach(([x,y,i])=>{ const sp=h(`<i class="sl-spark"></i>`); sp.style.left=x+"%"; sp.style.top=y+"%"; sp.style.animationDelay=(i*.9)+"s"; R.appendChild(sp); }); } }
   top(R,s.line+" …"+SOON(s.word));
   const show=()=>{ acts(R,[]);
-    if(!s.scene){ Z.remove(); Z=layer(R,s.after); }
+    if(s.slide){ const img=st._boy.firstChild;
+      const fin="translate(-32cqw,38cqh) rotate(2deg) scale(1.2)";
+      let slideAn=null; try{ slideAn=img.animate?img.animate([
+        {transform:"translate(0,0) rotate(0deg) scale(1)",offset:0},
+        {transform:"translate(-6cqw,8cqh) rotate(-6deg) scale(1.04)",offset:.2},
+        {transform:"translate(-13cqw,18cqh) rotate(-9deg) scale(1.09)",offset:.45},
+        {transform:"translate(-21cqw,28cqh) rotate(-7deg) scale(1.14)",offset:.68},
+        {transform:"translate(-28cqw,36cqh) rotate(-3deg) scale(1.18)",offset:.88},
+        {transform:fin,offset:1}
+      ],{duration:1500,easing:"cubic-bezier(.5,.05,.8,.55)",fill:"forwards"}):null;
+      if(slideAn) slideAn.onfinish=()=>{
+        try{ if(img.animate) img.animate([{transform:fin},{transform:"translate(-32cqw,35cqh) rotate(2deg) scale(1.2)"},{transform:fin},{transform:"translate(-32cqw,37cqh) rotate(2deg) scale(1.2)"},{transform:fin}],{duration:480,easing:"ease-out"}); }catch(e){}
+      };
+      }catch(e){}
+      for(let i=0;i<6;i++){ const w=h(`<i class="sl-wind"></i>`); w.style.cssText=`left:${52+i*3}%;top:${34+i*4}%;animation-delay:${i*.12}s`; R.appendChild(w); later(()=>w.remove(),1600); }
+    }
+    else if(s.animStep){ const A=s.animStep, img=st._boy.firstChild, dx=A.dx||2;
+      const K={
+        hop:[{transform:"translateY(0) rotate(0deg)"},{transform:"translateY(-3.5cqh) rotate(-2deg)",offset:.35},{transform:"translateY(0) rotate(1deg)",offset:.62},{transform:"translateY(-1.4cqh)",offset:.82},{transform:"translateY(0) rotate(0deg)"}],
+        knock:[{transform:"translateX(0)"},{transform:`translateX(${dx}cqw)`,offset:.14},{transform:"translateX(0)",offset:.28},{transform:`translateX(${dx}cqw)`,offset:.42},{transform:"translateX(0)",offset:.56},{transform:`translateX(${dx}cqw)`,offset:.7},{transform:"translateX(0)"}],
+        nod:[{transform:"rotate(0deg) translateY(0)"},{transform:"rotate(2.2deg) translateY(.9cqh)",offset:.25},{transform:"rotate(0deg) translateY(0)",offset:.5},{transform:"rotate(2.2deg) translateY(.9cqh)",offset:.75},{transform:"rotate(0deg) translateY(0)"}],
+        bob:[{transform:"translateY(0)"},{transform:"translateY(-2.4cqh)",offset:.3},{transform:"translateY(0)",offset:.55},{transform:"translateY(-1.4cqh)",offset:.8},{transform:"translateY(0)"}],
+        jump:[{transform:"translateY(0) rotate(0deg)"},{transform:"translateY(-6.5cqh) rotate(-3deg)",offset:.35},{transform:"translateY(0) rotate(1deg)",offset:.62},{transform:"translateY(-2.5cqh) rotate(-1deg)",offset:.82},{transform:"translateY(0) rotate(0deg)"}]
+      };
+      if(K[A.anim]&&img.animate){ try{ img.animate(K[A.anim],{duration:A.dur||950,easing:"ease-in-out"}); }catch(e){} }
+      if(A.burst) for(let i=0;i<5;i++){ const sp=h(`<i class="sl-spark"></i>`); sp.style.cssText=`left:${A.burst[0]-4+i*2}%;top:${A.burst[1]-(i%2)*3}%;animation-delay:${i*.07}s`; R.appendChild(sp); later(()=>sp.remove(),1700); }
+      if(A.rings) for(let i=0;i<3;i++){ const rg=h(`<i class="sl-ringp"></i>`); rg.style.cssText=`left:${A.rings[0]}%;top:${A.rings[1]}%;animation-delay:${i*.28}s`; R.appendChild(rg); later(()=>rg.remove(),2000); } }
+    else if(!s.scene){ Z.remove(); Z=layer(R,s.after);
+      if(s.bg) for(let i=0;i<5;i++){ const sp=h(`<i class="sl-spark"></i>`); sp.style.cssText=`left:${42+i*4}%;top:${72-(i%2)*5}%;animation-delay:${i*.07}s`; R.appendChild(sp); later(()=>sp.remove(),1700); } }
     else { pic.classList.remove("punch"); void pic.offsetWidth; pic.classList.add("punch"); }
     if(s.fx==="rain") for(let i=0;i<34;i++){ const d=h(`<i class="rn"></i>`); d.style.cssText=`left:${3+Math.random()*94}%;top:${4+Math.random()*42}%;animation-delay:${Math.random()}s`; R.appendChild(d); }
     if(s.fx==="bubbles") for(let i=0;i<26;i++){ const b=h(`<i class="pz-bub"></i>`); const sz=3+Math.random()*6; b.style.cssText=`left:${25+Math.random()*50}%;top:70%;width:${sz}cqw;height:${sz}cqw;--dx:${(Math.random()-.5)*30}cqw;--dy:${-20-Math.random()*38}cqh;animation-delay:${i*.09}s;opacity:0`; R.appendChild(b); }
-    if(s.fx==="zzz") for(let k=0;k<3;k++) R.appendChild(h(`<i class="ng-z" style="left:${62+k*7}%;top:${40-k*8}%;font-size:${5+k*2}cqw;animation-delay:${k*.6}s">z</i>`));
+    if(s.fx==="zzz") for(let k=0;k<3;k++){ const ZA=s.zzz||(s.animStep&&s.animStep.zzz)||[62,40]; R.appendChild(h(`<i class="ng-z" style="left:${ZA[0]+k*6}%;top:${ZA[1]-k*7}%;font-size:${5+k*2}cqw;animation-delay:${k*.6}s">z</i>`)); }
     if(/^(g_|h_)/.test(s.snd)) REAL(s.snd,s.ms); else SND[s.snd]();
     const high=()=>{ if(!s.scene) return; R.querySelectorAll(".ng-top").forEach(x=>x.remove()); const wd=R.querySelector(".ng-word"); wd.style.top="1.6%"; wd.style.fontSize="7.4cqw"; };
     word(R,s.word); top(R,s.line+" "+s.word); high();
