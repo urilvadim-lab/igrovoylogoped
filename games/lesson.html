@@ -1552,7 +1552,7 @@ function mtVoicePlay(list,retry){
     if(seq!==mtVoiceSeq||muted||mtVoiceOff) return;
     if(i>=list.length){ mtTalkStop(); return; }
     try{
-      const a=mtAudioGet(); a.onended=null; a.src="audio/meet/"+list[i]+".mp3"; mtAudio=a; mtLastPlayAt=performance.now(); i++;
+      const a=mtAudioGet(); a.onended=null; a.src="audio/meet/"+list[i]+".mp3?v=2"; mtAudio=a; mtLastPlayAt=performance.now(); i++;
       a.onended=()=>{ if(seq===mtVoiceSeq) next(); };
       const p=a.play();
       if(p&&p.then) p.then(()=>{ if(seq===mtVoiceSeq) mtTalkStart(); }).catch(()=>{ if(seq===mtVoiceSeq) mtTalkStop(); });
@@ -1569,7 +1569,7 @@ document.addEventListener("pointerdown",e=>{
     const a=mtAudioGet();
     const clash=e.target&&e.target.closest&&e.target.closest(".mt2-next,#next,.mt2-voice");
     if(clash){
-      a.src="audio/meet/intro.mp3"; a.volume=0;
+      a.src="audio/meet/intro.mp3?v=2"; a.volume=0;
       const pr=a.play();
       if(pr&&pr.then) pr.then(()=>{ if(a.src.indexOf("intro")>=0) a.pause(); a.volume=1; }).catch(()=>{ a.volume=1; });
     } else {
