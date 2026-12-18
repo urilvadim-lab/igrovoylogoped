@@ -945,6 +945,24 @@ section[id]:not(.nyb):not(#price),.finsec,.more{padding-top:88px;padding-bottom:
 }
 </style>
 <style id="home-v11">.dm-tabs{grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin:0 auto}.dm-tabs button{font-size:18px}.dm-box{max-width:860px;margin:14px auto 0}@media(max-width:900px){#why .head p{display:none}}</style>
+<style id="home-demo-refresh">
+.dm-tabs{grid-template-columns:repeat(4,1fr)}
+.dm-tabs button{flex-direction:row;justify-content:center;padding:13px 8px}
+.demo4 .dm-c{border:2px solid transparent;box-shadow:0 10px 24px rgba(90,55,20,.12)}
+.rf{background-image:url("/games/assets/hear2/bg_abstract.webp");background-size:cover;background-position:center}
+.rf .dm-pane.hear,.rf .dm-pane.gymp{background:none}
+body header nav a{padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
+body header nav a:hover{background:#e3efe9;color:#14534d}
+body header nav a[href="/games/"]{background:transparent!important;border:0!important;color:var(--ink2)!important;font-weight:600;padding:9px 16px}
+body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#14534d!important}
+.dm-pane.hear .he-play{position:relative}
+.dm-pane.hear .he-play::before,.dm-pane.hear .he-play::after{content:"";position:absolute;inset:-5px;border:3px solid rgba(240,166,43,.85);border-radius:50%;opacity:0;pointer-events:none}
+.dm-pane.hear .he-play::after{border-color:rgba(240,166,43,.5)}
+.dm-pane.hear.sounding .he-play::before{animation:dmring 1.15s ease-out infinite}
+.dm-pane.hear.sounding .he-play::after{animation:dmring 1.15s ease-out .38s infinite}
+@keyframes dmring{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(2)}}
+.dm-pane.hear .dm-c img{height:140px}
+</style>
 <style id="home-words">
 .dm-tabs{grid-template-columns:repeat(4,1fr);max-width:860px}
 .dm-q[hidden]{display:none}
@@ -1097,10 +1115,10 @@ section[id]:not(.nyb):not(#price),.finsec,.more{padding-top:88px;padding-bottom:
     <div class="head center"><span class="eyebrow">Мини-обзор занятий</span><h2>Как заниматься на платформе</h2><p>Короткие примеры: ребёнок слушает, показывает, говорит и&nbsp;делает гимнастику для губ и&nbsp;языка.</p></div>
     <div class="demo4" id="demo">
       <div class="dm-tabs" role="tablist" aria-label="Выберите задание">
-        <button type="button" role="tab" data-t="hear" aria-selected="true"><i>👂</i>Слушает</button>
-        <button type="button" role="tab" data-t="show" aria-selected="false"><i>👉</i>Показывает</button>
-        <button type="button" role="tab" data-t="say" aria-selected="false"><i>💬</i>Говорит</button>
-        <button type="button" role="tab" data-t="gym" aria-selected="false"><i>👅</i>Гимнастика</button>
+        <button type="button" role="tab" data-t="hear" aria-selected="true">Слушает</button>
+        <button type="button" role="tab" data-t="show" aria-selected="false">Показывает</button>
+        <button type="button" role="tab" data-t="say" aria-selected="false">Говорит</button>
+        <button type="button" role="tab" data-t="gym" aria-selected="false">Гимнастика</button>
       </div>
       <div class="dm-box">
         <span class="dm-tag">Попробуйте прямо здесь</span>
@@ -1412,7 +1430,7 @@ function check(el,key){
   el.classList.add('yes');win();
 }
 root.querySelectorAll('[role=tab]').forEach(function(b){b.addEventListener('click',function(){start(b.dataset.t)})});
-$('dmPlay').addEventListener('click',function(){if(wait||!done.hidden)return;heard=true;msg.textContent='';sound('h_'+DATA.hear.rounds[n])});
+$('dmPlay').addEventListener('click',function(){if(wait||!done.hidden)return;heard=true;msg.textContent='';sound('h_'+DATA.hear.rounds[n]);var pane=document.querySelector('.dm-pane.hear');if(pane){pane.classList.remove('sounding');void pane.offsetWidth;pane.classList.add('sounding');clearTimeout(window.__dmSndT);var stop=function(){pane.classList.remove('sounding')};window.__dmSndT=setTimeout(stop,2600);if(audio)audio.onended=stop}});
 root.querySelectorAll('.dm-c').forEach(function(c){c.addEventListener('click',function(){
   if(mode==='hear'&&!heard){msg.textContent='Сначала нажмите «Послушать».';return}
   check(c,c.dataset.k);
