@@ -953,8 +953,9 @@ section[id]:not(.nyb):not(#price),.finsec,.more{padding-top:88px;padding-bottom:
 .rf .dm-pane.hear,.rf .dm-pane.gymp{background:none}
 body header nav a{padding:9px 16px;border-radius:999px;transition:background .2s,color .2s}
 body header nav a:hover{background:#e3efe9;color:#14534d}
-body header nav a[href="/games/"]{background:transparent!important;border:0!important;color:var(--ink2)!important;font-weight:600;padding:9px 16px}
-body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#14534d!important}
+body header nav a[href="/games/"],body header nav a[href="/games/"]{background:transparent!important;border:0!important;color:var(--ink2)!important;font-weight:600;padding:9px 16px}
+body header nav a[href="/games/"]:hover,body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#14534d!important}
+body .logo span{border-bottom:3px solid var(--hl);padding-bottom:2px}
 .dm-pane.hear .he-play{position:relative}
 .dm-pane.hear .he-play::before,.dm-pane.hear .he-play::after{content:"";position:absolute;inset:-5px;border:3px solid rgba(240,166,43,.85);border-radius:50%;opacity:0;pointer-events:none}
 .dm-pane.hear .he-play::after{border-color:rgba(240,166,43,.5)}
@@ -1011,6 +1012,36 @@ body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#1453
 <style id="home-gymcard">.gymcard{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 26px 16px 16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .25s}.gymcard:hover{transform:translateY(-4px)}.gymcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}.gymcard p{margin-top:6px;color:var(--ink2);font-size:15.5px;text-wrap:pretty}@media(max-width:900px){.gymcard{grid-template-columns:1fr;text-align:center;padding:14px 14px 18px;gap:14px}.gymcard .btn{width:100%}}</style>
 <link rel="stylesheet" href="/platform/platform.css">
 <style id="home-counts">.pick .pn{display:block;text-align:center;font:700 14px Onest,sans-serif;color:#1d726a;margin:0 0 6px}</style>
+<style id="home-hero-air">
+/* hero: только картинка — дети крупнее, вылет к правому краю, фон уходит в крем; текст как в оригинале */
+.hero .pic{border-radius:0;margin-left:-90px;margin-top:-24px;margin-bottom:24px;margin-right:max(-200px,calc((1240px - 100vw)/2 - 20px))}
+.hero .w>div:first-child{position:relative;z-index:2}
+.hero .pic>svg{border-radius:0;box-shadow:none}
+.picfade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,var(--cream) 0,rgba(250,245,235,0) 28%),linear-gradient(to left,var(--cream) 0,rgba(250,245,235,0) 7%),linear-gradient(to bottom,var(--cream) 0,rgba(250,245,235,0) 8%),linear-gradient(to top,var(--cream) 0,rgba(250,245,235,0) 16%)}
+.hero .pic .bub{z-index:2;border-radius:24px;background:#FFFDF8;box-shadow:0 10px 24px rgba(25,52,73,.13);font-weight:800}
+.hero .pic .bub::after{background:#FFFDF8}
+.hero .pic .b1{background:#EAF6F1;rotate:-3deg}
+.hero .pic .b1::after{background:#EAF6F1}
+.hero .pic .b2{rotate:2.5deg}
+@media(max-width:900px){
+ .hero .pic{margin:0}
+ .hero .pic .b1,.hero .pic .b2{rotate:0deg}
+ .picfade{background:linear-gradient(to right,var(--cream) 0,rgba(250,245,235,0) 12%),linear-gradient(to left,var(--cream) 0,rgba(250,245,235,0) 6%),linear-gradient(to bottom,var(--cream) 0,rgba(250,245,235,0) 7%),linear-gradient(to top,var(--cream) 0,rgba(250,245,235,0) 13%)}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:540px){
+ .hero{padding:38px 0 12px}
+ .hero .w{grid-template-columns:400px 245px;gap:16px;justify-content:center;align-items:center}
+ .hero h1 span.over{font-size:18px;line-height:1.15;margin-bottom:3px;white-space:normal}
+ .hero h1 span.acc{font-size:30px}
+ .hero .forwho{margin-top:8px;font-size:14.5px;line-height:1.4}
+ .hero .row{margin-top:9px;flex-wrap:nowrap}
+ .hero .row .btn{min-height:40px;padding:7px 20px;font-size:15px;width:auto}
+ .hero .golink{font-size:13.5px;white-space:nowrap}
+ .hero .ticks{display:none}
+ .hero .pic{margin:0}
+ .hero .pic .bub{font-size:12px;padding:6px 12px}
+}
+</style>
 <style>footer .req2{width:100%;font-size:13px;line-height:1.6;margin:6px 0 0}</style>
 <meta name="description" content="Профессиональные игровые занятия для запуска и развития речи дома: от первых звуков и слов до фраз и рассказа по картинкам. Есть бесплатные занятия, всё открывается в браузере.">
 <link rel="canonical" href="https://igrovoylogoped.ru/">
@@ -1056,12 +1087,13 @@ body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#1453
     </div>
     <div class="pic" id="talk">
       <svg viewBox="0 0 1536 1024" role="img" aria-label="Мальчик и девочка играют и разговаривают">
-        <image href="/platform/img/hero_kids.jpg" width="1536" height="1024"/>
+        <image href="/platform/img/hero_kids_soft.jpg" width="1536" height="1024"/>
         <image id="bm" class="face" href="/platform/img/b_mouth.png" x="538" y="475" width="120" height="72"/>
         <image id="gm" class="face" href="/platform/img/g_mouth.png" x="879" y="472" width="120" height="82"/>
         <image id="be" class="face" href="/platform/img/b_eyes.png" x="495" y="388" width="178" height="106"/>
         <image id="ge" class="face" href="/platform/img/g_eyes.png" x="865" y="405" width="180" height="95"/>
       </svg>
+      <div class="picfade" aria-hidden="true"></div>
       <div class="bub b1" id="bb" aria-hidden="true"></div>
       <div class="bub b2" id="gb" aria-hidden="true"></div>
     </div>
