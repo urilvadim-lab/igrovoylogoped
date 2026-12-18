@@ -270,14 +270,19 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .wn-mama{height:74%;object-fit:contain}
 .wn-bubble{position:absolute;left:0;right:0;top:3%;margin:auto;width:fit-content;max-width:100%;text-align:center;background:#fff;border-radius:2.4cqw;padding:1.2cqw 1.8cqw;font-weight:800;font-size:2.6cqw;color:#7a5a38;box-shadow:0 1cqw 2cqw rgba(120,80,30,.15);opacity:0;transition:opacity .3s;z-index:2;line-height:1.3}
 .wn-bubble.show{opacity:1}
-.hear{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#eef6ff,#fff3dc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:3cqw}
+.hear{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#eef6ff,#fff3dc);background-image:url("assets/hear2/bg_abstract.webp");background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:3cqw}
 .he-top{display:flex;align-items:center;gap:3cqw}
-.he-play{width:13cqw;height:13cqw;border-radius:50%;border:0;background:var(--accent);color:#fff;padding:3cqw;cursor:pointer;box-shadow:0 1.2cqw 2cqw rgba(240,166,43,.5);animation:pulse2 2.4s ease-in-out infinite}
+.he-play{position:relative;width:13cqw;height:13cqw;border-radius:50%;border:0;background:var(--accent);color:#fff;padding:3cqw;cursor:pointer;box-shadow:0 1.2cqw 2cqw rgba(240,166,43,.5);animation:pulse2 2.4s ease-in-out infinite}
+.he-play::before,.he-play::after{content:"";position:absolute;inset:-1.2cqw;border:.55cqw solid rgba(240,166,43,.85);border-radius:50%;opacity:0;pointer-events:none}
+.he-play::after{border-color:rgba(240,166,43,.5)}
+.hear.sounding .he-play::before{animation:hering2 1.15s ease-out infinite}
+.hear.sounding .he-play::after{animation:hering2 1.15s ease-out .38s infinite}
+@keyframes hering2{0%{opacity:.9;transform:scale(.82)}100%{opacity:0;transform:scale(2)}}
 @keyframes pulse2{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .he-q{font-size:6cqw;font-weight:800;color:#8a6a45}
 .he-choices{display:flex;gap:3cqw;justify-content:center}
-.he-card{border:0;background:rgba(255,255,255,.85);border-radius:3cqw;padding:2cqw 2.4cqw 1.4cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1cqw;font:inherit;font-weight:800;font-size:2.8cqw;color:#7a5a38;box-shadow:0 1cqw 0 rgba(0,0,0,.07);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.he-card img{height:18cqw;width:20cqw;object-fit:contain}.he-card:hover{transform:translateY(-1cqw) scale(1.05)}
+.he-card{border:0;background:rgba(255,255,255,.85);border-radius:3cqw;padding:1.8cqw 2.2cqw 1.3cqw;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1cqw;font:inherit;font-weight:800;font-size:2.8cqw;color:#7a5a38;box-shadow:0 1cqw 0 rgba(0,0,0,.07);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.he-card img{height:19.5cqw;width:21cqw;object-fit:contain}.he-card:hover{transform:translateY(-1cqw) scale(1.05)}
 .he-card.good{background:#fff3b0;transform:scale(1.12)}.he-card.shake{animation:shk .5s}
 .he-praise{position:absolute;top:8%;right:6%}
 .chain{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#fff4dc,#ffe6bf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:3cqw}
@@ -822,7 +827,7 @@ PICS_ALL.push({kind:"want", g:9, thumb:"assets/toddler.png", alpha:true, title:"
   items:{sok:{n:"сок",acc:"сок",img:"assets/w_sok.png"},myach:{n:"мяч",acc:"мяч",img:"assets/w_myach.png"},dynya:{n:"дыня",acc:"дыню",img:"assets/w_dynya.png"},malina:{n:"малина",acc:"малину",img:"assets/w_malina.png"},konfeta:{n:"конфета",acc:"конфету",img:"assets/w_konfeta.png"},mashina:{n:"машина",acc:"машину",img:"assets/w_mashina.png"}},
   rounds:[["sok","myach"],["dynya","konfeta"],["malina","sok"],["myach","dynya","malina"],["konfeta","sok","myach"],["mashina","sok"],["mashina","konfeta","malina"]]});
 PICS_ALL.push({kind:"hear", g:10, thumb:"assets/hr_drill.png", alpha:true, title:"Что звучит дома?", level:"Слушаем и узнаём",
-  sounds:[{k:"drill",n:"Дрель"},{k:"vacuum",n:"Пылесос"},{k:"door",n:"Стук в дверь"},{k:"clock",n:"Будильник"},{k:"phone",n:"Телефон"},{k:"bell",n:"Дверной звонок"},{k:"kettle",n:"Чайник"},{k:"micro",n:"Микроволновка"},{k:"washer",n:"Стиральная машина"}]});
+  sounds:[{k:"drill",n:"Дрель"},{k:"vacuum",n:"Пылесос"},{k:"door",n:"Стук в дверь"},{k:"clock",n:"Будильник"},{k:"phone",a:"h_mobile",n:"Телефон"},{k:"bell",n:"Дверной звонок"},{k:"kettle",n:"Чайник"},{k:"micro",n:"Микроволновка"},{k:"washer",n:"Стиральная машина"}]});
 /* ---- звуки и слоги, логопед показывает (l=8) ---- */
 PICS_ALL.push({kind:"chain", g:7, mouth:true, thumb:"assets/vowel_a.webp", alpha:true, title:"Гласные звуки", level:"А О У И Э Ы", items:["А","О","У","И","Э","Ы","А-О-У","И-Э-Ы"],
   how:"Логопед показывает положение губ и произносит звук протяжно. Ребёнок повторяет, глядя на рот логопеда или в зеркало."});
@@ -1850,7 +1855,8 @@ function makeHear(s,p){
   HE[idx]={p,root:s.querySelector(".hear"),order:p.sounds.map((x,i)=>i).sort(()=>Math.random()-.5),solved:false};
   s.querySelector(".he-play").onclick=()=>{ const st=HE[cur]; playH(st.ta); };
 }
-function playH(k){ if(muted) return; Object.values(AUD||{}).forEach(a=>a.pause()); const a=audioOf(k); a.currentTime=0; a.play().catch(()=>{}); }
+function playH(k){ if(muted) return; Object.values(AUD||{}).forEach(a=>a.pause()); const a=audioOf(k); a.currentTime=0; a.play().catch(()=>{});
+  const st=HE&&HE[cur]; if(st&&st.root){ const root=st.root; root.classList.remove("sounding"); void root.offsetWidth; root.classList.add("sounding"); clearTimeout(st._heT); const stop=()=>root.classList.remove("sounding"); a.onended=stop; st._heT=setTimeout(stop,7000); } }
 function hearStart(){
   const st=HE[cur]; if(!st) return; const p=st.p, n=p.sounds.length; st.solved=false;
   const t=p.sounds[st.order[(sub-1)%n]]; st.target=t.k; st.ta=t.a||("h_"+t.k);
