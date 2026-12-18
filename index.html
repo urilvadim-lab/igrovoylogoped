@@ -955,7 +955,7 @@ body header nav a{padding:9px 16px;border-radius:999px;transition:background .2s
 body header nav a:hover{background:#e3efe9;color:#14534d}
 body header nav a[href="/games/"],body header nav a[href="/games/"]{background:transparent!important;border:0!important;color:var(--ink2)!important;font-weight:600;padding:9px 16px}
 body header nav a[href="/games/"]:hover,body header nav a[href="/games/"]:hover{background:#e3efe9!important;color:#14534d!important}
-body .logo span{border-bottom:3px solid var(--hl);padding-bottom:2px}
+body .logo span{border-bottom:0;padding-bottom:4px;background:linear-gradient(90deg,transparent 0,var(--hl) 14%,var(--hl) 86%,transparent 100%) left bottom/100% 2px no-repeat}
 .dm-pane.hear .he-play{position:relative}
 .dm-pane.hear .he-play::before,.dm-pane.hear .he-play::after{content:"";position:absolute;inset:-5px;border:3px solid rgba(240,166,43,.85);border-radius:50%;opacity:0;pointer-events:none}
 .dm-pane.hear .he-play::after{border-color:rgba(240,166,43,.5)}
@@ -1014,7 +1014,10 @@ body .logo span{border-bottom:3px solid var(--hl);padding-bottom:2px}
 <style id="home-counts">.pick .pn{display:block;text-align:center;font:700 14px Onest,sans-serif;color:#1d726a;margin:0 0 6px}</style>
 <style id="home-hero-air">
 /* hero: только картинка — дети крупнее, вылет к правому краю, фон уходит в крем; текст как в оригинале */
-.hero .pic{border-radius:0;margin-left:-90px;margin-top:-24px;margin-bottom:24px;margin-right:max(-200px,calc((1240px - 100vw)/2 - 20px))}
+.hero .pic{border-radius:0;margin-left:-90px;margin-top:-79px;margin-bottom:79px;margin-right:max(-200px,calc((1240px - 100vw)/2 - 20px))}
+@media(min-width:901px){
+ .hero{padding-top:clamp(40px,7vh,80px)}
+}
 .hero .w>div:first-child{position:relative;z-index:2}
 .hero .pic>svg{border-radius:0;box-shadow:none}
 .picfade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to right,var(--cream) 0,rgba(250,245,235,0) 28%),linear-gradient(to left,var(--cream) 0,rgba(250,245,235,0) 7%),linear-gradient(to bottom,var(--cream) 0,rgba(250,245,235,0) 8%),linear-gradient(to top,var(--cream) 0,rgba(250,245,235,0) 16%)}
