@@ -1550,15 +1550,31 @@ function mtVoicePlay(list,retry){
     if(seq!==mtVoiceSeq||muted||mtVoiceOff) return;
     if(i>=list.length){ mtTalkStop(); return; }
     try{
-      const a=new Audio("audio/meet/"+list[i]+".mp3"); mtAudio=a; i++;
+      const a=mtAudioGet(); a.onended=null; a.src="audio/meet/"+list[i]+".mp3"; mtAudio=a; i++;
       a.onended=()=>{ if(seq===mtVoiceSeq) next(); };
       const p=a.play();
-      if(p&&p.then) p.then(()=>{ if(seq===mtVoiceSeq) mtTalkStart(); }).catch(()=>{ if(retry&&seq===mtVoiceSeq){ const h=()=>mtVoicePlay(list,false); document.addEventListener("pointerdown",h,{once:true}); } else if(seq===mtVoiceSeq) mtTalkStop(); });
+      if(p&&p.then) p.then(()=>{ if(seq===mtVoiceSeq) mtTalkStart(); }).catch(()=>{ if(seq===mtVoiceSeq) mtTalkStop(); });
     }catch(e){}
   };
   next();
 }
 function mtVoiceForStep(sub){ const ix=Math.min(Math.max(sub,1),11)-1; const vk=MT_STEP_VOICE[ix]; if(!vk) return null; return vk==="animal"?["animal","home"]:[vk]; }
+let mtAudioEl=null, mtVoiceUnlocked=false;
+function mtAudioGet(){ if(!mtAudioEl) mtAudioEl=new Audio(); return mtAudioEl; }
+document.addEventListener("pointerdown",e=>{
+  if(mtVoiceUnlocked) return; mtVoiceUnlocked=true;
+  try{
+    const a=mtAudioGet();
+    const clash=e.target&&e.target.closest&&e.target.closest(".mt2-next,#next,.mt2-voice");
+    if(clash){
+      a.src="audio/meet/intro.mp3"; a.volume=0;
+      const pr=a.play();
+      if(pr&&pr.then) pr.then(()=>{ if(a.src.indexOf("intro")>=0) a.pause(); a.volume=1; }).catch(()=>{ a.volume=1; });
+    } else {
+      const v=mtVoiceForStep(sub); if(v) mtVoicePlay(v);
+    }
+  }catch(err){}
+},{capture:true});
 const MT_POSE_FILES={"olya_wave":["olya_wave","olya_wave_closed"],"olya_point":["olya_point","olya_point_closed"],"olya_cheer":["olya_cheer","olya_cheer_closed"],"olya_think":["olya_think_open","olya_think"]};
 const MT_SPRITE_AR={"olya_wave":"324/599","olya_think":"278/603","olya_point":"357/600","olya_cheer":"357/599"};
 let mtTalkTimer=null;
