@@ -1521,7 +1521,7 @@ function gReset(){
 }
 
 /* ============ «Давай познакомимся!» (t:"meet"): Оля слева, картинки-ответы справа; ответов «неверных» нет ============ */
-const MT_REACT=["Здорово!","Как интересно!","Ой, мне тоже нравится!","Расскажи подробнее!","Правда? Вот это да!","Какой ты молодец!"];
+const MT_REACT=["Здорово!","Как интересно!","Ой, мне тоже нравится!","Правда? Вот это да!","Какой ты молодец!"];
 function mtSpr(n){ return "assets/sprite_mt_"+n+".png"; }
 function mtSay(st,text){ if(!gxLearn()) return; const sp=st.root.querySelector(".mt-sp"), ol=st.root.querySelector(".mt-olya"); if(!sp||!ol) return; sp.textContent=text; sp.classList.add("on"); ol.classList.remove("hop"); void ol.offsetWidth; ol.classList.add("hop"); clearTimeout(st.spT); st.spT=setTimeout(()=>sp.classList.remove("on"),2600); }
 function mtCelebrate(st,el){ if(!gxLearn()) return; chime(); const r=el.getBoundingClientRect(), f=st.root.getBoundingClientRect(); gxStars(st.root,(r.left+r.width/2-f.left)/f.width*100,(r.top+r.height/2-f.top)/f.height*100,10); }
@@ -1540,6 +1540,8 @@ function mtPick(st,b,grp,multi){
   const mb=root.querySelector(".mt-more"); if(mb) mb.classList.toggle("pulse",st.sel.size>0);
 }
 const MT_STEP_VOICE=["intro","name","age","family","games","animal","do","food","color","walk","ask_intro"];
+const MT_STEP_REACT={3:["Здорово!","Правда? Вот это да!"],4:["Здорово!","Как интересно!","Какой ты молодец!"],5:["Ой, мне тоже нравится!","Как интересно!","Здорово!"],6:["Ой, мне тоже нравится!","Как интересно!"],7:["Ой, мне тоже нравится!","Как интересно!"],8:["Ой, мне тоже нравится!","Здорово!"],9:["Ой, мне тоже нравится!","Как интересно!"],10:["Ой, мне тоже нравится!","Здорово!","Как интересно!"]};
+function mtStepReact(s){ const a=MT_STEP_REACT[s]||MT_REACT; return a[Math.floor(Math.random()*a.length)]; }
 const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant","Расскажи подробнее!":"r_more","У меня есть кошка! Она мурлычет: мур-мур!":"ans_cat","Я люблю играть в мяч и в куклы!":"ans_ball","У меня сегодня солнечно!":"ans_sunny","Мне нравится красный!":"ans_red","Я люблю пиццу и мороженое!":"ans_pizza","Мне нравятся мультики про животных!":"ans_tv","У меня есть мама, папа и братик!":"ans_family","Мне шесть лет!":"ans_star"};
 let mtVoiceOff=false; try{ mtVoiceOff=localStorage.getItem("mtVoiceOff")==="1"; }catch(e){}
 function mtVoiceLabelUpdate(){ const b=document.querySelector(".mt2-voice"); if(b) b.textContent=mtVoiceOff?"🔇 Речь выкл":(muted?"🔇 Звук выкл — нажми":"🔊 Речь вкл"); }
@@ -1665,7 +1667,7 @@ function meet2Render(st){
       const grp=b.dataset.g, k=b.dataset.k, on=!st.sel.has(grp+":"+k), wasEmpty=st.sel.size===0;
       if(!S.multi) bodyEl.querySelectorAll(`.mt-o[data-g="${grp}"]`).forEach(x=>{ x.classList.remove("sel"); st.sel.delete(grp+":"+x.dataset.k); });
       if(k==="nopet"||[...st.sel].some(x=>x===grp+":nopet")) bodyEl.querySelectorAll(`.mt-o[data-g="${grp}"]`).forEach(x=>{ x.classList.remove("sel"); st.sel.delete(grp+":"+x.dataset.k); });
-      if(on){ st.sel.add(grp+":"+k); b.classList.add("sel"); celebrate(b); if(wasEmpty) react(MT_REACT[Math.floor(Math.random()*MT_REACT.length)]); showNext(); }
+      if(on){ st.sel.add(grp+":"+k); b.classList.add("sel"); celebrate(b); if(wasEmpty) react(mtStepReact(sub)); showNext(); }
       else { st.sel.delete(grp+":"+k); b.classList.remove("sel"); }
       st.selAll[sub]=[...st.sel];
     });
