@@ -538,7 +538,7 @@ body.noru .tl-sp{display:none}
 .mt-tag img{width:84%;height:100%;object-fit:contain;filter:drop-shadow(0 1.2cqh 1.2cqh rgba(120,80,30,.2));transition:transform .3s}
 .mt-tag:hover img{transform:scale(1.03) rotate(-1deg)}
 .mt-tagtxt{position:absolute;left:12%;right:12%;top:52%;transform:translateY(-50%);text-align:center;font-weight:800;font-size:5.6cqw;line-height:1.05;color:#2f6fb0;pointer-events:none}
-.mt-tagtxt small{display:block;margin-top:1cqh;font-size:2.4cqw;color:#8a7560}
+.mt-tagtxt small{display:inline-block;margin-top:1.4cqh;font-size:2.2cqw;color:#fff;background:#f0a62b;border-radius:99px;padding:1cqh 2.6cqw;box-shadow:0 .6cqh 1.4cqh rgba(240,166,43,.45)}
 .mt.intro{grid-template-columns:38% minmax(0,1fr)}
 .mt-cloud{grid-column:2;grid-row:2/6;align-self:center;background:#fffdf6;border-radius:4cqw;padding:4cqh 3.4cqw;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:2.6cqh;animation:gxpop .6s cubic-bezier(.3,1.5,.5,1) both}
 .mt-cloud::before{content:"";position:absolute;left:-1.6cqw;top:50%;width:3.2cqw;height:3.2cqw;background:#fffdf6;transform:translateY(-50%) rotate(45deg)}
@@ -1587,6 +1587,17 @@ document.addEventListener("click",e=>{
     const v=mtVoiceForStep(o[ix+1]); if(v) mtVoicePlay(v);
   }catch(err){}
 },{capture:true});
+document.addEventListener("click",e=>{
+  try{
+    if(!e.target.closest||!e.target.closest("#next")) return;
+    const p=PICS[cur], M=p&&p.meet2; if(!M) return;
+    const S=M.steps[Math.min(Math.max(sub,1),M.steps.length)-1]; if(!S||!S.tag) return;
+    const st=GX[cur]; if(!st||st._mtTagDone) return;
+    const tagEl=document.querySelector(".mt2-tag"); if(!tagEl) return;
+    e.preventDefault(); e.stopPropagation();
+    tagEl.click();
+  }catch(err){}
+},{capture:true});
 const MT_POSE_FILES={"olya_wave":["olya_wave","olya_wave_closed"],"olya_point":["olya_point","olya_point_closed"],"olya_cheer":["olya_cheer","olya_cheer_closed"],"olya_think":["olya_think_open","olya_think"]};
 const MT_SPRITE_AR={"olya_wave":"324/599","olya_think":"278/603","olya_point":"357/600","olya_cheer":"357/599"};
 let mtTalkTimer=null;
@@ -1628,8 +1639,7 @@ function meet2Render(st){
   nextBtn.style.display="none";
   if(S.tag){
     bodyEl.innerHTML=`<div class="mt2-tag"><img src="${mtSpr("tag")}" alt="" draggable="false"><div class="mt-tagtxt">${typeof S.tag==="string"?S.tag:"Меня зовут…"}<small>Скажи вслух и нажми сюда</small></div></div>`;
-    let mtTagDone=false;
-    bodyEl.querySelector(".mt2-tag").onclick=e=>{ celebrate(e.currentTarget); if(!mtTagDone){ mtTagDone=true; react("Вау, какое у тебя красивое имя!"); mtVoicePlay(["r_wow","r_pleasant"]); } showNext(); };
+    bodyEl.querySelector(".mt2-tag").onclick=e=>{ celebrate(e.currentTarget); if(!st._mtTagDone){ st._mtTagDone=true; react("Вау, какое у тебя красивое имя!"); mtVoicePlay(["r_wow","r_pleasant"]); } showNext(); };
     mtVoicePlay(["name"]);
     nextBtn.onclick=()=>next(); return;
   }
