@@ -1542,6 +1542,7 @@ function mtPick(st,b,grp,multi){
 const MT_STEP_VOICE=["intro","name","age","family","games","animal","do","food","color","walk","ask_intro"];
 const MT_REACT_VOICE={"Здорово!":"r_zdorovo","Как интересно!":"r_interesting","Ой, мне тоже нравится!":"r_nravitsya","Правда? Вот это да!":"r_pravda","Какой ты молодец!":"r_molodets","Приятно познакомиться!":"r_pleasant","Расскажи подробнее!":"r_more","У меня есть кошка! Она мурлычет: мур-мур!":"ans_cat","Я люблю играть в мяч и в куклы!":"ans_ball","У меня сегодня солнечно!":"ans_sunny","Мне нравится красный!":"ans_red","Я люблю пиццу и мороженое!":"ans_pizza","Мне нравятся мультики про животных!":"ans_tv","У меня есть мама, папа и братик!":"ans_family","Мне шесть лет!":"ans_star"};
 let mtVoiceOff=false; try{ mtVoiceOff=localStorage.getItem("mtVoiceOff")==="1"; }catch(e){}
+function mtVoiceLabelUpdate(){ const b=document.querySelector(".mt2-voice"); if(b) b.textContent=mtVoiceOff?"🔇 Речь выкл":(muted?"🔇 Звук выкл — нажми":"🔊 Речь вкл"); }
 let mtAudio=null, mtVoiceSeq=0;
 function mtVoiceStop(){ mtVoiceSeq++; mtTalkStop(); try{ if(mtAudio){ mtAudio.pause(); mtAudio=null; } }catch(e){} }
 function mtVoicePlay(list,retry){
@@ -1615,9 +1616,8 @@ function meet2Render(st){
   const bodyEl=root.querySelector(".mt2-body"), nextBtn=root.querySelector(".mt2-next"), bubEl=root.querySelector(".mt2-bub");
   mtVoiceStop();
   const voiceBtn=root.querySelector(".mt2-voice");
-  const mtVoiceLabel=()=>{ if(voiceBtn) voiceBtn.textContent=mtVoiceOff?"🔇 Речь выкл":"🔊 Речь вкл"; };
-  mtVoiceLabel();
-  if(voiceBtn) voiceBtn.onclick=e=>{ e.stopPropagation(); mtVoiceOff=!mtVoiceOff; try{ localStorage.setItem("mtVoiceOff",mtVoiceOff?"1":"0"); }catch(err){} mtVoiceLabel(); if(mtVoiceOff) mtVoiceStop(); else { const v=mtVoiceForStep(sub); if(v) mtVoicePlay(v,true); } };
+  mtVoiceLabelUpdate();
+  if(voiceBtn) voiceBtn.onclick=e=>{ e.stopPropagation(); if(muted){ muted=false; try{ localStorage.setItem("muted","0"); }catch(err){} const snd=document.getElementById("snd"); if(snd) snd.textContent="🔊"; mtVoiceOff=false; } else { mtVoiceOff=!mtVoiceOff; try{ localStorage.setItem("mtVoiceOff",mtVoiceOff?"1":"0"); }catch(err){} } mtVoiceLabelUpdate(); if(mtVoiceOff) mtVoiceStop(); else { const v=mtVoiceForStep(sub); if(v) mtVoicePlay(v,true); } };
   const mtOl=root.querySelector(".mt2-olya");
   if(mtOl) mtOl.onclick=()=>{ const v=mtVoiceForStep(sub); if(v) mtVoicePlay(v); };
   const mtWrapEl=root.querySelector(".mt2-olwrap");
@@ -2516,7 +2516,7 @@ addEventListener("keydown",e=>{
 addEventListener("keyup",e=>{ if(e.key==="b"||e.key==="B") manual=false; });
 function toggleFS(){ if(!document.fullscreenElement){ const r=document.documentElement.requestFullscreen?.(); (r&&r.then?r:Promise.resolve()).then(()=>{ try{ screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} }).catch(()=>{}); } else { try{ screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock(); }catch(e){} document.exitFullscreen?.(); } }
 $("fs").onclick=toggleFS;
-function toggleSound(){ muted=!muted; try{localStorage.setItem("muted",muted?"1":"0");}catch(e){} $("snd").textContent=muted?"🔇":"🔊"; if(!muted) SFX.open(); }
+function toggleSound(){ muted=!muted; try{localStorage.setItem("muted",muted?"1":"0");}catch(e){} $("snd").textContent=muted?"🔇":"🔊"; if(!muted) SFX.open(); try{mtVoiceLabelUpdate();}catch(e){} }
 $("snd").textContent=muted?"🔇":"🔊"; $("snd").onclick=toggleSound;
 $("fxb").onclick=()=>{ setFx(!fxOn); fxOn?SFX.open():SFX.close(); };
 $("help").onclick=()=>showWelcome(0);
