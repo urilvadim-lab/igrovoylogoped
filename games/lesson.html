@@ -134,7 +134,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 
 /* --- Кто как говорит --- */
 .thumb img.alpha{object-fit:contain;padding:2px;background:#fff3dc}
-.snd{position:absolute;inset:0;container-type:size;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:1.4cqw;padding:2cqw;background:linear-gradient(160deg,#fff4dc,#ffe6bf)}
+.snd{position:absolute;inset:0;container-type:size;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,1fr);gap:1.4cqw;padding:2cqw;background:linear-gradient(160deg,rgba(255,244,220,.38),rgba(255,230,191,.38)),url(img/new/bg_meadow_blur.jpg) center/cover no-repeat,#ffe6bf}
 .acard{position:relative;border:0;border-radius:2.4cqw;background:rgba(255,255,255,.62);cursor:pointer;display:grid;place-items:center;padding:1.6cqw;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background .2s;overflow:hidden}
 .acard:hover{transform:scale(1.04);background:rgba(255,255,255,.92)}
 .acard img{width:88%;height:88%;object-fit:contain;pointer-events:none}
@@ -202,7 +202,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .cube:hover{transform:translateY(-.6cqw)}.cube.shake{animation:shk .5s}
 /* --- Крупная карточка животного --- */
 .bigc{position:absolute;inset:0;border:0;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5cqw;container-type:size;
-  background:radial-gradient(circle at 50% 40%,#fffaf0 0%,#ffe9c7 70%,#ffddaa 100%);font:inherit;color:#b25b1f}
+  background:radial-gradient(circle at 50% 42%,rgba(255,250,240,.9) 0%,rgba(255,233,199,.55) 55%,rgba(255,221,170,.4) 100%),url(img/new/bg_meadow_blur.jpg) center/cover no-repeat,#ffddaa;font:inherit;color:#b25b1f}
 .bigc[style*="display: none"]{display:none!important}
 .bstage{position:relative;height:78%;aspect-ratio:1;display:grid;place-items:center;flex:none}
 .btext{display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqw;max-width:40%;text-align:left}
@@ -236,9 +236,9 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .promo.hot h4{font-size:21px}.promo.hot p{color:#fff;font-size:15px}.promo.hot .x{color:#fff}
 
 /* --- Новые игры: голос, просьба, слух, звуки и слоги, найди пару --- */
-.voice{position:absolute;inset:0;container-type:size;background:linear-gradient(160deg,#e9f6ff,#fff3dc);display:grid;place-items:center;overflow:hidden}
-.vo-stage{position:relative;height:66%;aspect-ratio:1;display:grid;place-items:center}
-.vo-an{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 2cqw 2cqw rgba(60,40,20,.25));transition:transform .08s}
+.voice{position:absolute;inset:0;container-type:size;background:url(img/new/bg_meadow_bright.jpg) center/cover no-repeat,#bfe3ff;display:grid;place-items:center;overflow:hidden}
+.vo-stage{position:relative;height:62%;aspect-ratio:1;display:grid;place-items:center;margin-bottom:9cqh}
+.vo-an{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 2cqw 2cqw rgba(60,40,20,.25));transition:transform .08s}
 .vo-ring{position:absolute;inset:6%;border-radius:50%;border:.8cqw solid rgba(240,166,43,.8);opacity:calc(var(--l,0) * 1.3);transform:scale(calc(1 + var(--l,0) * .6));transition:transform .12s,opacity .12s;pointer-events:none}
 .vo-ring.r2{border-color:rgba(255,120,120,.6);transform:scale(calc(1.15 + var(--l,0) * .9))}
 .vo-stars{position:absolute;left:3cqw;top:3cqw;display:flex;gap:1.2cqw}
@@ -806,9 +806,9 @@ body.gxl .stage{min-width:0}
 <link rel="stylesheet" href="sp.css">
 <script src="set_sp.js"></script>
 <script src="sp.js"></script>
-<link rel="stylesheet" href="adj.css">
+<link rel="stylesheet" href="adj.css?v=20261219">
 <script src="set_adj.js"></script>
-<script src="adj.js"></script>
+<script src="adj.js?v=20261221"></script>
 <link rel="stylesheet" href="povt.css">
 <script src="set_povt.js"></script>
 <script src="povt.js"></script>

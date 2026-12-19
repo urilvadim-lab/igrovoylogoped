@@ -18,18 +18,18 @@ S.levels.forEach((lv,li)=>lv.items.forEach(it=>{
     info:{skill:SKILL[li],say:"Спросите: «Он или она?». Ребёнок отвечает, вы нажимаете на девочку или мальчика."}});
 }));
 
-const ST={}; let timers=[];
+const ST={}; let timers=[]; let adjCur=null;
 const later=(f,ms)=>{ timers.push(setTimeout(f,ms)); };
 const h=html=>{ const d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstChild; };
 const base={make:NG.make,render:NG.render,side:NG.side,stop:NG.stop,order:NG.order,pos:NG.pos};
 const mine=()=>PICS[cur]&&PICS[cur].t==="adj";
 NG.make=(s,p)=>{ if(p.t!=="adj") return base.make(s,p); s.innerHTML='<div class="ng ad-root"></div>'; ST[PICS.indexOf(p)]={root:s.firstChild,p,stage:0,solved:false}; };
-NG.stop=()=>{ base.stop(); timers.forEach(clearTimeout); timers=[]; };
+NG.stop=()=>{ base.stop(); timers.forEach(clearTimeout); timers=[]; if(adjCur){ try{ adjCur.pause(); }catch(e){} adjCur=null; } document.querySelectorAll(".ad-kid.talking").forEach(x=>x.classList.remove("talking")); };
 NG.order=p=>p.t==="adj"?[0]:base.order(p);
 NG.pos=p=>p.t==="adj"?`Задание ${p.n} из ${p.total}`:base.pos(p);
 
-/* девочка и мальчик: картинки из игры «Составь предложение» (не менять). asp - ширина/высота, palm - ладошки от верха картинки, x - центр в % кадра */
-const KIDS={0:{img:"assets/sp/sestra.webp",asp:.418,palm:.47,x:15,name:"девочка"},1:{img:"assets/sp/brat.webp",asp:.325,palm:.48,x:85,name:"мальчик"}};
+/* наши Оля (слева) и Миша (справа): руки подняты, ладони пустые. asp - ширина/высота, palm - ладошки от верха картинки, x - центр в % кадра */
+const KIDS={0:{img:"assets/adjkids/adj_olya.webp",imgOpen:"assets/adjkids/adj_olya_open.webp",asp:.453,palm:.52,x:15,name:"девочка",tag:"ОНА"},1:{img:"assets/adjkids/adj_misha.webp",imgOpen:"assets/adjkids/adj_misha_open.webp",asp:.370,palm:.52,x:85,name:"мальчик",tag:"ОН"}};
 const KH=74, KB=3;            /* рост детей и отступ снизу, % кадра */
 const TH=33, TB=36;           /* предмет в центре на столике: высота и низ, % кадра (ширина 26%, см. adj.css) */
 const HH=15;                  /* предмет в руках: высота, % кадра */
@@ -47,6 +47,21 @@ function heldT(it){
   return {s,dx,dy,end:`translate(calc(-50% + ${dx}cqw), ${dy}cqh) scale(${s})`,mid:`translate(calc(-50% + ${dx/2}cqw), ${dy/2-20}cqh) scale(${(1+s)/2})`};
 }
 const replay=(e,c)=>{ e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
+/* голос ребёнка при правильном ответе + анимированный рот: чередующиеся фразы без названий карточек (решение владельца 19.12) */
+let adjVoiceOff=false; try{ adjVoiceOff=localStorage.getItem("adjVoiceOff")==="1"; }catch(e){}
+const AD_POOLS={0:["adj_olya_yes_she","adj_olya_molodec","adj_olya_pravilno"],1:["adj_misha_he","adj_misha_yes_he","adj_misha_molodec","adj_misha_pravilno"]};
+const adjLast={0:-1,1:-1};
+function adjPlayRandom(he,el){ const pool=AD_POOLS[he]; let i=Math.floor(Math.random()*pool.length); if(i===adjLast[he]) i=(i+1)%pool.length; adjLast[he]=i; adjPlay(pool[i],el); }
+function adjPlay(name,el){
+  if(adjVoiceOff||!el||(typeof muted!=="undefined"&&muted)) return;
+  const a=new Audio("audio/adj/"+name+".mp3"); adjCur=a;
+  let tm=null, step=0;
+  const loop=()=>{ step++; if(step%4===0){ el.classList.remove("talking"); tm=setTimeout(loop,230); } else { el.classList.toggle("talking"); tm=setTimeout(loop,95+Math.random()*70); } };
+  el.classList.add("talking"); tm=setTimeout(loop,120);
+  const stop=()=>{ clearTimeout(tm); el.classList.remove("talking"); if(adjCur===a) adjCur=null; };
+  a.onended=stop; a.onerror=stop;
+  const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>stop());
+}
 
 function render(){
   NG.stop(); const st=ST[cur]; if(!st) return;
@@ -57,10 +72,12 @@ function render(){
   R.appendChild(h('<img class="ad-table" src="assets/sprite_m_table_1.png" alt="" draggable="false">'));
   const kids={};
   [0,1].forEach(g=>{ const k=KIDS[g];
-    const e=h(`<button type="button" class="ad-kid ad-k${g}" aria-label="${k.name}" style="left:${k.x}%;bottom:${KB}%;height:${KH}%;width:${(KH*k.asp*9/16).toFixed(2)}%"><img src="${k.img}" alt="" draggable="false"></button>`);
+    const e=h(`<button type="button" class="ad-kid ad-k${g}" aria-label="${k.name}" style="left:${k.x}%;bottom:${KB}%;height:${KH}%;width:${(KH*k.asp*9/16).toFixed(2)}%"><img src="${k.img}" alt="" draggable="false"><img class="ad-mouthopen" src="${k.imgOpen}" alt="" draggable="false"><span class="ad-tag">${k.tag}</span></button>`);
     e.onclick=ev=>{ ev.stopPropagation(); pick(g); };
     R.appendChild(e); kids[g]=e; });
   const top=h('<div class="ad-say"></div>'); R.appendChild(top);
+  const vb=h(`<button type="button" class="ad-voice">${adjVoiceOff?"🔇 Речь выкл":"🔊 Речь вкл"}</button>`); R.appendChild(vb);
+  vb.onclick=ev=>{ ev.stopPropagation(); adjVoiceOff=!adjVoiceOff; try{ localStorage.setItem("adjVoiceOff",adjVoiceOff?"1":"0"); }catch(e){} vb.textContent=adjVoiceOff?"🔇 Речь выкл":"🔊 Речь вкл"; if(adjVoiceOff){ R.querySelectorAll(".ad-kid.talking").forEach(x=>x.classList.remove("talking")); if(adjCur){ try{ adjCur.pause(); }catch(e){} adjCur=null; } } fx("tap"); };
   const thing=h(`<div class="ad-thing"><i class="ad-shade"></i><div class="ad-hop"><img src="${it.img}" alt="${it.name}" draggable="false"></div></div>`);
   R.appendChild(thing);
   const img=thing.querySelector("img"), T=heldT(it);
@@ -80,6 +97,7 @@ function render(){
     sayTop(given(p)); fx("slide");
     const a=thing.animate([{transform:"translateX(-50%)"},{transform:T.mid,offset:.45},{transform:T.end}],{duration:850,easing:"cubic-bezier(.45,0,.35,1)"});
     a.onfinish=()=>{ hold(); st.busy=false; st.stage=p.color?1:2; if(!p.color){ st.solved=true; doneQ.add("adj:"+cur); }
+      adjPlayRandom(it.he,kids[it.he]);
       hop(); cheer(); later(()=>{ if(p.color) colorStage(); else acts("done"); },700); };
   }
   function colorStage(){ sayTop(`<b class="ad-pr">${cap(he(it))}</b> <span class="ad-gap">…</span>`); acts("color"); }
@@ -93,7 +111,7 @@ function render(){
     } else {
       btn("👂 Образец","soft",()=>{ const g=top.querySelector(".ad-gap"); g.innerHTML=colorHTML(p); replay(g,"peek"); gSay(colorSay(p)); });
       btn("✓ Получилось","",b=>{ if(st.solved) return; st.solved=true; b.disabled=true; const g=top.querySelector(".ad-gap"); g.innerHTML=colorHTML(p); g.classList.remove("peek"); g.classList.add("on");
-        hop(); cheer(); doneQ.add("adj:"+cur); later(()=>acts("done"),650); }).dataset.ok="1";
+        adjPlayRandom(it.he,kids[it.he]); hop(); cheer(); doneQ.add("adj:"+cur); later(()=>acts("done"),650); }).dataset.ok="1";
     }
     R.appendChild(a);
   }
