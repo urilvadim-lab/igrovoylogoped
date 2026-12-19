@@ -327,5 +327,19 @@
   "license": "Mixkit Sound Effects Free License",
   "artist": "Mixkit",
   "page": "https://mixkit.co/free-sound-effects/smartphone/"
+ },
+ {
+  "key": "elephant",
+  "file": "Elephant voice - trumpeting.ogg",
+  "license": "CC0",
+  "artist": "தகவலவன்",
+  "page": "https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg"
+ },
+ {
+  "key": "heli",
+  "file": "Helicopter propellers in the sky (Mixkit sfx 2704 preview, trimmed to 2.2s with fade) for helicopter in «Договори словечко»",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/helicopter/"
  }
 ]

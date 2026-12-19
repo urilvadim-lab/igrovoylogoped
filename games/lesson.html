@@ -404,6 +404,40 @@ body.nofx .fxl,body.nofx .hov{display:none}
 .gx-cue{position:absolute;border:4px dashed transparent;border-radius:22px;pointer-events:none;transition:border-color .3s,background .3s}
 .gx-cue.on{border-color:rgba(240,166,43,.95);background:rgba(240,166,43,.16);animation:gxcue 1.4s ease-in-out infinite}
 @keyframes gxcue{50%{background:rgba(240,166,43,.3)}}
+/* l=13 «Чья вещь?» wide: герои по бокам, предмет на мягкой подложке */
+.gx.gv-on .gx-img{animation:gxfade .5s ease both}
+.gv-char{position:absolute;bottom:6%;height:80%;z-index:2;pointer-events:none}
+.gv-char img{height:100%;width:auto;display:block;filter:drop-shadow(0 12px 12px rgba(122,72,20,.18))}
+.gv-char.m{left:3.2%}
+.gv-char.o{right:3.2%}
+.gv-names{position:absolute;left:0;right:0;bottom:0;height:5.5%;z-index:3;pointer-events:none}
+.gv-names span{position:absolute;top:50%;transform:translate(-50%,-50%);background:rgba(255,250,241,.9);border:2px solid rgba(240,166,43,.45);color:#7a4a21;border-radius:999px;padding:.14em .9em;font-weight:800;font-size:clamp(13px,2vw,24px);line-height:1.15;box-shadow:0 4px 10px rgba(122,72,20,.15);white-space:nowrap}
+.gv-cue{z-index:3}
+.gv-item{z-index:5}
+.gv-item .gv-pad{position:absolute;inset:-11% -10% -9%;border-radius:46% 54% 52% 48%/58% 52% 48% 42%;background:radial-gradient(ellipse at 50% 35%,rgba(255,253,246,.92),rgba(255,240,214,.78) 55%,rgba(255,226,180,.55));border:3px solid rgba(255,255,255,.75);box-shadow:0 18px 28px rgba(122,72,20,.22),inset 0 -10px 18px rgba(240,166,43,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.gv-item img{position:relative;z-index:1}
+.gv-voice{position:absolute;right:2.5%;top:2.5%;z-index:8;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.7cqw;color:#7a4a21;background:rgba(255,250,241,.94);border-radius:99px;padding:.8cqh 1.6cqw;box-shadow:var(--shadow)}
+.gv-char img.gv-mouth{position:absolute;left:0;top:0;height:100%;width:auto;opacity:0;transition:opacity .05s}
+.gv-char.talking img.gv-mouth{opacity:1}
+/* wide-карточки l=12,14–17: сцена-картинка на ярком фоне, тёплые карточки */
+.gx.sc-on .gx-img{left:15.5%;top:4%;width:69%;height:92%;object-fit:cover;border-radius:18px;outline:3px solid rgba(255,255,255,.65);box-shadow:0 18px 34px rgba(122,72,20,.28);animation:gxfade .5s ease both}
+.gx-choices.wd-b{background-image:url("assets/wide5/bg_b.webp");background-size:cover;background-position:center}
+.gx-choices.wd-b .gx-ch{background:linear-gradient(165deg,#fffaf0,#ffe9c9);box-shadow:0 10px 22px rgba(122,72,20,.18),inset 0 0 0 3px rgba(255,255,255,.75)}
+.gx-choices.wd-b .gx-ch.good{box-shadow:0 0 0 6px #7ed957}
+.gx-choices.wd-b .gx-ch.pick{box-shadow:0 0 0 6px rgba(91,157,131,.55)}
+.gx-choices.wd-b .gx-ch.cuehit{box-shadow:0 0 0 6px rgba(240,166,43,.95)}
+.gx-single.wd-s{background-image:url("assets/wide5/bg_b.webp");background-size:cover;background-position:center}
+.gx-single img{filter:drop-shadow(0 14px 16px rgba(122,72,20,.22))}
+.gx-thumbs.wd{background-image:url("assets/wide5/bg_a.webp");background-size:cover;background-position:center}
+.gx-thumbs.wd .gx-sb .ph{background:linear-gradient(165deg,#fffaf0,#ffe9c9);box-shadow:0 10px 20px rgba(122,72,20,.16)}
+.tl.wd{background-image:url("assets/wide5/bg_b.webp");background-size:cover;background-position:center}
+body.widegame .tl.wd .tl-card{background:transparent;box-shadow:none}
+.tl.wd .tl-card{background:linear-gradient(165deg,#fffaf0,#ffeecf);box-shadow:0 14px 28px rgba(122,72,20,.20),inset 0 0 0 3px rgba(255,255,255,.7)}
+.tl.wd .tl-o{background:linear-gradient(165deg,#fffaf0,#ffefd6);box-shadow:0 8px 16px rgba(122,72,20,.14)}
+.tl.wd .tl-o.him{background:#e4f0fa}.tl.wd .tl-o.her{background:#fde9ee}
+.tl.wd .tl-o.good,.tl.wd .tl-o.him.good,.tl.wd .tl-o.her.good{background:#d9f4cf}
+.tl.wd .tl-story li{background:linear-gradient(165deg,#fffaf0,#ffefd6)}
+.tl.wd .tl-sent{background:linear-gradient(165deg,#fffaf0,#ffefd6)}
 .gx-say{position:absolute;left:3%;right:3%;top:3%;z-index:7;background:rgba(255,250,241,.96);border-radius:16px;padding:8px 16px;font-weight:800;font-size:clamp(14px,2vw,22px);text-align:center;box-shadow:var(--shadow);animation:gxfade .4s ease both}
 .gx-hintbox{position:absolute;left:4%;right:4%;bottom:12%;z-index:8;background:rgba(91,157,131,.96);color:#fff;border-radius:16px;padding:9px 16px;font-weight:800;font-size:clamp(15px,2.1vw,24px);text-align:center;animation:gxbub .4s cubic-bezier(.3,1.6,.5,1) both}
 .gx-bubble{position:absolute;z-index:9;display:flex;align-items:center;gap:8px;background:#fffdf6;border-radius:18px;padding:6px 16px 6px 8px;font-weight:800;font-size:clamp(14px,2vw,24px);box-shadow:var(--shadow);transform:translate(-50%,-100%);white-space:nowrap;animation:gxbub .4s cubic-bezier(.3,1.6,.5,1) both}
@@ -491,6 +525,12 @@ body.noru .tl-sp{display:none}
 .pk-o.dim{opacity:.4;pointer-events:none}
 .pk-o.cue{box-shadow:0 0 0 .6cqw rgba(240,166,43,.95)}
 .pk-o.shake{animation:shk .5s}
+body.widegame .tl.pk{background:url("img/new/bg_pick_wide.jpg") center/cover}
+body.widegame .pk-q{justify-self:center;font-size:2.6cqw;background:rgba(255,250,241,.94);padding:1.4cqh 3cqw;border-radius:2cqw;box-shadow:var(--shadow)}
+body.widegame .pk-o{background:linear-gradient(160deg,#fff6e3,#ffe9c4);border:.45cqw solid rgba(190,140,60,.55)}
+body.widegame .pk-o:nth-child(2){background:linear-gradient(160deg,#eafaf0,#cdeeda)}
+body.widegame .pk-o:nth-child(3){background:linear-gradient(160deg,#fdeef4,#fbdce8)}
+/* l=20 who: wide-вариант откачен владельцем 19.12, игра остаётся в исходном 4:3 */
 
 .tl.many .tl-pr,.tl.pk .tl-pr{grid-column:1/-1}
 /* «Давай познакомимся!» (t:"meet"): Оля слева, картинки-ответы справа */
@@ -666,7 +706,7 @@ body.gxl .stage{min-width:0}
   .author{display:none}
 }
 </style>
-<link rel="stylesheet" href="games2.css?v=20261220">
+<link rel="stylesheet" href="games2.css?v=20261226">
 <!--seo-->
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
@@ -743,7 +783,7 @@ body.gxl .stage{min-width:0}
   <button class="avatar" id="avatar" aria-label="Об авторе и соцсети"><img src="assets/alexandra_clay_avatar.webp" alt="Александра Карачинцева"></button>
 </div>
 
-<script src="games2.js?v=20261220"></script>
+<script src="games2.js?v=20261228"></script>
 <script src="gym.js"></script>
 <link rel="stylesheet" href="path.css">
 <script src="set_path.js"></script>
@@ -902,7 +942,7 @@ const DATA = {
    short:"Восемь сцен с Олей: предлоги «в», «на», падежи, ответы на вопросы и связный рассказ."},
   {id:2,title:"Чья вещь? Кому отдадим?",cover:G("g2_bg"),goals:"Род и число, согласование «чей, чья, чьё, чьи», родительный и дательный падежи.",
    short:"Предметы перетаскиваем Мише и Оле: кому, чья вещь, какая вещь."},
-  {id:3,title:"Кто что чувствует?",cover:G("g3_s1"),goals:"Словарь эмоций, понимание причин, связная речь, социальная коммуникация.",
+  {id:3,title:"Кто что чувствует?",cover:G("g3_w1"),goals:"Словарь эмоций, понимание причин, связная речь, социальная коммуникация.",
    short:"Эмоции: узнаём, называем, объясняем причины и ищем, что сказать."},
   {id:4,title:"Что здесь не так?",cover:G("g4_a1"),goals:"Понимание бытовых ситуаций, объяснительная речь, причинные конструкции.",
    short:"Находим необычное на картинке, объясняем и исправляем предложение."}
@@ -974,13 +1014,13 @@ DATA.g3=[].concat(
   {n:6,t:"Праздничный торт",a1:"Миша увидел торт.",a2:["Удивился.","Обрадовался."],a3:["Потому что он не ждал торт."],a4:["Поздравить именинника.","Сказать «спасибо»."]},
   {n:7,t:"Играют вместе",a1:"Дети играют вместе.",a2:["Радуются.","Им весело."],a3:["Потому что они играют вместе."],a4:["Продолжать играть, делиться игрушками."]},
   {n:8,t:"Не приняли в игру",a1:"Олю не приняли в игру.",a2:["Расстроилась.","Обиделась."],a3:["Потому что с ней не играют."],a4:["Попросить: «Возьмите меня в игру».","Найти другую игру.","Сказать взрослому."]}
- ].map(function(s){return {kind:"scene",lv:3,id:"e"+s.n,img:G("g3_s"+s.n),title:s.t,goal:"Причины эмоций, связная речь. Допустимы разные обоснованные ответы",
+ ].map(function(s){return {kind:"scene",lv:3,id:"e"+s.n,img:G("g3_w"+s.n),title:s.t,goal:"Причины эмоций, связная речь. Допустимы разные обоснованные ответы",
    qs:[{q:"Что произошло?",a:[s.a1],goal:"Описание ситуации"},{q:"Что чувствует герой?",a:s.a2,goal:"Словарь эмоций"},{q:"Почему так?",a:s.a3,goal:"Причинная конструкция «потому что»"},{q:"Что можно сделать?",a:s.a4,goal:"Поиск решения"}]};}),
  [
-  {img:G("g3_s4"),q:"Что можно сказать, если тебе обидно?",a:["Мне обидно. Не забирай.","Отдай, пожалуйста."]},
-  {img:G("g3_s3"),q:"Как попросить помощи?",a:["Помоги мне, пожалуйста.","Можно мне помочь?"]},
-  {img:G("g3_s8"),q:"Как сказать, что не хочешь играть?",a:["Я не хочу играть.","Я сейчас не буду играть."]},
-  {img:G("g3_s7"),q:"Как попросить объяснить правила?",a:["Объясни, пожалуйста, правила.","Как в это играть?"]}
+  {img:G("g3_w4"),q:"Что можно сказать, если тебе обидно?",a:["Мне обидно. Не забирай.","Отдай, пожалуйста."]},
+  {img:G("g3_w3"),q:"Как попросить помощи?",a:["Помоги мне, пожалуйста.","Можно мне помочь?"]},
+  {img:G("g3_w8"),q:"Как сказать, что не хочешь играть?",a:["Я не хочу играть.","Я сейчас не буду играть."]},
+  {img:G("g3_w7"),q:"Как попросить объяснить правила?",a:["Объясни, пожалуйста, правила.","Как в это играть?"]}
  ].map(function(s,i){return {kind:"prompt",lv:4,id:"c"+i,img:s.img,title:"Что сказать?",goal:"Социально-коммуникативные высказывания (вежливые просьбы, отказ, помощь)",
    qs:[{q:s.q,a:s.a,goal:"Допустимы разные варианты"}]};})
 );
@@ -1016,14 +1056,14 @@ const NAME2={ball:"мяч",dress:"платье",shorts:"шорты",bag:"сум�
 DATA.g2.forEach((s,i)=>{ const it=ITEMS[s.item], N=DATA.g2.filter(x=>x.lv===s.lv), k=N.indexOf(s)+1;
   const my={m:"Мой",f:"Моя",n:"Моё",p:"Мои"}[it.g];
   let react="Спасибо!"; if(s.lv===2) react=my+" "+NAME2[s.item]+"!"; if(s.lv===4) react="Спасибо, держи!";
-  add({g:12,t:"give",item:s.item,to:s.to,from:s.from,color:s.color,say:s.say,title:s.title,level:LV[s.lv][0]+": "+LV[s.lv][1],pos:"Задание "+k+" из "+N.length,
+  add({g:12,t:"give",wide:true,bg:"assets/give/bg_wide.webp",item:s.item,to:s.to,from:s.from,color:s.color,say:s.say,title:s.title,level:LV[s.lv][0]+": "+LV[s.lv][1],pos:"Задание "+k+" из "+N.length,
     thumb:SP(it.s),qs:s.qs,react:react,info:{skill:s.goal}}); });
 /* игра 3 */
 const L3={1:"Распознаём эмоции",2:"Называем эмоции",3:"Причины и решения",4:"Что можно сказать"};
-DATA.g3.forEach((s,i)=>{ const N=DATA.g3.filter(x=>x.lv===s.lv), k=N.indexOf(s)+1, base={g:13,level:"Уровень "+s.lv+": "+L3[s.lv],pos:"Задание "+k+" из "+N.length,qs:s.qs,info:{skill:s.goal}};
+DATA.g3.forEach((s,i)=>{ const N=DATA.g3.filter(x=>x.lv===s.lv), k=N.indexOf(s)+1, base={g:13,wide:true,bg:"assets/wide5/bg_b.webp",level:"Уровень "+s.lv+": "+L3[s.lv],pos:"Задание "+k+" из "+N.length,qs:s.qs,info:{skill:s.goal}};
   if(s.kind==="choose") add(Object.assign(base,{t:"choose",say:s.say,target:s.target,opts:s.opts,title:s.title,thumb:s.opts[0].img}));
   else if(s.kind==="single") add(Object.assign(base,{t:"single",img:s.img,title:s.title,thumb:s.img}));
-  else { const num=parseInt((s.id||"").replace(/\D/g,""),10); add(Object.assign(base,{t:"scene",img:s.img,title:s.title,thumb:s.img,fx:s.kind==="scene"?FX3[num]:undefined,pos:s.kind==="scene"?("Ситуация "+k+" из "+N.length):base.pos})); } });
+  else { const num=parseInt((s.id||"").replace(/\D/g,""),10); add(Object.assign(base,{t:"scene",scFull:true,img:s.img,title:s.title,thumb:s.img,fx:s.kind==="scene"?FX3[num]:undefined,pos:s.kind==="scene"?("Ситуация "+k+" из "+N.length):base.pos})); } });
 /* игра 4 */
 DATA.g4.forEach((s,i)=>{ add({g:14,t:"wrong",img:s.img,img2:s.img2,thumb:s.img,title:s.title,level:"Найти, объяснить, исправить",pos:"Сцена "+(i+1)+" из 8",qs:s.qs,fx:i===7?FIX.a8:undefined,
     say:"Найдите, что на картинке не так. Кнопка «Показать правильно» показывает, как должно быть.",info:{skill:s.goal}}); });
@@ -1084,7 +1124,7 @@ const TELL=[
  ["Для чего он нужен?","Чтобы не промокнуть",["Чтобы чистить зубы","Чтобы варить суп","Чтобы читать"],"от дождя","Он нужен, чтобы не промокнуть под дождём."],
  ["Из чего он сделан?","Из ткани",["Из камня","Из сахара","Из снега"],"ткань","Он сделан из ткани и металла."]]}
 ];
-TELL.forEach((c,i)=>add({g:15,t:"tell",tell:c,thumb:"assets/sprite_t_"+c.k+".png",title:c.n,level:c.an?"Живое: расскажи по картинке":"Предмет: расскажи по картинке",pos:"Вопрос 1 из 8",
+TELL.forEach((c,i)=>add({g:15,t:"tell",wide:true,bg:"assets/wide5/bg_b.webp",tell:c,thumb:"assets/sprite_t_"+c.k+".png",title:c.n,level:c.an?"Живое: расскажи по картинке":"Предмет: расскажи по картинке",pos:"Вопрос 1 из 8",
   qs:c.qs.map(q=>({q:q[0],a:[q[1]]})),
   say:"Покажите картинку и задайте вопрос. Ребёнок выбирает ответ, вы нажимаете на него. В конце составьте рассказ вслух.",
   info:{skill:"Описание предмета по плану: кто это, группа, признаки, части, сходство, место, действие или назначение, питание или материал. Устный рассказ из нескольких предложений.",say:"Ребёнок выбирает ответ, а вы нажимаете. Когда все вопросы пройдены, мы вместе составим рассказ."}}));
@@ -1092,7 +1132,7 @@ TELL.forEach((c,i)=>add({g:15,t:"tell",tell:c,thumb:"assets/sprite_t_"+c.k+".png
 [["m","мальчика","цветы","цветы","h_b1"],["f","девочки","мяч","мяч","h_g1"],["m","мальчика","книга","книга","h_b2"],["f","девочки","кукла","кукла","h_g2"],
  ["m","мальчика","зонтик","зонтик","h_b3"],["f","девочки","цветы","цветы","h_g3"],["m","мальчика","мяч","мяч","h_b4"],["f","девочки","книга","книга","h_g4"],
  ["m","мальчика","робот","робот","h_b5"],["f","девочки","зонтик","зонтик","h_g5"],["m","мальчика","воздушный шарик","шарик","h_b6"],["f","девочки","плюшевый мишка","мишка","h_g6"]
-].forEach((x,i)=>add({g:16,t:"hers",hers:{sex:x[0],who:x[1],it:x[2],q:x[3],img:"assets/sprite_"+x[4]+".png"},thumb:"assets/sprite_"+x[4]+".png",alpha:true,
+].forEach((x,i)=>add({g:16,t:"hers",wide:true,bg:"assets/wide5/bg_b.webp",hers:{sex:x[0],who:x[1],it:x[2],q:x[3],img:"assets/sprite_"+x[4]+".png"},thumb:"assets/sprite_"+x[4]+".png",alpha:true,
   title:(x[0]==="m"?"Мальчик":"Девочка")+": "+x[2],level:"Он или она? У него или у неё?",pos:"",
   qs:[{q:"У кого "+x[3]+"?",a:[x[0]==="m"?"У него.":"У неё."]}],
   say:"Прочитайте предложение и задайте вопрос. Ребёнок выбирает «У НЕГО» или «У НЕЁ», вы нажимаете на ответ.",
@@ -1109,7 +1149,7 @@ TELL.forEach((c,i)=>add({g:15,t:"tell",tell:c,thumb:"assets/sprite_t_"+c.k+".png
  ["Чем едят суп?",[["зубная щётка","p_toothbrush"],["ложка","p_spoon"],["карандаш","p_pencil"]],1],
  ["На чём можно ездить?",[["автомобиль","p_car"],["диван","p_sofa"],["шкаф","p_wardrobe"]],0],
  ["Чем можно подметать пол?",[["веник","p_broom"],["зонтик","p_umbrella"],["телефон","p_phone"]],0]
-].forEach((x,i)=>add({g:18,t:"pick",pick:{q:x[0],opts:x[1].map(o=>({n:o[0],img:"assets/sprite_"+o[1]+".png"})),ok:x[2]},thumb:"assets/sprite_"+x[1][x[2]][1]+".png",alpha:true,
+].forEach((x,i)=>add({g:18,t:"pick",wide:true,pick:{q:x[0],opts:x[1].map(o=>({n:o[0],img:"assets/sprite_"+o[1]+".png"})),ok:x[2]},thumb:"assets/sprite_"+x[1][x[2]][1]+".png",alpha:true,
   title:"Задание "+(i+1),level:"Выбери правильную картинку",pos:"",
   qs:[{q:x[0],a:[x[1][x[2]][0]]}],
   say:"Прочитайте вопрос вслух или нажмите «Послушать». Ребёнок показывает картинку, вы нажимаете на неё.",
@@ -1321,11 +1361,13 @@ let gxMode="learn"; try{ gxMode=localStorage.getItem("gxmode")==="diag"?"diag":"
 const GX={}; const gxLearn=()=>gxMode==="learn";
 const GXFACE={misha:"assets/sprite_p_misha_joy.png",olya:"assets/sprite_p_olya_joy.png",alex:"assets/narrator_thumbs.png"};
 function makeGX(s,p){
-  const idx=PICS.indexOf(p), bg=p.t==="give"?"img/gram/g2_bg.jpg":(p.img||"");
+  const idx=PICS.indexOf(p), bg=p.t==="give"?(p.bg||"img/gram/g2_bg.jpg"):(p.img||"");
   if(p.t==="choose"||p.t==="single"||p.t==="retell"||p.t==="tell"||p.t==="meet"||G_ROUND.includes(p.t)) s.innerHTML=`<div class="gx"></div>`;
   else s.innerHTML=`<div class="gx"><img class="gx-bgblur" src="${bg}" alt="" draggable="false"><div class="gx-box"><img class="gx-img" src="${bg}" alt="${p.title}" draggable="false"><div class="fxl"></div><div class="gx-dyn"></div></div></div>`;
   GX[idx]={p,root:s.querySelector(".gx"),box:s.querySelector(".gx-box"),dyn:s.querySelector(".gx-dyn"),hint:0,placed:0,total:0,cues:[]};
-  if(p.fx&&s.querySelector(".fxl")) buildFx(s.querySelector(".fxl"),p.fx);
+  const gxRoot=s.querySelector(".gx");
+  if(gxRoot&&p.wide&&p.bg&&(p.t==="scene"||p.t==="wrong")&&!p.scFull){ gxRoot.classList.add("sc-on"); gxRoot.style.backgroundImage=`url("${p.bg}")`; gxRoot.style.backgroundSize="cover"; gxRoot.style.backgroundPosition="center"; }
+  if(p.fx&&s.querySelector(".fxl")){ const fxArr=(p.wide&&(p.t==="scene"||p.t==="wrong"))?p.fx.map(f=>Object.assign({},f,{x:15.5+f.x*.69,y:4+f.y*.92})):p.fx; buildFx(s.querySelector(".fxl"),fxArr); }
 }
 function gxStars(host,x,y,n=12){ for(let i=0;i<n;i++){ const e=document.createElement("i"); e.className="ms"; const a=Math.random()*Math.PI*2, r=50+Math.random()*100;
   e.style.cssText=`left:${x}%;top:${y}%;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-30}px;--c:${["#ffd23f","#ff9a3c","#7ed957","#5aa9ff","#ff8fab"][i%5]}`; host.appendChild(e); setTimeout(()=>e.remove(),1400); } }
@@ -1344,43 +1386,63 @@ function gxDrag(st,el,start,hit,done){
   el.addEventListener("pointerup",up); el.addEventListener("pointercancel",up);
 }
 function gxRender(){
-  const st=GX[cur]; if(!st) return; const p=st.p, learn=gxLearn(); st.hint=0; st.placed=0; st.solved=false; st.cues=[]; st.fix=false;
+  const st=GX[cur]; if(!st) return; const p=st.p;
+  if(p.wide&&!["many","meet"].includes(p.t)) gxMode="learn"; /* wide без сегмента диагностики: сохранённый режим не глушит игру */
+  const learn=gxLearn(); st.hint=0; st.placed=0; st.solved=false; st.cues=[]; st.fix=false;
   st.root.querySelectorAll(".gx-hintbox,.gx-say,.gx-bubble,.gx-fix").forEach(e=>e.remove());
   if(p.t==="who") st.showEx=false;
   if(p.t==="meet"){ meetRender(st); return; }
   if(G_ROUND.includes(p.t)){ gxRound(st); return; }
   if(p.t==="tell"){ tellRender(st); return; }
   if(p.t==="choose"){
-    st.root.innerHTML=`<div class="gx-choices"></div>`; const box=st.root.firstChild;
+    st.root.innerHTML=`<div class="gx-choices wd-b"></div>`; const box=st.root.firstChild;
     p.opts.forEach((o,i)=>{ const b=document.createElement("button"); b.className="gx-ch"; b.style.setProperty("--i",i); b.innerHTML=`<img src="${o.img}" alt="" draggable="false">`; b.onclick=()=>gxPick(b,o); box.appendChild(b); });
     if(learn&&p.say){ const sy=document.createElement("div"); sy.className="gx-say"; sy.textContent=p.say; st.root.appendChild(sy); }
     return;
   }
-  if(p.t==="single"){ st.root.innerHTML=`<div class="gx-single"><img src="${p.img}" alt="" draggable="false"></div>`; st.root.firstChild.onclick=()=>{ if(!gxLearn()) return; gxCheer(); }; return; }
+  if(p.t==="single"){ st.root.innerHTML=`<div class="gx-single wd-s"><img src="${p.img}" alt="" draggable="false"></div>`; st.root.firstChild.onclick=()=>{ if(!gxLearn()) return; gxCheer(); }; return; }
   if(p.t==="retell"){ const sc=PICS.filter(x=>x.t==="scene"&&x.img); const CAP=["Сначала","Потом","Потом","Потом","После этого","Потом","Потом","В конце"]; st.root.innerHTML=`<div class="gx-thumbs">${sc.map((x,i)=>`<figure class="gx-sb" style="--i:${i}"><figcaption class="cap">${CAP[i]||"Потом"}</figcaption><div class="ph"><img src="${x.img}" alt="Сцена ${i+1}" draggable="false"><i class="num">${i+1}</i></div></figure>`).join("")}</div>`; return; }
-  const dyn=st.dyn; dyn.innerHTML=""; const sI=st.root.querySelector(".gx-img"), sB=st.root.querySelector(".gx-bgblur"); if(sI){ sI.src=p.t==="give"?"img/gram/g2_bg.jpg":p.img; sB.src=sI.src; }
+  const dyn=st.dyn; dyn.innerHTML=""; const sI=st.root.querySelector(".gx-img"), sB=st.root.querySelector(".gx-bgblur"); if(sI){ sI.src=p.t==="give"?(p.bg||"img/gram/g2_bg.jpg"):p.img; sB.src=sI.src; }
   if(p.t==="scene"&&p.drag){
     const d=p.drag, items=d.items||[d.item], t=d.target; st.total=items.length;
-    const cue=document.createElement("div"); cue.className="gx-cue"; cue.style.cssText=`left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%`; dyn.appendChild(cue); st.cues=[cue];
-    items.forEach((it,k)=>{ const el=document.createElement("div"); el.className="gx-drag"; el.style.cssText=`left:${it.x}%;top:${it.y}%;width:${it.w}%;animation-delay:${-k*.5}s`; el.innerHTML=`<img src="${it.img}" alt="">`; dyn.appendChild(el);
-      gxDrag(st,el,it,(cx,cy)=>cx>=t.x&&cx<=t.x+t.w&&cy>=t.y&&cy<=t.y+t.h,()=>{
+    const SC=p.wide?{x:15.5,y:4,w:69,h:92}:null;
+    const MX=v=>SC?SC.x+v*SC.w/100:v, MY=v=>SC?SC.y+v*SC.h/100:v, MW=v=>SC?v*SC.w/100:v;
+    const tx=MX(t.x), ty=MY(t.y), tw=MW(t.w), th=MY(t.h)-MY(0);
+    const cue=document.createElement("div"); cue.className="gx-cue"; cue.style.cssText=`left:${tx}%;top:${ty}%;width:${tw}%;height:${th}%`; dyn.appendChild(cue); st.cues=[cue];
+    items.forEach((it,k)=>{ const el=document.createElement("div"); el.className="gx-drag"; const stp={x:MX(it.x),y:MY(it.y)}; el.style.cssText=`left:${stp.x}%;top:${stp.y}%;width:${MW(it.w)}%;animation-delay:${-k*.5}s`; el.innerHTML=`<img src="${it.img}" alt="">`; dyn.appendChild(el);
+      gxDrag(st,el,stp,(cx,cy)=>cx>=tx&&cx<=tx+tw&&cy>=ty&&cy<=ty+th,()=>{
         let sn=d.snap||{x:t.x+t.w*.2,y:t.y+t.h*.2}; if(items.length>1) sn={x:t.x+(k%2)*t.w*.45+t.w*.05,y:t.y+Math.floor(k/2)*t.h*.5+t.h*.05};
-        el.style.left=sn.x+"%"; el.style.top=sn.y+"%"; el.classList.add("placed"); st.placed++;
+        el.style.left=MX(sn.x)+"%"; el.style.top=MY(sn.y)+"%"; el.classList.add("placed"); st.placed++;
         const last=st.placed>=st.total;
-        gxReward(st,sn.x+it.w/2,sn.y+8, last?(items.length>1?"Игрушки убраны. Молодец!":"Куртка на крючке!"):"Отлично!",GXFACE.olya);
+        gxReward(st,MX(sn.x+it.w/2),MY(sn.y+8), last?(items.length>1?"Игрушки убраны. Молодец!":"Куртка на крючке!"):"Отлично!",GXFACE.olya);
         if(last&&gxLearn()) setTimeout(()=>burst(frame),500);
       }); });
   }
   if(p.t==="give"){
-    const from=p.from, cx0=from==="misha"?16:(from==="olya"?62:40), start={x:cx0,y:from?44:70};
-    const zones={misha:{x:0,y:0,w:50,h:100},olya:{x:50,y:0,w:50,h:100}}, tz=p.to==="any"?{x:0,y:0,w:100,h:100}:zones[p.to];
-    const cue=document.createElement("div"); cue.className="gx-cue"; cue.style.cssText=`left:${tz.x}%;top:${tz.y}%;width:${tz.w}%;height:${tz.h}%`; dyn.appendChild(cue); st.cues=[cue];
-    const el=document.createElement("div"); el.className="gx-drag"; el.style.cssText=`left:${start.x}%;top:${start.y}%;width:20%`;
-    const fl=p.color?COLORS_GX[p.color]:""; el.innerHTML=`<img src="assets/sprite_${ITEM_FILE[p.item]}.png" alt="" ${fl?`style="filter:${fl}"`:""}>`; dyn.appendChild(el);
-    gxDrag(st,el,start,(cx)=>{ if(p.to==="any") return cx<50?"misha":"olya"; return (p.to==="misha"?cx<50:cx>=50)?p.to:null; },side=>{
-      const sx=side==="misha"?20:62; el.style.width="14%"; el.style.left=sx+"%"; el.style.top="44%"; el.classList.add("placed"); st.placed=1;
-      gxReward(st,sx+7,40,p.react,GXFACE[side]); });
-    if(learn&&p.say){ const sy=document.createElement("div"); sy.className="gx-say"; sy.textContent=p.say; st.root.appendChild(sy); }
+    gxMode="learn"; /* wide-игра без диагностики: сохранённый режим из другой игры не должен выключать похвалу */
+    st.root.classList.add("gv-on");
+    const Z={misha:{x:0,y:8,w:34,h:84},olya:{x:66,y:8,w:34,h:84}};
+    const chM=document.createElement("div"); chM.className="gv-char m"; chM.innerHTML=`<img src="assets/give/gv_misha.webp" alt="Миша" draggable="false"><img class="gv-mouth" src="assets/give/gv_misha_open.webp" alt="" draggable="false">`; dyn.appendChild(chM);
+    const chO=document.createElement("div"); chO.className="gv-char o"; chO.innerHTML=`<img src="assets/give/gv_olya.webp" alt="Оля" draggable="false"><img class="gv-mouth" src="assets/give/gv_olya_open.webp" alt="" draggable="false">`; dyn.appendChild(chO);
+    const nm=document.createElement("div"); nm.className="gv-names"; nm.innerHTML=`<span style="left:14%">Миша</span><span style="left:86%">Оля</span>`; dyn.appendChild(nm);
+    let gvVoiceOff=false; const gvLast={}; try{ gvVoiceOff=localStorage.getItem("gvVoiceOff")==="1"; }catch(e){}
+    const gvPlay=(name,side,done)=>{ if(muted||gvVoiceOff){ if(done)done(); return; } const el=side==="misha"?chM:chO; const a=new Audio("audio/give/"+name+".mp3"); a.volume=1; let tm=null,step=0; const loop=()=>{ step++; if(step%4===0){ el.classList.remove("talking"); tm=setTimeout(loop,230); } else { el.classList.toggle("talking"); tm=setTimeout(loop,95+Math.random()*70); } }; el.classList.add("talking"); tm=setTimeout(loop,120); const stop=()=>{ clearTimeout(tm); el.classList.remove("talking"); if(done)done(); }; a.onended=stop; const pr=a.play(); if(pr&&pr.catch)pr.catch(()=>stop()); };
+    const vb=document.createElement("button"); vb.type="button"; vb.className="gv-voice"; vb.textContent=gvVoiceOff?"🔇 Речь выкл":"🔊 Речь вкл"; vb.onclick=e=>{ e.stopPropagation(); gvVoiceOff=!gvVoiceOff; try{localStorage.setItem("gvVoiceOff",gvVoiceOff?"1":"0");}catch(err){} vb.textContent=gvVoiceOff?"🔇 Речь выкл":"🔊 Речь вкл"; if(!gvVoiceOff) gvPlay("give_olya_thanks"); }; dyn.appendChild(vb);
+    const cueSides=p.to==="any"?["misha","olya"]:[p.to];
+    st.cues=cueSides.map(sd=>{ const tz=Z[sd]; const cue=document.createElement("div"); cue.className="gx-cue gv-cue"; cue.style.cssText=`left:${tz.x}%;top:${tz.y}%;width:${tz.w}%;height:${tz.h}%`; dyn.appendChild(cue); return cue; });
+    const from=p.from;
+    const start=from==="misha"?{x:9,y:46,w:15}:(from==="olya"?{x:76,y:46,w:15}:{x:41,y:44,w:18});
+    const el=document.createElement("div"); el.className="gx-drag gv-item"; el.style.cssText=`left:${start.x}%;top:${start.y}%;width:${start.w}%`;
+    const fl=p.color?COLORS_GX[p.color]:""; el.innerHTML=`<span class="gv-pad" aria-hidden="true"></span><img src="assets/sprite_${ITEM_FILE[p.item]}.png" alt="" ${fl?`style="filter:${fl}"`:""}>`; dyn.appendChild(el);
+    const inZ=(cx,cy,sd)=>{ const z=Z[sd]; return cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h; };
+    gxDrag(st,el,start,(cx,cy)=>{
+      if(p.to==="any"){ if(inZ(cx,cy,"misha")) return "misha"; if(inZ(cx,cy,"olya")) return "olya"; return (cy>=8&&cy<=92)?(cx<50?"misha":"olya"):null; }
+      return inZ(cx,cy,p.to)?p.to:null;
+    },side=>{
+      const sn=side==="misha"?{x:7.5,y:50,w:13}:{x:79.5,y:50,w:13};
+      el.style.width=sn.w+"%"; el.style.left=sn.x+"%"; el.style.top=sn.y+"%"; el.classList.add("placed"); st.placed=1;
+      gxReward(st,sn.x+sn.w/2,68,p.react,GXFACE[side]); const rcv=side==="misha"?"give_misha":"give_olya"; const pool=["mine","thanks","praise"]; let pk=pool[Math.floor(Math.random()*3)]; if(pk===gvLast[side]) pk=pool[(pool.indexOf(pk)+1)%3]; gvLast[side]=pk; if(from){ gvPlay((from==="misha"?"give_misha":"give_olya")+"_give", from, ()=>gvPlay(rcv+"_"+pk, side)); } else { gvPlay(rcv+"_"+pk, side); } });
+    if(p.say){ const sy=document.createElement("div"); sy.className="gx-say"; sy.textContent=p.say; st.root.appendChild(sy); }
   }
   if(p.t==="wrong"){
     const b=document.createElement("button"); b.className="btn gx-fix"; b.textContent="Показать правильно";
@@ -1435,20 +1497,21 @@ function gxSetMode(m){
 function tellShuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
 function tellRender(st){
   const p=st.p, T=p.tell, learn=gxLearn(), root=st.root;
+  const THB={butterfly:"img/new/bg_meadow_blur.jpg",cat:"img/new/bg_room_blur.jpg",hedgehog:"img/new/bg_forest_blur.jpg",plane:"img/new/bg_sky_blur.jpg",apple:"img/new/bg_kitchen_blur.jpg",umbrella:"img/new/bg_rain_blur.jpg"}; const THBST=THB[T.k]?` style="background-image:url('${THB[T.k]}');background-size:cover;background-position:center"`:"";
   st.ans=st.ans||{}; st.pick=st.pick||{}; st.ord=st.ord||{};
   const dots=`<div class="tl-pr">${T.qs.map((q,i)=>`<i class="${st.ans[i+1]?"ok":""} ${sub===i+1?"cur":""}"></i>`).join("")}</div>`;
-  const pic=chips=>`<div class="tl-pic"><div class="tl-card"><img src="assets/sprite_t_${T.k}.png" alt="${T.n}" draggable="false"></div><div class="tl-chips">${chips}</div></div>`;
+  const pic=chips=>`<div class="tl-pic"><div class="tl-card"><img src="assets/lib/tell_${T.k}.webp" alt="${T.n}" draggable="false"></div><div class="tl-chips">${chips}</div></div>`;
   if(sub>=1&&sub<=8){
     const q=T.qs[sub-1]; if(!st.ord[sub]) st.ord[sub]=tellShuffle([q[1]].concat(q[2]));
     const solved=!!st.ans[sub];
     const chips=learn?T.qs.map((c,i)=>st.ans[i+1]?`<span class="tl-chip">${c[3]}</span>`:"").join(""):"";
-    root.innerHTML=`<div class="tl">${dots}${pic(chips)}<div class="tl-qa"><div class="tl-q">${q[0]}</div><div class="tl-opts">${st.ord[sub].map((o,i)=>`<button class="tl-o ${solved?(o===q[1]?"good":"dim"):""} ${!learn&&st.pick[sub]===o?"pick":""}" style="--i:${i}">${o}</button>`).join("")}</div></div></div>`;
+    root.innerHTML=`<div class="tl wd"${THBST}>${dots}${pic(chips)}<div class="tl-qa"><div class="tl-q">${q[0]}</div><div class="tl-opts">${st.ord[sub].map((o,i)=>`<button class="tl-o ${solved?(o===q[1]?"good":"dim"):""} ${!learn&&st.pick[sub]===o?"pick":""}" style="--i:${i}">${o}</button>`).join("")}</div></div></div>`;
     root.querySelectorAll(".tl-o").forEach((b,i)=>b.onclick=()=>tellPick(st,b,st.ord[sub][i]));
     return;
   }
   const n=T.qs.filter((c,i)=>st.ans[i+1]).length;
   const lis=learn?T.qs.map((c,i)=>st.ans[i+1]?`<li style="--i:${i}">${c[4]}</li>`:`<li class="off" style="--i:${i}">${c[0]}</li>`).join(""):"";
-  root.innerHTML=`<div class="tl tl-end">${dots}${pic("")}<div class="tl-qa"><div class="tl-q">Расскажи про ${T.acc}</div>${learn?`<ol class="tl-story">${lis}</ol>`:""}<div class="tl-say">${learn?"Теперь расскажи всё это вслух, своими словами":"Расскажи по плану: кто это, какой, что есть, где живёт, что делает"}</div></div></div>`;
+  root.innerHTML=`<div class="tl tl-end wd"${THBST}>${dots}${pic("")}<div class="tl-qa"><div class="tl-q">Расскажи про ${T.acc}</div>${learn?`<ol class="tl-story">${lis}</ol>`:""}<div class="tl-say">${learn?"Теперь расскажи всё это вслух, своими словами":"Расскажи по плану: кто это, какой, что есть, где живёт, что делает"}</div></div></div>`;
   if(learn&&n>0&&!st.told){ st.told=true; const at=cur; setTimeout(()=>{ if(cur===at&&sub===9) burst(frame); },450); }
 }
 function tellPick(st,b,o){
@@ -1485,7 +1548,7 @@ function gxRound(st){ document.body.classList.toggle("noru",!hasRu());
   if(p.t==="hers"){
     const h=p.hers; say="У "+h.who+" в руках "+h.it+". У кого "+h.q+"?";
     if(!st.ord) st.ord=gShuffle(["него","неё"]); opts=st.ord.map(o=>({v:o,t:"У "+o.toUpperCase(),c:o==="него"?"him":"her",ok:o===(h.sex==="m"?"него":"неё")}));
-    html=`<div class="tl hers">${gProg()}<div class="tl-pic"><div class="tl-card"><img src="${h.img}" alt="" draggable="false"></div></div><div class="tl-qa"><div class="tl-sent">У <b>${h.who}</b> в руках ${h.it}.</div><div class="tl-q">У кого ${h.q}?</div><div class="tl-opts big">${opts.map((o,i)=>`<button class="tl-o ${o.c} ${st.solved?(o.ok?"good":"dim"):""}" style="--i:${i}">${o.t}</button>`).join("")}</div><div class="tl-fin ${st.solved?"on":""}">${st.solved?"У "+(h.sex==="m"?"него":"неё")+" "+h.it+"!":""}</div></div></div>`;
+    html=`<div class="tl hers wd">${gProg()}<div class="tl-pic"><div class="tl-card"><img src="${h.img}" alt="" draggable="false"></div></div><div class="tl-qa"><div class="tl-sent">У <b>${h.who}</b> в руках ${h.it}.</div><div class="tl-q">У кого ${h.q}?</div><div class="tl-opts big">${opts.map((o,i)=>`<button class="tl-o ${o.c} ${st.solved?(o.ok?"good":"dim"):""}" style="--i:${i}">${o.t}</button>`).join("")}</div><div class="tl-fin ${st.solved?"on":""}">${st.solved?"У "+(h.sex==="m"?"него":"неё")+" "+h.it+"!":""}</div></div></div>`;
   } else if(p.t==="many"){
     const m=p.many; say=m.one+", а тут — что?";
     if(!st.ord) st.ord=gShuffle([m.pl].concat(m.bad)); opts=st.ord.map(o=>({v:o,t:o,ok:o===m.pl}));
@@ -1508,7 +1571,7 @@ function gPickOpt(st,b,o){
     st.solved=true; b.classList.add("good"); root.querySelectorAll(".tl-o,.pk-o").forEach(x=>{ if(x!==b) x.classList.add("dim"); });
     chime(); const r=b.getBoundingClientRect(), f=root.getBoundingClientRect();
     gxStars(root,(r.left+r.width/2-f.left)/f.width*100,(r.top+r.height/2-f.top)/f.height*100,14); gxPraise(root);
-    if(p.t==="hers"){ const fn=root.querySelector(".tl-fin"); const h=p.hers; fn.textContent="У "+(h.sex==="m"?"него":"неё")+" "+h.it+"!"; fn.classList.add("on"); }
+    { const pr=root.querySelector(".gx-praise"); if(pr){ pr.style.top="88%"; pr.style.left="22%"; } } if(p.t==="hers"){ const fn=root.querySelector(".tl-fin"); const h=p.hers; fn.textContent="У "+(h.sex==="m"?"него":"неё")+" "+h.it+"!"; fn.classList.add("on"); }
     if(p.t==="many"){ const g=root.querySelector(".mn-gap"); g.textContent=p.many.pl; g.classList.add("on"); }
     const dd=root.querySelectorAll(".tl-pr i")[cur]; if(dd) dd.classList.add("ok"); $("pos").textContent=gPos();
     const key="gx:"+cur+":0"; doneQ.add(key); const sb=$("side").querySelector('.q[data-k="'+key+'"]'); if(sb) sb.classList.add("done");
@@ -1567,8 +1630,10 @@ function mtVoiceForStep(sub){ const ix=Math.min(Math.max(sub,1),11)-1; const vk=
 let mtAudioEl=null, mtVoiceUnlocked=false, mtLastPlayAt=0;
 function mtAudioGet(){ if(!mtAudioEl) mtAudioEl=new Audio(); return mtAudioEl; }
 document.addEventListener("pointerdown",e=>{
-  if(mtVoiceUnlocked) return; mtVoiceUnlocked=true;
   try{
+    const _mp=(typeof PICS!=="undefined"&&typeof cur!=="undefined")?PICS[cur]:null;
+    if(!_mp||!_mp.meet2) return;
+    if(mtVoiceUnlocked) return; mtVoiceUnlocked=true;
     const a=mtAudioGet();
     const clash=e.target&&e.target.closest&&e.target.closest(".mt2-next,#next,.mt2-voice");
     if(clash){
@@ -1584,7 +1649,7 @@ document.addEventListener("click",e=>{
   try{
     if(muted||mtVoiceOff) return;
     if(!e.target.closest||!e.target.closest(".mt2-next,#next")) return;
-    if(!document.querySelector(".mt2")) return;
+    const _mp2=(typeof PICS!=="undefined"&&typeof cur!=="undefined")?PICS[cur]:null; if(!_mp2||!_mp2.meet2) return;
     const o=orderOf(cur), ix=o.indexOf(sub); if(ix<0||ix>=o.length-1) return;
     const v=mtVoiceForStep(o[ix+1]); if(v) mtVoicePlay(v);
   }catch(err){}
