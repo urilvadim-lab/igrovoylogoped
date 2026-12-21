@@ -324,7 +324,7 @@ function subBox(v){
  else if(open)h='<span class="badge warn">Автосписания отключены</span><p style="margin:14px 0"><b>Списаний больше не будет.</b> Занятия и игры открыты до '+till+'.</p><div class="sb-rows">'+row("Устройства",st.devices+" из "+st.maxDevices)+'</div>'+(st.canPay&&st.plans&&!st.pending?(more?'<p class="small" style="margin:18px 0 12px">Оплата спишется сейчас, а новый срок прибавится после '+till+'.</p>'+offer(true):'<button class="b ln" id="more" style="margin-top:16px">Подключить снова</button>'):'')+(st.pending?'<p class="small" style="margin:16px 0 10px">Новая оплата ещё не подтверждена.</p><div class="stack"><button class="b" id="again">Проверить ещё раз</button><button class="b ln" id="resume">Открыть страницу оплаты</button></div>':'');
  else{
   var why=st.status==="failed"?"Списания остановлены: оплата не прошла, автоплатёж отключён.":(returned&&!st.pending?"Оплата не прошла или была отменена.":(till?"Оплаченный срок закончился "+till+".":""));
-  if(st.canPay)h=(why?'<p><b>'+why+'</b></p>':"")+offer();
+  if(st.canPay)h=(why?'<p><b>'+why+'</b></p>':"")+'<p>Все интерактивные занятия и игры, до 3 устройств.</p><button class="b" type="button" id="choosePayment">Выбрать способ оплаты</button>';
   else h='<span class="badge warn">Подписка в разработке</span><p style="margin:14px 0 8px">'+(why?why+" ":"")+'Оформить её пока нельзя. Она откроет все интерактивные занятия и игры.</p><p class="small" style="margin:0">Сейчас бесплатно без ограничений: «Что звучит?», «Первые слова» и «Где мячик?». В остальных играх открыта часть заданий.</p>';
  }
  return test+h;
@@ -377,6 +377,7 @@ function show(n){
  m.innerHTML=views[n]();window.scrollTo(0,0);
  on("pay-ru","click",function(){pick="3";show("ruAsk");});
  on("pay-world","click",function(){lpick="3";show("lavaAsk");});
+ on("choosePayment","click",function(){show("paymentChoice");});
  on("change-method","click",function(){show("paymentChoice");});
  on("f","submit",function(e){e.preventDefault();var b=$("go");
   if(n==="email"){if($("hp").value)return;b.disabled=true;var em=$("em").value.trim().toLowerCase();set({email:em});
