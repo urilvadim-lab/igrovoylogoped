@@ -12,7 +12,7 @@
   var style = document.createElement('style');
   style.textContent = `
     .gc{position:relative;scroll-margin-top:145px}.igl-heart,.igl-select{position:absolute;top:14px;z-index:3;box-sizing:border-box}.igl-picking .gc .newb{right:68px}
-    .igl-heart{left:14px;width:44px;height:44px;padding:10px;border:1px solid #ffffffb3;border-radius:50%;background:#fffaf2f2;color:#42645e;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 9px #193e361a}
+    .igl-heart{left:14px;top:46px;width:44px;height:44px;padding:10px;border:1px solid #ffffffb3;border-radius:50%;background:#fffaf2f2;color:#42645e;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 9px #193e361a} /* сердечко — ниже бейджа «Бесплатно/Можно попробовать», чтобы не перекрывать надпись */
     .igl-heart svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
     .igl-heart[aria-pressed=true]{color:#b14e59;background:#fff7f5}.igl-heart[aria-pressed=true] svg{fill:currentColor}.igl-heart:disabled{opacity:.55;cursor:wait}
     .igl-heart:focus-visible,.igl-select input:focus-visible,.igl-catalog-actions button:focus-visible{outline:3px solid #176e68;outline-offset:3px}
@@ -26,7 +26,7 @@
     body.igl-picking{padding-bottom:120px}.igl-notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1200;max-width:calc(100% - 40px);width:max-content;box-sizing:border-box;background:#fffdf7;color:#194f52;padding:14px 20px;border:1px solid #b4d2cb;border-radius:16px;box-shadow:0 6px 24px #193e3624;font:600 15px system-ui}.igl-picking .igl-notice{bottom:112px}.igl-notice a{color:#176e68;margin-left:10px}
     .igl-recipient{max-width:1160px;margin:32px auto;padding:0 20px}.igl-recipient>p{max-width:700px;line-height:1.6}.igl-recipient .igl-recipient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}.igl-recipient .badge{display:block!important}
     @media(max-width:850px){.igl-recipient .igl-recipient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.igl-catalog-actions{gap:10px;margin:20px 0}.igl-catalog-actions .btn{flex:1;padding:12px 14px;white-space:nowrap}.igl-share-bar{bottom:10px;padding:14px;gap:10px;flex-wrap:wrap}.igl-share-bar>div{width:100%}.igl-share-bar .btn{flex:1;padding:11px 12px}.igl-picking .igl-notice{bottom:150px}.igl-recipient .igl-recipient-grid{grid-template-columns:1fr}.igl-heart,.igl-select{top:12px}.igl-heart{left:12px}.igl-select{right:12px}}
+    @media(max-width:600px){.igl-catalog-actions{gap:10px;margin:20px 0}.igl-catalog-actions .btn{flex:1;padding:12px 14px;white-space:nowrap}.igl-share-bar{bottom:10px;padding:14px;gap:10px;flex-wrap:wrap}.igl-share-bar>div{width:100%}.igl-share-bar .btn{flex:1;padding:11px 12px}.igl-picking .igl-notice{bottom:150px}.igl-recipient .igl-recipient-grid{grid-template-columns:1fr}.igl-select{top:12px}.igl-heart{top:44px;left:12px}.igl-select{right:12px}}
   `;
   document.head.append(style);
   function account() {try {return JSON.parse(localStorage.getItem('igl_cab') || '{}') || {};} catch(e) {return {};}}
