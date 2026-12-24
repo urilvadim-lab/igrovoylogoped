@@ -923,14 +923,20 @@ PK.make=function(s,p){
   // страховка звука: каждое нажатие возвращает аудиоконтекст из suspended (молчание цепочки по таймерам не должно быть нормой)
   document.addEventListener("pointerdown",function(){
     try{ if(pkAC&&pkAC.state==="suspended")pkAC.resume(); }catch(e){}
-    try{ if(PK.st&&PK.st.partyMusic&&PK.st.beat>=11&&PK.st.beat!==12)PK.st.partyMusic.play().catch(function(){}); }catch(e){}
+    try{ if(PK.active&&PK.st&&PK.st.partyMusic&&PK.st.beat>=11&&PK.st.beat!==12)PK.st.partyMusic.play().catch(function(){}); }catch(e){} // только пока игра активна: вне игры эти клики не должны оживлять дискотеку
   });
   document.addEventListener("keydown",function(){
     try{ if(pkAC&&pkAC.state==="suspended")pkAC.resume(); }catch(e){}
-    try{ if(PK.st&&PK.st.partyMusic&&PK.st.beat>=11&&PK.st.beat!==12)PK.st.partyMusic.play().catch(function(){}); }catch(e){}
+    try{ if(PK.active&&PK.st&&PK.st.partyMusic&&PK.st.beat>=11&&PK.st.beat!==12)PK.st.partyMusic.play().catch(function(){}); }catch(e){}
   });
+  if(!window.__pkVisBound){
+    window.__pkVisBound=1;
+    document.addEventListener("visibilitychange",function(){ if(document.hidden&&PK.st&&PK.st.partyMusic)PK.st.partyMusic.pause(); });
+    window.addEventListener("pagehide",function(){ if(PK.st&&PK.st.partyMusic)PK.st.partyMusic.pause(); });
+  }
 };
 PK.enter=function(){
+  PK.active=true;
   // wide даёт кадр 16:9, но панель с микрофоном нам нужна — возвращаем её и пересчитываем кадр
   document.body.classList.remove("noside");
   try{ fit(); }catch(e){}
@@ -1004,6 +1010,7 @@ PK.enter=function(){
   }
 };
 PK.stop=function(){
+  PK.active=false;
   if(PK.raf)cancelAnimationFrame(PK.raf);
   PK.raf=0;
   if(PK.st&&PK.st.au)PK.st.au.pause();
