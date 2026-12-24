@@ -7,8 +7,26 @@
 .pkMicBtn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;font:700 19px "Segoe UI",system-ui,sans-serif;padding:15px 26px;border-radius:999px;border:0;background:#ffd23f;color:#4a3500;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:pkPulse 1s ease-in-out infinite}
 #pkStatus{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:7;max-width:80%;pointer-events:none;background:rgba(13,48,54,.86);color:#ffeec2;font:700 17px "Segoe UI",system-ui,sans-serif;line-height:1.25;padding:8px 20px;border-radius:999px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.30)}
 #pkStatus:empty{display:none}
-.pkStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,32,38,.55);z-index:8;padding:16px}
-.pkStartCard{background:#fff;border-radius:20px;max-width:580px;width:100%;padding:22px 26px;color:#173a3e;box-shadow:0 14px 44px rgba(0,0,0,.35);max-height:94%;overflow:auto}
+.pkStart{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,32,38,.55);z-index:60;padding:16px}
+.pkStartCard{background:#fff;border-radius:20px;max-width:580px;width:100%;box-sizing:border-box;padding:22px 26px;color:#173a3e;box-shadow:0 14px 44px rgba(0,0,0,.35);max-height:92vh;max-height:92dvh;overflow:auto}
+@media (max-width:600px){.pkStartCard{padding:16px 18px}.pkStartCard h3{font-size:19px}}
+@media (max-height:520px){
+ .pkStart{padding:8px}
+ .pkStartCard{padding:10px 16px;border-radius:16px}
+ .pkStartCard h3{font-size:16px;margin-bottom:4px}
+ .pkStartCard ol{font-size:13px;line-height:1.32;margin-bottom:2px}
+ .pkStartHint{display:none}
+ .pkSens{margin:6px 0 2px;font-size:14px}
+ .pkSensHint{font-size:11.5px;margin-bottom:2px}
+ .pkStartStep{margin:2px 0;font-size:13.5px}
+ .pkStartBtns{margin-top:4px}
+ .pkStartMic,.pkStartGo{font-size:15px;padding:9px 16px}
+}
+@media (max-height:430px){
+ .pkSensHint{display:none}
+ .pkStartCard ol{font-size:12.5px;line-height:1.25}
+ .pkStartCard h3{font-size:15px}
+}
 .pkStartCard h3{margin:0 0 10px;font-size:22px}
 .pkStartCard ol{margin:0 0 8px;padding-left:22px;line-height:1.45}
 .pkStartHint{margin:8px 0;color:#33545a;line-height:1.4}

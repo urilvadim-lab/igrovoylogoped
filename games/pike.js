@@ -874,12 +874,13 @@ PK.make=function(s,p){
   if(PK.st.micBtn)PK.st.micBtn.onclick=function(){ try{startMic();}catch(e){} };
   // стартовый экран настройки микрофона: виден при входе, скрывается по кнопке или сам после пробуждения
   PK.st.startPop=s.querySelector(".pkStart");
+  if(PK.st.startPop&&PK.st.startPop.parentNode)document.body.appendChild(PK.st.startPop); // поверх кадра: fixed внутри наклонённого .tilt не работает
   if(PK.st.startPop){
     if(/[?&]pikeDemo=/.test(location.search))PK.st.startPop.style.display="none";
     var psm=PK.st.startPop.querySelector("#pkStartMic");
     if(psm)psm.onclick=function(){ try{startMic();}catch(e){} var stp=PK.st.startPop.querySelector("#pkStartStep"); if(stp)stp.textContent="Микрофон включён. Подождите 2–3 секунды в тишине…"; };
     var psg=PK.st.startPop.querySelector("#pkStartGo");
-    if(psg)psg.onclick=function(){ PK.st.startPop.style.display="none"; };
+    if(psg)psg.onclick=function(){ PK.st.startPopClosed=true; PK.st.startPop.style.display="none"; };
     var pss=PK.st.startPop.querySelector("#pkSens");
     if(pss)pss.oninput=function(){ try{ eval("sens="+parseFloat(this.value)); }catch(e){} var bs9=document.getElementById("bSens"); if(bs9)bs9.value=this.value; };
   }
@@ -937,6 +938,7 @@ PK.make=function(s,p){
 };
 PK.enter=function(){
   PK.active=true;
+  if(PK.st&&PK.st.startPop&&!PK.st.startPopClosed)PK.st.startPop.style.display="";
   // wide даёт кадр 16:9, но панель с микрофоном нам нужна — возвращаем её и пересчитываем кадр
   document.body.classList.remove("noside");
   try{ fit(); }catch(e){}
@@ -1011,6 +1013,7 @@ PK.enter=function(){
 };
 PK.stop=function(){
   PK.active=false;
+  if(PK.st&&PK.st.startPop)PK.st.startPop.style.display="none"; // карточка настройки не висит над другими играми
   if(PK.raf)cancelAnimationFrame(PK.raf);
   PK.raf=0;
   if(PK.st&&PK.st.au)PK.st.au.pause();
@@ -1865,7 +1868,7 @@ PK.loop=function(ts){
   if(S.micBtn)S.micBtn.style.display=micOn?"none":"";
   if(micOn&&!S.micOnT)S.micOnT=S.t;
   if(S.startPop&&S.startPop.style.display!=="none"){
-    if(S.awake){ S.startPop.style.display="none"; }
+    if(S.awake){ S.startPopClosed=true; S.startPop.style.display="none"; }
     else if(micOn&&S.t-(S.micOnT||S.t)>=2.5&&!S.startPopDone){
       S.startPopDone=true;
       var stp9=S.startPop.querySelector("#pkStartStep");
