@@ -71,6 +71,7 @@
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr); /* явная строка: высота экспоната не зависит от неявного auto-трека (Safari может схлопнуть его в 0 — спрайт исчезал) */
   align-items: stretch;
 }
 .dc-has-panel .dc-scene {
@@ -82,6 +83,7 @@
   min-height: 0;
   position: relative;
   width: min(100%, 56cqw);
+  height: 100%;
   justify-self: center;
 }
 .dc-exhibit::before, .dc-exhibit::after {

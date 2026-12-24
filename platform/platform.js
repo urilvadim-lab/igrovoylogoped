@@ -6,6 +6,8 @@ if(nav){
   nav.addEventListener('click',function(){nav.classList.remove('open');b.textContent='☰'});
 }
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.promo .x');if(x)x.parentNode.remove()});
+/* Ссылка блогера ведёт на главную. Сохраняем её код, чтобы кабинет подставил его при оплате. */
+try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]{3,32}$/i.test(ref))localStorage.setItem('igl_blogger_ref',JSON.stringify({code:ref.trim().toUpperCase(),at:Date.now()}));}catch(e){}
 })();
 
 /* кто уже вошёл или подписан: своё меню, без рекламы подписки */

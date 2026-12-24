@@ -1,0 +1,4 @@
+file 'D:\Claude files\logoped\site\audio\pike1.mp3'
+file 'D:\Claude files\logoped\site\audio\pike2.mp3'
+file 'D:\Claude files\logoped\site\audio\pike3.mp3'
+file 'D:\Claude files\logoped\site\audio\pike4.mp3'

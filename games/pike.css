@@ -1,0 +1,22 @@
+/* Щука просыпается: сцена на весь слайд */
+.pike{position:absolute;inset:0;background:#256b74}
+.pike canvas{width:100%;height:100%;display:block}
+.pike canvas.pkLayer{position:absolute;inset:0}
+@keyframes pkPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 0 0 7px rgba(255,210,63,.55)}}
+.pkPulse{animation:pkPulse 1s ease-in-out infinite}
+.pkMicBtn{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;font:700 19px "Segoe UI",system-ui,sans-serif;padding:15px 26px;border-radius:999px;border:0;background:#ffd23f;color:#4a3500;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:pkPulse 1s ease-in-out infinite}
+#pkStatus{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:7;max-width:80%;pointer-events:none;background:rgba(13,48,54,.86);color:#ffeec2;font:700 17px "Segoe UI",system-ui,sans-serif;line-height:1.25;padding:8px 20px;border-radius:999px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.30)}
+#pkStatus:empty{display:none}
+.pkStart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,32,38,.55);z-index:8;padding:16px}
+.pkStartCard{background:#fff;border-radius:20px;max-width:580px;width:100%;padding:22px 26px;color:#173a3e;box-shadow:0 14px 44px rgba(0,0,0,.35);max-height:94%;overflow:auto}
+.pkStartCard h3{margin:0 0 10px;font-size:22px}
+.pkStartCard ol{margin:0 0 8px;padding-left:22px;line-height:1.45}
+.pkStartHint{margin:8px 0;color:#33545a;line-height:1.4}
+.pkSens{display:block;font-weight:700;margin:12px 0 4px}
+.pkSens input{width:100%;margin-top:6px}
+.pkSensHint{font-size:13px;color:#5b767c;margin:2px 0 10px;line-height:1.4}
+.pkStartStep{font-weight:700;color:#0b6e63;min-height:1.2em;margin:6px 0}
+.pkStartBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.pkStartMic,.pkStartGo{font:700 17px "Segoe UI",system-ui,sans-serif;padding:12px 22px;border-radius:999px;border:0;cursor:pointer}
+.pkStartMic{background:#ffd23f;color:#4a3500}
+.pkStartGo{background:#0b6e63;color:#fff}
