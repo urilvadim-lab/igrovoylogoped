@@ -534,7 +534,7 @@ function nySale(){return Date.now()>Date.parse('2026-12-31T23:59:59+03:00')?'':'
 function lockedScreen(){
   mark(0);document.getElementById('steps').hidden=true;
   sub.textContent=nb('Пробное занятие уже пройдено.');
-  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 490 ₽ в месяц. Разминка для язычка и три бесплатные игры по-прежнему открыты целиком.')+'</p>'+nySale()+'<div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/lesson.html?l=32">Разминка бесплатно</a><a class="btn line" href="/games/?free=1">Бесплатные игры</a></div></div>';
+  view.innerHTML='<div class="finish"><img src="/platform/img/narrator_wave.png" alt=""><h2>Новые занятия каждый день по\u00a0подписке</h2><p>'+nb('Первый месяц 299 ₽ для новых подписчиков, дальше 490 ₽ в месяц. Разминка для язычка и бесплатные игры по-прежнему открыты целиком.')+'</p>'+nySale()+'<div class="free3"><a class="btn main" href="/games/kabinet/">Оформить подписку</a><a class="btn line" href="/games/lesson.html?l=32">Разминка бесплатно</a><a class="btn line" href="/games/?free=1">Бесплатные игры</a></div></div>';
 }
 function draw(){
   if(trialOver()){lockedScreen();return}
@@ -566,7 +566,7 @@ function draw(){
 }
 function reset(){s.sample=[];s.done=[];s.swap=[0,0,0];s.day=1}
 /* игра запоминает, что её открыли из занятия: в конце она сама поставит отметку и вернёт сюда */
-var FREE_GAMES=['chto-zvuchit','pervye-slova','gde-myachik'];
+var FREE_GAMES=['chto-zvuchit','pervye-slova','gde-myachik','po-shchuchemu-veleniyu'];
 function canTick(g){return isSubscriber()||FREE_GAMES.indexOf(g.url.split('/').filter(Boolean).pop())>-1}
 function playUrl(g){var slug=g.url.split('/').filter(Boolean).pop(),L=window.LESSONS||{};return L[slug]?'/games/lesson.html?l='+L[slug]+'&today=1':g.url}
 view.addEventListener('click',function(e){
