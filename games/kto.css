@@ -1,0 +1,51 @@
+/* «Кто это? Что это?» — сцена (перенос из пилота kto_chto_test/index.html) */
+.kto-root .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.kto-root .fx{position:absolute;pointer-events:none}
+.kto-root .cloud{width:19cqw;height:5.2cqw;background:rgba(255,255,255,.88);border-radius:999px;filter:blur(1.1cqw);opacity:.75;z-index:1;animation:kto-clouddrift 17s ease-in-out infinite alternate}
+.kto-root .cloud.c2{width:13cqw;height:3.8cqw;opacity:.55;animation-duration:23s;animation-delay:-8s}
+@keyframes kto-clouddrift{from{transform:translateX(-2.2cqw)}to{transform:translateX(3.4cqw)}}
+.kto-root .sunGlow{width:13cqw;aspect-ratio:1;border-radius:50%;z-index:1;background:radial-gradient(circle,rgba(255,238,160,.85),rgba(255,205,90,.28) 45%,transparent 70%);transform:translate(-50%,-50%);animation:kto-sunp 3.2s ease-in-out infinite}
+@keyframes kto-sunp{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.88)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.kto-root .rays{width:18cqw;aspect-ratio:1;border-radius:50%;z-index:1;opacity:.75;background:repeating-conic-gradient(rgba(255,235,150,0) 0 9deg,rgba(255,235,150,.5) 9deg 17deg);-webkit-mask:radial-gradient(circle,transparent 26%,#000 31%,transparent 68%);mask:radial-gradient(circle,transparent 26%,#000 31%,transparent 68%);transform:translate(-50%,-50%);animation:kto-sunspin 26s linear infinite}
+@keyframes kto-sunspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.kto-root .ripple{width:10cqw;aspect-ratio:2.2;border-radius:50%;border:.55cqw solid rgba(255,255,255,.85);transform:translate(-50%,-50%) scale(.4);opacity:0;z-index:1;animation:kto-ripple 2.4s ease-out infinite}
+.kto-root .ripple.r2{animation-delay:1.2s}
+@keyframes kto-ripple{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.kto-root .centerGlow{position:absolute;left:50%;top:62%;width:38cqw;height:38cqw;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;transition:opacity .5s;background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.25) 45%,rgba(255,255,255,0) 70%)}
+.kto-root .shadow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,rgba(60,35,10,.4) 0%,rgba(60,35,10,0) 70%)}
+.kto-root .halo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:3;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,rgba(255,224,130,.68) 0%,rgba(255,205,85,.4) 55%,rgba(255,200,80,0) 72%);border:.85cqw solid rgba(245,165,35,.95);box-shadow:0 0 4.5cqw rgba(255,190,60,.65),inset 0 0 3cqw rgba(255,205,85,.5);animation:kto-halop 1.6s ease-in-out infinite}
+@keyframes kto-halop{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+.kto-root .spr{position:absolute;transform:translate(-50%,-100%);pointer-events:none}
+.kto-root .spr img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px #0003)}
+.kto-root .boyBreath{animation:kto-boybr 3.4s ease-in-out infinite}
+@keyframes kto-boybr{50%{transform:scale(1.012,.988)}}
+.kto-root .zone{position:absolute;z-index:7;color:#fff;font-weight:800;font-size:2.5cqw;letter-spacing:.14cqw;padding:.7cqh 2.2cqw;border-radius:999px;box-shadow:0 .6cqh 1.4cqh rgba(90,50,20,.25);white-space:nowrap;font-family:"Nunito",system-ui,sans-serif}
+.kto-root .zoneWhat{left:1.6%;top:2%;background:#c97b2d}
+.kto-root .zoneWho{right:1.6%;top:2%;background:#5b9d83}
+.kto-root .say{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:8;width:max-content;max-width:88%;white-space:nowrap;background:rgba(255,252,246,.97);border-radius:2cqw;padding:1.1cqh 2.8cqw;font-weight:800;font-size:2.9cqw;line-height:1.2;color:#4a3b2e;text-align:center;box-shadow:0 .5cqh 1.6cqh rgba(90,60,25,.14);font-family:"Nunito",system-ui,sans-serif;visibility:hidden}
+.kto-root .say .pr{color:#2f7fb8}
+.kto-root .say em{font-style:normal;color:#d0621f}
+.kto-root .burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.kto-root .cf{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:3px;opacity:0;animation:kto-cf 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes kto-cf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+.kto-root .bigstar{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;background:#ffd23f;clip-path:polygon(50% 0,61% 36%,98% 36%,68% 58%,79% 94%,50% 72%,21% 94%,32% 58%,2% 36%,39% 36%);filter:drop-shadow(0 6px 10px rgba(180,110,0,.4));animation:kto-bs 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes kto-bs{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-40deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(8deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-60%) scale(1.15)}}
+.kto-root .ng-btn{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:2.5cqw;line-height:1.1;color:#fff;background:#f0a62b;border-radius:99px;padding:1.5cqh 2.6cqw;box-shadow:0 6px 12px rgba(160,95,20,.38);transition:transform .08s,box-shadow .08s,filter .08s;font-family:"Nunito",system-ui,sans-serif}
+.kto-root .ng-btn:hover{transform:translateY(-2px) scale(1.03)}
+.kto-root .ng-btn.green{background:#5b9d83;box-shadow:0 6px 12px rgba(47,125,38,.35)}
+.kto-root .ng-btn.soft{background:#fffaf1;color:#8a7560;font-size:2cqw;padding:1.2cqh 2.4cqw;box-shadow:0 4px 10px rgba(120,80,30,.18)}
+.kto-root .ng-btn.pulse{animation:kto-ngpulse 1.5s ease-in-out infinite}
+@keyframes kto-ngpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.kto-root .ng-btn.pressed{animation:none;transform:translateY(4px) scale(.98);filter:brightness(.96);box-shadow:0 1px 3px rgba(120,80,30,.3)}
+.kto-root .ng-btn.shake{animation:kto-ngshake .35s ease}
+@keyframes kto-ngshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kto-root .ng-btn.dimmed{opacity:.55;pointer-events:none}
+.kto-root .sidebtn{position:absolute;top:38%;z-index:8;transform:translateY(-50%)}
+.kto-root .sidebtn.left{left:2%}
+.kto-root .sidebtn.right{right:2%}
+.kto-root .sidebtn:hover{transform:translateY(calc(-50% - 2px)) scale(1.03)}
+.kto-root .sidebtn.pressed{transform:translateY(calc(-50% + 5px)) scale(.97)}
+.kto-root .acts{position:absolute;left:2%;right:2%;bottom:2.4%;z-index:8;display:flex;justify-content:center;gap:1.6cqw;flex-wrap:wrap;pointer-events:none}
+.kto-root .acts button{pointer-events:auto}
+.kto-root .acts .ng-btn{font-size:2.5cqw;padding:1.5cqh 3.2cqw}
+.kto-root .acts .ng-btn.soft{font-size:2cqw;padding:1.2cqh 2.4cqw}
