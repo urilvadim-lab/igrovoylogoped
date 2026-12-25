@@ -119,15 +119,15 @@
 .eto-root .contWhole.bagOpen{animation:eto-bagSink .55s ease forwards}
 @keyframes eto-bagSink{0%{transform:translateX(-50%) scale(1);opacity:1}35%{transform:translateX(-50%) translateY(3%) scale(1.06,.88);opacity:1}100%{transform:translateX(-50%) translateY(14%) scale(1.03,.85);opacity:1}}
 .eto-root [data-r="giftImg"].giftOpen{transform:translateX(-55%) translateY(5%) rotate(-3deg) scale(.95)}
-.eto-root .contItem{position:absolute;left:50%;bottom:42%;height:48%;z-index:1;opacity:0;transform:translate(-50%,42%) scale(.5);
+.eto-root .contItem{position:absolute;left:50%;bottom:42%;height:62%;z-index:1;opacity:0;transform:translate(-50%,42%) scale(.8);
     filter:drop-shadow(0 10px 14px #0004)}
 .eto-root .contItem.out{animation:eto-itemPop .7s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes eto-itemPop{0%{opacity:0;transform:translate(-50%,42%) scale(.5)}25%{opacity:1}55%{transform:translate(-50%,-30%) scale(1.06)}80%{transform:translate(-50%,90%) scale(1.05,.92)}100%{opacity:1;transform:translate(-50%,86%) scale(1)}}
+@keyframes eto-itemPop{0%{opacity:0;transform:translate(-50%,42%) scale(.8)}25%{opacity:1}55%{transform:translate(-50%,-26%) scale(1.02)}80%{transform:translate(-50%,26%) scale(1.02,.97)}100%{opacity:1;transform:translate(-50%,22%) scale(1)}}
 .eto-root .contItem.aliveBall,.eto-root .contItem.aliveHop{opacity:1}
 .eto-root .contItem.aliveBall{animation:eto-itemBall 1s ease-in-out infinite}
-@keyframes eto-itemBall{0%,100%{transform:translate(-50%,86%) scale(1,1)}30%{transform:translate(-50%,69%) scale(.96,1.05)}55%{transform:translate(-50%,86%) scale(1.07,.9)}72%{transform:translate(-50%,80%) scale(1,1)}}
+@keyframes eto-itemBall{0%,100%{transform:translate(-50%,22%) scale(1,1)}30%{transform:translate(-50%,8%) scale(.99,1.02)}55%{transform:translate(-50%,22%) scale(1.02,.98)}72%{transform:translate(-50%,16%) scale(1,1)}}
 .eto-root .contItem.aliveHop{animation:eto-itemHop 1.15s ease-in-out infinite}
-@keyframes eto-itemHop{0%,100%{transform:translate(-50%,86%) scale(1,1)}35%{transform:translate(-50%,73%) scale(.97,1.04)}60%{transform:translate(-50%,86%) scale(1.05,.92)}78%{transform:translate(-50%,82%) scale(1,1)}}
+@keyframes eto-itemHop{0%,100%{transform:translate(-50%,22%) scale(1,1)}35%{transform:translate(-50%,10%) scale(.99,1.02)}60%{transform:translate(-50%,22%) scale(1.02,.98)}78%{transform:translate(-50%,18%) scale(1,1)}}
 .eto-root .spark{position:absolute;width:11px;height:11px;border-radius:50%;background:#ffd166;opacity:0;pointer-events:none;z-index:6}
 .eto-root .spark.go{animation:eto-burst .8s ease-out forwards}
 @keyframes eto-burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
