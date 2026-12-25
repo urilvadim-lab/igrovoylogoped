@@ -118,17 +118,18 @@ window.ETO_SET={
       initDur:550, doneDur:340,
       svg:
       '<g class="planeAll"><g class="fills">' +
-      '<path class="fill" d="M150,225 L185,180 L215,185 L200,230 Z" fill="#ef476f"/>' +
-      '<path class="fill" d="M140,230 C220,185 360,180 450,215 C470,222 470,238 450,245 C360,280 220,275 140,230 Z" fill="#4cc9f0"/>' +
-      '<path class="fill" d="M270,235 L340,235 L380,300 L320,300 Z" fill="#ef476f"/>' +
-      '<ellipse class="fill" cx="340" cy="205" rx="22" ry="10" fill="#bde0fe"/>' +
-      '<circle class="fill" cx="380" cy="215" r="9" fill="#ffffff"/><circle class="fill" cx="410" cy="218" r="7" fill="#ffffff"/></g>' +
-      '<path class="ln init keep" d="M140,230 C220,185 360,180 450,215"/>' +
-      '<path class="ln init keep" d="M150,225 L185,180 L215,185 L200,230 Z"/>' +
-      '<path class="ln donep" d="M150,225 L185,180 L215,185 L200,230 Z"/>' +
-      '<path class="ln donep" d="M140,230 C220,185 360,180 450,215 C470,222 470,238 450,245 C360,280 220,275 140,230 Z"/>' +
-      '<path class="ln donep" d="M270,235 L340,235 L380,300 L320,300 Z"/>' +
-      '<ellipse class="ln donep" cx="340" cy="205" rx="22" ry="10"/></g>' },
+      '<path class="fill" d="M150,222 C150,178 166,148 198,134 L240,148 C228,176 222,202 228,220 Z" fill="#ef476f"/>' +
+      '<path class="fill" d="M142,244 C158,266 186,274 208,268 L202,248 Z" fill="#ef476f"/>' +
+      '<path class="fill" d="M125,235 C160,205 260,190 360,195 C420,198 465,210 478,228 C465,248 420,262 355,268 C260,277 165,262 125,235 Z" fill="#4cc9f0"/>' +
+      '<path class="fill" d="M285,252 L355,256 L398,322 L332,324 Z" fill="#ef476f"/>' +
+      '<circle class="fill" cx="332" cy="219" r="11" fill="#bde0fe"/><circle class="fill" cx="368" cy="222" r="11" fill="#bde0fe"/><circle class="fill" cx="404" cy="226" r="10" fill="#bde0fe"/></g>' +
+      '<path class="ln init keep" d="M125,235 C160,205 260,190 360,195"/>' +
+      '<path class="ln init keep" d="M150,222 C150,178 166,148 198,134"/>' +
+      '<path class="ln donep" d="M125,235 C160,205 260,190 360,195 C420,198 465,210 478,228 C465,248 420,262 355,268 C260,277 165,262 125,235 Z"/>' +
+      '<path class="ln donep" d="M150,222 C150,178 166,148 198,134 L240,148 C228,176 222,202 228,220 Z"/>' +
+      '<path class="ln donep" d="M285,252 L355,256 L398,322 L332,324 Z"/>' +
+      '<circle class="ln donep" cx="332" cy="219" r="11"/><circle class="ln donep" cx="368" cy="222" r="11"/><circle class="ln donep" cx="404" cy="226" r="10"/>' +
+      '<path class="ln donep" d="M142,244 C158,266 186,274 208,268 L202,248 Z"/></g>' },
     { name:"шарик", say:"Шарик!",
       initDur:550, doneDur:340,
       svg:

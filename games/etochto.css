@@ -117,12 +117,13 @@
 @keyframes eto-lidRattle{0%,100%{transform:translateY(-2px) rotate(.6deg)}50%{transform:translateY(1px) rotate(-.6deg)}}
 .eto-root .contWhole{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 12px 16px #0004);transition:transform .5s ease}
 .eto-root .contWhole.bagOpen{animation:eto-bagSink .55s ease forwards}
-@keyframes eto-bagSink{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) translateY(3%) scale(1.06,.88);opacity:1}100%{transform:translateX(-50%) translateY(42%) scale(.94,.8);opacity:0}}
-.eto-root [data-r="giftImg"].giftOpen{transform:translateX(-112%) rotate(-7deg) scale(.92)}
+@keyframes eto-bagSink{0%{transform:translateX(-50%) scale(1);opacity:1}35%{transform:translateX(-50%) translateY(3%) scale(1.06,.88);opacity:1}100%{transform:translateX(-50%) translateY(14%) scale(1.03,.85);opacity:1}}
+.eto-root [data-r="giftImg"].giftOpen{transform:translateX(-55%) translateY(5%) rotate(-3deg) scale(.95)}
 .eto-root .contItem{position:absolute;left:50%;bottom:42%;height:48%;z-index:1;opacity:0;transform:translate(-50%,42%) scale(.5);
     filter:drop-shadow(0 10px 14px #0004)}
 .eto-root .contItem.out{animation:eto-itemPop .7s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes eto-itemPop{0%{opacity:0;transform:translate(-50%,42%) scale(.5)}25%{opacity:1}55%{transform:translate(-50%,-30%) scale(1.06)}80%{transform:translate(-50%,90%) scale(1.05,.92)}100%{opacity:1;transform:translate(-50%,86%) scale(1)}}
+.eto-root .contItem.aliveBall,.eto-root .contItem.aliveHop{opacity:1}
 .eto-root .contItem.aliveBall{animation:eto-itemBall 1s ease-in-out infinite}
 @keyframes eto-itemBall{0%,100%{transform:translate(-50%,86%) scale(1,1)}30%{transform:translate(-50%,69%) scale(.96,1.05)}55%{transform:translate(-50%,86%) scale(1.07,.9)}72%{transform:translate(-50%,80%) scale(1,1)}}
 .eto-root .contItem.aliveHop{animation:eto-itemHop 1.15s ease-in-out infinite}

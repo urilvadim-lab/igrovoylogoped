@@ -42,6 +42,21 @@
     if (isMuted()) return;
     try { const a = new Audio(file); a.play().catch(()=>{}); st.players.add(a); a.onended = () => st.players.delete(a); } catch(e){}
   }
+  /* проиграть голос и дождаться конца файла — переход дальше только после полной фразы */
+  function playVoiceWait(st, file, minDur){
+    return new Promise(res => {
+      if (isMuted()) { setTimeout(res, minDur || 1200); return; }
+      let done = false;
+      const finish = () => { if(!done){ done = true; res(); } };
+      try {
+        const au = new Audio(file); au.volume = .95;
+        st.players.add(au); au.onended = () => { st.players.delete(au); finish(); };
+        au.addEventListener("loadedmetadata", () => { setTimeout(finish, (au.duration*1000 || minDur || 2000) + 300); }, {once:true});
+        au.play().catch(()=> setTimeout(finish, minDur || 2000));
+        setTimeout(finish, 8000);
+      } catch(e){ setTimeout(finish, minDur || 2000); }
+    });
+  }
 
   engine.groups.push({name:SET.name});
   engine.titles.push(SET.title);
@@ -189,15 +204,18 @@
     snd(st,"bigwin",.6);
     setTimeout(()=>{ fx.classList.remove("on"); fx.innerHTML=""; },1300);
   }
-  function praiseNow(st){
+  async function praiseNow(st, tk){
     praiseBurst(st);
     const bearImg=R(st,"bearImg"), bearWrap=R(st,"bearWrap"), bBear=R(st,"bBear");
     bearImg.src = BEAR_J; bearWrap.classList.add("hop"); setTimeout(()=>bearWrap.classList.remove("hop"),400);
-    setTimeout(()=>{
-      bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on"); playSoundFile(st,"audio/eto/bearF_praise.mp3");
-      clearTimeout(st.praiseTimer);
-      st.praiseTimer = setTimeout(()=>{ bBear.classList.remove("on"); if(st.phase==="wait"||st.phase==="cwait") bearImg.src = BEAR_T; },1750);
-    },650);
+    await wait(650);
+    if (st.runId !== tk) return;
+    bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on");
+    await playVoiceWait(st, "audio/eto/bearF_praise.mp3", 2000);
+    if (st.runId !== tk) return;
+    await wait(300);
+    bBear.classList.remove("on");
+    if(st.phase==="wait"||st.phase==="cwait") bearImg.src = BEAR_T;
   }
   function pulsePlaque(st){
     const hint = R(st,"hint");
@@ -249,7 +267,7 @@
     R(st,"hint").textContent = "Открываем…";
     snd(st,"pop",.6); setTimeout(()=>snd(st,"star",.22),250);
     if(round.type==="jar") st.root.classList.add("jarOpen");
-    if(round.type==="bag"){ const bag=R(st,"bagImg"); bag.classList.add("bagOpen"); setTimeout(()=>bag.classList.remove("bagOpen"),560); snd(st,"crinkle",.9); }
+    if(round.type==="bag"){ const bag=R(st,"bagImg"); bag.classList.add("bagOpen"); snd(st,"crinkle",.9); }
     if(round.type==="gift") R(st,"giftImg").classList.add("giftOpen");
     const contItem = R(st,"contItem");
     contItem.classList.add("out"); sparks(st);
@@ -329,10 +347,11 @@
     await talk(st,"olya","Мяч!",700,"audio/eto/olya_ball.mp3"); if(st.runId!==tk) return;
     const bearImg=R(st,"bearImg"), bearWrap=R(st,"bearWrap"), bBear=R(st,"bBear");
     bearImg.src = BEAR_J; bearWrap.classList.add("hop"); setTimeout(()=>bearWrap.classList.remove("hop"),400);
-    bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on"); playSoundFile(st,"audio/eto/bearF_praise.mp3");
+    bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on");
     hint.textContent = "В игре ты спросишь взрослого так же сам";
+    await playVoiceWait(st,"audio/eto/bearF_praise.mp3",2000); if(st.runId!==tk) return;
     await movePencilTo(st,472,335,700,30,34,tk); if(st.runId!==tk) return;
-    await wait(2000); if(st.runId!==tk) return;
+    await wait(300); if(st.runId!==tk) return;
     bBear.classList.remove("on");
     await talk(st,"olya","Теперь ты, малыш!",1100,"audio/eto/olya_now.mp3"); if(st.runId!==tk) return;
     exitOlya(st);
@@ -384,8 +403,7 @@
     st.phase = "done";
     acts(st,[["Дальше ›","green",()=>{
       if(st._advanced) return; st._advanced = true;
-      praiseNow(st);
-      setTimeout(()=>{ if(st.runId===tk) next(); },2400);
+      praiseNow(st, tk).then(()=>{ if(st.runId===tk) next(); });
     },"next"]]);
     st.actBtns.next.dataset.ok = "1";
   }
@@ -418,8 +436,9 @@
     await talk(st,"olya",round.say,750,"audio/eto/olya_duck.mp3"); if(st.runId!==tk) return;
     const bearImg=R(st,"bearImg"), bearWrap=R(st,"bearWrap"), bBear=R(st,"bBear");
     bearImg.src = BEAR_J; bearWrap.classList.add("hop"); setTimeout(()=>bearWrap.classList.remove("hop"),400);
-    bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on"); playSoundFile(st,"audio/eto/bearF_praise.mp3");
-    await wait(1700); if(st.runId!==tk) return;
+    bBear.textContent = "Молодец! Правильно!"; bBear.classList.add("on");
+    await playVoiceWait(st,"audio/eto/bearF_praise.mp3",2000); if(st.runId!==tk) return;
+    await wait(300); if(st.runId!==tk) return;
     bBear.classList.remove("on");
     await talk(st,"olya","Теперь ты, малыш!",1100,"audio/eto/olya_now.mp3"); if(st.runId!==tk) return;
     exitOlya(st);
@@ -462,8 +481,7 @@
     st.phase = "cdone";
     acts(st,[["Дальше ›","green",()=>{
       if(st._advanced) return; st._advanced = true;
-      praiseNow(st);
-      setTimeout(()=>{ if(st.runId===tk) next(); },2400);
+      praiseNow(st, tk).then(()=>{ if(st.runId===tk) next(); });
     },"next"]]);
     st.actBtns.next.dataset.ok = "1";
   }
