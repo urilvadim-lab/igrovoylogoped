@@ -341,5 +341,12 @@
   "license": "Mixkit Sound Effects Free License",
   "artist": "Mixkit",
   "page": "https://mixkit.co/free-sound-effects/helicopter/"
+ },
+ {
+  "key": "bag-crinkle",
+  "file": "Paper crinkle (Mixkit sfx 2385 preview, trimmed 0.4-1.7s and loudnormalized) for bag shake/open in «Это что? Что там?» (audio/eto/bag_crinkle.mp3)",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/paper/"
  }
 ]

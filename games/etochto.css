@@ -1,0 +1,136 @@
+/* «Это что? Что там?» — сцена (перенос из пилота eto_chto_test/pilot3.html) */
+.eto-root .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eto-root .wallGlow{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(circle at 82% 10%,#fff3c66e,transparent 36%),radial-gradient(circle at 15% 6%,#ffe9b840,transparent 30%)}
+.eto-root .char{position:absolute;z-index:2}
+.eto-root .olya{left:8%;bottom:7%;height:64%}
+.eto-root .bearc{right:3.5%;bottom:19%;height:52%;z-index:6}
+.eto-root .idle{height:100%;animation:eto-breathe 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.eto-root .bearc .idle{animation-duration:3.4s}
+@keyframes eto-breathe{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.012) translateY(-.4%)}}
+.eto-root .talking .idle{animation:none}
+.eto-root .look{height:100%;transform:rotate(var(--tilt,0deg)) translate(var(--lx,0px),var(--ly,0px));transition:transform .35s ease}
+.eto-root .char img{height:100%;display:block;filter:drop-shadow(0 10px 14px #0003)}
+.eto-root .hop{animation:eto-hop .38s ease}
+@keyframes eto-hop{0%{transform:translateY(0)}35%{transform:translateY(-3.2%) scaleY(1.03)}70%{transform:translateY(0) scaleY(.96)}100%{transform:translateY(0)}}
+.eto-root .lid{position:absolute;width:11%;height:3.4%;border-radius:50%;opacity:0;transform:scaleY(.15);transform-origin:50% 100%;animation:eto-blink 4.8s infinite}
+.eto-root .olya .lid{background:#f7cfb0;border-bottom:3px solid #7a4a2b}
+.eto-root .bearc .lid{width:13%;height:5%;background:#bd6f45;border-bottom:3px solid #5d3520;animation-duration:5.7s}
+@keyframes eto-blink{0%,90%,100%{opacity:0;transform:scaleY(.15)}93%,96%{opacity:1;transform:scaleY(1)}99%{opacity:0}}
+.eto-root .poufImg{position:absolute;right:2%;bottom:0;width:24%;z-index:5;pointer-events:none;filter:drop-shadow(0 10px 14px #0004)}
+.eto-root .paper{position:absolute;left:24.5%;top:11%;width:51%;aspect-ratio:1151/1252;z-index:3}
+.eto-root .easelImg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 20px #0003)}
+.eto-root .sheet{position:absolute;left:13.9%;top:6.2%;width:74.1%;height:62.4%}
+.eto-root .ballGlow{position:absolute;left:16%;top:6%;width:68%;height:88%;border-radius:50%;z-index:0;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle,#ffe28a99,transparent 65%)}
+.eto-root.done .ballGlow{opacity:1;animation:eto-glowPulse 2.4s ease-in-out infinite}
+@keyframes eto-glowPulse{50%{opacity:.65;transform:scale(1.04)}}
+.eto-root .ball{position:absolute;left:25%;top:15.1%;width:50%;height:69.8%;object-fit:cover;border-radius:50%;z-index:1;
+    opacity:0;transform:scale(.94);transition:opacity .45s ease,transform .55s cubic-bezier(.2,1.6,.4,1)}
+.eto-root.done .ball{opacity:1;transform:scale(1);animation:eto-bob 2.4s ease-in-out .6s infinite}
+@keyframes eto-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4%)}}
+.eto-root svg.draw{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+.eto-root .ln{fill:none;stroke:#6b4a35;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .5s ease}
+.eto-root.done [data-r="ballFig"] .ln{opacity:0}
+.eto-root [data-r="fig"] .fill{opacity:0;transition:opacity .55s ease}
+.eto-root [data-r="fig"].filled .fill{opacity:1}
+.eto-root [data-r="fig"].filled .init{opacity:0}
+.eto-root [data-r="fig"].filled .init.keep{opacity:1}
+.eto-root [data-r="ballFig"], .eto-root [data-r="ballImg"]{display:none}
+.eto-root .fig.filled .ballAll{transform-box:fill-box;transform-origin:50% 100%;animation:eto-ballBounce 1.15s ease-in-out infinite}
+@keyframes eto-ballBounce{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-4%) scale(.98,1.03)}62%{transform:translateY(0) scale(1.05,.92)}80%{transform:translateY(-1.5%) scale(1,1)}}
+.eto-root .olya.exiting{animation:eto-olyaExit 1.5s ease-in forwards}
+@keyframes eto-olyaExit{0%{transform:translateX(0)}16%{transform:translateX(-48%) translateY(-3.5%)}30%{transform:translateX(-58%) translateY(0)}52%{transform:translateX(-112%) translateY(-3.5%)}66%{transform:translateX(-124%) translateY(0)}88%{transform:translateX(-196%) translateY(-3.5%)}100%{transform:translateX(-245%) translateY(0)}}
+.eto-root .olya.entering{animation:eto-olyaEnter 1.5s ease-out}
+@keyframes eto-olyaEnter{0%{transform:translateX(-245%) translateY(0)}12%{transform:translateX(-196%) translateY(-3.5%)}34%{transform:translateX(-124%) translateY(0)}48%{transform:translateX(-112%) translateY(-3.5%)}70%{transform:translateX(-58%) translateY(0)}84%{transform:translateX(-48%) translateY(-3.5%)}100%{transform:translateX(0) translateY(0)}}
+.eto-root [data-r="fig"].filled .ray{stroke:#ff9f1c;stroke-width:15px;stroke-dashoffset:0!important}
+.eto-root .ray{transition:stroke .5s ease,stroke-width .5s ease}
+.eto-root .figgroup{display:none}
+.eto-root .figgroup.on{display:block}
+.eto-root .fig.filled .sunrays{transform-box:view-box;transform-origin:300px 215px;animation:eto-spin 26s linear infinite}
+@keyframes eto-spin{to{transform:rotate(360deg)}}
+.eto-root .fig.filled .carAll{animation:eto-drive 1.8s ease-in-out infinite alternate}
+@keyframes eto-drive{from{transform:translateX(-6px)}to{transform:translateX(14px)}}
+.eto-root .fig.filled .wheel{transform-box:fill-box;transform-origin:center;animation:eto-spin .8s linear infinite}
+.eto-root .fig.filled .fishAll{animation:eto-swim 2.2s ease-in-out infinite alternate}
+@keyframes eto-swim{from{transform:translate(-6px,2px) rotate(-1.5deg)}to{transform:translate(10px,-2px) rotate(1.5deg)}}
+.eto-root .fig.filled .tail{transform-box:view-box;transform-origin:400px 215px;animation:eto-wag .55s ease-in-out infinite alternate}
+@keyframes eto-wag{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.eto-root .fig.filled .flowerAll{transform-box:view-box;transform-origin:300px 360px;animation:eto-sway 2.6s ease-in-out infinite alternate}
+@keyframes eto-sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.eto-root .fig.filled .appleAll{transform-box:fill-box;transform-origin:50% 100%;animation:eto-ballBounce 1.3s ease-in-out infinite}
+.eto-root .fig.filled .butterflyAll{animation:eto-flutter 1.7s ease-in-out infinite alternate}
+@keyframes eto-flutter{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-3%) rotate(1.5deg)}}
+.eto-root .fig.filled .wingL{transform-box:view-box;transform-origin:300px 215px;animation:eto-flapL .45s ease-in-out infinite alternate}
+@keyframes eto-flapL{from{transform:rotate(0deg)}to{transform:rotate(14deg)}}
+.eto-root .fig.filled .wingR{transform-box:view-box;transform-origin:300px 215px;animation:eto-flapR .45s ease-in-out infinite alternate}
+@keyframes eto-flapR{from{transform:rotate(0deg)}to{transform:rotate(-14deg)}}
+.eto-root .fig.filled .planeAll{animation:eto-flyBob 2s ease-in-out infinite alternate}
+@keyframes eto-flyBob{from{transform:translate(0,1.5%) rotate(-1deg)}to{transform:translate(1.5%,-2%) rotate(1.2deg)}}
+.eto-root .fig.filled .balloonAll{transform-box:fill-box;transform-origin:50% 90%;animation:eto-floaty 2.8s ease-in-out infinite alternate}
+@keyframes eto-floaty{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-4%) rotate(1.2deg)}}
+.eto-root .bubble{position:absolute;z-index:7;background:#fffdf6;color:#5b4128;font-weight:800;border-radius:16px;padding:.55em .85em;
+    font-size:2.1cqw;line-height:1.15;white-space:nowrap;box-shadow:0 8px 22px #0004;opacity:0;transform:scale(.7) translateY(8px);
+    transform-origin:50% 100%;transition:opacity .18s,transform .28s cubic-bezier(.2,1.8,.4,1);pointer-events:none}
+.eto-root .bubble:after{content:"";position:absolute;bottom:-10px;width:20px;height:20px;background:#fffdf6;transform:rotate(45deg)}
+.eto-root .bubble.on{opacity:1;transform:scale(1) translateY(0)}
+.eto-root .b-olya{left:4%;top:16%}
+.eto-root .b-olya:after{left:38%}
+.eto-root .b-bear{right:4%;top:16%}
+.eto-root .b-bear:after{right:38%}
+.eto-root .hint{position:absolute;left:50%;top:2.5%;transform:translateX(-50%);z-index:8;background:#fffdf6f2;color:#5b4128;padding:.5em 1.1em;
+    border-radius:999px;font-weight:800;font-size:2cqw;line-height:1.15;box-shadow:0 6px 18px #0003;white-space:nowrap;max-width:94%}
+.eto-root .praiseFx{position:absolute;inset:0;z-index:15;pointer-events:none;display:none}
+.eto-root .praiseFx.on{display:block}
+.eto-root .praiseStar{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:17cqw;line-height:1;text-shadow:0 8px 24px #0005;animation:eto-starPop 1.15s ease forwards}
+@keyframes eto-starPop{0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg);opacity:0}35%{transform:translate(-50%,-50%) scale(1.15) rotate(8deg);opacity:1}70%{transform:translate(-50%,-54%) scale(1) rotate(0deg);opacity:1}100%{transform:translate(-50%,-62%) scale(.9) rotate(0deg);opacity:0}}
+.eto-root .confettiPiece{position:absolute;top:38%;width:1.1cqw;height:1.9cqw;border-radius:2px;animation:eto-confFall 1.15s ease-out forwards}
+@keyframes eto-confFall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.eto-root .hint.plaquePulse{animation:eto-plaquePulse .45s ease}
+@keyframes eto-plaquePulse{40%{transform:translateX(-50%) scale(.94)}}
+.eto-root .hint.plaquePulseInf{animation:eto-plaquePulseInf 1s ease-in-out infinite}
+@keyframes eto-plaquePulseInf{50%{transform:translateX(-50%) scale(1.06)}}
+.eto-root .btn.disabled{opacity:.45;pointer-events:none}
+.eto-root .btn.dimmed{opacity:.55}
+.eto-root .btn.pulse{animation:eto-pulse 1s ease-in-out infinite}
+@keyframes eto-pulse{50%{transform:scale(1.07)}}
+.eto-root .btn.pressed{transform:translateY(4px) scale(.96)!important;box-shadow:0 1px 0 #0003!important;animation:none}
+.eto-root .paper{transition:transform .65s ease}
+.eto-root.containers .paper{transform:translateY(122%)}
+.eto-root.containers [data-r="pencil"]{display:none}
+.eto-root.containers .legs{display:none}
+.eto-root .contStage{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);height:48%;aspect-ratio:911/1098;z-index:5;display:none}
+.eto-root.containers .contStage{display:block}
+.eto-root .contStage.enter{animation:eto-contIn .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes eto-contIn{from{transform:translateX(-50%) translateY(46%) scale(.9)}to{transform:translateX(-50%) translateY(0) scale(1)}}
+.eto-root .contStage.shake{animation:eto-shake .16s linear infinite}
+@keyframes eto-shake{0%,100%{transform:translateX(calc(-50% - 4px)) rotate(-1.6deg)}50%{transform:translateX(calc(-50% + 4px)) rotate(1.6deg)}}
+.eto-root .jarBox{position:absolute;inset:0;z-index:2}
+.eto-root .jarBox img{position:absolute;filter:drop-shadow(0 12px 16px #0004)}
+.eto-root [data-r="jarBody"]{left:0.3%;bottom:0;width:99.4%;height:auto;z-index:1}
+.eto-root [data-r="jarLid"]{left:10.8%;top:0;width:80.4%;height:auto;z-index:3;transform-origin:85% 90%}
+.eto-root.jarOpen [data-r="jarLid"]{animation:eto-jarFly .65s cubic-bezier(.25,1.2,.45,1) forwards}
+@keyframes eto-jarFly{0%{transform:none}30%{transform:translate(6%,-14%) rotate(-10deg)}100%{transform:translate(46%,34%) rotate(118deg)}}
+.eto-root .jarRim{position:absolute;left:15%;top:30%;width:70%;height:5.5%;border-radius:50%;z-index:2;opacity:0;transition:opacity .3s;
+    background:radial-gradient(ellipse at center,#6e5138,#a87f57 55%,#c9a06c 78%,transparent 80%)}
+.eto-root.jarOpen .jarRim{opacity:1}
+.eto-root .contStage.shake [data-r="jarLid"]{animation:eto-lidRattle .12s linear infinite}
+@keyframes eto-lidRattle{0%,100%{transform:translateY(-2px) rotate(.6deg)}50%{transform:translateY(1px) rotate(-.6deg)}}
+.eto-root .contWhole{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 12px 16px #0004);transition:transform .5s ease}
+.eto-root .contWhole.bagOpen{animation:eto-bagSink .55s ease forwards}
+@keyframes eto-bagSink{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) translateY(3%) scale(1.06,.88);opacity:1}100%{transform:translateX(-50%) translateY(42%) scale(.94,.8);opacity:0}}
+.eto-root [data-r="giftImg"].giftOpen{transform:translateX(-112%) rotate(-7deg) scale(.92)}
+.eto-root .contItem{position:absolute;left:50%;bottom:42%;height:48%;z-index:1;opacity:0;transform:translate(-50%,42%) scale(.5);
+    filter:drop-shadow(0 10px 14px #0004)}
+.eto-root .contItem.out{animation:eto-itemPop .7s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes eto-itemPop{0%{opacity:0;transform:translate(-50%,42%) scale(.5)}25%{opacity:1}55%{transform:translate(-50%,-30%) scale(1.06)}80%{transform:translate(-50%,90%) scale(1.05,.92)}100%{opacity:1;transform:translate(-50%,86%) scale(1)}}
+.eto-root .contItem.aliveBall{animation:eto-itemBall 1s ease-in-out infinite}
+@keyframes eto-itemBall{0%,100%{transform:translate(-50%,86%) scale(1,1)}30%{transform:translate(-50%,69%) scale(.96,1.05)}55%{transform:translate(-50%,86%) scale(1.07,.9)}72%{transform:translate(-50%,80%) scale(1,1)}}
+.eto-root .contItem.aliveHop{animation:eto-itemHop 1.15s ease-in-out infinite}
+@keyframes eto-itemHop{0%,100%{transform:translate(-50%,86%) scale(1,1)}35%{transform:translate(-50%,73%) scale(.97,1.04)}60%{transform:translate(-50%,86%) scale(1.05,.92)}78%{transform:translate(-50%,82%) scale(1,1)}}
+.eto-root .spark{position:absolute;width:11px;height:11px;border-radius:50%;background:#ffd166;opacity:0;pointer-events:none;z-index:6}
+.eto-root .spark.go{animation:eto-burst .8s ease-out forwards}
+@keyframes eto-burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+.eto-root .ng-btn.pulse{animation:eto-pulse 1s ease-in-out infinite}
+@keyframes eto-pulse{50%{transform:scale(1.07)}}
+.eto-root .ng-btn.pressed{transform:translateY(4px) scale(.96)!important;box-shadow:0 1px 0 #0003!important;animation:none}
+.eto-root .ng-btn.dimmed{opacity:.55}
