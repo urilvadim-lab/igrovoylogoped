@@ -10,7 +10,19 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   let audioUnlocked = false;
-  addEventListener("pointerdown", () => { audioUnlocked = true; });
+  /* движок запускает первую картинку при загрузке страницы — до первого жеста браузер блокирует звук.
+     Звук не гейтим (пробуем играть всегда), а сцена, стартовавшая молча, перезапускается по первому жесту. */
+  function unlockAudio(){
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      const st = active();
+      if (st && st.startedLocked) draw(st);
+    } catch(e){}
+  }
+  addEventListener("pointerdown", unlockAudio);
+  addEventListener("click", unlockAudio);
+  addEventListener("keydown", unlockAudio);
   const SND = {pop:"audio/ui/pop.mp3", ok:"audio/ui/ok.mp3", bad:"audio/ui/bad.mp3", star:"audio/ui/star.mp3",
     drop:"audio/ui/drop.mp3", slide:"audio/ui/slide.mp3", jump:"audio/ui/jump.mp3", car:"audio/ui/rb_drive.mp3",
     bigwin:"audio/ui/bigwin.mp3", cat:"audio/cat.mp3", dog:"audio/dog.mp3", duck:"audio/duck.mp3", horse:"audio/horse.mp3"};
@@ -25,7 +37,7 @@
   SET.rounds.forEach(r => { const i = new Image(); i.src = r.img; });
   const isMuted = () => { try { return typeof muted !== "undefined" && muted; } catch(e){ return false; } };
   function snd(st, key, vol){
-    if (!key || isMuted() || !audioUnlocked) return;
+    if (!key || isMuted()) return;
     try { const a = new Audio(SND[key] || key); a.volume = vol == null ? .7 : vol; a.play().catch(()=>{}); st.players.add(a); a.onended = () => st.players.delete(a); } catch(e){}
   }
   const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
@@ -67,7 +79,7 @@
   /* ---------- звук речи с ожиданием конца ---------- */
   function playAudioWait(st, file, minDur){
     return new Promise(res => {
-      if (isMuted() || !audioUnlocked) { setTimeout(res, minDur); return; }
+      if (isMuted()) { setTimeout(res, minDur); return; }
       let done = false;
       const finish = () => { if(!done){ done = true; res(); } };
       try {
@@ -101,7 +113,7 @@
   async function talk(st, tk, who, html, file, minDur){
     setSay(st, html);
     setSpeakers(st, who==="boy", who==="bear");
-    if (!isMuted() && audioUnlocked) mouthFlap(st, who);
+    if (!isMuted()) mouthFlap(st, who);
     await playAudioWait(st, "audio/kto/"+file, minDur);
     if (st.runId !== tk) return;
     mouthStop(st, who);
@@ -449,7 +461,7 @@
         /* Мишка хвалит голосом; звезда и фанфары — через 1,9 с */
         setSay(st, "<em>Молодец!</em> Правильно!");
         setSpeakers(st, false, true);
-        if (!isMuted() && audioUnlocked) mouthFlap(st, "bear");
+        if (!isMuted()) mouthFlap(st, "bear");
         playAudioWait(st, "audio/kto/bear_praise.mp3", 2200).then(() => {
           if (st.runId === tk) { mouthStop(st, "bear"); setSpeakers(st, false, false); }
         });
@@ -476,7 +488,7 @@
         wrong.classList.add("shake","pressed");
         snd(st, "bad", .6);
         setSpeakers(st, false, true);
-        if (!isMuted() && audioUnlocked) mouthFlap(st, "bear");
+        if (!isMuted()) mouthFlap(st, "bear");
         playAudioWait(st, "audio/kto/bear_retry.mp3", 1600).then(() => {
           if (st.runId === tk) { mouthStop(st, "bear"); setSpeakers(st, st.phase==="wait", false); }
         });
@@ -501,6 +513,7 @@
   function draw(st){
     stopState(st);
     const tk = ++st.runId;
+    st.startedLocked = !audioUnlocked;
     st.root.replaceChildren();
     st.root.className = "ng kto-root";
     const scene = document.createElement("div");

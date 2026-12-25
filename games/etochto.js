@@ -9,7 +9,19 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   let audioUnlocked = false;
-  addEventListener("pointerdown", () => { audioUnlocked = true; });
+  /* движок запускает первую картинку при загрузке страницы — до первого жеста браузер блокирует звук.
+     Звук не гейтим (пробуем играть всегда), а сцена, стартовавшая молча, перезапускается по первому жесту. */
+  function unlockAudio(){
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      const st = active();
+      if (st && st.startedLocked) draw(st);
+    } catch(e){}
+  }
+  addEventListener("pointerdown", unlockAudio);
+  addEventListener("click", unlockAudio);
+  addEventListener("keydown", unlockAudio);
   const SND = {pop:"audio/ui/pop.mp3", tap:"audio/ui/tap.mp3", star:"audio/ui/star.mp3", drop:"audio/ui/drop.mp3",
     pot:"audio/g_pot.mp3", bell:"audio/g_bell.mp3", cat:"audio/cat.mp3", dog:"audio/dog.mp3",
     duck:"audio/duck.mp3", car:"audio/car.mp3", bigwin:"audio/ui/bigwin.mp3", crinkle:"audio/eto/bag_crinkle.mp3"};
@@ -23,11 +35,11 @@
   [OLYA_C,OLYA_O,BEAR_T,BEAR_C,BEAR_O,BEAR_J].forEach(u => { const i = new Image(); i.src = u; });
   const isMuted = () => { try { return typeof muted !== "undefined" && muted; } catch(e){ return false; } };
   function snd(st, key, vol){
-    if (isMuted() || !audioUnlocked) return;
+    if (isMuted()) return;
     try { const a = new Audio(SND[key] || key); a.volume = vol == null ? .7 : vol; a.play().catch(()=>{}); st.players.add(a); a.onended = () => st.players.delete(a); } catch(e){}
   }
   function playSoundFile(st, file){
-    if (isMuted() || !audioUnlocked) return;
+    if (isMuted()) return;
     try { const a = new Audio(file); a.play().catch(()=>{}); st.players.add(a); a.onended = () => st.players.delete(a); } catch(e){}
   }
 
@@ -67,7 +79,7 @@
   const stop = () => { states.forEach(stopState); };
 
   function pencilStart(st){
-    if(st.pencilAu || isMuted() || !audioUnlocked) return;
+    if(st.pencilAu || isMuted()) return;
     try { st.pencilAu = new Audio("audio/eto/pencil_loop.mp3"); st.pencilAu.loop = true; st.pencilAu.volume = .85;
       st.pencilAu.play().catch(()=>{ st.pencilAu = null; }); st.players.add(st.pencilAu); } catch(e){}
   }
@@ -124,7 +136,7 @@
     st.mouthIv = setInterval(()=>{ img.src = (img.src.indexOf(openSrc.split("/").pop())>=0) ? closedSrc : openSrc; },175);
     img.src = openSrc;
     const t0 = performance.now(); let realDur = dur;
-    if(audioFile && audioUnlocked && !isMuted()){
+    if(audioFile && !isMuted()){
       const au = new Audio(audioFile); st.players.add(au); au.onended = () => st.players.delete(au);
       try{ await au.play(); }catch(e){}
       const md = await Promise.race([
@@ -459,6 +471,7 @@
   function draw(st){
     stopState(st);
     const tk = ++st.runId;
+    st.startedLocked = !audioUnlocked;
     st.root.replaceChildren();
     st.root.className = "ng eto-root";
     const scene = document.createElement("div");
