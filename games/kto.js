@@ -9,20 +9,9 @@
   const states = new Map();
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
-  let audioUnlocked = false;
-  /* движок запускает первую картинку при загрузке страницы — до первого жеста браузер блокирует звук.
-     Звук не гейтим (пробуем играть всегда), а сцена, стартовавшая молча, перезапускается по первому жесту. */
-  function unlockAudio(){
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    try {
-      const st = active();
-      if (st && st.startedLocked) draw(st);
-    } catch(e){}
-  }
-  addEventListener("pointerdown", unlockAudio);
-  addEventListener("click", unlockAudio);
-  addEventListener("keydown", unlockAudio);
+  /* движок запускает первую картинку при загрузке страницы — до первого жеста браузер блокирует звук,
+     но звук не гейтим: каждая фраза пробуется в момент речи, и после первого жеста они звучат сами.
+     Сцену НЕ перезапускаем по жесту: иначе первый клик в конце обучения сносил демо в начало и терял клик по «Дальше». */
   const SND = {pop:"audio/ui/pop.mp3", ok:"audio/ui/ok.mp3", bad:"audio/ui/bad.mp3", star:"audio/ui/star.mp3",
     drop:"audio/ui/drop.mp3", slide:"audio/ui/slide.mp3", jump:"audio/ui/jump.mp3", car:"audio/ui/rb_drive.mp3",
     bigwin:"audio/ui/bigwin.mp3", cat:"audio/cat.mp3", dog:"audio/dog.mp3", duck:"audio/duck.mp3", horse:"audio/horse.mp3"};
@@ -513,7 +502,6 @@
   function draw(st){
     stopState(st);
     const tk = ++st.runId;
-    st.startedLocked = !audioUnlocked;
     st.root.replaceChildren();
     st.root.className = "ng kto-root";
     const scene = document.createElement("div");
