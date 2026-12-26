@@ -23,12 +23,14 @@ function demoArt(key){
  if(key==='orbit')return im('lib/rocket.webp','exRocket')+im('sprite_mt_star.png','exStar')+'<b class="exSound">СА</b>';
  if(key==='post')return '<div class="exRabbit">'+im('sprite_rabbit.png','')+'<b>СА</b></div><b class="exSha">ША</b><div class="exMail"><i></i></div>';
  if(key==='fire')return '<div class="fire63 exBugs">'+SpeechGames.fire.bug(0)+SpeechGames.fire.bug(1)+'</div>';
- if(key==='train')return '<div class="exRail">'+im('an_train.png','exLoco')+'<b class="exCar">МА</b><b class="exCar">МА</b></div>'
+ if(key==='train')return '<div class="exRail tr64"><div class="exCars"><b class="exCar">МА</b><b class="exCar">МА</b></div>'+im('an_train.png','exLoco')+'</div>'
 }
 function playScene(root,guide,action,api){
  const key=guide.key,x=document.createElement('div'),arr=stories[key],timers=new Set();
  let player=null,playing=false,disposed=false,sequence=0,raf=0,paused=false,phase=0;
- x.className='exStage ex-'+key;x.style.backgroundImage='url('+key+'.png)';
+ x.className='exStage ex-'+key;
+ const demoBackground={echo:'echo.jpg',suitcase:'suitcase.jpg',post:'post.jpg',orbit:'orbit.jpg',train:'assets/train-meadow.webp'};
+ x.style.backgroundImage=demoBackground[key]?'url('+demoBackground[key]+')':'none';
  const actor=(cls,a,b)=>'<div class="exActor '+cls+'"><img alt="" src="assets/'+a+'.webp"><img alt="" src="assets/'+b+'.webp"></div>';
  x.innerHTML='<div class="exScene">'+demoArt(key)+'</div>'+actor('exBoy','adjkids/adj_misha','adjkids/adj_misha_open')+actor('exBear','lib/bear_calm','lib/bear_open')+'<div class="exWords" aria-live="polite"></div><div class="exTools"></div>';
  root.append(x);

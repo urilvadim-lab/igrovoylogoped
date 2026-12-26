@@ -1,0 +1,24 @@
+/* Слова на рельсах: вагончики наращивают слово слева, паровоз едет вправо */
+.tr64{position:absolute;inset:0;overflow:hidden;isolation:isolate;color:#3e3a32;text-align:center;font-family:inherit;background:#a9d8e0 url('assets/train-meadow.webp') center 53%/cover no-repeat}
+.tr64 *{box-sizing:border-box}.tr64-sky{position:absolute;inset:0 0 36%;overflow:hidden}
+.tr64-sky:before{content:'';display:none}
+.tr64-sky i{position:absolute;top:19%;width:11cqw;height:4cqh;border-radius:50%;background:#ffffffa8;filter:blur(.3cqw);animation:tr64Cloud 22s linear infinite}.tr64-sky i:nth-child(1){left:-12%;top:17%}.tr64-sky i:nth-child(2){left:42%;top:7%;animation-delay:-9s;transform:scale(.7)}.tr64-sky i:nth-child(3){left:95%;top:29%;animation-delay:-16s;transform:scale(.8)}
+.tr64-hill{display:none}
+.tr64-hill:after{content:'';position:absolute;left:0;right:0;bottom:-31%;height:45%;background:#7eaf85;clip-path:polygon(0 80%,12% 24%,22% 70%,38% 6%,54% 76%,72% 25%,86% 69%,100% 4%,100% 100%,0 100%);opacity:.75}
+.tr64-top{position:absolute;z-index:4;top:4%;left:50%;transform:translateX(-50%);width:min(68%,820px);padding:1.1cqh 2cqw;border-radius:3cqh;background:#fffdf0ed;box-shadow:0 .7cqh 2cqh #47635b30}
+.tr64-top small,.tr64-top strong,.tr64-top span{display:block}.tr64-top small{font-size:1.35cqw;color:#678276;font-weight:800}.tr64-top strong{font-size:2.5cqw;color:#315b51}.tr64-top span{font-size:1.4cqw;font-weight:700}
+.tr64-speech{position:absolute;z-index:4;top:23%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1cqw;flex-wrap:wrap;width:75%;min-height:12cqh;padding:1.2cqh 2cqw;border:1px solid #fff;border-radius:2.3cqh;background:#fff9e9ed;box-shadow:0 .55cqh 1.6cqh #47635b25}
+.tr64-speech small{font-size:1.5cqw;color:#7e8e7c;font-weight:800}.tr64-speech b{font-size:3cqw;color:#744d31;letter-spacing:.1cqw}.tr64-speech em{width:100%;font-size:1.35cqw;font-style:normal;color:#59685d;font-weight:700}
+.tr64-rail{display:none}
+.tr64-train{position:absolute;z-index:3;left:12%;bottom:36%;height:30%;display:flex;align-items:flex-end;justify-content:flex-start;gap:.45cqw;max-width:76%;transform:translateX(0)}
+.tr64-wagon{position:relative;width:12cqw;height:11cqh;display:flex;align-items:center;justify-content:center;margin:0 .18cqw 1cqh;border-radius:1.5cqh 1.5cqh .6cqh .6cqh;border:.34cqw solid #fff3d4;background:linear-gradient(#e9aa4c,#d47b37);box-shadow:inset 0 -.8cqh #a8512b,0 .45cqh .8cqh #44332340;animation:tr64Join .45s cubic-bezier(.15,1.3,.35,1) both;animation-delay:calc(var(--i)*.04s)}
+.tr64-wagon:nth-child(even){background:linear-gradient(#6fabc1,#397c9b);box-shadow:inset 0 -.8cqh #285b75,0 .45cqh .8cqh #44332340}
+.tr64-wagon span{font-size:2.35cqw;font-weight:900;color:#fff9e6;text-shadow:0 .16cqw #764b32}.tr64-wagon i{position:absolute;bottom:-1.55cqh;width:2.2cqh;height:2.2cqh;border:.35cqh solid #fff0c8;border-radius:50%;background:#554d45}.tr64-wagon i:first-of-type{left:16%}.tr64-wagon i:last-of-type{right:16%}
+.tr64-engine{height:28cqh;width:auto;max-width:19cqw;object-fit:contain;object-position:center bottom;transform:scaleX(-1);filter:drop-shadow(0 .6cqh .45cqh #493c3166);animation:tr64Engine .7s ease-out both}
+.tr64-run{animation:tr64Move .72s ease-out both}
+.tr64-controls{position:absolute;z-index:5;left:0;right:0;bottom:3.2%;display:flex;justify-content:center;gap:1.2cqw}
+.tr64-btn{min-width:17cqw;height:9.2cqh;padding:0 2cqw;border:0;border-radius:5cqh;background:#fffdf0;color:#3f534a;box-shadow:0 .7cqh #d9d4b8,0 1cqh 2cqh #38483e33;font-family:inherit;font-weight:800;font-size:1.65cqw;cursor:pointer;transition:transform .16s}
+.tr64-btn:hover{transform:translateY(-.4cqh)}.tr64-btn:active{transform:translateY(.25cqh)}.tr64-btn.primary{background:#39876c;color:#fff;box-shadow:0 .7cqh #27664e,0 1cqh 2cqh #38483e33}
+.exStage.ex-train{background:linear-gradient(#c7e9ef,#d4e4c8 68%,#9fc99f)}.tr64.exRail{position:absolute;inset:25% 7% 18%;display:flex;align-items:flex-end;justify-content:center;gap:0;background:none}.tr64.exRail .exLoco{width:35%;height:auto;transform:scaleX(-1)}.tr64.exRail .exCar{width:18%;height:40%;font-size:4cqw}
+@keyframes tr64Join{from{opacity:0;transform:translateX(-30%) translateY(-1.6cqh) scale(.8)}to{opacity:1;transform:none}}@keyframes tr64Move{to{transform:translateX(1.5cqw)}}@keyframes tr64Engine{from{transform:translateX(-1cqw) scaleX(-1)}to{transform:scaleX(-1)}}@keyframes tr64Cloud{to{translate:130vw 0}}
+@media(prefers-reduced-motion:reduce){.tr64 *{animation:none!important;transition:none!important}}

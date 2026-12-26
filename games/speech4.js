@@ -92,7 +92,7 @@ function runSpeech(p){
  $('restartSix').onclick=()=>{reset();example(false)};
  prevBtn.onclick=()=>{if(scene)location.href='/games/'+key+'/';else example(true)};
  nav.onclick=()=>{if(scene&&active)play();else if(configs)begin(true);else if(scene)begin(false);else location.href='/games/'+key+'/'};
- dots.innerHTML='<button class="thumb" title="Пример" aria-label="Пример"><img class="alpha" src="assets/adjkids/adj_misha.webp" alt=""></button><button class="thumb" title="Играть" aria-label="Играть"><img src="cover'+key+'.jpg" alt=""></button>';
+ dots.innerHTML='<button class="thumb" title="Пример" aria-label="Пример"><img class="alpha" src="assets/adjkids/adj_misha.webp" alt=""></button><button class="thumb" title="Играть" aria-label="Играть"><img src="'+(p.game.cover||("cover'+key+'.jpg"))+'" alt=""></button>';
  dots.firstChild.onclick=()=>example(true);dots.lastChild.onclick=()=>{if(scene&&active)play();else begin(false)};
  example(false);
  if(location.search.includes('mode=expert'))begin(true);
@@ -100,7 +100,6 @@ function runSpeech(p){
 }
 
 function animateSpeech(root,key,clean){
- if(key==='fire'||key==='train')return;
  const c=document.createElement('canvas'),g=c.getContext('2d');
  c.width=1280;c.height=720;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:'+(key==='echo'?1:12);root.append(c);
  const particles=Array.from({length:42},(_,i)=>[Math.random(),Math.random(),Math.random()*6.28,i]);

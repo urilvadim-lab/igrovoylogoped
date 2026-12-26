@@ -1,0 +1,26 @@
+/* Светлячки: тёплая ночная сцена, 16:9 */
+.fire63{position:absolute;inset:0;overflow:hidden;isolation:isolate;color:#fff8df;text-align:center;background:radial-gradient(ellipse at 50% 28%,#34586b 0,#1d4055 45%,#102b3e 100%);font-family:inherit}
+.fire63 *{box-sizing:border-box}.f63-sky{position:absolute;inset:0 0 15%;background:radial-gradient(ellipse at 50% 90%,#f6d27120,transparent 58%)}
+.f63-sky:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff6bd 1px,transparent 2px),radial-gradient(#cce7f5 1px,transparent 2px);background-size:11cqw 13cqh,17cqw 19cqh;background-position:2cqw 4cqh,8cqw 11cqh;opacity:.5;animation:f63Stars 9s linear infinite}
+.f63-hills{position:absolute;bottom:15%;left:-5%;width:110%;height:28%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#244b4b,#183b3d);box-shadow:0 -4cqh 8cqh #1a514b55}
+.f63-hills:after{content:'';position:absolute;right:4%;bottom:0;width:38%;height:80%;background:#163738;clip-path:polygon(0 100%,12% 58%,20% 80%,38% 18%,50% 74%,64% 35%,75% 68%,89% 16%,100% 100%);opacity:.85}
+.f63-ground{position:absolute;bottom:0;left:0;right:0;height:19%;background:linear-gradient(#214b42,#173b39);border-top:1px solid #aecf8255}
+.f63-ground:before{content:'';position:absolute;left:7%;right:7%;top:20%;height:1px;background:#a7c98666;box-shadow:0 1.4cqh #122d32}
+.f63-top{position:absolute;z-index:3;top:5%;left:50%;transform:translateX(-50%);width:min(65%,780px);padding:1.55cqh 2.5cqw;border:1px solid #fff3cc55;border-radius:3cqh;background:#14364be8;box-shadow:0 1cqh 3cqh #071c2a66}
+.f63-top small,.f63-top strong,.f63-top span{display:block}.f63-top small{font-size:1.45cqw;color:#e3dca7;font-weight:800}.f63-top strong{margin:.45cqh 0;font-size:2.55cqw;color:#ffe9a4}.f63-top span{font-size:1.6cqw;font-weight:700}
+.f63-row{position:absolute;z-index:2;left:18%;right:18%;top:39%;height:27%;display:flex;align-items:center;justify-content:space-around}
+.f63-fly{--glow:#ffd861;position:relative;display:block;width:12cqw;height:14cqh;opacity:.58;transition:filter .25s,opacity .25s,transform .28s;filter:drop-shadow(0 0 0 transparent)}
+.f63-fly:before,.f63-fly:after{content:'';position:absolute;left:50%;top:31%;width:32%;height:24%;border:1px solid #dcf4ff99;background:#b9e8edb8;border-radius:85% 22% 75% 18%;transform:rotate(-30deg);transform-origin:100% 100%;animation:f63Wing 1.1s ease-in-out infinite alternate}
+.f63-fly:after{transform:scaleX(-1) rotate(-30deg);transform-origin:0 100%;animation-delay:-.5s}
+.f63-fly b{position:absolute;z-index:2;left:39%;top:39%;width:23%;height:28%;border-radius:55% 55% 48% 48%;background:linear-gradient(90deg,#6e593a,#463b35);box-shadow:inset 0 0 0 .45cqw #d0ad66}
+.f63-fly em{position:absolute;z-index:3;left:42%;top:54%;width:16%;height:13%;border-radius:50%;background:#756244;transition:.24s}
+.f63-fly small{position:absolute;left:50%;top:68%;width:2px;height:28%;background:#ded3a0;transform:translateX(-50%);opacity:.8}
+.f63-fly.lit{opacity:1;transform:translateY(-1.3cqh) scale(1.09);filter:drop-shadow(0 0 1.4cqw #ffe378) drop-shadow(0 0 3cqw #ffda5877)}
+.f63-fly.lit em{background:#ffdf68;box-shadow:0 0 1.1cqw #fff0a9,0 0 3cqw 1cqw #ffda5877;animation:f63Glow 1.4s ease-in-out infinite alternate}
+.f63-controls{position:absolute;z-index:4;bottom:4%;left:0;right:0;display:flex;justify-content:center;gap:1.2cqw}
+.f63-btn{min-width:16cqw;height:9.5cqh;padding:0 2cqw;border:0;border-radius:5cqh;color:#28454c;background:#fff6df;box-shadow:0 .7cqh #d3b975,0 1cqh 2cqh #091e2c55;font-family:inherit;font-weight:800;font-size:1.8cqw;cursor:pointer;transition:transform .16s,filter .16s}
+.f63-btn:hover{transform:translateY(-.45cqh);filter:brightness(1.04)}.f63-btn:active{transform:translateY(.3cqh)}.f63-btn.primary{background:#f7ce5d;color:#423718;box-shadow:0 .7cqh #c79a39,0 1cqh 2cqh #091e2c55}
+.f63-spark{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#fff5b422,transparent 30%);opacity:.3;animation:f63Breathe 3s ease-in-out infinite}
+.exStage.ex-fire{background:radial-gradient(ellipse at 50% 20%,#3e6775,#122f40 76%)}.exStage.ex-fire .exBugs{top:26%;height:42%;gap:3cqw}.exStage.ex-fire .f63-fly{width:24cqw;height:26cqh;opacity:.5}.exStage.ex-fire .f63-fly.lit{opacity:1}
+@keyframes f63Wing{to{transform:rotate(-55deg) scaleY(.65)}}@keyframes f63Glow{to{transform:scale(1.12);filter:brightness(1.35)}}@keyframes f63Breathe{50%{opacity:.7}}@keyframes f63Stars{to{transform:translateY(1.2cqh);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.fire63 *{animation:none!important;transition:none!important}}
