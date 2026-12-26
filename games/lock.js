@@ -278,5 +278,5 @@
   /* в пробной части нет финала с похвалой */
   window.showFinale = function () { return wall(); };
   if (window.meetFinale) window.meetFinale = function () { return wall(); };
-  window.IGL_GATE = { total: bySteps ? steps.length : PICS.length, free: n, first: first, bySteps: bySteps };
+  window.IGL_GATE = { total: bySteps ? steps.length : PICS.length, free: n, first: first, bySteps: bySteps , show: wall };
 })();

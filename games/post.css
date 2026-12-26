@@ -1,0 +1,47 @@
+.zp61{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#d9ecae url("post.jpg") center/100% 100% no-repeat;color:#583b2b;text-align:center;user-select:none;font:800 2.2cqw/1.2 "Nunito",system-ui,sans-serif}
+.zp61 *{box-sizing:border-box}
+.zp61 button{appearance:none;cursor:pointer;font:inherit;border:0;margin:0;color:inherit;touch-action:manipulation}
+.zp61 button:focus-visible{outline:.38cqw solid #155a83;outline-offset:.25cqw}
+.zp61 .zp-paper,.zp61 .zp-animal span,.zp61 .zp-line{background:rgba(255,251,238,.98);border:.22cqw solid white;box-shadow:0 .45cqw 1cqw #74512725;border-radius:2.4cqw}
+.zp61 .zp-paper{position:absolute;animation:zp61enter .4s ease-out}
+.zp61 .zp-welcome{width:53%;left:40%;top:20%;padding:3cqw 3.2cqw 3.6cqw}
+.zp61 h2{color:#593b2b;font:900 3.6cqw/1.15 "Nunito",system-ui,sans-serif;letter-spacing:-.08cqw;margin:0}
+.zp61 p{font:700 2.1cqw/1.3 "Nunito",system-ui,sans-serif;color:#775946;margin:1.3cqw 0 2.3cqw}
+.zp61 .zp-choices{display:grid;grid-template-columns:1fr 1fr;gap:1.55cqw}
+.zp61 .zp-btn{color:#fff;background:linear-gradient(#419e77,#247d5d);padding:1.08cqw 2.45cqw;border-radius:5cqw;box-shadow:0 .42cqw #175e44,0 .75cqw 1cqw #4a331523;transition:transform .16s}
+.zp61 .zp-btn.zp-soft{background:#fffaf0;color:#674832;box-shadow:0 .42cqw #e3c697,0 .75cqw 1cqw #4a331523}
+.zp61 .zp-btn:active{transform:translateY(.32cqw)}
+.zp61 .zp-preview,.zp61 .zp-courier{position:absolute;width:29%;height:64%;top:16%;left:7%;animation:zp61enter .55s both}
+.zp61 .zp-courier{width:19%;height:39%;left:40.5%;top:35%}
+.zp61 img{display:block;position:static;pointer-events:none;object-fit:contain;filter:drop-shadow(0 .55cqw .38cqw #60440732)}
+.zp61 .zp-parrot{width:100%;height:100%;animation:zp61bob 2.9s ease-in-out infinite;transform-origin:50% 90%}
+.zp61 .zp-mail{position:absolute;width:63%;height:30%;top:61%;left:28%;border-radius:.95cqw;background:linear-gradient(34deg,#ffe6bc 49%,transparent 50%),linear-gradient(-34deg,#ffe2ae 49%,transparent 50%),#eec085;box-shadow:0 .22cqw .15cqw #b8834d,0 .6cqw .7cqw #61370238;transform:rotate(-8deg)}
+.zp61 .zp-mail::before{content:"";position:absolute;inset:0;background:#fff2d6;clip-path:polygon(0 0,100% 0,50% 63%);border-radius:inherit}
+.zp61 .zp-mail i{position:absolute;width:23%;aspect-ratio:1;left:38.5%;top:35%;border-radius:100%;background:radial-gradient(circle at 30% 20%,#ff9983,#df5348 72%);box-shadow:0 .15cqw #ab3832}
+.zp61 .zp-line,.zp61 .zp-controls{display:flex;justify-content:center;align-items:center;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;gap:1.5cqw}
+.zp61 .zp-line{top:2%;gap:.65cqw;font-size:1.65cqw;padding:.42cqw 1.4cqw}
+.zp61 .zp-line i{border-radius:50%;width:1.2cqw;height:1.2cqw;background:#eadbc3;transition:.3s}
+.zp61 .zp-line i.sent{background:#409a69;transform:scale(1.15)}
+.zp61 .zp-line strong{margin-left:.5cqw}
+.zp61 .zp-controls{bottom:4%;z-index:3}
+.zp61 .zp-prompt{top:10%;width:68%;left:16%;padding:1.1cqw .4cqw;font-size:2.7cqw}
+.zp61 small{display:block;font:700 1.76cqw/1.3 "Nunito",system-ui,sans-serif;margin-top:.35cqw}
+.zp61 .zp-animal{position:absolute;top:31%;height:50%;width:28%;background:none;padding:0;animation:zp61enter .4s ease-out}
+.zp61 .zp-animal:disabled{opacity:1;cursor:default}
+.zp61 .zp-a0{left:10%}
+.zp61 .zp-a1{right:10%}
+.zp61 .zp-animal img{height:81%;width:100%;transform-origin:50% 100%;transition:transform .25s}
+.zp61 .zp-animal span{display:inline-block;padding:.65cqw 2cqw;margin-top:.3cqw}
+.zp61 .zp-animal:enabled span{border-color:#68ae7d;box-shadow:0 .36cqw #42865c}
+@media (hover:hover){.zp61 .zp-animal:enabled:hover img,.zp61 .zp-btn:hover{transform:translateY(-.44cqw) scale(1.04)}}
+.zp61[data-phase=flight] .zp-mail{animation:zp61fly .94s ease-in-out forwards}
+.zp61[data-phase=ready] .zp-mail,.zp61[data-phase=learn] .zp-mail{animation:zp61enter .4s ease-out}
+.zp61[data-phase=result] .zp-mail{display:none}
+.zp61 .zp-bounce img{animation:zp61leap .73s ease-in-out}
+.zp61[data-phase=result] .zp-animal img{animation:zp61leap .76s ease-in-out 2}
+@keyframes zp61enter{from{opacity:0;transform:translateY(1.8cqw) scale(.93)}}
+@keyframes zp61bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-.5cqw)}}
+@keyframes zp61fly{0%{transform:rotate(-8deg)}42%{transform:translate(calc(var(--dx)*.45),-10cqw) rotate(var(--tilt)) scale(1.14)}82%{opacity:1;transform:translate(var(--dx),-1cqw) rotate(-6deg)}100%{opacity:0;transform:translate(var(--dx),-1cqw) scale(.35)}}
+@keyframes zp61leap{0%,100%{transform:none}16%{transform:scale(1.05,.93)}48%{transform:translateY(-2cqw) rotate(-4deg)}75%{transform:scale(1.04,.96)}}
+@media(prefers-reduced-motion:reduce){.zp61 *{animation:none!important;transition:none!important}}
+

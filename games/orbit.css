@@ -1,0 +1,14 @@
+.ob{position:absolute;inset:0;background:#334899 url(orbit.jpg) center/100% 100%;font:bold 1.8cqw Nunito,system-ui;color:#22405c;text-align:center;isolation:isolate}
+.ob button,.ob header,.ob aside:not(:empty),.ob section{border:0;border-radius:4cqw;background:#fff9ec;color:inherit;padding:.85cqw 1.42cqw;font:inherit;box-shadow:0 .32cqw 0 #c6c1ae,0 .75cqw 1.8cqw #10236133}
+.ob button{cursor:pointer;margin:.35cqw;transition:.18s;background:white}
+.ob button:hover{translate:0 -.28cqw}.ob button.sel{background:#087e68;color:white;box-shadow:0 .32cqw #095b58}.ob button:disabled{opacity:.65}
+.ob section{position:absolute;left:34%;top:12%;width:58%;padding:2cqw;box-sizing:border-box;animation:obIn .45s}
+.ob b{font-size:3.3cqw}.ob p{margin:1.55cqw 0 .45cqw}.ob section footer{margin:1.55cqw auto 0}.ob section footer button{padding:1cqw 4cqw}
+.ob-hero,.ob-halo{position:absolute;width:18%;left:8%;top:24%;rotate:17deg;animation:obFloat 3s ease-in-out infinite}
+.ob-halo{inset:0 auto auto -8%;width:50%;height:90%;background:radial-gradient(#91fbff80,transparent 65%)}
+.ob header,.ob aside,.ob>footer{position:absolute;left:50%;translate:-50% 0;white-space:nowrap}.ob header{top:4%;font-size:2.4cqw}.ob small{font-size:1.65cqw;margin-right:2cqw}.ob strong{font-size:3.2cqw;color:#08765e}.ob aside{bottom:19%}.ob>footer{bottom:4%}
+.ob-path div,.ob-ship{position:absolute;width:7%;translate:-50% -50%}.ob img{display:block;filter:drop-shadow(0 .75cqw .65cqw #24307144)}.ob-path img,.ob-ship img{width:100%;animation:obFloat 2.8s infinite ease-in-out}.ob-path div:nth-child(even) img{animation-delay:-1s}
+.ob-path .hit img{animation:obHit .8s forwards}.ob-path i{position:absolute;top:45%;left:45%;background:#ffdf72;height:.96cqw;width:.96cqw;border-radius:50%}
+.ob-ship{left:10%;top:71%;rotate:50deg;width:9%;transition:top .85s ease-in-out,left .85s ease-in-out,rotate .4s .44s}
+.ob-ship i{position:absolute;top:88%;left:36%;width:28%;height:35%;background:linear-gradient(white,#ffb11a,transparent);border-radius:50%;filter:blur(.28cqw);transform-origin:top;transition:.25s}.ob-ship.thrust i{scale:1 2.8}
+@keyframes obFloat{50%{translate:0 -1cqw}}@keyframes obIn{from{opacity:0;scale:.92}}@keyframes obHit{40%{scale:1.7;filter:brightness(1.7)}to{scale:.5;opacity:.7}}

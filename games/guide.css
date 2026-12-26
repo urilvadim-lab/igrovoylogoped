@@ -1,0 +1,102 @@
+.speechMode .exStage{position:absolute;inset:0;background-size:cover;background-position:center;z-index:25;isolation:isolate;text-align:center;overflow:hidden;font:800 2.45cqw/1.26 Nunito,system-ui;color:#493629;animation:exIn .42s ease-out}
+.exStage *{box-sizing:border-box}.exStage img{object-fit:contain;display:block;position:absolute;pointer-events:none}
+.exScene{position:absolute;inset:0;pointer-events:none}
+.exActor{position:absolute;bottom:5%;height:62%;width:23%;transform-origin:50% 95%;transition:scale .32s;animation:exBreath 3.2s ease-in-out infinite}
+.exActor img{width:100%;height:100%;inset:0;object-position:50% 100%;filter:drop-shadow(0 .55cqw .38cqw #41201240)}.exActor img+img,.exActor.open img:first-child{visibility:hidden}.exActor.open img+img{visibility:visible}
+.exBoy{left:1.5%}.exBear{right:1.5%;animation-delay:-1.55s}.exActor.speaking{scale:1.055}
+.exWords,.exTools button,.exStage b{background:#fffcf2;color:#463329;border:none;border-radius:3cqw;padding:1.45cqw 2.7cqw;box-shadow:0 .45cqw 1.4cqw #49230129;font:inherit}
+.exWords{position:absolute;top:4.5%;max-width:76%;left:50%;translate:-50% 0;width:max-content;transition:left .35s ease-out;line-height:1.25}
+.exWords small{display:block;color:#207356;letter-spacing:.01em;font-size:1.85cqw;font-weight:800;margin-bottom:.3cqw}
+.exWords.exLeft{left:36%;max-width:65%}.exWords.exRight{left:64%;max-width:65%}
+.exLeft:after,.exRight:after{content:'';width:2.6cqw;height:2.6cqw;position:absolute;bottom:-1.3cqw;background:#fffcf2;clip-path:polygon(0 100%,12% 0,100% 0)}
+.exLeft:after{left:2.6cqw}.exRight:after{right:2.6cqw;scale:-1 1}
+.exTools{position:absolute;bottom:5%;width:100%;display:flex;justify-content:center;align-items:center;gap:1.25cqw;pointer-events:none}
+.exTools button{font-size:2cqw;cursor:pointer;pointer-events:auto;padding:1.24cqw 2.2cqw;box-shadow:0 .42cqw #e3c9a7,0 .8cqw 1.1cqw #39261a30;transition:transform .2s}
+.exTools button.exMain{background:linear-gradient(#3d976e,#267857);color:white;box-shadow:0 .42cqw #165a41,0 .65cqw 1cqw #1f463a44}.exTools button:hover{transform:translateY(-.25cqw)}.exTools button:active{transform:translateY(.32cqw)}
+.exStage b{padding:.52cqw 1.8cqw;position:absolute;color:#22674c;font-size:2.65cqw;line-height:1.14;white-space:nowrap}
+.ex-echo .exActor{bottom:14%;height:53%}.ex-echo .exActor:before{content:'';background:url(assets/sprite_pike_leaf.png) center/contain no-repeat;position:absolute;width:108%;height:49%;bottom:-22%;left:-4%}
+.exIsle{position:absolute;width:19%;height:27%;top:43%;left:27%}.exIsle1{left:55%}.exIsle .exLeaf{width:100%;height:60%;bottom:-15%}.exIsle .exPet{width:82%;left:9%;height:90%;bottom:9%}.exIsle0 .exPet{scale:-1 1}.exIsle b{left:50%;translate:-50% 0;bottom:-32%}.exIsle1 b{color:#a44320}
+.exFlower{width:10%;height:18%;left:45%;top:51%;transform:scale(0);transition:transform .85s cubic-bezier(.15,1.8,.4,1)}.exWin .exFlower{transform:scale(1)}
+.exStage .exCase{background:none}.exCase .scCase{right:17%;bottom:10%;width:32%;height:43%}.exCheese{left:28%;top:43%;width:19%;height:28%;filter:drop-shadow(0 1.1cqw 1cqw #9f602666)}
+.exWin .exCheese{animation:exPack .83s both}.exWin .exCase .scLid{transform:rotateX(-88deg);transition-delay:.64s}
+.exRocket{width:11%;height:26%;left:30%;top:49%;rotate:65deg;filter:drop-shadow(0 0 1.5cqw #f8c071);transition:left 1.22s ease-in-out,top 1.25s ease-in-out,rotate .4s 1.05s}
+.exStar{width:9%;left:62%;height:18%;top:34%;filter:drop-shadow(0 0 1.26cqw #ffc457);animation:exBreath 2s infinite}
+.exStage .exSound{left:50%;top:59%;translate:-50% 0;font-size:3.3cqw}
+.exWin .exRocket{left:61%;top:32%;rotate:0deg}.exWin .exStar{scale:1.65;opacity:0;transition:.65s 1.05s}
+.exRabbit{position:absolute;width:18%;height:33%;left:29%;bottom:32%}.exRabbit img{width:100%;height:100%}.exRabbit b{top:102%;left:50%;translate:-50% 0}.exStage .exSha{right:17%;top:35%;color:#a34518}
+.exMail{position:absolute;top:56%;left:52%;height:16%;width:14%;background:linear-gradient(32deg,#ffdfa5 48%,transparent 49%),linear-gradient(-32deg,#ffdfa5 48%,transparent 49%),#ebbc80;box-shadow:0 .45cqw .65cqw #713c2855;border-radius:.9cqw;rotate:7deg}
+.exMail:before{content:'';position:absolute;inset:0;background:#fff9dd;clip-path:polygon(0 0,100% 0,50% 66%)}.exMail i{background:#e34434;position:absolute;left:40%;top:40%;width:20%;aspect-ratio:1;border-radius:100%}.exWin .exMail{animation:exMail .92s forwards}
+.exStage .exBugs{background:none;display:flex;align-items:center;justify-content:center;gap:2cqw;top:11%}.exBugs .f63-fly{width:20cqw}
+.exRail{position:absolute;left:26%;bottom:29%;width:48%;height:22%;display:flex;gap:.8cqw;align-items:end;justify-content:center;border-bottom:.8cqw solid #95604e;border-radius:.4cqw}
+.exRail img{position:static;height:100%;width:28%}.exRail .exCar{position:relative;width:28%;padding:1.35cqw 0 1.5cqw;background:#ffcf65;border-radius:1.2cqw;box-shadow:inset 0 -.5cqw #dd8628,0 .2cqw .24cqw #563e2540;margin-bottom:1.8cqw;color:#66421e}
+.exCar:after,.exCar:before{content:'';position:absolute;bottom:-1.8cqw;width:2.7cqw;height:2.7cqw;left:1.4cqw;background:radial-gradient(#9fbccc 18%,#485572 23%,#302843);border-radius:100%}.exCar:after{left:auto;right:1.4cqw}
+.exRail .exCar:last-of-type{background:#a5e1d0;box-shadow:inset 0 -.5cqw #46ac95;display:none}.two .exRail .exCar:last-of-type{display:block;animation:exAttach .7s both}.exWin .exRail{animation:exRoll 2.1s both}
+@keyframes exAttach{from{transform:translateX(16cqw);opacity:0}to{transform:none;opacity:1}}
+@keyframes exRoll{to{translate:-80cqw 0}}
+@keyframes exIn{from{opacity:0;scale:.98}}
+@keyframes exMail{50%{translate:12cqw -8cqw;rotate:-18deg}to{translate:24cqw 7cqw;scale:.55;opacity:0}}
+@keyframes exPack{50%{translate:15cqw -8cqw;rotate:20deg}to{translate:26cqw 5cqw;scale:.25;opacity:0}}
+@keyframes exBreath{50%{translate:0 -.48cqw}}
+.speechMode .ctrl .btn{white-space:nowrap}.speechMode #prev,.speechMode #next,.speechMode #pos{display:inline-flex!important;align-items:center;justify-content:center}
+.speechMode #prev,.speechMode #next{min-width:auto}.speechMode .tools{align-items:center}.speechMode #readAloud{white-space:nowrap;font-size:14px}
+.speechMode .sc60 .scHead strong{max-width:62%;font-size:2.22cqw;white-space:normal}.sc60 .scHead strong small,.ob header .obAsk{display:block;font:700 1.58cqw/1.2 Nunito,system-ui;color:#376550;margin-top:.2cqw}
+.speechMode .ob header{min-width:40%;top:3%;text-align:center;line-height:1.12}.speechMode .ob-path div:nth-child(3){margin-top:2.5%}
+.speechMode .echo4 .ec-step.ec-past{opacity:1}
+.speechMode .speech4 button:focus-visible{outline:.38cqw solid #005751;outline-offset:.26cqw}
+.speechMode #fxb{display:none!important}.speechMode .lesson .n{display:none}.speechMode .exStage[hidden]{display:none}
+.speechMode .mcard .mnav{flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.speechMode .ctrl{flex-wrap:nowrap;gap:6px}.speechMode .ctrl .btn{padding:7px 10px;font-size:14px}.speechMode .ctrl .pos{min-width:auto}.speechMode .tools{gap:5px}}
+@media (max-width:700px) and (orientation:portrait){
+.speechMode .ctrl{flex-wrap:wrap;display:grid;grid-template-columns:1fr 1fr}.speechMode #pos{display:none!important}.speechMode .ctrl .btn{height:44px!important;font-size:14px}.speechMode .tools .btn{padding:0 10px;height:40px}.speechMode .lesson{display:flex!important;justify-content:center}.speechMode .lesson .chip{display:none}.speechMode .work:after{content:"Поверните телефон для крупного кадра";font:600 13px system-ui;position:fixed;bottom:22vh;width:100%;text-align:center;left:0;color:#745b46}.speechMode .brand .btn{font-size:13px!important;padding:0 7px!important}.speechMode header .tools #readAloud{font-size:12px;padding:0 5px}
+}
+@media(max-height:500px) and (orientation:landscape){.speechMode .ctrl .btn{height:34px!important;flex:auto!important}.speechMode .ctrl #pos{display:none!important}.speechMode .tools .btn{height:32px!important}.speechMode .brand p{display:none}.speechMode .brand h1{max-width:30vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}
+
+/* Свет идёт от окна или просвета между ветками. Слой ниже подписей. */
+.speechMode .exStage:before,.speechMode .tr64:before,.speechMode .zp61:before,.speechMode .echo4:before,.memory-garden .mem:after,.farm4:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(119deg,#fff1ad40 0%,#ffefb500 13%,#fff5b935 14%,#fffdde16 17%,transparent 19%,#fff5bd28 23%,transparent 26%,#fff4c921 30%,transparent 31.7%);
+ mask-image:linear-gradient(180deg,#000 5%,#0007 48%,transparent 80%);
+ animation:rayDrift 10s ease-in-out infinite alternate;transform-origin:top left;mix-blend-mode:screen
+}
+.memory-garden .mem:after,.farm4:after{z-index:1;opacity:.85}
+.speechMode .exStage.ex-orbit:before,.speechMode .exStage.ex-fire:before{background:radial-gradient(ellipse at 42% 32%,#acf2ff20,transparent 58%);animation-duration:4s}
+.speechMode .ob:after,.fire63:not(.exBugs):after,.ex-orbit:after,.ex-fire:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 15% 23%,#fff6b8 0 .11cqw,transparent .32cqw),radial-gradient(circle at 28% 30%,#fffccabb 0 .15cqw,transparent .34cqw),radial-gradient(circle at 74% 14%,#fffcad 0 .16cqw,transparent .38cqw),radial-gradient(circle at 82% 69%,#fff8db 0 .11cqw,transparent .25cqw),radial-gradient(circle at 8% 32%,#fffcdc 0 .18cqw,transparent .38cqw);
+ animation:sixGlow 3.2s ease-in-out infinite alternate}
+.speechMode .echo4 .ec-isle:after,.speechMode .exIsle:after{content:"";position:absolute;left:0;right:0;height:39%;bottom:-12%;border-radius:100%;border:.18cqw solid #ecffff9c;animation:wave6 3.5s ease-out infinite;pointer-events:none}
+.speechMode .echo4 .ec-i1:after,.speechMode .exIsle1:after{animation-delay:-1.7s}
+.speechMode .exRail .exLoco{animation:exBreath 1.5s ease-in-out infinite}.speechMode .exRail .exCar:last-child{display:block;position:relative;opacity:0;width:0;padding:0;transition:.45s}.speechMode .two .exRail .exCar:last-child{opacity:1;width:28%;padding:1.35cqw 0 1.5cqw}
+.speechMode .exStage .exStar{animation:star6 1.65s ease-in-out infinite alternate}
+.speechMode .ex-stage[hidden]{display:none}
+.speechMode #next{background:var(--card);color:var(--ink)}.speechMode #prev{background:var(--card);color:var(--ink)}
+.speechMode .exPause>:not(.exStage){visibility:hidden}
+.speechMode #good{white-space:nowrap}.speechMode .occasional{margin:0 10px}
+.speechMode .exWords{font-weight:750}.speechMode .exWords small{font-weight:800}
+body.memory-garden #hints.btn{display:inline-flex!important;align-items:center;justify-content:center}
+.memory-garden .mem .mem-word{font-size:2.1cqw!important}
+.speechMode .ec-tools .ec-wait{font-size:1.95cqw}
+.speechMode .exStage .exBear{height:53%}.speechMode .ex-echo .exBear{height:48%}
+.speechMode .exStage.ex-train .exRail{bottom:32%}
+.speechMode .exActor img{filter:drop-shadow(0 .55cqw .38cqw #41201240)}
+.speechMode .ob .ob-ship.thrust:after{content:"";position:absolute;top:82%;left:30%;height:100%;width:40%;z-index:-1;background:linear-gradient(white,#ffea6e,#ffb73355,transparent);filter:blur(.5cqw);clip-path:polygon(0 0,100% 0,50% 100%);animation:exFire .13s infinite alternate}
+.speechMode .zp61 .zp-prompt{width:72%;left:14%}.speechMode .zp61 .zp-paper small{font-size:1.83cqw}
+.speechMode .tr64 .tr64ticket span{white-space:normal}
+@keyframes rayDrift{from{transform:skewX(-3deg) translateX(-4%);opacity:.65}to{transform:skewX(5deg) translateX(3%);opacity:1}}
+@keyframes wave6{from{scale:.82;opacity:0}25%{opacity:.68}to{scale:1.45;opacity:0}}
+@keyframes sixGlow{from{opacity:.3;translate:0 .6cqw}to{opacity:1;translate:1.2cqw -1cqw}}
+@keyframes star6{from{scale:.96;rotate:-6deg}to{scale:1.08;rotate:7deg}}
+@keyframes exFire{from{scale:1 .8}to{scale:1 1.1}}
+@media (max-width:760px){.speechMode .ctrl #prev,.speechMode .ctrl #next{padding-inline:6px}.speechMode .tools{gap:4px}}
+@media (prefers-reduced-motion:reduce){.speechMode .exStage:before,.speechMode .tr64:before,.speechMode .zp61:before,.speechMode .echo4:before,.memory-garden .mem:after,.farm4:after{animation:none}}
+.speechMode .exWords .exClick{display:inline-block;background:linear-gradient(#3d976e,#267857);box-shadow:0 .36cqw #165a41;color:white;margin:.6cqw auto 0;border-radius:4cqw;padding:.8cqw 2cqw;position:relative;font-size:2cqw;animation:exPress6 .62s .42s ease-in-out}
+.speechMode .exClick i{position:absolute;right:.8cqw;bottom:2%;height:2.6cqw;width:2.6cqw;border:solid .38cqw white;background:#fff9b850;border-radius:50%;opacity:0;animation:exPulse6 .62s .48s}
+.speechMode .exTwice .exClick,.speechMode .exTwice .exClick i{animation-iteration-count:2}
+.speechMode .exSelected{filter:drop-shadow(0 0 1.2cqw #fff460);scale:1.04}
+.speechMode #pos:empty{display:none!important}.speechMode .mcard .sixHear{font-size:15px;display:inline-flex;align-items:center;margin-bottom:12px;padding:8px 18px;background:#dff1e3;color:#235942}
+.speechMode .mcard .sixHear[aria-pressed=true]{color:white;background:#2c805e}
+.speechMode .exWords.exPress{padding:1cqw 2.8cqw}
+.speechMode .exStage.paused *{animation-play-state:paused!important}
+.speechMode .exWords.exPress small{font-size:1.83cqw}
+@keyframes exPress6{45%{translate:0 .4cqw;scale:.96;box-shadow:none}}
+@keyframes exPulse6{0%{opacity:0;scale:.2}20%{opacity:1}to{scale:2;opacity:0}}

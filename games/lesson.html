@@ -712,7 +712,7 @@ body.gxl .stage{min-width:0}
 <link rel="preload" as="image" href="assets/sprite_pike_awake.webp">
 <link rel="preload" as="image" href="assets/sprite_pike_sleep.webp">
 <link rel="preload" as="image" href="assets/sprite_pike_talk.webp">
-<!--seo-->
+<style>.speechMode #author{display:none!important}.speechMode .sc60 .scSettings button[aria-pressed=true]{background:#267556;color:white}.speechMode .ob-path div:not(.hit) img{filter:drop-shadow(0 0 1.35cqw #ffe06d) drop-shadow(0 .55cqw .4cqw #52256699)}.speechMode .ob header{display:block;height:auto;z-index:2}.speechMode .ob section{top:10%}.speechMode .ob button{margin:.44cqw}.speechMode .ob section p{margin:1cqw 0}.speechMode .ob section footer{margin-top:1cqw}@media(orientation:portrait){.speechMode .lesson{display:flex!important}.speechMode .lesson .n{display:none!important}.speechMode .work:after{content:"Поверните телефон для крупного кадра";font:600 14px system-ui;position:fixed;bottom:12vh;width:100%;text-align:center;left:0;color:#745b46}}</style><!--seo-->
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <meta name="yandex-verification" content="fa10f2d1a342b924" />
@@ -853,7 +853,7 @@ body.gxl .stage{min-width:0}
 <script src="etochto.js?v=20261225b"></script>
 <link rel="stylesheet" href="kto.css?v=20261225b">
 <script src="set_kto.js"></script>
-<script src="kto.js?v=20261225b"></script>
+<script src="kto.js?v=20261225b"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226e"><script src="echo.js?v=20261226e"></script><link rel="stylesheet" href="suitcase.css?v=20261226e"><script src="suitcase.js?v=20261226e"></script><link rel="stylesheet" href="post.css?v=20261226e"><script src="post.js?v=20261226e"></script><link rel="stylesheet" href="orbit.css?v=20261226e"><script src="orbit.js?v=20261226e"></script><link rel="stylesheet" href="guide.css?v=20261226e"><script src="guides.js?v=20261226e"></script><script src="lips.js?v=20261226e"></script><script src="example.js?v=20261226e"></script><script src="speech4.js?v=20261226e"></script>
 <script>
 /* ============ Данные ============ */
 const PICS_ALL = [
@@ -1279,6 +1279,7 @@ const LTITLE=["Занятие 1: рассказываем по картинка�
 const LAIM=["связный рассказ, предлоги, грамматику и умение отвечать на вопросы","предлоги «в», «на», «под», «за», «около» в игре с мячиком","последовательность действий и цельный рассказ: туалет и гигиена","звукоподражания и первые слова: слушаем, повторяем, пробуем сами","дыхание и голос: длинный выдох, гудение","слоговую структуру: от односложных слов до слов со стечением согласных","голос: говорим любой звук, и зверёк оживает","произнесение гласных, слогов и цепочек: логопед показывает, ребёнок повторяет","внимание, память и чёткое произнесение слов по слогам","просьбу: помогаем попросить «дай»","слуховое внимание: узнаём бытовые звуки","предлоги, падежи и связный рассказ: один день Оли в детском саду","род, число и падежи: чья это вещь и кому её отдадим","эмоции и их причины: называем, объясняем и ищем, что сказать","понимание бытовых ситуаций: находим, что не так, объясняем и исправляем","описание предмета по плану и устный рассказ: кто это, какой, что есть, где живёт, что делает","местоимения он и она: у него, у неё","единственное и множественное число существительных","понимание речи и словарь: что для чего нужно","связную речь: кто что делает, полные предложения","знакомство: рассказ о себе, ответы на вопросы и умение самому задавать вопросы",...NG.aims,...PK.aims];
 const keepIdx=PICS_ALL.map((p,i)=>i).filter(i=>grp(PICS_ALL[i])===LESSON);
 const PICS=keepIdx.map(i=>PICS_ALL[i]), INFO=keepIdx.map(i=>PICS_ALL[i].info||INFO_ALL[i]);
+if(PICS[0]?.kind==="speech4"){document.body.classList.add("speechMode");const r=document.createElement("button");r.id="restartSix";r.className="btn";r.textContent="↻ Сначала";r.onclick=()=>go(0);document.querySelector(".tools").prepend(r);const v=document.createElement("button");v.className="btn";v.id="readAloud";r.after(v);document.querySelector(".brand a").href="/games/?practice=1#info";}
 document.title=LTITLE[LESSON]+" — Запуск речи";
 if(PICS[0]?.t==="oy-smotri"){
   document.title="Ой, смотри! — Развитие речи";
@@ -1851,7 +1852,7 @@ const slides=PICS.map(p=>{
   if(p.kind==="memory"){ tilt.appendChild(s); makeMemory(s,p); return s; }
   if(p.kind==="gx"){ tilt.appendChild(s); makeGX(s,p); return s; }
   if(p.kind==="ng"){ tilt.appendChild(s); NG.make(s,p); return s; }
-  if(p.kind==="pike"){ tilt.appendChild(s); PK.make(s,p); return s; }
+  if(p.kind==="speech4"){tilt.appendChild(s);s.innerHTML='<div class="speech4"></div>';return s} if(p.kind==="pike"){ tilt.appendChild(s); PK.make(s,p); return s; }
   if(p.kind==="gym"){ tilt.appendChild(s); GYM.make(s,p); return s; }
   if(p.kind==="story"){ tilt.appendChild(s); s.innerHTML=`<div class="story">${p.slides.map((x,i)=>`<img class="sl ${i===0?"on":""}" src="${x.img}" alt="Кадр ${i+1}" draggable="false">`).join("")}</div>`; return s; }
   s.innerHTML=`<div class="zoom"><img src="${p.file}" alt="${p.title}" draggable="false"><div class="fxl"></div><div class="hov"></div><div class="focus"></div></div>`;
@@ -2237,7 +2238,7 @@ function fit(){
   frame.style.width=Math.floor(W)+"px"; frame.style.height=Math.floor(H)+"px";
   applyView();
 }
-function applyView(){
+function applyView(){if(PICS[cur].kind==="speech4")return;
   const p=PICS[cur], s=slides[cur], zoom=s.querySelector(".zoom"), focus=s.querySelector(".focus");
   if(p.kind==="sounds"){
     const N=p.animals.length, grid=s.querySelector(".snd"), big=s.querySelector(".bigc"), showBig=(sub>=1&&sub<=N);
@@ -2258,7 +2259,7 @@ function applyView(){
 
 /* панель вопросов: всегда про то, что сейчас на экране */
 const doneQ=new Set();
-function renderSide(){
+function renderSide(){if(PICS[cur].kind==="speech4")return;
   const p=PICS[cur], d=INFO[cur], n=nPanels(cur);
   if(p.kind==="gx"){ gxSide(); return; }
   if(p.kind==="ng"){ NG.side(); return; }
@@ -2471,8 +2472,8 @@ function go(i,s,quiet){
 }
 function setSub(s){ sub=s; applyView(); updateUI(); onEnter(); if(PICS[cur].kind!=="sounds") (s>0?SFX.panel():SFX.all()); }
 /* единая логика «дальше / назад» — по порядку занятия */
-function next(){ const o=orderOf(cur), ix=o.indexOf(sub); if(ix<o.length-1) setSub(o[ix+1]); else if(cur<PICS.length-1) go(cur+1); else showFinale(); }
-function onEnter(){
+function next(){if(PICS[cur].kind==="speech4")return; const o=orderOf(cur), ix=o.indexOf(sub); if(ix<o.length-1) setSub(o[ix+1]); else if(cur<PICS.length-1) go(cur+1); else showFinale(); }
+function onEnter(){if(PICS[cur].kind==="speech4")return runSpeech(PICS[cur]);
   const p=PICS[cur]; if(p.kind!=="blow"&&p.kind!=="voice") stopMic(); chainStop(); NG.stop(); PK.stop(); GYM.stop(); if(p.kind==="gym"){ GYM.enter(); return; } if(p.kind==="ng"){ NG.render(); return; } if(p.kind==="pike"){ PK.enter(); return; } if(p.kind==="gx"){ gxRender(); return; } if(p.kind==="want"){ wantRender(); return; } if(p.kind==="hear"){ hearStart(); return; } if(p.kind==="chain"){ chainRender(); return; } if(p.kind==="syll"){ sylRender(); return; } if(p.kind!=="sounds") return;
   const N=p.animals.length, big=slides[cur].querySelector(".bigc");
   if(sub>=1&&sub<=N){ quiz=null; playAnimal(p.animals[sub-1].k); big.classList.remove("say"); void big.offsetWidth; big.classList.add("say"); setTimeout(()=>big.classList.remove("say"),2600); }
@@ -2550,9 +2551,9 @@ frame.addEventListener("pointerleave",()=>{ tilt.style.transform=""; slides.forE
 /* ============ Приветствие и план занятия ============ */
 const modal=$("modal");
 function openModal(html){ $("mcard").innerHTML=html; modal.classList.add("show"); }
-function closeModal(){ modal.classList.remove("show"); }
+function closeModal(){ modal.classList.remove("show");window.resumeSpeech?.(); }
 const dotsHtml=(n,i)=>`<div class="mstep">${Array.from({length:n},(_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`;
-function showWelcome(s=0){
+function showWelcome(s=0){if(PICS[cur].kind==="speech4")return window.showSpeechHelp?.();
   const MOB=matchMedia("(max-width:700px)").matches; if(MOB&&s===1) s=2;
   const pages=[
    `<div class="nbox"><img class="nimg" src="assets/narrator_wave.png" alt="Александра"><div class="nsay">Привет! Меня зовут <b>Александра Карачинцева</b>. Я поведенческий аналитик, специалист по запуску речи и психолог. Я буду рядом на этом занятии и подскажу, о чём спросить.</div></div>
@@ -2589,6 +2590,7 @@ function showWelcome(s=0){
 /* ============ Клавиатура и прочее ============ */
 addEventListener("keydown",e=>{
   if(modal.classList.contains("show")){ if(e.key==="Escape") closeModal(); return; }
+  if(PICS[cur].kind==="speech4"&&!["g","q","m","h","f","?"].includes(e.key.toLowerCase()))return;
   if(e.ctrlKey||e.metaKey||e.altKey) return;
   const k=e.key;
   if(k==="ArrowRight"||k===" "||k==="Enter"||k==="PageDown"){ e.preventDefault(); next(); }
@@ -2622,7 +2624,7 @@ document.addEventListener("click",e=>{ if(!au.contains(e.target)&&au.classList.c
 addEventListener("resize",fit);
 if("ResizeObserver" in window) new ResizeObserver(fit).observe($("stage"));
 setFx(fxOn);
-slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym","pike"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
+slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym","pike","speech4"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
 let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; localStorage.setItem("w3_"+LESSON,"1"); }catch(e){}
 /* описание игры теперь на странице игры (/games/<slug>/); окно приветствия открывается кнопкой ? */
 </script>
@@ -2668,7 +2670,7 @@ let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; loca
 <script src="/platform/today_run.js"></script>
 <script src="/platform/after_try.js"></script>
 <script src="/platform/bigscreen.js"></script>
-<script>window.IGL_NAMES={"56": "По щучьему велению", "54": "Птичка за голосом", "48": "Тянем-потянем", "47": "Повторюшка", "40": "Разбуди робота", "35": "Новогодняя комната", "11": "Что звучит?", "5": "Дуем и плывём", "7": "Голосовой зверёк", "4": "Кто как говорит: ферма", "10": "Хочу!", "22": "Повтори за мной", "23": "Раз, два, три… пауза!", "24": "Съедобное — несъедобное", "25": "Найди такой же", "58": "Кто это? Что это?", "57": "Это что? Что там?", "51": "Что дать Мишке?", "53": "Автомойка", "45": "Составь предложение", "41": "Командир робота", "37": "Мешки Деда Мороза", "39": "Нарядим ёлку", "32": "Разминка для язычка", "33": "Артикуляционная гимнастика", "9": "Найди пару", "6": "Слоговая структура слова", "8": "Звуки и слоги: логопед показывает", "26": "Первые слова", "27": "Ку-ку! Кто там?", "28": "Ой! Бах! Ням!", "29": "Барабанчик", "30": "Договори словечко", "31": "Первая фраза", "50": "Ой, смотри!", "52": "Куда поехала машина?", "49": "Для чего это нужно?", "42": "Расскажи про робота", "43": "Котёнок-шалун", "46": "Он или она?", "44": "Много чего?", "36": "Поймай снежинку", "38": "Великан и гном", "34": "Дорожка к ёлке", "2": "Где мячик?", "1": "Рассказываем по картинкам", "3": "Туалетные дела Тёмы", "12": "Один день в детском саду", "13": "Чья вещь? Кому отдадим?", "14": "Кто что чувствует?", "15": "Что здесь не так?", "16": "Расскажи по картинке", "17": "У него или у неё?", "18": "Один — много", "19": "Выбери правильную картинку", "20": "Кто что делает?", "21": "Давай познакомимся!", "55": "Какой?"};</script>
+<script>window.IGL_NAMES={"56": "По щучьему велению", "54": "Птичка за голосом", "48": "Тянем-потянем", "47": "Повторюшка", "40": "Разбуди робота", "35": "Новогодняя комната", "11": "Что звучит?", "5": "Дуем и плывём", "7": "Голосовой зверёк", "4": "Кто как говорит: ферма", "10": "Хочу!", "22": "Повтори за мной", "23": "Раз, два, три… пауза!", "24": "Съедобное — несъедобное", "25": "Найди такой же", "58": "Кто это? Что это?", "57": "Это что? Что там?", "51": "Что дать Мишке?", "53": "Автомойка", "45": "Составь предложение", "41": "Командир робота", "37": "Мешки Деда Мороза", "39": "Нарядим ёлку", "32": "Разминка для язычка", "33": "Артикуляционная гимнастика", "9": "Найди пару", "6": "Слоговая структура слова", "8": "Звуки и слоги: логопед показывает", "26": "Первые слова", "27": "Ку-ку! Кто там?", "28": "Ой! Бах! Ням!", "29": "Барабанчик", "30": "Договори словечко", "31": "Первая фраза", "59": "Острова эха", "62": "Ракета на старте", "50": "Ой, смотри!", "52": "Куда поехала машина?", "49": "Для чего это нужно?", "42": "Расскажи про робота", "43": "Котёнок-шалун", "46": "Он или она?", "44": "Много чего?", "36": "Поймай снежинку", "38": "Великан и гном", "34": "Дорожка к ёлке", "2": "Где мячик?", "1": "Рассказываем по картинкам", "3": "Туалетные дела Тёмы", "12": "Один день в детском саду", "13": "Чья вещь? Кому отдадим?", "14": "Кто что чувствует?", "15": "Что здесь не так?", "16": "Расскажи по картинке", "17": "У него или у неё?", "18": "Один — много", "19": "Выбери правильную картинку", "20": "Кто что делает?", "21": "Давай познакомимся!", "55": "Какой?", "60": "Секреты чемодана", "61": "Звуковой почтальон"};</script>
 <script src="/platform/track.js"></script>
 </body>
 </html>
