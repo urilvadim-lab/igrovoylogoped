@@ -100,3 +100,6 @@ body.memory-garden #hints.btn{display:inline-flex!important;align-items:center;j
 .speechMode .exWords.exPress small{font-size:1.83cqw}
 @keyframes exPress6{45%{translate:0 .4cqw;scale:.96;box-shadow:none}}
 @keyframes exPulse6{0%{opacity:0;scale:.2}20%{opacity:1}to{scale:2;opacity:0}}
+
+.speechMode .ux-tip.above{display:none}
+.speechMode .tr64demo .tr64coach b{font:900 5.35cqw/1 Nunito,system-ui;color:var(--rim)}

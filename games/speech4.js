@@ -1,15 +1,16 @@
 let disposeSpeech=()=>{};
 for(const d of GUIDES){
- const game=SpeechGames[d.key]; if(!game) continue; const g=21+NG.groups.length;
+ const game=SpeechGames[d.key],g=21+NG.groups.length;
  NG.groups.push({name:d.title});NG.titles.push(d.title);NG.aims.push(d.short);
  NG.plans.push([['Пример',d.cue],['Ваша очередь',d.hint]]);
- NG.pics.push({kind:'speech4',g,game,d,wide:true,title:d.title,level:d.short,thumb:game.thumb,alpha:true,info:{skill:d.what,say:d.hint}});
+ NG.pics.push({kind:'speech4',g,game,d,wide:true,title:d.title,level:d.short,thumb:'cover'+d.key+'.jpg',alpha:true,info:{skill:d.what,say:d.hint}});
 }
 function runSpeech(p){
  disposeSpeech();
  const r=slides[cur].querySelector('.speech4'),d=p.d,key=d.key;
  r.replaceChildren();r.onclick=null;
  let scene=null,clean=[],active=false,expert=false,speaking=true,feedbackUntil=0,ended=false,progress='';
+ const about='/games/'+{"echo":"ostrova-eha","suitcase":"sekrety-chemodana","post":"zvukovoy-pochtalon","orbit":"raketa-na-starte","fire":"svetlyachki-v-lesu","train":"slova-na-relsah"}[key]+'/';
  const configs=['echo','suitcase','post','orbit'].includes(key);
  try{speaking=localStorage.getItem('guideAudio')!=='0'}catch{}
  const voice=$('readAloud'),nav=$('next'),prevBtn=$('prev'),hints=$('hints');
@@ -18,7 +19,7 @@ function runSpeech(p){
  function closeScene(){scene?.stop();scene=null;if(active){r.firstElementChild?.removeAttribute('inert');r.classList.remove('exPause')}}
  function reset(){stopTip();closeScene();clean.splice(0).forEach(f=>f());active=false;r.replaceChildren();r.onclick=null}
  disposeSpeech=reset;
- function status(i,n){const limit=window.IGL_GATE?window.IGL_GATE.free:1;if(i>limit&&window.IGL_GATE&&typeof window.IGL_GATE.show==='function'){window.IGL_GATE.show();return}progress=i+' из '+n;if(!scene)$('pos').textContent=progress}
+ function status(i,n){const gate=window.IGL_GATE;if(gate&&i>gate.free&&typeof gate.show==='function'){gate.show();return false}progress=i+' из '+n;if(!scene)$('pos').textContent=progress}
  function sync(){
   $('pos').textContent=scene?'':progress||'Игра';
   $('ttl').textContent=d.title;$('lvl').textContent=scene?'Пример с Мишей':d.short;
@@ -90,9 +91,9 @@ function runSpeech(p){
  $('help').onclick=hints.onclick=help;
  $('good').onclick=()=>{feedbackUntil=performance.now()+2400;burst()};
  $('restartSix').onclick=()=>{reset();example(false)};
- prevBtn.onclick=()=>{if(scene)location.href='/games/'+key+'/';else example(true)};
- nav.onclick=()=>{if(scene&&active)play();else if(configs)begin(true);else if(scene)begin(false);else location.href='/games/'+key+'/'};
- dots.innerHTML='<button class="thumb" title="Пример" aria-label="Пример"><img class="alpha" src="assets/adjkids/adj_misha.webp" alt=""></button><button class="thumb" title="Играть" aria-label="Играть"><img src="'+(p.game.cover||('cover'+key+'.jpg'))+'" alt=""></button>';
+ prevBtn.onclick=()=>{if(scene)location.href=about;else example(true)};
+ nav.onclick=()=>{if(scene&&active)play();else if(configs)begin(true);else if(scene)begin(false);else location.href=about};
+ dots.innerHTML='<button class="thumb" title="Пример" aria-label="Пример"><img class="alpha" src="assets/adjkids/adj_misha.webp" alt=""></button><button class="thumb" title="Играть" aria-label="Играть"><img src="cover'+key+'.jpg" alt=""></button>';
  dots.firstChild.onclick=()=>example(true);dots.lastChild.onclick=()=>{if(scene&&active)play();else begin(false)};
  example(false);
  if(location.search.includes('mode=expert'))begin(true);
@@ -100,6 +101,7 @@ function runSpeech(p){
 }
 
 function animateSpeech(root,key,clean){
+ if(key==='fire'||key==='train')return;
  const c=document.createElement('canvas'),g=c.getContext('2d');
  c.width=1280;c.height=720;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:'+(key==='echo'?1:12);root.append(c);
  const particles=Array.from({length:42},(_,i)=>[Math.random(),Math.random(),Math.random()*6.28,i]);

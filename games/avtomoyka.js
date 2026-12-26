@@ -585,9 +585,10 @@
   engine.order = item => item.t === tag ? [0] : previous.order(item);
   engine.pos = item => item.t === tag ? "Автомойка, шаг " + item.number + " из " + item.total : previous.pos(item);
 
-  if (!window.__amFxLoopStarted) {
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!PICS.some(item => item.t === tag) || window.__amFxLoopStarted) return;
     window.__amFxLoopStarted = true;
     fxLast = performance.now();
     requestAnimationFrame(fxLoop);
-  }
+  }, {once:true});
 })();

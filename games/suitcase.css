@@ -15,12 +15,10 @@
 .sc60 .scCaseOpen,.sc60 .scCaseClosed{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .55s,filter .55s}
 .sc60 .scCaseOpen{z-index:0}
 .sc60 .scCaseClosed{z-index:3;opacity:0}
-.sc60 .scGallery{position:absolute;z-index:2;left:12%;right:12%;top:41%;height:38%;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:0 .7cqw;clip-path:polygon(5% 0,95% 0,100% 75%,0 75%);opacity:1;transition:opacity .35s;pointer-events:none}
-.sc60 .scPackSlot{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:visible}
-.sc60 .scPackedItem{width:94%;height:92%;object-fit:contain;filter:drop-shadow(0 .34cqw .22cqw #173e35a8) saturate(1.05);animation:scItemLand .38s cubic-bezier(.2,.8,.2,1) both}
-.sc60 .scPackSlot:nth-child(-n+3) .scPackedItem{transform:scale(.72) rotate(-2deg)}
-.sc60 .scPackSlot:nth-child(n+4):nth-child(-n+6) .scPackedItem{transform:scale(.84) rotate(1deg)}
-.sc60 .scPackSlot:nth-child(n+7) .scPackedItem{transform:scale(.96) rotate(-1deg)}
+.sc60 .scGallery{position:absolute;z-index:2;left:22%;right:25%;top:45.7%;height:21%;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(5,minmax(0,1fr));transform:rotate(-4.75deg) skewX(9deg);opacity:1;transition:opacity .35s;pointer-events:none}
+.sc60 .scPackSlot{position:relative;min-width:0;min-height:0;transform:skewX(-9deg)}
+.sc60 .scPackSlot:nth-child(n+6){translate:50% 0}
+.sc60 .scPackedItem{position:absolute;inset:0;margin:auto;width:95%;height:97%;object-fit:contain;filter:drop-shadow(0 .31cqw .19cqw #173e35a8) saturate(1.05);animation:scItemLand .38s cubic-bezier(.2,.8,.2,1) both}
 .sc60.scClosing .scCaseOpen,.sc60.scClosed .scCaseOpen{opacity:0}
 .sc60.scClosing .scCaseClosed,.sc60.scClosed .scCaseClosed{opacity:1}
 .sc60.scClosing .scGallery,.sc60.scClosed .scGallery{opacity:0}
@@ -40,7 +38,7 @@
 .sc60 .scButtons{position:absolute;bottom:5%;width:100%;display:flex;justify-content:center;gap:1.4cqw;font-size:2.2cqw;transition:opacity .2s}
 .sc60.scPacking .scButtons{opacity:.55;pointer-events:none}
 .sc60 .scButtons button{padding-inline:3cqw}
-.sc60 .scCard{position:absolute;left:34%;width:32%;height:54%;top:22%;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 20%,#fffefa 0%,#fbf2df 72%,#f0dfc0 100%);border:.22cqw solid #fffdf6;border-radius:3.5cqw;box-shadow:0 .65cqw #d9c49b,0 1.5cqw 2.8cqw #73491a36;outline:.15cqw solid #d5b66e;outline-offset:.25cqw;animation:scShow .58s both;overflow:hidden}
+.sc60 .scCard{position:absolute;left:30%;width:29%;height:50%;top:23%;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 20%,#fffefa 0%,#fbf2df 72%,#f0dfc0 100%);border:.22cqw solid #fffdf6;border-radius:3.5cqw;box-shadow:0 .65cqw #d9c49b,0 1.5cqw 2.8cqw #73491a36;outline:.15cqw solid #d5b66e;outline-offset:.25cqw;animation:scShow .58s both;overflow:hidden}
 .sc60 .scCard:before{content:"";position:absolute;inset:.8cqw;border:.14cqw solid #d6bd8b66;border-radius:2.6cqw;pointer-events:none}
 .sc60 .scCard:after{content:"";position:absolute;top:4%;right:5%;width:2.3cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 20%,#edcb77 23% 38%,#fff5cf 41% 48%,transparent 53%);filter:drop-shadow(0 .15cqw .2cqw #8a693b44);pointer-events:none}
 .sc60 .scCard img{position:absolute;width:78%;height:78%;filter:drop-shadow(0 .65cqw .4cqw #89441028);animation:scFloat 3s infinite ease-in-out}

@@ -60,10 +60,10 @@ mount(root,api){
   flying.onfinish=land;
   function land(){
    if(!stage.isConnected)return;
-   slot.replaceChildren(img(item[1],'scPackedItem'));ghost.remove();flying=null;stage.classList.remove('scPacking');stage.classList.add('scLanding');api.fx('drop');idx++;
+   const packed=art.cloneNode(false);packed.className='scPackedItem';slot.replaceChildren(packed);ghost.remove();flying=null;stage.classList.remove('scPacking');stage.classList.add('scLanding');api.fx('drop');idx++;
    if(idx===list.length){
-    stage.classList.add('scClosing');api.fx('win');
-    timer=setTimeout(()=>{stage.classList.add('scClosed');timer=setTimeout(()=>api.finish(),850)},560)
+    api.fx('win');timer=setTimeout(()=>{stage.classList.add('scClosing');
+    timer=setTimeout(()=>{stage.classList.add('scClosed');timer=setTimeout(()=>api.finish(),850)},560)},1250)
    }else timer=setTimeout(round,480)
   }
  } stage.onclick=e=>{
