@@ -9,10 +9,10 @@ async function boot(){
  window.diaryLogin=next=>{sessionStorage.setItem('iglReturn',next);location.assign('/games/kabinet/#diary-login')}
  if(!login?.token||!login.email){
   const next=location.hash.slice(1)
-  if(['cab','today','resume'].includes(next))return diaryLogin(next)
+  if(['cab','today','resume','teacher'].includes(next))return diaryLogin(next)
   window.diaryStore={getItem:()=>null,setItem(){},removeItem(){}}
   window.diaryDraft={getItem:()=>sessionStorage.getItem('iglGuest'),setItem:(_,v)=>sessionStorage.setItem('iglGuest',v),removeItem:()=>sessionStorage.removeItem('iglGuest')}
-  const s=document.createElement('script');s.src='account.js';document.body.append(s);return
+  const s=document.createElement('script');s.src='/start/account.js?v=day28';document.body.append(s);return
  }
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
  const key='diary:v1:'+id
@@ -29,7 +29,7 @@ async function boot(){
    if(target!==version)return
    if(localStorage.getItem(key)===JSON.stringify(data))localStorage.removeItem(key)
    status.textContent='Дневники сохранены';return true
-  }).catch(e=>{status.textContent='Изменения остались на устройстве. '+e.message;return false})
+  }).catch(e=>{status.textContent='Дневник сохранён только на этом устройстве. Можно продолжать занятие. '+e.message;return false})
  }
  function changed(){
   version++
@@ -38,7 +38,7 @@ async function boot(){
   clearTimeout(timer)
   timer=setTimeout(flush,450)
  }
- if(previous&&JSON.stringify(previous)!==JSON.stringify(data)){
+ if(previous&&!Object.keys(data).length){data=previous;changed()}else if(previous&&JSON.stringify(previous)!==JSON.stringify(data)){
   status.textContent='На устройстве есть несохранённые изменения. Выберите версию для продолжения. Обе копии останутся на этом устройстве.'
   for(const [text,local] of [['С этого устройства',true],['С сервера',false]]){
    const b=document.createElement('button')
@@ -52,7 +52,7 @@ async function boot(){
   }
   return
  }
- if(previous)localStorage.removeItem(key)
+ if(previous&&!version)localStorage.removeItem(key)
  if(!data.iglFamily7?.length&&!data.iglTeacher10?.length){
   const legacy=Object.fromEntries(Object.keys(localStorage).filter(valid).map(k=>[k,JSON.parse(localStorage.getItem(k))]))
   if((legacy.iglFamily7?.length||legacy.iglTeacher10?.length)&&confirm('Перенести прежние профили детей и учеников в этот аккаунт? Подтвердите, что все записи принадлежат вам.')){
@@ -87,7 +87,7 @@ async function boot(){
   addEventListener('storage',e=>{if(!e.key||session()?.token!==login.token||session()?.email!==login.email)location.reload()})
   addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);flush()}})
   const s=document.createElement('script')
-  s.src='account.js'
+  s.src='/start/account.js?v=day28'
   document.body.append(s)
  }
 }
