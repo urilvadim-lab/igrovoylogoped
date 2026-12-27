@@ -346,7 +346,7 @@ function index(id){return kids.findIndex(p=>p.at(-1).id===id)}
 function commit(){if(!window.diaryUser)return diaryLogin('resume');if(state.sample){home();return}let next=clone(current()),i=next.findIndex(p=>p.at(-1).id===state.id),s=clone(state)
 if(i===-1){i=next.length;next.push([])}
 if(!next[i].some(z=>z.run===s.run)){s.date=date();s.start=Date.now();s.log=[];s.days={};makeDay(s);next[i].push(s)}
-writeKids(next,()=>{ready=false;stack=[];try{diaryDraft.removeItem(storeKey)}catch{}day(i);offerPlan(false)},commit)}
+writeKids(next,()=>{ready=false;stack=[];try{diaryDraft.removeItem(storeKey)}catch{}bindFirstGame(s.run);day(i)},commit)}
 const awards11=['hands','bulb','target','gift'].map(k=>'img/ic_'+k+'.webp')
 function workshop(s){
  const total=uniq(s.log.filter(v=>v.n!==3).map(v=>v.date)).length
@@ -361,6 +361,7 @@ ready=false;stack=[];step='day';let s=kids[i]?.at(-1);if(!s)return cab()
 try{diaryStore.setItem(storeKey+'Last',JSON.stringify(s.id))}catch{}
 if(!s.days[date()]||s.days[date()].today.some(m=>!m.id)){let next=clone(current()),j=next.findIndex(p=>p.at(-1).id===s.id);if(j<0)return cab();makeDay(next[j].at(-1));return writeKids(next,()=>day(j),()=>day(i))}
 state=s;let d=makeDay(s),done=d.today.filter(m=>finished(s,m)).length
+if(done)afterFirstGame(s.run)
 page('Занятие на сегодня · '+s.name,'День '+d.number+(done===d.today.length?' · Занятие завершено':' · Поиграем вместе?'),'<div class="row"><p>'+goalLine(s)+'</p><b>'+done+' из '+d.today.length+' пройдено</b></div><div class="rail"><i style="width:'+100*done/d.today.length+'%"></i></div><div class="taskgrid">'+d.today.map((m,j)=>card7(m,j,s)).join('')+'</div><small>'+(hosted?'Если игра не отмечает результат автоматически, нажмите «Задание выполнено» в игре.':'В автономной версии выполните задание вместе и завершите его на экране. Связь с игровым движком доступна в локальной сборке.')+'</small>'+workshop({...s,log:allLogs(kids[i])}),[go('Посмотреть продолжение',()=>more(i)),btn('Дневник',()=>profilePage(i),'one')])
 }
 function finished(s,m){return s.log.some(x=>x.date===date()&&x.task===m.key&&x.n!==3)}
@@ -560,21 +561,39 @@ if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(nu
 else if(location.hash==='#family18'){state=start();ready=true;enter('years')}
 else if(location.hash==='#teacher'){if(!saveAfterLogin())teacher()}
 else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);if(draft())resume();else{state=start();ready=true;enter('role')}}else home()
+function bindFirstGame(run){
+ const k='iglWelcomeOffer'
+ const item=JSON.parse(sessionStorage.getItem(k)||'null')
+ if(item&&item.email===read('localStorage','igl_cab')?.email){
+  item.run=run
+  sessionStorage.setItem(k,JSON.stringify(item))
+ }
+}
+var afterGameTimer
+function afterFirstGame(run){
+ const item=JSON.parse(sessionStorage.getItem('iglWelcomeOffer')||'null')
+ if(!item||item.run!==run)return
+ clearTimeout(afterGameTimer)
+ afterGameTimer=setTimeout(()=>{
+  if(step==='day'&&state.run===run&&!document.hidden)offerPlan(false)
+ },1300)
+}
 async function offerPlan(pro){
  const k='iglWelcomeOffer'
  const item=JSON.parse(sessionStorage.getItem(k)||'null')
- if(!item||!window.diaryUser)return
+ if(!item||!window.diaryUser||returning18()||(!pro&&item.run!==state.run))return
  const owner=window.diaryUser
  sessionStorage.removeItem(k)
  const old=step
- if(item.email!==read('localStorage','igl_cab')?.email||Date.now()-item.at>15*60000||localStorage.getItem('welcomeSeen:'+owner))return
+ if(item.email!==read('localStorage','igl_cab')?.email||Date.now()-item.at>60*60000||localStorage.getItem('welcomeSeen:'+owner))return
  if(!await window.diaryFlush()||step!==old||document.querySelector('.welcomeOffer'))return
  const dlg=document.createElement('dialog')
  dlg.className='welcomeOffer'
  dlg.setAttribute('aria-labelledby','offerTitle')
- dlg.innerHTML='<small>'+(pro?'Занятие сохранено':'План сохранён')+'</small><h2 id="offerTitle">Откройте все игры</h2><p>'+(pro?'Проводите занятия по видеосвязи и выбирайте задания для каждого ученика.':'Занимайтесь по вашему плану и выбирайте любые игры из каталога.')+'</p><div class="offerPrice"><strong>299 ₽</strong> за первый месяц<br><span>Далее 490 ₽ в месяц до отмены</span></div><a class="payFirst" href="/games/kabinet/?plan=1&diaryOffer=1">Выбрать первый месяц</a><a href="/games/kabinet/?diaryOffer=1">Другие тарифы</a><button type="button">Продолжить бесплатно</button>'
+ dlg.innerHTML='<small>'+(pro?'Занятие сохранено':'Первое задание выполнено')+'</small><h2 id="offerTitle">Откройте все игры</h2><p>'+(pro?'Проводите занятия по видеосвязи и выбирайте задания для каждого ученика.':'Результат уже в дневнике. С подпиской можно выбирать любые игры для следующих занятий.')+'</p><div class="offerPrice"><strong>299 ₽</strong> за первый месяц<br><span>Далее 490 ₽ в месяц до отмены</span></div><a class="payFirst" href="/games/kabinet/?plan=1&diaryOffer=1">Выбрать первый месяц</a><a href="/games/kabinet/?diaryOffer=1">Другие тарифы</a><button type="button">Продолжить бесплатно</button>'
  dlg.querySelector('button').onclick=()=>dlg.close()
  dlg.onclose=()=>dlg.remove()
  document.body.append(dlg);dlg.showModal()
  localStorage.setItem('welcomeSeen:'+owner,'1')
 }
+
