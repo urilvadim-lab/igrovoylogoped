@@ -219,7 +219,11 @@ function start(){return {id:uid(),run:uid(),name:'',answers:{},themes:[],time:2,
 function snap(){return {state:clone(state),step}}
 function remember(){if(ready&&!state.sample)try{diaryDraft.setItem(storeKey,JSON.stringify({now:snap(),stack:stack.slice(-45)}))}catch{}}
 function enter(k){step=k;remember();render()}
-function back(){if(step==='pupil18')return teacher();if(step==='teacherPlan'||step==='teacherForm'||step==='online')return teacher();if(step==='pro'){state=start();ready=true;enter('role');return}if(step==='note')return profilePage(index(state.id));if(!stack.length){if(['more','note'].includes(step))return today();if(step==="profile"||step==="day")return cab();return home()}let z=stack.pop();state=z.state;enter(z.step)}
+function back(){
+ if(step.startsWith('tour')){const i=+step.slice(4);if(i)return proTour(i-1);state=start();stack=[];ready=true;return enter('role')}
+ if(!window.diaryUser&&step==='teacherForm')return proTour(2)
+ if(!window.diaryUser&&step==='teacherPlan')return teacherForm(lastStudent)
+ if(step==='pupil18')return teacher();if(step==='teacherPlan'||step==='teacherForm'||step==='online')return teacher();if(step==='pro'){state=start();ready=true;enter('role');return}if(step==='note')return profilePage(index(state.id));if(!stack.length){if(['more','note'].includes(step))return today();if(step==="profile"||step==="day")return cab();return home()}let z=stack.pop();state=z.state;enter(z.step)}
 function resume(){let d=draft();if(!d)return home();stack=d.stack;state=d.now.state;ready=true;enter(d.now.step)}
 function home(){if(location.hash)history.replaceState(null,"",location.pathname+location.search);stack=[];ready=false;state=start();enter('home')}
 function gauge(value){return '<svg class="gauge" viewBox="0 0 320 182" data-value="'+value+'" aria-label="Шкала"><defs><linearGradient id="gr"><stop stop-color="#ef6947"/><stop offset=".22" stop-color="#ff9d23"/><stop offset=".38" stop-color="#ffda12"/><stop offset=".60" stop-color="#ffe122"/><stop offset=".78" stop-color="#91cd50"/><stop offset="1" stop-color="#18ac80"/></linearGradient></defs><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="#f3f5ef" stroke-width="31" stroke-linecap="round"/><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="url(#gr)" stroke-width="22" stroke-linecap="round"/>'+Array.from({length:21},(_,i)=>'<path d="M44 151h'+(i%5?5:10)+'" transform="rotate('+i*9+' 160 151)" stroke="#97b1a7" stroke-width="2.5" stroke-linecap="round"/>').join('')+'<g id="pin"><path d="M10 151L53 144L53 158Z" fill="#204853" stroke="#204853" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="151" r="7" stroke="white" fill="#204853" stroke-width="3"/></g><g text-anchor="middle" fill="#17384b" font-weight="750"><text x="25" y="181" font-size="13">0</text><text x="295" y="181" font-size="13">100</text><text x="160" y="132" font-size="57" id="num"></text><text x="160" y="159" font-size="13" fill="#526f72">'+(value==='intro'?'Начнём?':value==='goal'?'Наш маршрут':'ответов «Да»')+'</text></g></svg>'}
@@ -342,7 +346,7 @@ function index(id){return kids.findIndex(p=>p.at(-1).id===id)}
 function commit(){if(!window.diaryUser)return diaryLogin('resume');if(state.sample){home();return}let next=clone(current()),i=next.findIndex(p=>p.at(-1).id===state.id),s=clone(state)
 if(i===-1){i=next.length;next.push([])}
 if(!next[i].some(z=>z.run===s.run)){s.date=date();s.start=Date.now();s.log=[];s.days={};makeDay(s);next[i].push(s)}
-writeKids(next,()=>{ready=false;stack=[];try{diaryDraft.removeItem(storeKey)}catch{}day(i)},commit)}
+writeKids(next,()=>{ready=false;stack=[];try{diaryDraft.removeItem(storeKey)}catch{}day(i);offerPlan(false)},commit)}
 const awards11=['hands','bulb','target','gift'].map(k=>'img/ic_'+k+'.webp')
 function workshop(s){
  const total=uniq(s.log.filter(v=>v.n!==3).map(v=>v.date)).length
@@ -422,32 +426,73 @@ function pupil18(id){
  if(x.date===y.date)return ''
  return '<article class="compare10"><b>'+get(y.game).name+' · '+goalNames[y.goal]+'</b>'+x.date+' · '+x.result+' → '+y.date+' · '+y.result+'</article>'
  }).join('')
- page('Дневник ученика',esc(s.name)+' · '+goalNames[s.goal],'<div class="tile"><h2>Как прошло занятие?</h2><label>Игра<select id="pGame">'+ids.map(k=>'<option value="'+k+'">'+get(k).name+'</option>').join('')+'</select></label><label>Заметка<input id="pNote" maxlength="160" placeholder="Например, сам составил фразу"></label><div class="tabs10">'+['Самостоятельно','С подсказкой','Пока сложно'].map(t=>'<button data-mark18>'+t+'</button>').join('')+'</div><small id="pStatus">Выберите результат, чтобы сохранить наблюдение в вашем кабинете.</small></div><h2>Динамика</h2>'+(trends||'<p>Сравнение появится после повторной отметки по одной игре и цели в другой день.</p>')+rows,[go('Открыть занятие',()=>teacherPlan(s)),skip(teacher,'К ученикам')])
+ page('Дневник ученика',esc(s.name)+' · '+goalNames[s.goal],'<div class="tile"><h2>Как прошло занятие?</h2><label>Игра<select id="pGame">'+ids.map(k=>'<option value="'+k+'">'+get(k).name+'</option>').join('')+'</select></label><label>Заметка<input id="pNote" maxlength="160" placeholder="Например, сам составил фразу"></label><div class="tabs10">'+['Самостоятельно','С подсказкой','Пока сложно'].map(t=>'<button data-mark18>'+t+'</button>').join('')+'</div><small id="pStatus">Выберите результат, чтобы сохранить наблюдение в вашем кабинете.</small></div><h2>Динамика</h2>'+(trends||'<p>Сравнение появится после повторной отметки по одной игре и цели в другой день.</p>')+rows,[go('Открыть занятие',()=>teacherPlan(s)),skip(teacher,window.diaryUser?'К ученикам':'К обзору платформы')])
  A.querySelectorAll('[data-mark18]').forEach(b=>b.onclick=()=>{
  const next=read('localStorage',key)||[]
  next.push({date:date(),goal:s.goal,game:+A.querySelector('#pGame').value,result:b.textContent,note:A.querySelector('#pNote').value})
  try{diaryStore.setItem(key,JSON.stringify(next));pupil18(id);A.querySelector('#pStatus').textContent='Наблюдение сохранено'}catch{A.querySelector('#pStatus').textContent='Не удалось сохранить запись'}
  })
 }
-function teacher(){if(!window.diaryUser){sessionStorage.removeItem('iglGuest');return diaryLogin('teacher')}if(draft()?.now?.step==='pro')diaryDraft.removeItem(storeKey);
+let lastStudent;
+function proTour(n=0){
+ step='tour'+n;ready=false;state=start()
+ const slides=[
+ ['Занимайтесь по видеосвязи прямо на сайте','Отправьте семье ссылку на занятие. В комнате можно показать игру, услышать ответ ребёнка и увидеть его реакцию.','Попробуйте на экране игру «Что звучит?». Попросите ученика услышать звук и выбрать подходящую картинку.',`<div class="call" aria-label="Пример онлайн-занятия с демонстрацией экрана">
+        <div class="call-top"><i></i><i></i><i></i><span>Онлайн-занятие · демонстрация экрана</span></div>
+        <div class="call-body">
+          <div class="call-screen"><img src="/platform/img/t1a.jpg" alt="На общем экране занятие «Что звучит?»" loading="lazy"><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1 4 7-3 1.5-4-7-6 5z" fill="#193449" stroke="#fff" stroke-width="1.5"/></svg><span class="yay" aria-hidden="true">Молодец! ★</span></div>
+          <div class="call-people">
+            <figure class="who-a"><img src="/games/assets/narrator_thumbs.png" alt="" loading="lazy"><figcaption>Специалист</figcaption></figure>
+            <figure class="who-b"><img src="/games/assets/sprite_p_olya_joy.png" alt="" loading="lazy"><figcaption>Ребёнок</figcaption></figure>
+          </div>
+        </div>
+        <div class="call-bar" aria-hidden="true"><b>🎤</b><b>📷</b><b class="on">🖥</b><b class="end">✕</b></div>
+      </div>`],
+ ['Подберите игры для ученика','Укажите, как ребёнок общается и над каким навыком вы работаете. Сначала покажем игры, которые подходят и по уровню речи, и по цели занятия.','Например, для работы над фразой спросите, что чувствует герой и почему. Для домашней практики можно выбрать одну из игр.', '<img class="tourPhoto" src="/start/img/61.jpg" alt="Игра о чувствах героев">'],
+ ['Ведите дневник каждого ученика','Отмечайте, что ребёнок выполнил сам, а где понадобилась подсказка. На следующем занятии можно вернуться к записям и сравнить ответы.','Начните с одного ученика. Чтобы посмотреть подборку, достаточно выбрать уровень речи и цель.', '<div class="tourDiary"><small>Пример записи в дневнике</small><h3>Фразы и рассказы</h3><div>Первое занятие<b>С подсказкой</b></div><div>Следующее занятие<b>Самостоятельно</b></div></div>']
+ ]
+ const [title,p,q,visual]=slides[n]
+ navbar()
+ A.className='wide'
+ A.innerHTML='<div class="tools"><button class="back">← Назад</button></div><section class="proTour"><div class="proShow">'+visual+'</div><div class="proCopy"><small>Для логопеда · '+(n+1)+' из 3</small><h1>'+title+'</h1><p>'+p+'</p><p>'+q+'</p><button class="btn primary">'+(n===2?'Подобрать занятия для ученика':'Продолжить')+'</button>'+(n<2?'<button class="proSkip">Сразу подобрать игры</button>':'')+'</div></section>'
+ A.querySelector('.back').onclick=back
+ A.querySelector('.primary').onclick=()=>n<2?proTour(n+1):teacherForm()
+ if(n<2)A.querySelector('.proSkip').onclick=()=>teacherForm()
+ scrollTo(0,0)
+}
+function saveAfterLogin(){
+ const k='pendingTeacherPlan'
+ const s=JSON.parse(sessionStorage.getItem(k)||'null')
+ if(!s||!window.diaryUser)return false
+ if(Date.now()-s.at>1800000){sessionStorage.removeItem(k);return false}
+ step='teacherForm'
+ page('Для логопеда','Сохранить занятие в этом кабинете?', '<p>'+esc(s.name)+' · '+esc(goalNames[s.goal])+'</p><p>Для домашней практики — '+esc(get(s.home).name)+'</p>',[go('Сохранить занятие',()=>{
+ const list=read('localStorage','iglTeacher10')||[]
+ diaryStore.setItem('iglTeacher10',JSON.stringify([s,...list.filter(x=>x.id!==s.id)]))
+ sessionStorage.removeItem(k);teacher();offerPlan(true)
+ }),skip(()=>{sessionStorage.removeItem(k);teacher()},'Отменить')])
+ return true
+}
+
+function teacher(){if(!window.diaryUser){return proTour()}if(draft()?.now?.step==='pro')diaryDraft.removeItem(storeKey);
  step='pro';ready=false;stack=[];state=start();try{diaryStore.setItem('iglMode19',JSON.stringify('teacher'))}catch{}
  const saved=read('localStorage','iglTeacher10')||[]
- page('Для логопеда','Соберите занятие для ученика','<p>Выберите навык и уровень речи. Сохраните игру для дома и отмечайте в дневнике ученика, когда ему нужна помощь.</p>'+saved.map((s,i)=>'<button class="actionlink" data-plan="'+i+'">'+esc(s.name)+' · '+goalNames[s.goal]+' →</button> <button class="actionlink" data-pupil18="'+i+'">Дневник ученика</button><br>').join(''),[go('Подобрать упражнения',()=>teacherForm()),btn('Как провести онлайн-занятие',()=>{step='online';page('Для логопеда','Занятие по видеосвязи','<p>В кабинете с подпиской нажмите «Создать занятие с учеником». Разрешите доступ к камере и микрофону и отправьте ссылку семье.</p><small><a href="/games/kabinet/">Открыть кабинет</a></small>',[go('Собрать занятие',()=>teacherForm()),skip(teacher,'К ученикам')],'<img class="thumb" src="img/online_demo.jpg" alt="Занятие по видеосвязи">')} ,'one'),btn('Все занятия',()=>location.assign(catalog),'one')],0)
+ page('Для логопеда','Соберите занятие для ученика','<p>Выберите навык и уровень речи. Сохраните игру для дома и отмечайте в дневнике ученика, когда ему нужна помощь.</p>'+saved.map((s,i)=>'<button class="actionlink" data-plan="'+i+'">'+esc(s.name)+' · '+goalNames[s.goal]+' →</button> <button class="actionlink" data-pupil18="'+i+'">Дневник ученика</button><br>').join(''),[go('Подобрать упражнения',()=>teacherForm()),btn('Как провести онлайн-занятие',()=>{step='online';page('Для логопеда','Занятие по видеосвязи','<p>В кабинете с подпиской нажмите «Создать занятие с учеником». Разрешите доступ к камере и микрофону и отправьте ссылку семье.</p><small><a href="/games/kabinet/">Открыть кабинет</a></small>',[go('Собрать занятие',()=>teacherForm()),skip(teacher,window.diaryUser?'К ученикам':'К обзору платформы')],'<img class="thumb" src="img/online_demo.jpg" alt="Занятие по видеосвязи">')} ,'one'),btn('Все занятия',()=>location.assign(catalog),'one')],0)
  mode19(true);A.querySelectorAll('[data-pupil18]').forEach(b=>b.onclick=()=>pupil18(saved[+b.dataset.pupil18].id));A.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>teacherPlan(saved[+b.dataset.plan]))
 }
 function teacherForm(s={name:'',level:2,goal:'phrase'}){
  step='teacherForm'
- page('Для логопеда','Что будем тренировать?','<label>Имя или псевдоним ученика<input id="student10" maxlength="28" placeholder="Например, Саша"></label><label>Как общается ученик<select id="level10">'+LV.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label><label>Цель занятия<select id="skill10">'+keys.map(k=>'<option value="'+k+'">'+S[k].term+'</option>').join('')+'</select></label><small>После сохранения план появится в кабинете.</small>',[go('Показать игры',()=>teacherPlan({id:s.id||uid(),name:field.value.trim()||'Ученик',level:+A.querySelector('#level10').value,goal:A.querySelector('#skill10').value})),skip(teacher,'К ученикам')],10)
+ page('Для логопеда','Что будем тренировать?','<label>Имя или псевдоним ученика<input id="student10" maxlength="28" placeholder="Например, Саша"></label><label>Как общается ученик<select id="level10">'+LV.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label><label>Цель занятия<select id="skill10">'+keys.map(k=>'<option value="'+k+'">'+S[k].term+'</option>').join('')+'</select></label><small>Можно использовать псевдоним. Для подбора игр вход не нужен.</small>',[go('Показать игры',()=>teacherPlan({id:s.id||uid(),name:field.value.trim()||'Ученик',level:+A.querySelector('#level10').value,goal:A.querySelector('#skill10').value})),skip(teacher,window.diaryUser?'К ученикам':'К обзору платформы')],10)
  let field=A.querySelector('#student10');field.value=s.name;A.querySelector('#level10').value=s.level;A.querySelector('#skill10').value=s.goal
 }
-function teacherPlan(s){
+function teacherPlan(s){lastStudent=s;
  step='teacherPlan'
  const matched=by([...M,...DB.guided].filter(m=>m.min<=s.level),m=>100*Number(m.tags.includes(s.goal))+Number(m.tags[0]===s.goal)*10+m.min)
  const items=uniq(matched.map(m=>m.id)).map(id=>matched.find(m=>m.id===id))
  let home=items.some(m=>m.id===s.home)?s.home:items[0]?.id
  const direct=items.filter(m=>m.tags.includes(s.goal)).length
  const bar='<div class="actions11"><button data-mode="all" aria-pressed="true">Все по уровню · '+items.length+'</button><button data-mode="focus" aria-pressed="false">По цели · '+direct+'</button></div><div class="actions11" id="quick11"></div>'
- page('Занятие с учеником',esc(s.name)+' · '+goalNames[s.goal],items.length?bar+'<p>Сначала показаны игры по выбранной цели, затем другие игры доступного уровня. Выберите одну из игр для повторения дома. Условия доступа указаны на карточках.</p><div class="taskgrid">'+items.map(m=>'<article class="tile" data-match="'+Number(m.tags.includes(s.goal))+'">'+pic(get(m.id))+'<small>'+get(m.id).preview+'</small><h3>'+get(m.id).name+'</h3><p>'+esc(m.action)+'<br><small>'+esc(S[m.tags[0]].term)+'</small>'+'</p><a href="'+(hosted?'/games/lesson.html?l='+m.id:get(m.id).url)+'" target="_blank" rel="noopener">Открыть игру ↗</a><label><input style="width:auto;height:auto" type="radio" name="home10" value="'+m.id+'" '+(home===m.id?'checked':'')+'> Повторить дома</label></article>').join('')+'</div><p id="status10" role="status"></p>':'<p>Для такого сочетания пока нет подходящих игр. Выберите другую цель или откройте каталог.</p>',[...(items.length?[go('Сохранить занятие',()=>{let a=read('localStorage','iglTeacher10')||[];s.home=+A.querySelector('input[name=home10]:checked').value;try{diaryStore.setItem('iglTeacher10',JSON.stringify([s,...a.filter(x=>x.id!==s.id)]));teacher()}catch{A.querySelector('#status10').textContent='Не удалось сохранить занятие в браузере.'}})]:[]),btn('Изменить подбор',()=>teacherForm(s),'one'),skip(teacher,'К ученикам')])
+ page('Занятие с учеником',esc(s.name)+' · '+goalNames[s.goal],items.length?bar+'<p>Сначала показаны игры по выбранной цели, затем другие игры доступного уровня. Выберите одну из игр для повторения дома. Условия доступа указаны на карточках.</p><div class="taskgrid">'+items.map(m=>'<article class="tile" data-match="'+Number(m.tags.includes(s.goal))+'">'+pic(get(m.id))+'<small>'+get(m.id).preview+'</small><h3>'+get(m.id).name+'</h3><p>'+esc(m.action)+'<br><small>'+esc(S[m.tags[0]].term)+'</small>'+'</p><a href="'+(hosted?'/games/lesson.html?l='+m.id:get(m.id).url)+'" target="_blank" rel="noopener">Открыть игру ↗</a><label><input style="width:auto;height:auto" type="radio" name="home10" value="'+m.id+'" '+(home===m.id?'checked':'')+'> Повторить дома</label></article>').join('')+'</div><p id="status10" role="status"></p>':'<p>Для такого сочетания пока нет подходящих игр. Выберите другую цель или откройте каталог.</p>',[...(items.length?[go('Сохранить занятие',()=>{let a=read('localStorage','iglTeacher10')||[];s.home=+A.querySelector('input[name=home10]:checked').value;if(!window.diaryUser){sessionStorage.setItem('pendingTeacherPlan',JSON.stringify({...s,at:Date.now()}));sessionStorage.removeItem('iglGuest');return diaryLogin('teacher')}try{diaryStore.setItem('iglTeacher10',JSON.stringify([s,...a.filter(x=>x.id!==s.id)]));teacher()}catch{A.querySelector('#status10').textContent='Не удалось сохранить занятие в браузере.'}})]:[]),btn('Изменить подбор',()=>teacherForm(s),'one'),skip(teacher,window.diaryUser?'К ученикам':'К обзору платформы')])
  if(items.length){
  const quick=A.querySelector('#quick11')
  A.querySelectorAll('#actions button').forEach(el=>{let b=document.createElement('button');b.textContent=el.textContent;b.onclick=()=>el.click();quick.appendChild(b)})
@@ -513,5 +558,23 @@ A.querySelectorAll('input,select').forEach(el=>el.oninput=refresh);refresh()}
 window.addEventListener('pageshow',e=>{if(e.persisted){kids=current();navbar();if(step==='day')today()}})
 if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/start/#today');resume()}
 else if(location.hash==='#family18'){state=start();ready=true;enter('years')}
-else if(location.hash==='#teacher')teacher();
+else if(location.hash==='#teacher'){if(!saveAfterLogin())teacher()}
 else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);if(draft())resume();else{state=start();ready=true;enter('role')}}else home()
+async function offerPlan(pro){
+ const k='iglWelcomeOffer'
+ const item=JSON.parse(sessionStorage.getItem(k)||'null')
+ if(!item||!window.diaryUser)return
+ const owner=window.diaryUser
+ sessionStorage.removeItem(k)
+ const old=step
+ if(item.email!==read('localStorage','igl_cab')?.email||Date.now()-item.at>15*60000||localStorage.getItem('welcomeSeen:'+owner))return
+ if(!await window.diaryFlush()||step!==old||document.querySelector('.welcomeOffer'))return
+ const dlg=document.createElement('dialog')
+ dlg.className='welcomeOffer'
+ dlg.setAttribute('aria-labelledby','offerTitle')
+ dlg.innerHTML='<small>'+(pro?'Занятие сохранено':'План сохранён')+'</small><h2 id="offerTitle">Откройте все игры</h2><p>'+(pro?'Проводите занятия по видеосвязи и выбирайте задания для каждого ученика.':'Занимайтесь по вашему плану и выбирайте любые игры из каталога.')+'</p><div class="offerPrice"><strong>299 ₽</strong> за первый месяц<br><span>Далее 490 ₽ в месяц до отмены</span></div><a class="payFirst" href="/games/kabinet/?plan=1&diaryOffer=1">Выбрать первый месяц</a><a href="/games/kabinet/?diaryOffer=1">Другие тарифы</a><button type="button">Продолжить бесплатно</button>'
+ dlg.querySelector('button').onclick=()=>dlg.close()
+ dlg.onclose=()=>dlg.remove()
+ document.body.append(dlg);dlg.showModal()
+ localStorage.setItem('welcomeSeen:'+owner,'1')
+}

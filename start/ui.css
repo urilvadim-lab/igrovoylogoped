@@ -256,3 +256,50 @@ body:has(.wrap) header .inside{min-height:58px;padding-block:6px}
 .notice19{background:#ffefd6}.notice19 .scene7{flex:0 0 34%;width:34%}.notice19:not(:has(.scene7)){padding:10px 20px}
 .buttons19{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 @media(max-width:800px){.notice19,.mode19{flex-direction:column;align-items:stretch;padding:16px}.notice19 .scene7{order:-1;width:100%;flex:auto}}
+
+.call{background:#17323f;border-radius:22px;padding:10px;box-shadow:0 22px 44px rgba(25,52,73,.28)}
+.call-top{display:flex;align-items:center;gap:6px;padding:2px 6px 10px;color:#cfe0e4;font:600 12.5px Inter,sans-serif}
+.call-top i{width:9px;height:9px;border-radius:50%;background:#ff6a5c}.call-top i:nth-child(2){background:#ffc53d}.call-top i:nth-child(3){background:#42c96b}
+.call-top span{margin-left:8px}
+.call-body{display:grid;grid-template-columns:1fr 100px;gap:8px}
+.call-screen{position:relative;border-radius:14px;overflow:hidden;background:#fdf3e2;border:3px solid #42c96b;align-self:stretch;display:flex;align-items:center}
+.call-screen>img{width:100%}
+.cursor{position:absolute;width:26px;height:26px;left:20%;top:75%;animation:point 5s ease-in-out infinite}
+@keyframes point{0%,10%{left:80%;top:86%}40%,70%{left:47%;top:62%}100%{left:80%;top:86%}}
+.yay{position:absolute;left:50%;top:10%;translate:-50% 0;background:#f7c64b;border-radius:999px;padding:6px 16px;font:800 14px Onest,sans-serif;white-space:nowrap;animation:yay 5s infinite;opacity:0}
+@keyframes yay{0%,44%{opacity:0;scale:.5}50%,68%{opacity:1;scale:1}74%,100%{opacity:0;scale:.8}}
+.call-people{display:grid;gap:8px}
+.call-people figure{position:relative;margin:0;border-radius:14px;overflow:hidden;min-height:100px}
+.who-a{background:#cfe8e1}.who-b{background:#f9e0c9}
+.call-people img{position:absolute;left:50%;translate:-50% 0}
+.who-a img{top:6px;width:128%;max-width:none}
+.who-b img{top:8px;width:92%}
+.call-people figcaption{position:absolute;left:6px;bottom:6px;background:rgba(23,50,63,.82);color:#fff;border-radius:8px;padding:2px 8px;font:600 11.5px Inter,sans-serif}
+.call-bar{display:flex;justify-content:center;gap:10px;padding:10px 0 2px}
+.call-bar b{width:36px;height:36px;border-radius:50%;background:#2d4b59;display:grid;place-items:center;font-size:15px;font-weight:400}
+.call-bar b.on{background:#2f8f6b}.call-bar b.end{background:#d9483b;color:#fff;font-weight:800}
+#app .proTour{display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(28px,5vw,76px);align-items:center;margin:3vh auto 8vh;max-width:1320px}
+.proTour .proShow{min-width:0}
+.proTour .tourPhoto{width:100%;border-radius:24px;display:block}
+.proTour .proCopy small,.tourDiary small{font-weight:750;color:#ad4b21;font-size:16px}
+.proTour .proCopy h1{font-size:clamp(32px,3.3vw,50px);line-height:1.09;margin:16px 0;text-wrap:balance}
+.proCopy p{font-size:clamp(17px,1.35vw,21px);line-height:1.53}
+.proTour .proCopy button{width:100%;margin-top:10px}
+.proTour .proSkip{font:inherit;font-weight:650;background:none;color:#10685e;border:0;cursor:pointer;padding:12px}
+.tourDiary{border-radius:28px;padding:8%;background:#dfefe6}
+.tourDiary h3{margin:12px 0 24px;font-size:26px}
+.tourDiary div{display:grid;gap:6px;background:white;padding:18px;border-radius:16px;margin-top:12px}
+.tourDiary b{color:#10685e;font-size:21px}
+@media(max-width:850px){#app .proTour{display:flex;flex-direction:column;gap:24px;margin-top:8px}.proShow,.proCopy{width:100%}.proTour .call-body{grid-template-columns:1fr 22%}.proTour .call-people figure{min-height:68px}.proTour .call-people figcaption{font-size:9px;left:1px}.proTour .call-top span{font-size:10px}.proTour .call-bar b{width:24px;height:24px;font-size:12px}.proTour .proCopy h1{font-size:29px}.proTour .proCopy p{font-size:16px}.proTour .call{box-shadow:0 10px 20px #17323f22}}
+
+.welcomeOffer{width:min(440px,92vw);max-height:92dvh;box-sizing:border-box;padding:clamp(20px,4vw,36px);color:#183949;font:inherit;text-align:center;border:none;border-radius:26px;margin:auto;background:#fffdf9}
+.welcomeOffer::backdrop{background:#102f3c88}
+.welcomeOffer small{font-weight:700;color:#116f62}
+.welcomeOffer h2{font-size:30px;line-height:1.12;margin:14px 0}
+.welcomeOffer p{font-size:17px;line-height:1.45}
+.offerPrice{background:#fcf1de;padding:14px;border-radius:18px}
+.offerPrice strong{display:block;font-size:52px;line-height:1.12}
+.offerPrice span{display:block;font-size:15px;margin-top:8px}
+.welcomeOffer a,.welcomeOffer button{display:block;font:inherit;font-weight:650;font-size:16px;text-decoration:none;color:#116f62;padding:12px;width:100%;border-radius:25px;border:0;background:none;cursor:pointer;box-sizing:border-box}
+.welcomeOffer .payFirst{background:#116f62;color:white;margin-top:18px}
+.welcomeOffer button{border:1px solid #bdd5cf}

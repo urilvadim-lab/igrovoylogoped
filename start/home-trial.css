@@ -1,0 +1,99 @@
+#free [hidden],#free.inGame>.over15,#free.inGame>.top15{display:none!important}
+#free.inGame{padding-block:12px}
+#free .meetHome{display:flex;width:fit-content;align-items:center;justify-content:center;text-decoration:none;padding:15px 25px;background:#116f62;color:white;border-radius:32px;font-size:17px;font-weight:800;line-height:1.25;text-align:center}
+#free>.meetHome{margin:28px auto 0}
+#free .meetHome:hover{background:#084e48}
+.inlinePlay{color:#19394b;animation:openTrial .36s ease-out}
+.playHead,.playFoot{display:flex;align-items:center;gap:16px;padding:8px 0}
+.playHead strong{font-size:clamp(17px,2vw,24px);margin-left:auto}
+.playHead span{margin-right:auto;white-space:nowrap;font-weight:700;color:#116f62}
+.playFoot{justify-content:space-between}
+.inlinePlay button{border:0;background:transparent;color:#15675e;cursor:pointer;font:inherit;font-weight:750;padding:10px 6px}
+.playField{height:clamp(380px,calc(100dvh - 260px),780px);overflow:hidden;border-radius:24px;background:#fff2df}
+.playField iframe{width:100%;height:100%;display:block;border:0}
+.trialEnd{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;padding:30px 0;animation:openTrial .4s ease}
+.trialEnd img{width:100%;max-height:54vh;object-fit:cover;border-radius:26px}
+.trialEnd small{font-size:17px;color:#a1491d;font-weight:800}
+.trialEnd p{margin:16px 0 24px;font-size:19px;line-height:1.5}
+.trialEnd button{margin-top:12px}
+@keyframes openTrial{from{opacity:0;transform:translateX(26px)}}
+@media(max-width:700px){.playHead,.playFoot{gap:6px;flex-wrap:wrap;font-size:14px}.playField{height:calc(100dvh - 245px);min-height:360px;border-radius:16px}.playHead strong{order:-1;width:100%;text-align:center}.playHead span{margin:auto}#free .playFoot .meetHome{font-size:14px;padding:12px;flex:1}.trialEnd{display:block}.trialEnd img{max-height:27vh;margin-bottom:16px}.trialEnd p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.inlinePlay,.trialEnd{animation:none}}
+@media(min-width:701px){.inlinePlay{max-width:min(100%,calc((100dvh - 315px)*1.78 + 30px));min-width:min(100%,620px);margin:auto}.inlinePlay[data-game="1"]{max-width:100%}}
+@media(max-width:700px){.inlinePlay .playField{height:clamp(350px,calc(56vw + 165px),530px)}.inlinePlay[data-game="0"] .playField{min-height:430px}}
+@media(max-height:540px) and (orientation:landscape){.inlinePlay{max-width:100%}.playField{height:80dvh;min-height:270px}}
+#free .games15{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1156px;margin:22px auto 0;gap:22px}
+#free .games15 a{padding:12px;border-radius:22px}
+#free .games15 img{aspect-ratio:16/9;object-fit:cover}
+#free .games15 a:after{font-size:16px;padding:12px 0}
+#free .inlinePlay{font-family:Onest,system-ui,sans-serif}
+#free .inlinePlay button{font-family:inherit;font-weight:650;font-size:15px;line-height:1.25;color:#135f56;background:#fffdf9;border:1px solid #d5e2dc;border-radius:30px;padding:12px 20px;transition:background .2s}
+#free .inlinePlay button:hover{background:#e8f4ec}
+#free .playHead strong{font-size:19px;font-weight:700}
+#free .meetHome{font-size:16px;font-weight:700;padding:14px 22px}
+#free .inlinePlay:not(.ending){max-width:min(100%,1080px,calc((100dvh - 315px)*1.77778));min-width:min(600px,100%)}
+#free .inlinePlay .playField{height:auto;min-height:0;box-sizing:content-box;padding-bottom:60px;aspect-ratio:16/9;position:relative;background:none;border-radius:18px}
+#free .inlinePlay iframe{position:absolute;inset:0}
+#free .playField iframe{opacity:0;transition:opacity .2s}
+#free .ready iframe{opacity:1}
+#free .inlinePlay.ending{max-width:1100px;margin:0 auto}
+#free .trialEnd{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);padding:30px 0;align-items:center}
+.storyScene{background:url(/start/img/home-a.png) left bottom/200% 200% no-repeat;aspect-ratio:1.5;border-radius:26px;box-shadow:0 12px 32px #83471a14}
+#free .trialEnd h2{font-size:clamp(30px,2.7vw,39px);line-height:1.13;font-weight:750;letter-spacing:-.035em;margin:0;text-wrap:balance;outline:none}
+#free .trialEnd p{font-size:18px;line-height:1.5;margin:16px 0 22px;text-wrap:pretty}
+.storyActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#free .storyActions button{margin:0}
+@media(max-width:740px){
+ #free .games15{gap:10px}
+ #free .games15 a{padding:6px;border-radius:16px}
+ #free .games15 a:after{font-size:14px;padding:10px 0}
+ #free .trialEnd{display:block;padding:14px 0}
+ .storyScene{margin:0 auto 22px;max-width:440px;border-radius:20px}
+ #free .trialEnd p{font-size:16px;margin:12px 0 18px}
+ #free .inlinePlay button,#free .meetHome{font-size:14px;padding:11px 12px}
+ #free .storyActions>*{box-sizing:border-box;width:100%}
+ #free .playHead strong{font-size:17px}
+ #free .inlinePlay .playField{min-height:285px}
+ #free .inlinePlay[data-game="0"] .playField{min-height:360px}
+}
+
+#how[hidden]{display:none!important}
+#free .inlinePlay{outline:none}
+#free .otherGames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+#free .otherGames button{display:flex;align-items:center;text-align:left;gap:12px;line-height:1.2;padding:6px;border-radius:16px;background:#fffdf9;color:#183849;border:1px solid #ecdfca;transition:transform .2s,box-shadow .2s}
+#free .otherGames button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #56341416}
+#free .otherGames img{width:37%;max-width:125px;aspect-ratio:16/10;object-fit:cover;border-radius:11px}
+#free .playFoot{padding:10px 0}
+#free .inlinePlay:not(.ending){max-width:min(100%,1275px,calc((100dvh - 345px)*2.1))}
+#free .inlinePlay[data-game="1"] .playField{height:clamp(340px,calc(100dvh - 295px),740px)}
+#free .trialEnd h2,#how h2{margin-top:12px;font-size:clamp(28px,3vw,40px);line-height:1.12;text-wrap:balance}
+#free .trialEnd p,#how p{font-size:clamp(16px,1.35vw,19px);margin:14px 0;line-height:1.52}
+#free .trialEnd a,#how a{margin-top:20px}
+#tour16 .tourTitle{font-size:clamp(21px,2vw,28px);margin:34px 0 14px;letter-spacing:-.03em}
+#tour16 .set16 a{display:block;color:#19394b;font-size:clamp(18px,1.5vw,22px);padding:10px 10px 16px;background:white;border-radius:22px;border:1px solid #f1e4d3;transition:transform .2s}
+#tour16 .set16 a:hover{transform:translateY(-3px)}
+#tour16 .set16 img{width:100%;border-radius:15px;margin-bottom:12px}
+#tour16 .set16 b{padding:0 6px}
+@media(max-width:740px){
+ #free .otherGames{gap:6px}
+ #free .otherGames button{flex-direction:column;gap:6px;padding:4px 4px 8px;text-align:center;font-size:13px;border-radius:12px}
+ #free .otherGames img{width:100%;max-width:none;aspect-ratio:16/9;border-radius:9px}
+ #free .playFoot{flex-wrap:nowrap}
+ #free .playFoot button{font-size:13px}
+ #free .playFoot a{flex:2}
+ #tour16 .set16{grid-template-columns:1fr}
+}
+
+
+#free .games15{max-width:1280px;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#free .games15 a{padding:9px}
+#free .games15 b{font-size:clamp(17px,1.42vw,21px)}
+#free .games15 span{font-size:15px;line-height:1.35}
+#free .games15 small{margin-top:auto;padding-top:8px}
+#free .games15 a:after{font-size:15px;padding:11px 0}
+#how:not([hidden]),#free .trialEnd{padding:clamp(20px,3vw,42px);border-radius:30px;background:#e1f1e9;box-sizing:border-box}
+#how .primary15,#free .trialEnd a.meetHome{display:inline-flex;font-size:clamp(15px,1.3vw,18px);padding:16px 22px;line-height:1.25;text-align:center;max-width:100%;box-sizing:border-box}
+#free .inlinePlay[data-game="1"] .playField{height:auto;min-height:0}
+@media(max-width:980px){#free .games15{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){#free .inlinePlay[data-game="1"] .playField{min-height:285px}#free .games15{gap:9px}#free .games15 a{padding:6px}#free .games15 span{display:none}#free .games15 b{font-size:16px;margin:6px 3px}#free .games15 small{font-size:12px;padding:0;margin-inline:3px}#free .games15 a:after{padding:8px 0}#how:not([hidden]){display:flex;flex-direction:column;gap:14px}#how .picture15{width:100%}}
+@media(min-width:1250px){.front15 section.welcome15{max-width:1180px;grid-template-columns:43% 53%}.front15 .welcome15 h1{font-size:48px}.front15 .welcome15 p{max-width:100%;text-wrap:pretty}}

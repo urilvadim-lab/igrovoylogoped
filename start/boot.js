@@ -9,7 +9,7 @@ async function boot(){
  window.diaryLogin=next=>{sessionStorage.setItem('iglReturn',next);location.assign('/games/kabinet/#diary-login')}
  if(!login?.token||!login.email){
   const next=location.hash.slice(1)
-  if(['cab','today','resume','teacher'].includes(next))return diaryLogin(next)
+  if(['cab','today','resume'].includes(next))return diaryLogin(next)
   window.diaryStore={getItem:()=>null,setItem(){},removeItem(){}}
   window.diaryDraft={getItem:()=>sessionStorage.getItem('iglGuest'),setItem:(_,v)=>sessionStorage.setItem('iglGuest',v),removeItem:()=>sessionStorage.removeItem('iglGuest')}
   const s=document.createElement('script');s.src='account.js';document.body.append(s);return
