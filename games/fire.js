@@ -1,6 +1,9 @@
 (() => {
 'use strict';
-const rounds=[['А',1,700],['У',1,700],['А',2,850],['О',2,660],['У',3,780],['А',2,1120],['О',3,630]];
+const rounds=[
+  ['А',1,700],['У',1,700],['А',2,850],['О',2,660],['У',3,780],['А',2,1120],['О',3,630],
+  ['МА',1,760],['ПА',2,820],['БА',1,690],['НА',3,740],['МУ',2,910],['ПО',3,680],['ТА',2,840]
+];
 const colors=[['#a8e8d8','#32978d','#18525f'],['#bde3ff','#7391d8','#46448c'],['#ffceb4','#e9897b','#9c4555']];
 let uid=0;
 function bug(c){
@@ -65,7 +68,7 @@ window.SpeechGames.fire={bug:bug,
     }
     function menu(note=''){
       setState('menu');
-      box.innerHTML='<div class="f63-hero">'+bug(0)+'</div><div class="f63-intro"><h2>Светлячки в лесу</h2><p>Один короткий звук — один огонёк. Между звуками сделайте паузу.</p>'+btn('manual','Без микрофона')+btn('mic','С микрофоном','soft')+'<small role="status">'+(note||'Без микрофона взрослый отмечает каждый звук кнопкой.')+'</small></div>';
+      box.innerHTML='<div class="f63-hero">'+bug(0)+'</div><div class="f63-intro"><h2>Светлячки в лесу</h2><p>Короткий звук или слог — один огонёк. Между ними сделайте паузу.</p>'+btn('manual','Без микрофона')+btn('mic','С микрофоном','soft')+'<small role="status">'+(note||'Без микрофона взрослый отмечает каждый звук кнопкой.')+'</small></div>';
     }
     async function microphone(){
       setState('request');
@@ -122,7 +125,7 @@ window.SpeechGames.fire={bug:bug,
       q('.f63-field').innerHTML=Array.from({length:n},(_,i)=>bug(i+round)).join('');
       q('.f63-field').dataset.n=n;
       q('[data-fire=beat]').disabled=q('[data-fire=repeat]').disabled=true;
-      say('Смотри на огоньки. Повтори за взрослым');
+      say('Смотри на огоньки. Повтори звук или слог за взрослым');
       flies().forEach((el,i)=>{
         el.style.setProperty('--delay',(-i*.68)+'s');
         el.insertAdjacentHTML('beforeend','<b>'+letter+'!</b>');

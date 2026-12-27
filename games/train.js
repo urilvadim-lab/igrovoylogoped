@@ -1,15 +1,16 @@
 (() => {
 'use strict';
 const words = [
- ['ма ма','sp/mama',0],
- ['во да','sp/water',1],
- ['мы ло','sprite_p_soap',0],
- ['ка ша','sp/porridge',0],
- ['ма ши на','lib/car',1],
- ['со ба ка','sp/dog',1],
- ['мо ло ко','sp/milk',2],
- ['ра ке та','lib/rocket',1]
-].map(([s,img,accent])=>({parts:s.split(' '),src:'assets/'+img+(img.startsWith('sprite_')?'.png':'.webp'),accent}));
+ ['ма ма','assets/sp/mama.webp',0], ['во да','assets/sp/water.webp',1],
+ ['мы ло','assets/sprite_p_soap.png',0], ['ка ша','assets/sp/porridge.webp',0],
+ ['ли са','assets/w_lisa.png',1], ['но га','assets/w_noga.png',1],
+ ['ма ши на','assets/w_mashina.png',1], ['со ба ка','assets/sp/dog.webp',1],
+ ['мо ло ко','assets/sprite_p_milk.png',2], ['ра ке та','assets/lib/rocket.webp',1],
+ ['ко ро ва','assets/w_korova.png',1], ['ко ле со','assets/w_koleso.png',2],
+ ['па ро во зик','assets/an_train.png',2], ['ве ло си пед','assets/sprite_p_bicycle.png',3],
+ ['че ре па ха','assets/sprite_mt_turtle.png',2], ['те ле ви зор','assets/sprite_mt_tv.png',2],
+ ['па ро хо дик','assets/sp_boat.png',2], ['че ло ве чек','assets/sprite_kid_olya.png',2]
+].map(([s,src,accent])=>({parts:s.split(' '),src,accent}));
 const wheel='<i class="tr64wheel"></i>';
 const loco=`<div class="tr64engine">
  <div class="tr64plume"><i></i><i></i><i></i><i></i></div>
@@ -58,9 +59,9 @@ window.SpeechGames.train={
   }
   function busy(value){locked=value;btns.forEach(b=>b.disabled=value)}
   function show(){
-   const w=words[index], all=count===w.parts.length;
+   const w=words[index], all=count===w.parts.length, stage=Math.floor(index/6)+1, inStage=index%6+1;
    el('.tr64ticket img').src=w.src;
-   el('.tr64ticket span').textContent=all?'Скажите слово целиком':'Скажите ребёнку';
+   el('.tr64ticket span').textContent='Этап '+stage+' из 3 · '+w.parts.length+' слога · слово '+inStage+' из 6';
    const sample=w.parts.slice(-count).map((s,i)=>count>1&&i===w.accent+count-w.parts.length?s+'\u0301':s).join('');
    el('.tr64ticket strong').textContent='«'+sample+'»';
    el('[data-back]').hidden=el('[data-slow]').hidden=count===1;
