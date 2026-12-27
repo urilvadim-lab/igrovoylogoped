@@ -376,7 +376,7 @@
     stepRun(state);
   }
 
-  function finish(state) {
+  function finish(state) {window.familyDone?.(32);
     clearRunTimers(state);
     state.phase = "done";
     const x = EXTRA[state.ex.key] || {};

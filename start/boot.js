@@ -1,0 +1,96 @@
+import {openDiary} from './sync.js'
+const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
+const status=document.createElement('div')
+status.setAttribute('role','status')
+status.style.cssText='text-align:center;padding:8px;color:#14675e'
+document.querySelector('header').after(status)
+async function boot(){
+ const login=session()
+ window.diaryLogin=next=>{sessionStorage.setItem('iglReturn',next);location.assign('/games/kabinet/#diary-login')}
+ if(!login?.token||!login.email){
+  const next=location.hash.slice(1)
+  if(['cab','today','resume','teacher'].includes(next))return diaryLogin(next)
+  window.diaryStore={getItem:()=>null,setItem(){},removeItem(){}}
+  window.diaryDraft={getItem:()=>sessionStorage.getItem('iglGuest'),setItem:(_,v)=>sessionStorage.setItem('iglGuest',v),removeItem:()=>sessionStorage.removeItem('iglGuest')}
+  const s=document.createElement('script');s.src='account.js';document.body.append(s);return
+ }
+ const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
+ const key='diary:v1:'+id
+ const remote=await openDiary(session)
+ if(session()?.token!==login.token||session()?.email!==login.email)throw Error('Смена пользователя')
+ const previous=JSON.parse(localStorage.getItem(key)||'null')
+ let data=remote.data||{}
+ const valid=k=>['iglFamily7','iglTeacher10','iglFamily7Last','iglMode19'].includes(k)||/^pupil18:[a-z0-9_-]+$/i.test(k)
+ let timer,version=0,saving=Promise.resolve(true)
+ function flush(){
+  timer=null
+  const target=version
+  saving=remote.save(data).then(()=>{
+   if(target!==version)return
+   if(localStorage.getItem(key)===JSON.stringify(data))localStorage.removeItem(key)
+   status.textContent='Дневники сохранены';return true
+  }).catch(e=>{status.textContent='Изменения остались на устройстве. '+e.message;return false})
+ }
+ function changed(){
+  version++
+  localStorage.setItem(key,JSON.stringify(data))
+  status.textContent='Сохраняем дневники…'
+  clearTimeout(timer)
+  timer=setTimeout(flush,450)
+ }
+ if(previous&&JSON.stringify(previous)!==JSON.stringify(data)){
+  status.textContent='На устройстве есть несохранённые изменения. Выберите версию для продолжения. Обе копии останутся на этом устройстве.'
+  for(const [text,local] of [['С этого устройства',true],['С сервера',false]]){
+   const b=document.createElement('button')
+   b.textContent=text
+   b.onclick=()=>{
+    localStorage.setItem(key+':conflict:'+Date.now(),JSON.stringify({previous,data}))
+    if(local){data=previous;changed()}else localStorage.removeItem(key)
+    start()
+   }
+   status.append(b)
+  }
+  return
+ }
+ if(previous)localStorage.removeItem(key)
+ if(!data.iglFamily7?.length&&!data.iglTeacher10?.length){
+  const legacy=Object.fromEntries(Object.keys(localStorage).filter(valid).map(k=>[k,JSON.parse(localStorage.getItem(k))]))
+  if((legacy.iglFamily7?.length||legacy.iglTeacher10?.length)&&confirm('Перенести прежние профили детей и учеников в этот аккаунт? Подтвердите, что все записи принадлежат вам.')){
+   data=legacy
+   changed()
+  }
+ }
+ start()
+ function start(){
+  window.diaryUser=id
+  if(location.hash==='#resume'&&sessionStorage.getItem('iglGuest')){
+   sessionStorage.setItem(key,sessionStorage.getItem('iglGuest'));sessionStorage.removeItem('iglGuest')
+  }
+  window.diaryFlush=()=>{if(timer){clearTimeout(timer);flush()}return saving}
+  if(!version)status.textContent='Дневники синхронизированы'
+  window.diaryStore={
+   getItem(k){return valid(k)?JSON.stringify(data[k]??null):localStorage.getItem(k)},
+   setItem(k,v){
+    if(session()?.token!==login.token||session()?.email!==login.email)throw Error('Смена пользователя')
+    if(!valid(k))return localStorage.setItem(k,v)
+    if(k==='iglMode19'&&!data.iglMode19&&v===JSON.stringify('parent'))return
+    if(JSON.stringify(data[k])===v)return
+    data[k]=JSON.parse(v);changed()
+   },
+   removeItem(k){if(valid(k)){delete data[k];changed()}else localStorage.removeItem(k)}
+  }
+  window.diaryDraft={
+   getItem:()=>sessionStorage.getItem(key),
+   setItem:(_,v)=>sessionStorage.setItem(key,v),
+   removeItem:()=>sessionStorage.removeItem(key)
+  }
+  addEventListener('storage',e=>{if(!e.key||session()?.token!==login.token||session()?.email!==login.email)location.reload()})
+  addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);flush()}})
+  const s=document.createElement('script')
+  s.src='account.js'
+  document.body.append(s)
+ }
+}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+boot().catch(()=>{status.innerHTML='Не удалось открыть дневники. <a href="/games/kabinet/">Проверить вход</a> · <button type="button">Повторить</button>';status.querySelector('button').onclick=()=>location.reload()})
+

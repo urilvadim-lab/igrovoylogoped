@@ -358,7 +358,7 @@
     };
   }
 
-  function mark(state) {
+  function mark(state) {window.familyDone?.(52);
     if (state.phase !== "waited") return;
     closeHint(state);
     state.phase = "done";

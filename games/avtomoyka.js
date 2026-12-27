@@ -404,7 +404,7 @@
       if (state.phase === "ready") {
         controls.append(
           button("Подсказка", "soft", () => openHint(state)),
-          button("✓ Получилось", "green", () => play(state), true)
+          button("✓ Получилось", "green", () => {play(state);window.familyDone?.(53)}, true)
         );
       } else if (state.phase === "done") {
         controls.append(

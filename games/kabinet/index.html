@@ -270,7 +270,7 @@ main .narrow>.box:has(#em)::before,main .narrow>.box:has(#cd)::before{content:""
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
-<header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/games/pomosch/">Помощь</a></nav></div></header>
+<header><div class="w"><a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/games/kabinet/" class="cur">Кабинет</a><a href="/games/pomosch/">Помощь</a></nav></div></header>
 <main class="s" id="m"></main>
 <script src="/platform/track.js"></script>
 <div class="sf"><a href="../../privacy/">Политика конфиденциальности</a> · <a href="../../oferta/">Публичная оферта</a><br>Поддержка: <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a></div>
@@ -316,7 +316,11 @@ var FROM=(function(){var k="igl_from",f="",m=/[?&]from=(wall_login|wall)(&|$)/.e
 function goal(n,p){if(!window.iglGoal)return;var d={"Откуда":FROM};for(var k in p||{})d[k]=p[k];window.iglGoal(n,d);}
 /* оплата считается один раз: после перехода к оплате с этого устройства сервер подтвердил доступ */
 function paid(r){var t=0;try{t=+localStorage.getItem("igl_pay_started")||0;}catch(e){}if(!t||!r.access||!(r.card||r.lava&&r.lava.status==="active")||r.pending)return;try{localStorage.removeItem("igl_pay_started");}catch(e){}if(Date.now()-t<864e5)goal("pay_done",{plan:String(r.plan||"1")});}
-function remember(r){paid(r);st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);}
+function remember(r){paid(r);st=r;var v=get();if(r.token)v.token=r.token;v.email=r.email;v.news=r.news;v.full=r.full===true;v.fullUntil=v.full?Date.now()+90*864e5:0;v.access=r.access===true;v.paidUntil=r.paidUntil||0;v.canPay=r.canPay===true;v.checkedAt=Date.now();set(v);
+ if(!BLOGGER_ADMIN_VIEW&&v.token&&location.hash==="#diary-login"){
+ const next=sessionStorage.getItem("iglReturn");
+ if(["resume","teacher","cab","today"].includes(next)){sessionStorage.removeItem("iglReturn");location.replace("/start/#"+next);return}
+ }}
 function day(t){return new Date(t).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).replace(/\s*г\.$/,"")+" года";}
 function row(a,b){return '<div><span>'+a+'</span><b>'+b+'</b></div>';}
 var WAYS={sbp:'СБП',sberbank:'SberPay',tinkoff_bank:'T-Pay',yoo_money:'ЮMoney',mir_pay:'Mir Pay',alfabank:'Alfa Pay'};
@@ -523,5 +527,11 @@ else show("email");
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
-</body>
+<script>
+ (()=>{const m=document.getElementById("m");
+ function link(){if(!m||!m.querySelector("#sb")||document.getElementById("diaryAccess"))return;
+ const el=document.createElement("section");el.id="diaryAccess";el.style.cssText="padding:20px;background:#fff7e9;border-radius:20px;margin:12px auto";
+ el.innerHTML='<b>Дневники и персональные занятия</b><p>Сохраняйте результаты игр и следите за прогрессом.</p><a href="/start/#cab">Мои дневники</a> · <a href="/start/#family18">Добавить ребёнка</a> · <a href="/start/#teacher">Я логопед</a>';m.prepend(el)}
+ new MutationObserver(link).observe(m,{childList:true,subtree:true});link()})()
+ </script></body>
 </html>

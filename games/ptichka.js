@@ -562,7 +562,7 @@
     clearTimers();
   }
 
-  function finishLevel(state) {
+  function finishLevel(state) {window.familyDone?.(54);
     cancelFlight();
     state.phase = "done";
     if (typeof doneQ !== "undefined") doneQ.add(tag + ":" + cur);

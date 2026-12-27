@@ -154,7 +154,7 @@
       act();
     }
     function model(){state.phase="model";status.textContent=round.adult;act();}
-    function mark(){state.marked=true;state.phase="praised";doneQ.add(tag+":"+cur);status.textContent="Молодец!";SFX.win();if(typeof gxStars==="function")gxStars(root,50,45,16);if(typeof gxPraise==="function")gxPraise(root);act();}
+    function mark(){window.familyDone?.(50);state.marked=true;state.phase="praised";doneQ.add(tag+":"+cur);status.textContent="Молодец!";SFX.win();if(typeof gxStars==="function")gxStars(root,50,45,16);if(typeof gxPraise==="function")gxPraise(root);act();}
     act();
   }
   engine.make=(slide,picture)=>{
