@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Занятие на сегодня — Игровой логопед</title>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FAF5EB;--paper:#FFFDF8;--ink:#193449;--ink2:#4f6475;--teal:#194F52;--terra:#C4561F;--yellow:#F7C64B;--mint:#DFEEE9;--peach:#F9E4D5;--lilac:#E9E3F7;--line:#e9dfcd;--sh:0 14px 40px rgba(25,52,73,.10)}
 *{box-sizing:border-box}
@@ -460,7 +460,7 @@ body{background:linear-gradient(180deg,#fdeedd 0,#faf5eb 620px) no-repeat,var(--
 @media(max-width:760px){.title.hello{grid-template-columns:1fr;gap:0;padding:22px 16px 0}.title.hello>div:not(.toys){padding:0 0 10px}.title.hello .boy{order:2;height:150px}.toys{display:none}}
 @media (prefers-reduced-motion:reduce){.toys .bl{animation:none}}
 </style>
-<link rel="stylesheet" href="/platform/platform.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day36">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -480,7 +480,7 @@ body{background:linear-gradient(180deg,#fdeedd 0,#faf5eb 620px) no-repeat,var(--
 <body>
 <header><div class="w">
   <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/#price">Тарифы</a><a href="#">Войти</a></nav>
+  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
 </div></header>
 <script>window.LESSONS={"po-shchuchemu-veleniyu": 56, "ptichka-za-golosom": 54, "tyanem-potyanem": 48, "povtoryushka": 47, "razbudi-robota": 40, "pokazhi-gde": 35, "chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "kto-eto-chto": 58, "eto-chto": 57, "chto-dat-mishke": 51, "avtomoyka": 53, "sostav-predlozhenie": 45, "komandir-robota": 41, "razlozhi-po-gruppam": 37, "poprosi-igrushku": 39, "razminka-dlya-yazychka": 32, "artikulyacionnaya-gimnastika": 33, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "oy-smotri": 50, "kuda-poehala-mashina": 52, "dlya-chego": 49, "rasskazhi-pro-robota": 42, "kotenok-shalun": 43, "on-ili-ona": 46, "mnogo-chego": 44, "uslysh-zvuk-sh": 36, "bolshoy-i-malenkiy": 38, "zvuk-sh-dorozhka": 34, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21, "kakoy": 55};</script>
 <main>
@@ -596,7 +596,7 @@ fetch('/games/').then(function(r){return r.text()}).then(function(t){
 });
 })();
 </script>
-<script src="/platform/platform.js?v=day33"></script>
+<script src="/platform/platform.js?v=day36"></script>
 <script src="/platform/sounds.js"></script>
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>

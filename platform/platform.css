@@ -1,3 +1,7 @@
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(/start/img/1.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+20AC,U+2190-21FF}
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(/start/img/2.woff2) format("woff2");unicode-range:U+0400-052F,U+2116}
+body{font-family:Onest,Inter,system-ui,sans-serif}
+header nav a{border-bottom:3px solid transparent}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 @media(max-width:1060px){
  header{position:sticky}

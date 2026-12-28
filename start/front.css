@@ -1,4 +1,4 @@
-@font-face{font-family:Onest;font-weight:400 800;src:url(img/1.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+20AC,U+2190-21FF}@font-face{font-family:Onest;font-weight:400 800;src:url(img/2.woff2) format("woff2");unicode-range:U+0400-052F,U+2116}body{font-family:Onest,Arial,sans-serif}
+@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(img/1.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+20AC,U+2190-21FF}@font-face{font-family:Onest;font-weight:400 800;font-display:swap;src:url(img/2.woff2) format("woff2");unicode-range:U+0400-052F,U+2116}body{font-family:Onest,Arial,sans-serif}
 body h2,body h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.16}
 body p{text-wrap:pretty;line-height:1.55}
 .front15{color:#19394a;background:linear-gradient(170deg,#fffbf3,#fff3df 40%,#faf8f1 62%,#eff6ef);font-family:Onest,Arial,sans-serif}

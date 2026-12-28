@@ -1,7 +1,7 @@
 import {reconcile,hasRecords} from './reconcile.js?v=31'
 import {connect} from './cache.js?v=day34'
 const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
-const accountScript='/start/account.js?v=day34'
+const accountScript='/start/account.js?v=day36'
 const status=document.createElement('div')
 status.setAttribute('role','status')
 status.style.cssText='text-align:center;padding:8px;color:#14675e'
@@ -24,7 +24,7 @@ async function boot(){
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
  const key='diary:v1:'+id
  const first=daily&&location.hash==='#resume'&&!!sessionStorage.getItem('iglGuest')&&!localStorage.getItem(key)&&Math.abs(Date.now()-Number(login.checkedAt))<300000
- let remote=await connect(session,id,daily||location.hash==='#cab',first)
+ let remote=await connect(session,id,daily||['#cab','#role','#resume','#family18'].includes(location.hash),first)
  if(session()?.token!==login.token||session()?.email!==login.email)throw Error('Смена пользователя')
  const previous=JSON.parse(localStorage.getItem(key)||'null')
  let data=remote.data||{}
@@ -154,5 +154,5 @@ async function boot(){
  }
 }
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-boot().catch(e=>{status.innerHTML='Не удалось открыть дневники. <a href="/games/kabinet/">Проверить вход</a> · <button type="button">Повторить</button>';if(e.status)status.prepend(e.message+'. ');status.querySelector('button').onclick=()=>location.reload()})
+boot().catch(e=>{document.getElementById('app').innerHTML='';status.innerHTML='Не удалось открыть дневники. <a href="/games/kabinet/">Проверить вход</a> · <button type="button">Повторить</button>';if(e.status)status.prepend(e.message+'. ');status.querySelector('button').onclick=()=>location.reload()})
 

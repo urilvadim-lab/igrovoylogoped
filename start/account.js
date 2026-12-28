@@ -644,4 +644,5 @@ window.refreshFamilyPage=()=>{
  kids=current()
  if(step==='day')today()
  else if(step==='cab')cab()
+ else if(step==='profile'){let i=index(state.id);if(i>=0)profilePage(i)}
 }

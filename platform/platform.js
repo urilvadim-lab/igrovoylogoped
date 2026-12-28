@@ -28,10 +28,14 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
     if(!active && here !== '/games/kabinet/') links.push(['/#price','Тарифы']);
     links.push(['/games/kabinet/',c.token || here === '/games/kabinet/' ? 'Кабинет' : 'Войти']);
     if(active || here === '/games/kabinet/') links.push(['/games/pomosch/','Помощь']);
-    nav.innerHTML = links.map(([href, label]) => {
+    const html = links.map(([href, label]) => {
       const current = here === href ? ' class="cur" aria-current="page"' : '';
       return '<a href="' + href + '"' + current + '>' + label + '</a>';
     }).join('');
+    const cur = [...nav.querySelectorAll('a')].map(a => a.getAttribute('href') + '|' + a.textContent.trim() + '|' + (a.classList.contains('cur') ? '1' : ''));
+    const want = links.map(([href, label]) => href + '|' + label + '|' + (here === href ? '1' : ''));
+    if (cur.join(';') === want.join(';')) return;
+    nav.innerHTML = html;
   }
   window.iglPlatformMenu = render;
   window.iglHasPaidAccess = () => paid(session());

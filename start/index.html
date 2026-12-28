@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><script>if(['#today','#resume'].includes(location.hash))location.replace('/games/segodnya/?family=1&v=day32'+location.hash)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Игровой логопед · План для семьи</title>
-<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="/start/today-header.css?v=day34"><style>
+<link rel="stylesheet" href="ui.css?v=day36"><link rel="stylesheet" href="/start/today-header.css?v=day34"><style>
 #app .screen-day .taskgrid{display:grid;grid-template-columns:1fr;gap:16px}
 #app .dayGame{display:grid;grid-template-columns:26% 1fr 190px;gap:22px;align-items:center;padding:18px;border:1px solid #e8dfd0;border-radius:22px;background:white;text-align:left}
 .dayCover{border:0;background:none;padding:0;cursor:pointer}
@@ -12,6 +12,7 @@
 #app:has(.screen-day) .tools{margin:0;min-height:36px}
 @media(max-width:760px){#app .dayGame{grid-template-columns:1fr;gap:12px;padding:14px}}
 .played-today{display:inline-block;margin:2px 0;padding:4px 10px;border-radius:20px;background:#fff0c8;color:#654600;font-size:13px;font-weight:700}
+.bootWait{text-align:center;color:#14675e;padding:56px 20px;font-size:17px;line-height:1.5}
 </style></head>
-<body><main><header><div class="inside"><a class="brand" id="brand" href="https://igrovoylogoped.ru/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><button type="button" class="hamb" aria-label="Меню" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))"><span aria-hidden="true">☰</span></button><nav></nav></div></header><div id="app"></div><footer><small class="legal">Игровой логопед</small><a href="/test-rechi/">Тест речи</a></footer></main>
-<script src="/platform/platform.js?v=day33"></script><script src="data.js"></script><script type="module" src="boot.js?v=day34"></script></html>
+<body><main><header><div class="inside"><a class="brand" id="brand" href="https://igrovoylogoped.ru/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><button type="button" class="hamb" aria-label="Меню" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))"><span aria-hidden="true">☰</span></button><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav></div></header><div id="app"><p class="bootWait">Загружаем… Подождите немного, сейчас всё появится.</p></div><footer><small class="legal">Игровой логопед</small><a href="/test-rechi/">Тест речи</a></footer></main>
+<script src="/platform/platform.js?v=day36"></script><script src="data.js"></script><script type="module" src="boot.js?v=day36"></script></html>
