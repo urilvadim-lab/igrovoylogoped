@@ -1015,7 +1015,7 @@ body .logo span{border-bottom:0;padding-bottom:4px;background:linear-gradient(90
 <style id="home-fit2">.more6 img[src$="mic2.jpg"]{object-fit:contain;background:#f2f5f0}</style>
 <style id="home-free4">.games{grid-template-columns:repeat(4,1fr);gap:14px}.who.w4{background:#2f6f9f}.w4 i{color:#2f6f9f}.game .cover img[src$="more_story.jpg"]{object-fit:cover}.game .btn{margin-top:auto}@media(max-width:1100px){.games{grid-template-columns:1fr 1fr}}@media(max-width:700px){.games{grid-template-columns:1fr}}</style>
 <style id="home-gymcard">.gymcard{display:grid;grid-template-columns:230px 1fr auto;gap:24px;align-items:center;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 26px 16px 16px;box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .25s}.gymcard:hover{transform:translateY(-4px)}.gymcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}.gymcard p{margin-top:6px;color:var(--ink2);font-size:15.5px;text-wrap:pretty}@media(max-width:900px){.gymcard{grid-template-columns:1fr;text-align:center;padding:14px 14px 18px;gap:14px}.gymcard .btn{width:100%}}</style>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day40">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day42">
 <style id="home-counts">.pick .pn{display:block;text-align:center;font:700 14px Onest,sans-serif;color:#1d726a;margin:0 0 6px}</style>
 <style id="home-hero-air">
 /* hero: только картинка — дети крупнее, вылет к правому краю, фон уходит в крем; текст как в оригинале */
@@ -1080,7 +1080,54 @@ body .logo span{border-bottom:0;padding-bottom:4px;background:linear-gradient(90
 <header><div class="w">
   <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
   <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header>
+</div></header><script>(function(){
+var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
+if(nav){
+  var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.textContent='☰';head.appendChild(b);
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});
+  nav.addEventListener('click',function(){nav.classList.remove('open');b.textContent='☰'});
+}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.promo .x');if(x)x.parentNode.remove()});
+/* Ссылка блогера ведёт на главную. Сохраняем её код, чтобы кабинет подставил его при оплате. */
+try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]{3,32}$/i.test(ref))localStorage.setItem('igl_blogger_ref',JSON.stringify({code:ref.trim().toUpperCase(),at:Date.now()}));}catch(e){}
+})();
+
+/* Единая шапка платформы. */
+(function(){
+  const daily = '/games/segodnya/';
+  function session(){
+    try { return JSON.parse(localStorage.getItem('igl_cab')) || {}; }
+    catch { return {}; }
+  }
+  function paid(c){
+    return !!(c.token && ((c.access && c.paidUntil > Date.now()) ||
+      (c.full && c.fullUntil > Date.now())));
+  }
+  function render(nav, here = location.pathname){
+    if(here === daily + 'free.html') here = daily;
+    const c = session(), active = paid(c);
+    const links = [['/games/','Все занятия'],[daily,'Занятие на сегодня'],['/test-rechi/','Тест речи']];
+    if(!active && here !== '/games/kabinet/') links.push(['/#price','Тарифы']);
+    links.push(['/games/kabinet/',c.token || here === '/games/kabinet/' ? 'Кабинет' : 'Войти']);
+    if(active || here === '/games/kabinet/') links.push(['/games/pomosch/','Помощь']);
+    const html = links.map(([href, label]) => {
+      const current = here === href ? ' class="cur" aria-current="page"' : '';
+      return '<a href="' + href + '"' + current + '>' + label + '</a>';
+    }).join('');
+    const cur = [...nav.querySelectorAll('a')].map(a => a.getAttribute('href') + '|' + a.textContent.trim() + '|' + (a.classList.contains('cur') ? '1' : ''));
+    const want = links.map(([href, label]) => href + '|' + label + '|' + (here === href ? '1' : ''));
+    if (cur.join(';') === want.join(';')) return;
+    nav.innerHTML = html;
+  }
+  window.iglPlatformMenu = render;
+  window.iglHasPaidAccess = () => paid(session());
+  const nav = document.querySelector('header nav');
+  if(!nav) return;
+  if(nav.querySelector('a[href="' + daily + '"]') || paid(session())) render(nav);
+  if(paid(session())){
+    document.querySelectorAll('.ad,.sub,header .btn.small').forEach(node => node.remove());
+  }
+})();</script>
 
 <link rel="stylesheet" href="/start/front.css?v=day36">
 <main class="front15">
@@ -1399,7 +1446,7 @@ start('hear');
 var s=document.getElementById('saveSum'),y=document.getElementById('saveYear');if(s)s.textContent='на 1699\u00a0₽';if(y)y.textContent='3990\u00a0₽'})();
 </script>
 <div class="mbar"><a class="btn main" href="/start/#role"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a></div>
-<script src="/platform/platform.js?v=day36"></script>
+
 <style id="home-phone">
 .forwho b{display:inline;font:inherit;color:inherit}
 /* меню: общий класс .open (круглая метка) делал открытое меню овалом */

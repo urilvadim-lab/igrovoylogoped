@@ -591,7 +591,7 @@ footer{padding-bottom:50px}
 </script>
 <!-- /Yandex.Metrika counter -->
 <!--/seo-->
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day40">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day42">
 <meta property="og:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg">
 </head>
 <body>
@@ -599,7 +599,54 @@ footer{padding-bottom:50px}
 <header><div class="w">
   <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
   <nav><a href="/games/" class="cur">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header>
+</div></header><script>(function(){
+var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
+if(nav){
+  var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.textContent='☰';head.appendChild(b);
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});
+  nav.addEventListener('click',function(){nav.classList.remove('open');b.textContent='☰'});
+}
+document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.promo .x');if(x)x.parentNode.remove()});
+/* Ссылка блогера ведёт на главную. Сохраняем её код, чтобы кабинет подставил его при оплате. */
+try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]{3,32}$/i.test(ref))localStorage.setItem('igl_blogger_ref',JSON.stringify({code:ref.trim().toUpperCase(),at:Date.now()}));}catch(e){}
+})();
+
+/* Единая шапка платформы. */
+(function(){
+  const daily = '/games/segodnya/';
+  function session(){
+    try { return JSON.parse(localStorage.getItem('igl_cab')) || {}; }
+    catch { return {}; }
+  }
+  function paid(c){
+    return !!(c.token && ((c.access && c.paidUntil > Date.now()) ||
+      (c.full && c.fullUntil > Date.now())));
+  }
+  function render(nav, here = location.pathname){
+    if(here === daily + 'free.html') here = daily;
+    const c = session(), active = paid(c);
+    const links = [['/games/','Все занятия'],[daily,'Занятие на сегодня'],['/test-rechi/','Тест речи']];
+    if(!active && here !== '/games/kabinet/') links.push(['/#price','Тарифы']);
+    links.push(['/games/kabinet/',c.token || here === '/games/kabinet/' ? 'Кабинет' : 'Войти']);
+    if(active || here === '/games/kabinet/') links.push(['/games/pomosch/','Помощь']);
+    const html = links.map(([href, label]) => {
+      const current = here === href ? ' class="cur" aria-current="page"' : '';
+      return '<a href="' + href + '"' + current + '>' + label + '</a>';
+    }).join('');
+    const cur = [...nav.querySelectorAll('a')].map(a => a.getAttribute('href') + '|' + a.textContent.trim() + '|' + (a.classList.contains('cur') ? '1' : ''));
+    const want = links.map(([href, label]) => href + '|' + label + '|' + (here === href ? '1' : ''));
+    if (cur.join(';') === want.join(';')) return;
+    nav.innerHTML = html;
+  }
+  window.iglPlatformMenu = render;
+  window.iglHasPaidAccess = () => paid(session());
+  const nav = document.querySelector('header nav');
+  if(!nav) return;
+  if(nav.querySelector('a[href="' + daily + '"]') || paid(session())) render(nav);
+  if(paid(session())){
+    document.querySelectorAll('.ad,.sub,header .btn.small').forEach(node => node.remove());
+  }
+})();</script>
 <div class="mini" id="mini"><div class="w"><button type="button" data-v="">Все</button><button type="button" data-gym="1"><img src="/platform/img/nav/gym.jpg" alt="">Гимнастика</button><button type="button" class="m1" data-v="launch"><img src="/platform/img/nav/an_cow.png" alt="">Запуск речи</button><button type="button" class="m2" data-v="syllables"><img src="/platform/img/nav/an_duck.png" alt="">Слоги и первые слова</button><button type="button" class="m3" data-v="develop"><img src="/platform/img/nav/sprite_mt_a_read.png" alt="">Развитие речи</button></div></div>
 <main class="w">
   <div class="top"><h1>Все занятия</h1><p>Подберите игры для своего ребёнка: по этапу речи или по навыку.</p></div>
@@ -674,7 +721,7 @@ else{var p=document.querySelector('.sub > div');if(p){var d=document.createEleme
 })();
 </script>
 <!--lock--><script src="lock.js"></script><!--/lock-->
-<script src="/platform/platform.js?v=day36"></script>
+
 <script src="/platform/sounds.js"></script>
 <script src="/platform/subscriber.js"></script>
 <script src="/platform/news.js"></script>
