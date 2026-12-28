@@ -203,7 +203,7 @@ if(daily && window.iglPlatformMenu){
   document.querySelector('.hamb')?.setAttribute('aria-expanded','false')
   return
 }
-n.innerHTML='<a href="'+rootPath+'/games/">Все занятия</a>'+(kids.length?'<button onclick="today()">Занятие на сегодня</button>':'<a href="'+rootPath+'/games/segodnya/">Занятие на сегодня</a>')+'<a href="'+rootPath+'/#price">Тарифы</a>'+(window.diaryUser||kids.length||returning18()||read('localStorage','iglTeacher10')?.length?'<button class="login" onclick="hub19()">Кабинет</button>':'<a class="login" href="/games/kabinet/">Войти</a>')
+n.innerHTML='<a href="'+rootPath+'/games/">Все занятия</a>'+(kids.length?'<button onclick="today()">Занятие на сегодня</button>':'<a href="'+rootPath+'/games/segodnya/">Занятие на сегодня</a>')+'<a href="'+rootPath+'/test-rechi/">Тест речи</a><a href="'+rootPath+'/#price">Тарифы</a>'+(window.diaryUser||kids.length||returning18()||read('localStorage','iglTeacher10')?.length?'<button class="login" onclick="hub19()">Кабинет</button>':'<a href="/games/kabinet/">Войти</a>')
 if(read('localStorage','iglTeacher10')?.length)n.innerHTML+='<button onclick="teacher()">Ученики</button>';n.classList.remove('open')
 }
 function page(label,title,body,actions=[],art=null,mode=''){

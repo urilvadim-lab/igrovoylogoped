@@ -305,8 +305,9 @@ body:has(.wrap) header .inside{min-height:58px;padding-block:6px}
 .welcomeOffer button{border:1px solid #bdd5cf}
 
 @media(min-width:941px){
-header .inside{width:min(92%,1140px)}
-header .brand{font-size:20px;letter-spacing:normal}
+header .inside{width:min(92%,1140px);padding:0 20px}
+header .brand{font-size:20px;letter-spacing:normal;gap:10px}
+header .brand em{color:#1d726a;text-decoration:none}
 header .brand img{width:44px;height:44px}
 header nav{gap:22px;font-size:15px;font-weight:600;font-family:Onest,Inter,system-ui,sans-serif}
 header nav a{font-size:15px;font-weight:600;padding:9px 14px;border:2px solid transparent;background:transparent}
