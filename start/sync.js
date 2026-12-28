@@ -10,7 +10,7 @@ export async function openDiary(session,request=fetch,initial) {
       body:JSON.stringify({email,token,...change})
     })
     if(!same())throw Error('Аккаунт изменился')
-    if(r.status===409)throw Error('Дневник изменён на другом устройстве. Сохраните местную копию и сравните записи.')
+    if(r.status===409)throw Object.assign(Error('Обновим записи при следующем открытии.'),{status:409})
     if(!r.ok){
       const reason={401:'Войдите в кабинет заново',413:'Дневник превышает лимит размера',429:'Слишком много запросов',507:'На сервере недостаточно места'}
       throw Object.assign(Error((reason[r.status]||'Сервис дневников временно недоступен')+' ('+r.status+')'),{status:r.status})

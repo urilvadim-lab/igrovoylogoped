@@ -1,4 +1,5 @@
-import {connect} from './cache.js?v=day30'
+import {reconcile,hasRecords} from './reconcile.js?v=31'
+import {connect} from './cache.js?v=day31'
 const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
 const status=document.createElement('div')
 status.setAttribute('role','status')
@@ -17,7 +18,7 @@ async function boot(){
   if(['cab','today','resume','teacher'].includes(next))return diaryLogin(next)
   window.diaryStore={getItem:()=>null,setItem(){},removeItem(){}}
   window.diaryDraft={getItem:()=>sessionStorage.getItem('iglGuest'),setItem:(_,v)=>sessionStorage.setItem('iglGuest',v),removeItem:()=>sessionStorage.removeItem('iglGuest')}
-  const s=document.createElement('script');s.src='/start/account.js?v=day29';document.body.append(s);return
+  const s=document.createElement('script');s.src='/start/account.js?v=day31';document.body.append(s);return
  }
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
  const key='diary:v1:'+id
@@ -39,9 +40,17 @@ async function boot(){
    if(target!==version){if(localStorage.getItem(key)===JSON.stringify(data))localStorage.setItem(key+':base',baseline);return}
    localStorage.removeItem(key+':base')
    if(localStorage.getItem(key)===JSON.stringify(data))localStorage.removeItem(key)
-   status.textContent='Дневники сохранены';return true
+   sessionStorage.removeItem(key+':updating');status.textContent='Дневники сохранены';return true
   }).catch(e=>{
    if(target!==version)return false
+   if(e.status===409&&session()?.token===login.token&&session()?.email===login.email){
+    status.textContent='Обновляем дневник…'
+    if(Date.now()-Number(sessionStorage.getItem(key+':updating'))>30000){
+     sessionStorage.setItem(key+':updating',String(Date.now()))
+     location.reload()
+     return false
+    }
+   }
    if(e.status===429||[500,502,503,504,507].includes(e.status)||e.name==='TimeoutError'||e instanceof TypeError){
     if(retry<2)timer=setTimeout(flush,3000*++retry)
    }else retry=0
@@ -56,23 +65,22 @@ async function boot(){
   clearTimeout(timer)
   timer=setTimeout(flush,450)
  }
- if(previous&&JSON.stringify(previous)!==JSON.stringify(data)&&localStorage.getItem(key+':base')===baseline&&Object.keys(data).length){data=previous;changed()}else if(previous&&JSON.stringify(previous)!==JSON.stringify(data)){
-  status.textContent='На устройстве есть несохранённые изменения. Выберите версию для продолжения. Обе копии останутся на этом устройстве.'
-  for(const [text,local] of [['С этого устройства',true],['С сервера',false]]){
-   const b=document.createElement('button')
-   b.style.cssText='margin:8px;padding:12px 17px;border-radius:20px;border:1px solid #14675e;color:#14675e;background:white;cursor:pointer'
-   b.textContent=text+(!local&&!Object.keys(data).length?' (пусто)':'')
-   b.onclick=()=>{
-    if(session()?.token!==login.token||session()?.email!==login.email)return location.reload()
-    localStorage.setItem(key+':conflict:'+Date.now(),JSON.stringify({previous,data}))
-    if(local){data=previous;changed()}else localStorage.removeItem(key)
-    start()
+ if(previous){
+  const current=JSON.stringify(data)
+  const pending=JSON.stringify(previous)
+  const sameBase=localStorage.getItem(key+':base')===baseline
+  if(pending!==current&&hasRecords(previous)){
+   if(!sameBase&&hasRecords(data)){
+    try{localStorage.setItem(key+':conflict:'+Date.now(),JSON.stringify({previous,data}))}catch{}
    }
-   status.append(b)
+   data=sameBase?reconcile(previous,data):reconcile(data,previous)
   }
-  return
+  if(JSON.stringify(data)!==current||remote.offline&&hasRecords(previous))changed()
+  else if(localStorage.getItem(key)===pending){
+   localStorage.removeItem(key)
+   localStorage.removeItem(key+':base')
+  }
  }
- if(previous&&!version){if(remote.offline)changed();else localStorage.removeItem(key)}
  if(!remote.offline&&!data.iglFamily7?.length&&!data.iglTeacher10?.length){
   const legacy=Object.fromEntries(Object.keys(localStorage).filter(valid).map(k=>[k,JSON.parse(localStorage.getItem(k))]))
   if((legacy.iglFamily7?.length||legacy.iglTeacher10?.length)&&confirm('Перенести прежние профили детей и учеников в этот аккаунт? Подтвердите, что все записи принадлежат вам.')){
@@ -114,7 +122,7 @@ async function boot(){
   addEventListener('storage',e=>{if(!e.key||session()?.token!==login.token||session()?.email!==login.email)location.reload()})
   addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);flush()}})
   const s=document.createElement('script')
-  s.src='/start/account.js?v=day29'
+  s.src='/start/account.js?v=day31'
   document.body.append(s)
  }
 }

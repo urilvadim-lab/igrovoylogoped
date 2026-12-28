@@ -1,4 +1,4 @@
-import {openDiary} from './sync.js?v=day30'
+import {openDiary} from './sync.js?v=day31'
 const utf=new TextEncoder()
 const encode=bytes=>{
  let s=''
