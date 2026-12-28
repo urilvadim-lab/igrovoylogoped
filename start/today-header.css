@@ -24,6 +24,7 @@ header.daily-platform nav a[href="/games/"] {
 }
 header.daily-platform nav a[href="/games/"]:hover { background: #1d726a; color: white; }
 header.daily-platform .hamb { display: none; }
+header.daily-platform:has(.nyg) + [role=status] { padding-top: 30px !important; }
 .screen-day .day-progress { justify-content: flex-end; color: #176e63; margin-bottom: 8px; }
 @media (max-width:1060px) {
   header.daily-platform .inside { gap: 10px; }
@@ -34,7 +35,7 @@ header.daily-platform .hamb { display: none; }
   }
   header.daily-platform nav:not(.open) { display: none; }
   header.daily-platform nav.open {
-    display: grid; position: absolute; width: auto; inset: 100% 0 auto; margin: 0;
+    display: grid; position: absolute; z-index: 3; width: auto; inset: 100% 0 auto; margin: 0;
     gap: 0; padding: 6px 20px 14px; background: #fffdf8;
     border-bottom: 1px solid #e9dfcd; box-shadow: 0 18px 30px #19344924;
   }
