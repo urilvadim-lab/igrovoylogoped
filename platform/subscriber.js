@@ -27,9 +27,10 @@
     all(".stage-try").forEach(function (a) { a.textContent = "Открыть занятие"; });
     all(".ticks li").forEach(function (x) { if (x.textContent === "Есть бесплатные занятия") x.remove(); });
     all("header a.btn").forEach(function (a) { button(a, "Занятие на сегодня", "/games/segodnya/"); });
-    var row = all(".hero .row a");
-    if (row[0]) button(row[0], "Открыть занятие на сегодня", "/games/segodnya/");
-    if (row[1]) button(row[1], "Все занятия", "/games/");
+    var welcome = document.querySelector(".cta16 .primary15");
+    if (welcome) button(welcome, "Открыть занятие на сегодня", "/games/segodnya/");
+    var welcomeAlt = document.querySelector(".cta16 a:not(.primary15)");
+    if (welcomeAlt) button(welcomeAlt, "Все занятия", "/games/");
     all(".mbar a, .final a.btn").forEach(function (a) { button(a, "Занятие на сегодня", "/games/segodnya/"); });
     all(".final p").forEach(function (p) { p.textContent = "Сядьте рядом с ребёнком и откройте занятие на сегодня."; });
     all(".faq p, details p").forEach(function (p) { p.textContent = p.textContent.replace(/,\s*и\sначните\sс\sбесплатных\sзаданий/, ""); });

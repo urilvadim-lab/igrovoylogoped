@@ -80,3 +80,5 @@ body p{text-wrap:pretty;line-height:1.55}
 @media(max-width:440px){.front15 .together15 h2{font-size:clamp(23px,7vw,30px);white-space:normal;overflow-wrap:break-word}}
 .heroBadge{display:inline-flex;align-items:center;background:#e9f4ee;color:#14675e;font-weight:650;font-size:15px;line-height:1.25;padding:8px 15px;border-radius:999px;border:1px solid #cfe6da}
 .heroBar{width:56px;height:5px;border-radius:3px;background:#bb5024;margin:20px 0 16px}
+.front15 .welcome15 h1{font-size:clamp(35px,3.55vw,48px)}
+@media(max-width:850px){.front15 .welcome15 h1{font-size:clamp(30px,7vw,40px)}}
