@@ -355,13 +355,13 @@ function workshop(s){
 }
 function goalLine(s){return (s.goals||[s.goal]).map(k=>goalNames[k]).join(' · ')}
 function today(){kids=current();let last=read('localStorage',storeKey+'Last'),id=last?index(last):-1
-if(!kids.length)return home();day(id<0?kids.length-1:id)}
+if(!kids.length)return location.replace('/games/segodnya/free.html');day(id<0?kids.length-1:id)}
 function day(i){
 ready=false;stack=[];step='day';let s=kids[i]?.at(-1);if(!s)return cab()
 try{diaryStore.setItem(storeKey+'Last',JSON.stringify(s.id))}catch{}
 if(!s.days[date()]||s.days[date()].today.some(m=>!m.id)){let next=clone(current()),j=next.findIndex(p=>p.at(-1).id===s.id);if(j<0)return cab();makeDay(next[j].at(-1));return writeKids(next,()=>day(j),()=>day(i))}
 if(!document.querySelector('base')){let base=document.createElement('base');base.href='/start/';document.head.prepend(base)}
-history.replaceState(null,'','/games/segodnya/?family=1')
+history.replaceState(null,'','/games/segodnya/')
 document.title='Занятие на сегодня — Игровой логопед'
 state=s;let d=makeDay(s),done=d.today.filter(m=>finished(s,m)).length
 if(done)afterFirstGame(s.run)
@@ -560,7 +560,7 @@ html.push('<div class="tile">'+pic(g)+'<small>№ '+g.id+' · '+g.preview+'</sma
 document.querySelector('#count').textContent='Игр — '+html.length+(e?'':' · вариантов — '+matched);document.querySelector('#list').innerHTML=html.join('')}
 A.querySelectorAll('input,select').forEach(el=>el.oninput=refresh);refresh()}
 window.addEventListener('pageshow',e=>{if(e.persisted){kids=current();navbar();if(step==='day')today()}})
-if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/start/#today');resume()}
+if(location.hash==='#resume'&&window.diaryUser&&!draft())today();else if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/games/segodnya/');resume()}
 else if(location.hash==='#family18'){state=start();ready=true;enter('years')}
 else if(location.hash==='#teacher'){if(!saveAfterLogin())teacher()}
 else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);if(draft())resume();else{state=start();ready=true;enter('role')}}else home()
@@ -586,11 +586,10 @@ async function offerPlan(pro){
  const item=JSON.parse(sessionStorage.getItem(k)||'null')
  if(!item||!window.diaryUser||returning18()||(!pro&&item.run!==state.run))return
  const owner=window.diaryUser
- sessionStorage.removeItem(k)
  const old=step
  if(item.email!==read('localStorage','igl_cab')?.email||Date.now()-item.at>60*60000||localStorage.getItem('welcomeSeen:'+owner))return
  if(!await window.diaryFlush()||step!==old||document.querySelector('.welcomeOffer'))return
- const dlg=document.createElement('dialog')
+ sessionStorage.removeItem('iglWelcomeOffer');const dlg=document.createElement('dialog')
  dlg.className='welcomeOffer'
  dlg.setAttribute('aria-labelledby','offerTitle')
  dlg.innerHTML='<small>'+(pro?'Занятие сохранено':'Первое задание выполнено')+'</small><h2 id="offerTitle">Откройте все игры</h2><p>'+(pro?'Проводите занятия по видеосвязи и выбирайте задания для каждого ученика.':'Результат уже в дневнике. С подпиской можно выбирать любые игры для следующих занятий.')+'</p><div class="offerPrice"><strong>299 ₽</strong> за первый месяц<br><span>Далее 490 ₽ в месяц до отмены</span></div><a class="payFirst" href="/games/kabinet/?plan=1&diaryOffer=1">Выбрать первый месяц</a><a href="/games/kabinet/?diaryOffer=1">Другие тарифы</a><button type="button">Продолжить бесплатно</button>'
