@@ -599,3 +599,10 @@ async function offerPlan(pro){
  localStorage.setItem('welcomeSeen:'+owner,'1')
 }
 
+
+window.refreshFamilyPage=()=>{
+ if(!window.diaryUser)return
+ kids=current()
+ if(step==='day')today()
+ else if(step==='cab')cab()
+}

@@ -30,20 +30,34 @@ export async function connect(session,id,allowFallback,first=false){
   }
  }catch{}
  if(!cached&&first)cached={data:{},rev:0}
- let remote,offline=false
- try{
-  remote=await openDiary(session,(url,opts)=>fetch(url,cached?{...opts,signal:AbortSignal.timeout(8500)}:opts))
- }catch(e){
-  if(e.status===401)localStorage.removeItem(name)
-  if(!same()||!cached||!(e instanceof TypeError||e.name==='TimeoutError'||[429,500,502,503,504,507].includes(e.status)))throw e
-  remote=await openDiary(session,fetch,cached)
-  offline=true
+ let remote,offline=!!cached,writing=false
+ if(cached)remote=await openDiary(session,fetch,cached)
+ else{
+  try{remote=await openDiary(session)}
+  catch(e){if(e.status===401)localStorage.removeItem(name);throw e}
+  await cache(remote.data,remote.revision)
  }
- if(!offline)await cache(remote.data,remote.revision)
- return {data:remote.data,rememberDraft(data){
+ async function refresh(apply,fail){
+  if(!cached||first||writing)return
+  try{
+   const fresh=await openDiary(session)
+   if(!same()||writing)return
+   if(fresh.revision<remote.revision)return fail()
+   if(!apply(fresh.data||{},fresh.revision))return
+   remote=fresh
+   offline=false
+   await cache(fresh.data,fresh.revision)
+  }catch(e){
+   if(!same()||writing)return
+   if(e.status===401){localStorage.removeItem(name);location.reload();return}
+   fail()
+  }
+ }
+ return {data:remote.data,refresh,rememberDraft(data){
    if(offline&&first&&remote.revision===0)return cache(data,0)
   },get offline(){return offline},get revision(){return remote.revision},
   async save(data){
+   writing=true
    const copy=structuredClone(data)
    const rev=await remote.save(copy)
    offline=false
