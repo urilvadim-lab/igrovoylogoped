@@ -28,9 +28,6 @@ body p{text-wrap:pretty;line-height:1.55}
 .cta16 .primary15{gap:10px;align-items:center}
 .cta16 .primary15 span{font-size:14px}
 .welcome15 .picture15{position:relative}
-.front15 .welcome15 .heroSprite{background-image:url(/start/img/hero-sprite.webp);background-size:700% 100%;background-position:0 0;animation:heroSprite 8s steps(1,end) infinite}
-@keyframes heroSprite{0%,30%{background-position-x:0%}34%{background-position-x:16.667%}38%{background-position-x:33.333%}42%{background-position-x:50%}46%,58%{background-position-x:66.667%}62%,70%{background-position-x:83.333%}74%,88%{background-position-x:100%}92%,100%{background-position-x:0%}}
-@media(prefers-reduced-motion:reduce){.front15 .welcome15 .heroSprite{animation:none}}
 .spark16{position:absolute;color:#fff4b1;font-size:42px;left:46%;top:19%;animation:twinkle16 3.2s ease-in-out infinite;filter:drop-shadow(0 1px 5px #ffbd51)}
 .spark16+.spark16{left:40%;top:24%;font-size:26px;animation-delay:-1.6s}
 @keyframes twinkle16{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.05) rotate(25deg)}}
@@ -85,17 +82,6 @@ body p{text-wrap:pretty;line-height:1.55}
 .heroBar{width:56px;height:5px;border-radius:3px;background:#bb5024;margin:20px 0 16px}
 body .front15 .welcome15 h1{font-size:clamp(28px,2.9vw,38px)}
 .front15 .welcome15 p strong{color:#146b60;font-weight:750}
-.steps15 h2{font-size:clamp(26px,2.6vw,36px)}
 @media(max-width:900px){body .front15 .welcome15 h1{font-size:clamp(26px,6.8vw,32px)}}
 
-.stepsLead{max-width:680px;margin:14px 0 0;font-size:17.5px;line-height:1.5;color:#425b69}
-.steps15 .over15{color:#c25724;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 
-@media(min-width:1250px){.front15 .steps15{max-width:1180px}}
-.steps15 .stepsArt{max-width:860px}
-.steps15 .stepsArt img{width:100%;height:auto;display:block}
-.stepsLabels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
-.stepsLabels div{background:none;border:none;padding:0}
-.stepsLabels b{display:block;color:#193449;font-size:16px;margin-bottom:5px}
-.stepsLabels span{display:block;color:#425b69;font-size:13.5px;line-height:1.45}
-@media(max-width:700px){.stepsLabels{grid-template-columns:repeat(2,1fr);gap:12px}}
