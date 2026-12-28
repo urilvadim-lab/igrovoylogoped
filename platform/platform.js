@@ -10,14 +10,35 @@ document.addEventListener('click',function(e){var x=e.target.closest&&e.target.c
 try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]{3,32}$/i.test(ref))localStorage.setItem('igl_blogger_ref',JSON.stringify({code:ref.trim().toUpperCase(),at:Date.now()}));}catch(e){}
 })();
 
-/* кто уже вошёл или подписан: своё меню, без рекламы подписки */
+/* Единая шапка платформы. */
 (function(){
-var c={};try{c=JSON.parse(localStorage.getItem('igl_cab')||'{}')||{}}catch(e){}
-if(!c.token)return;
-var nav=document.querySelector('header nav');if(!nav)return;
-var paid=(c.access&&c.paidUntil>Date.now())||(c.full&&c.fullUntil>Date.now());
-if(!paid){[].forEach.call(nav.querySelectorAll('a'),function(a){if(a.textContent.trim()==='Войти')a.textContent='Кабинет'});return}
-var here=location.pathname;
-nav.innerHTML=[['/games/','Все занятия'],['/games/segodnya/','Занятие на сегодня'],['/test-rechi/','Тест речи'],['/games/kabinet/','Кабинет'],['/games/pomosch/','Помощь']].map(function(x){return '<a href="'+x[0]+'"'+(here===x[0]?' class="cur"':'')+'>'+x[1]+'</a>'}).join('');
-[].forEach.call(document.querySelectorAll('.ad,.sub,header .btn.small'),function(x){x.remove()});
+  const daily = '/games/segodnya/';
+  function session(){
+    try { return JSON.parse(localStorage.getItem('igl_cab')) || {}; }
+    catch { return {}; }
+  }
+  function paid(c){
+    return !!(c.token && ((c.access && c.paidUntil > Date.now()) ||
+      (c.full && c.fullUntil > Date.now())));
+  }
+  function render(nav, here = location.pathname){
+    if(here === daily + 'free.html') here = daily;
+    const c = session(), active = paid(c);
+    const links = [['/games/','Все занятия'],[daily,'Занятие на сегодня'],['/test-rechi/','Тест речи']];
+    if(!active && here !== '/games/kabinet/') links.push(['/#price','Тарифы']);
+    links.push(['/games/kabinet/',c.token || here === '/games/kabinet/' ? 'Кабинет' : 'Войти']);
+    if(active || here === '/games/kabinet/') links.push(['/games/pomosch/','Помощь']);
+    nav.innerHTML = links.map(([href, label]) => {
+      const current = here === href ? ' class="cur" aria-current="page"' : '';
+      return '<a href="' + href + '"' + current + '>' + label + '</a>';
+    }).join('');
+  }
+  window.iglPlatformMenu = render;
+  window.iglHasPaidAccess = () => paid(session());
+  const nav = document.querySelector('header nav');
+  if(!nav) return;
+  if(nav.querySelector('a[href="' + daily + '"]') || paid(session())) render(nav);
+  if(paid(session())){
+    document.querySelectorAll('.ad,.sub,header .btn.small').forEach(node => node.remove());
+  }
 })();

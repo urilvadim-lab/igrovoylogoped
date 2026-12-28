@@ -1,6 +1,7 @@
 import {reconcile,hasRecords} from './reconcile.js?v=31'
 import {connect} from './cache.js?v=day32'
 const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
+const accountScript='/start/account.js?v=day33'
 const status=document.createElement('div')
 status.setAttribute('role','status')
 status.style.cssText='text-align:center;padding:8px;color:#14675e'
@@ -18,7 +19,7 @@ async function boot(){
   if(['cab','today','resume','teacher'].includes(next))return diaryLogin(next)
   window.diaryStore={getItem:()=>null,setItem(){},removeItem(){}}
   window.diaryDraft={getItem:()=>sessionStorage.getItem('iglGuest'),setItem:(_,v)=>sessionStorage.setItem('iglGuest',v),removeItem:()=>sessionStorage.removeItem('iglGuest')}
-  const s=document.createElement('script');s.src='/start/account.js?v=day32';document.body.append(s);return
+  const s=document.createElement('script');s.src=accountScript;document.body.append(s);return
  }
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
  const key='diary:v1:'+id
@@ -133,7 +134,7 @@ async function boot(){
   addEventListener('storage',e=>{if(!e.key||session()?.token!==login.token||session()?.email!==login.email)location.reload()})
   addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);flush()}})
   const s=document.createElement('script')
-  s.src='/start/account.js?v=day32'
+  s.src=accountScript
   s.onload=()=>{
    if(!remote.offline||version)return
    remote.refresh((fresh,rev)=>{

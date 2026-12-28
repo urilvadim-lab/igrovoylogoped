@@ -256,6 +256,21 @@ main .cab>h1{position:relative;padding-right:76px;min-height:56px}
 main .cab>h1::after{content:"";position:absolute;right:6px;top:-14px;width:54px;height:100px;background:url(/platform/img/balloon.png) center/contain no-repeat;transform:rotate(7deg)}
 main .narrow>.box:has(#em)::before,main .narrow>.box:has(#cd)::before{content:"";display:block;height:180px;margin:-6px 0 18px;border-radius:20px;background:#fdf0e4 url(/platform/img/hero_kids.jpg) center 74%/cover no-repeat}
 @media(max-width:560px){main .go2b{grid-template-columns:1fr}main .cab .box{padding:20px 18px}main .go2{padding:20px 18px 140px;background-position:center bottom 10px;background-size:auto 122px}}
+#diaryAccess{margin:12px auto;padding:18px;border:1px solid #dde9df;border-radius:22px;background:#f2f7ef;text-align:left}
+#diaryAccess .diary-card{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;color:#194f52;text-decoration:none}
+#diaryAccess .diary-card img{width:72px;height:72px;object-fit:contain}
+#diaryAccess .diary-card b{display:block;font-size:20px}
+#diaryAccess .diary-card small{display:block;margin-top:3px;color:#304d4a;font-size:14px;line-height:1.45}
+#diaryAccess .diary-open{padding:9px 14px;background:#176d62;border-radius:20px;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+#diaryAccess .diary-actions{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0 0 86px;font-size:14px}
+#diaryAccess .diary-actions a{color:#194f52;text-decoration:underline}
+#diaryAccess .diary-card:hover .diary-open{background:#124d45}
+@media(max-width:560px){
+  #diaryAccess .diary-card{grid-template-columns:56px minmax(0,1fr);gap:10px}
+  #diaryAccess .diary-card img{width:56px;height:56px}
+  #diaryAccess .diary-open{grid-column:2;justify-self:start}
+  #diaryAccess .diary-actions{margin-left:66px}
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -527,15 +542,15 @@ if(get().token){if(BLOGGER_ADMIN_VIEW){show("bloggeradmin");load();}else{show("c
 else show("email");
 })();
 </script>
-<script src="/platform/platform.js"></script>
+<script src="/platform/platform.js?v=day33"></script>
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
 <script>
  (()=>{const m=document.getElementById("m");
  function link(){if(!m||!m.querySelector("#sb")||document.getElementById("diaryAccess"))return;
- const el=document.createElement("section");el.id="diaryAccess";el.style.cssText="padding:20px;background:#fff7e9;border-radius:20px;margin:12px auto";
- el.innerHTML='<b>Дневники и персональные занятия</b><p>Сохраняйте результаты игр и следите за прогрессом.</p><a href="/start/#cab">Мои дневники</a> · <a href="/start/#family18">Добавить ребёнка</a> · <a href="/start/#teacher">Я логопед</a>';m.prepend(el)}
+ const el=document.createElement("section");el.id="diaryAccess";
+ el.innerHTML='<a class="diary-card" href="/start/#cab"><img src="/platform/img/nav/narrator_book.png" alt=""><span><b>Дневник ребёнка</b><small>После игры здесь появится отметка. При желании добавьте наблюдение.</small></span><span class="diary-open">Открыть <span aria-hidden="true">→</span></span></a><div class="diary-actions"><a href="/start/#family18">Добавить ребёнка</a><a href="/start/#teacher">Я логопед</a></div>';m.prepend(el)}
  new MutationObserver(link).observe(m,{childList:true,subtree:true});link()})()
  </script></body>
 </html>

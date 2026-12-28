@@ -35,21 +35,55 @@ if(!token){
 if(!/^[a-z0-9]{1,80}$/.test(token))return
 const pending=JSON.parse(localStorage.getItem('iglPending:'+token)||'null')
 if(!pending||pending.id!==id)return
-let a=document.createElement('a');a.textContent='← К плану';a.href='/games/segodnya/?family=1'
+const back='/games/segodnya/?family=1'
+const label='К занятиям на сегодня'
+const a=document.createElement('a')
+a.textContent=label
+a.href=back
 a.style.cssText='position:fixed;bottom:7px;left:8px;z-index:2147483645;background:#176d62;color:white;border:2px solid #fff9;border-radius:20px;padding:8px 14px;font:600 14px Arial;text-decoration:none;box-shadow:0 2px 6px #0001'
 document.body.appendChild(a)
+let done, sent
+async function returnToPlan(event){
+ if(!sent || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return
+ event.preventDefault()
+ await Promise.race([sent,new Promise(resolve=>setTimeout(resolve,100))])
+ location.assign(back)
+}
+a.addEventListener('click',returnToPlan)
+const top=document.querySelector('a[href="index.html"][title="Все занятия"]')
+if(top){
+ top.href=back
+ top.textContent='‹ '+label
+ top.title=label
+ top.addEventListener('click',returnToPlan)
+}
 if(![2,11,26,32,50,51,52,53,54].includes(id)){
- const done=document.createElement('button')
+ done=document.createElement('button')
  done.style.cssText=a.style.cssText+';left:auto;right:8px;cursor:pointer'
  done.textContent='Задание выполнено'
- done.onclick=()=>{window.familyDone(id);done.remove()}
+ done.onclick=()=>window.familyDone(id)
  document.body.append(done)
 }
-window.familyDone=(n)=>{if(n!==id||a.dataset.done)return
-localStorage.setItem('iglOutcome:'+token,JSON.stringify({id,stamp:Date.now(),kind:'task'}))
-a.textContent='✓ Шаг выполнен · К плану';a.dataset.done='1'
-const sent=import('/start/game-sync.js?v=day30').then(m=>m.saveStep(pending,Date.now())).catch(()=>false)
-a.onclick=async e=>{e.preventDefault();a.textContent='Сохраняем шаг…';await Promise.race([sent,new Promise(resolve=>setTimeout(resolve,100))]);location.assign(a.href)}
-sent.then(ok=>{if(ok)a.textContent='✓ Шаг сохранён · К плану'})
+window.familyDone=n=>{
+ if(n!==id||a.dataset.done)return
+ const stamp=Date.now()
+ try{localStorage.setItem('iglOutcome:'+token,JSON.stringify({id,stamp,kind:'task'}))}
+ catch{return}
+ a.dataset.done='1'
+ done?.remove()
+ sent=import('/start/game-sync.js?v=day30').then(m=>m.saveStep(pending,stamp)).catch(()=>false)
+}
+function setFinaleLink(){
+ const link=document.querySelector('#modal.show #mcard:has(#fa) .mnav a[href="index.html"]')
+ if(!link)return
+ window.familyDone(id)
+ link.href=back
+ link.textContent=label
+ link.addEventListener('click',returnToPlan)
+}
+const modal=document.getElementById('modal')
+if(modal){
+ new MutationObserver(setFinaleLink).observe(modal,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})
+ setFinaleLink()
 }
 })()

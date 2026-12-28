@@ -42,7 +42,7 @@
     if (s.done.indexOf(run.i) < 0 && s.sample.indexOf(run.i) < 0) s.sample.push(run.i);
     try { localStorage.setItem("igl_today", JSON.stringify(s)); } catch (e) {}
   }
-  function nextLabel() { return left().length ? "Дальше: следующая игра ›" : "Завершить занятие ★"; }
+  var backLabel = "К занятиям на сегодня";
   function stop() { if (timer) { clearInterval(timer); timer = 0; } }
 
   var css = document.createElement("style");
@@ -55,9 +55,9 @@
   function finale(link) {
     link.setAttribute("data-tr", "1");
     mark();
-    var rest = left(), done = 3 - rest.length;
+    var rest = left(), done = (read("igl_today")?.done || []).length;
     link.href = BACK;
-    link.textContent = nextLabel();
+    link.textContent = backLabel;
     var box = document.createElement("div");
     box.className = "tr-box";
     var head = document.createElement("div");
@@ -87,7 +87,7 @@
   function wall(card) {
     card.setAttribute("data-tr", "1");
     var a = document.createElement("a");
-    a.className = "gb main"; a.href = BACK; a.target = "_top"; a.textContent = nextLabel();
+    a.className = "gb main"; a.href = BACK; a.target = "_top"; a.textContent = backLabel;
     a.addEventListener("click", markSample);
     [].forEach.call(card.querySelectorAll("a.gb.main"), function (x) { x.classList.remove("main"); x.classList.add("ln"); });
     card.insertBefore(a, card.querySelector(".gb"));
@@ -99,7 +99,7 @@
     var card = document.querySelector(".gate > div:not([data-tr])");
     if (card) wall(card);
     var top = document.querySelector('a[href="index.html"][title="Все занятия"]');
-    if (top) { top.href = BACK; top.textContent = "‹ К занятию на сегодня"; top.title = "Занятие на сегодня"; }
+    if (top) { top.href = BACK; top.textContent = "‹ " + backLabel; top.title = backLabel; }
   }
   new MutationObserver(check).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
   check();

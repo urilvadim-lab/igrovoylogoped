@@ -195,6 +195,12 @@ function scene(n){let a=[3,0,4,1,6,7,5,4,6,3,2,7][n]??1
 return '<div class="scene7 set'+Math.floor(a/4)+'" style="background-position:'+a%2*100+'% '+Math.floor(a%4/2)*100+'%" role="img" aria-label="'+['Папа с дочкой строят башню','Мама слушает рассказ сына о машинке','Папа и сын играют с роботом','Мама и дочка вместе читают','Папа и сын озвучивают корову','Девочка просит маму открыть банку','Мама с сыном сортируют игрушки и фрукты','Папа и дочка радуются собранному пазлу'][a]+'"></div>'}
 function navbar(){document.querySelector("#brand").href=hosted?"/":"preview.html";
 let n=document.querySelector('nav')
+if(location.pathname.startsWith('/games/segodnya/') && window.iglPlatformMenu){
+  window.iglPlatformMenu(n, '/games/segodnya/')
+  n.classList.remove('open')
+  document.querySelector('.hamb')?.setAttribute('aria-expanded','false')
+  return
+}
 n.innerHTML='<a href="'+rootPath+'/games/">Все занятия</a>'+(kids.length?'<button onclick="today()">Занятие на сегодня</button>':'<a href="'+rootPath+'/games/segodnya/">Занятие на сегодня</a>')+'<a href="'+rootPath+'/#price">Тарифы</a>'+(window.diaryUser||kids.length||returning18()||read('localStorage','iglTeacher10')?.length?'<button class="login" onclick="hub19()">Кабинет</button>':'<a class="login" href="/games/kabinet/">Войти</a>')
 if(read('localStorage','iglTeacher10')?.length)n.innerHTML+='<button onclick="teacher()">Ученики</button>';n.classList.remove('open')
 }
@@ -369,7 +375,7 @@ page(esc(s.name)+' · День '+d.number,'Занятие на сегодня','
 }
 function finished(s,m){return s.log.some(x=>x.date===date()&&x.task===m.key&&x.n!==3)}
 function card7(m,j,s){let done=finished(s,m)
-return '<article class="dayGame"><button class="dayCover" onclick="runTask('+j+')" aria-label="Играть · '+esc(m.title)+'">'+pic(get(m.id))+'</button><div><small>Игра '+(j+1)+' · '+esc(m.preview||'')+'</small><h3>'+esc(m.title)+'</h3><p>'+esc(m.action)+'</p><b>'+esc(goalNames[m.goal]||'')+'</b></div><div><button class="btn primary" onclick="runTask('+j+')">'+(done?'✓ Повторить игру':'Начать игру')+'</button>'+(done?'':'<button class="btn quiet" onclick="replacement('+j+')">Заменить игру</button>')+'</div></article>'}
+return '<article class="dayGame"><button class="dayCover" onclick="runTask('+j+')" aria-label="Играть · '+esc(m.title)+'">'+pic(get(m.id))+'</button><div><small>Игра '+(j+1)+' · '+esc(window.iglHasPaidAccess?.()?'Открыто целиком':m.preview||'')+'</small><h3>'+esc(m.title)+'</h3>'+(done?'<span class="played-today"><span aria-hidden="true">★</span> Пройдена сегодня</span>':'')+'<p>'+esc(m.action)+'</p><b>'+esc(goalNames[m.goal]||'')+'</b></div><div><button class="btn primary" onclick="runTask('+j+')">'+(done?'Повторить игру':'Начать игру')+'</button>'+(done?'':'<button class="btn quiet" onclick="replacement('+j+')">Заменить игру</button>')+'</div></article>'}
 function replacement(j){let s=state,d=makeDay(s);step='swap';let options=planOptions(s).filter(a=>!d.today.some(x=>x.key===a.key||(a.id&&a.id===x.id)))
 if(!options.length)return page('День '+d.number,'Все подходящие игры уже в плане','<p>Можно повторить любую из них или посмотреть другие занятия в каталоге.</p>',[go('К плану на сегодня',today),btn('Все занятия',()=>location.assign(catalog),'one')],1)
 page('Замена · День '+d.number,'Во что сыграем вместо «'+d.today[j].title+'»?', '<p>Заменим только эту игру. Остальной план останется прежним.</p><div class="taskgrid">'+options.slice(0,9).map((m,i)=>'<div class="tile">'+(m.id?pic(get(m.id)):homeScene(m))+'<h3>'+m.title+'</h3><p>'+m.action+'</p><div class="spacer"></div><button class="btn primary" data-slot="'+i+'">Выбрать</button></div>').join('')+'</div>',[skip(today,'Оставить как есть')])
