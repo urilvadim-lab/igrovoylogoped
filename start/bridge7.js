@@ -71,7 +71,7 @@ window.familyDone=n=>{
  catch{return}
  a.dataset.done='1'
  done?.remove()
- sent=import('/start/game-sync.js?v=day30').then(m=>m.saveStep(pending,stamp)).catch(()=>false)
+ sent=import('/start/game-sync.js?v=day34').then(m=>m.saveStep(pending,stamp)).catch(()=>false)
 }
 function setFinaleLink(){
  const link=document.querySelector('#modal.show #mcard:has(#fa) .mnav a[href="index.html"]')

@@ -1,4 +1,4 @@
-import {connect} from './cache.js?v=day30'
+import {connect} from './cache.js?v=day34'
 export async function saveStep(pending,stamp){
  const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
  if(!session()?.email)return

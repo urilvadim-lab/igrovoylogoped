@@ -195,7 +195,9 @@ function scene(n){let a=[3,0,4,1,6,7,5,4,6,3,2,7][n]??1
 return '<div class="scene7 set'+Math.floor(a/4)+'" style="background-position:'+a%2*100+'% '+Math.floor(a%4/2)*100+'%" role="img" aria-label="'+['Папа с дочкой строят башню','Мама слушает рассказ сына о машинке','Папа и сын играют с роботом','Мама и дочка вместе читают','Папа и сын озвучивают корову','Девочка просит маму открыть банку','Мама с сыном сортируют игрушки и фрукты','Папа и дочка радуются собранному пазлу'][a]+'"></div>'}
 function navbar(){document.querySelector("#brand").href=hosted?"/":"preview.html";
 let n=document.querySelector('nav')
-if(location.pathname.startsWith('/games/segodnya/') && window.iglPlatformMenu){
+const daily=location.pathname.startsWith('/games/segodnya/')
+n.closest('header').classList.toggle('daily-platform',daily)
+if(daily && window.iglPlatformMenu){
   window.iglPlatformMenu(n, '/games/segodnya/')
   n.classList.remove('open')
   document.querySelector('.hamb')?.setAttribute('aria-expanded','false')
@@ -232,11 +234,42 @@ function back(){
  if(step==='pupil18')return teacher();if(step==='teacherPlan'||step==='teacherForm'||step==='online')return teacher();if(step==='pro'){state=start();ready=true;enter('role');return}if(step==='note')return profilePage(index(state.id));if(!stack.length){if(['more','note'].includes(step))return today();if(step==="profile"||step==="day")return cab();return home()}let z=stack.pop();state=z.state;enter(z.step)}
 function resume(){let d=draft();if(!d)return home();stack=d.stack;state=d.now.state;ready=true;enter(d.now.step)}
 function home(){if(location.hash)history.replaceState(null,"",location.pathname+location.search);stack=[];ready=false;state=start();enter('home')}
-function gauge(value){return '<svg class="gauge" viewBox="0 0 320 182" data-value="'+value+'" aria-label="Шкала"><defs><linearGradient id="gr"><stop stop-color="#ef6947"/><stop offset=".22" stop-color="#ff9d23"/><stop offset=".38" stop-color="#ffda12"/><stop offset=".60" stop-color="#ffe122"/><stop offset=".78" stop-color="#91cd50"/><stop offset="1" stop-color="#18ac80"/></linearGradient></defs><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="#f3f5ef" stroke-width="31" stroke-linecap="round"/><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="url(#gr)" stroke-width="22" stroke-linecap="round"/>'+Array.from({length:21},(_,i)=>'<path d="M44 151h'+(i%5?5:10)+'" transform="rotate('+i*9+' 160 151)" stroke="#97b1a7" stroke-width="2.5" stroke-linecap="round"/>').join('')+'<g id="pin"><path d="M10 151L53 144L53 158Z" fill="#204853" stroke="#204853" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="151" r="7" stroke="white" fill="#204853" stroke-width="3"/></g><g text-anchor="middle" fill="#17384b" font-weight="750"><text x="25" y="181" font-size="13">0</text><text x="295" y="181" font-size="13">100</text><text x="160" y="132" font-size="57" id="num"></text><text x="160" y="159" font-size="13" fill="#526f72">'+(value==='intro'?'Начнём?':value==='goal'?'Наш маршрут':'ответов «Да»')+'</text></g></svg>'}
-function animate(){const el=A.querySelector('svg.gauge'),k=el.dataset.value,t=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,seq=[22,69,53,81,73,43,59,32,22]
+const resultMax=79
+const diagnosisGroups=[
+  [['Нарушение слуха'],'Покажите задание жестом или на картинке. Убедитесь, что ребёнку хорошо видно лицо взрослого.'],
+  [['СДВГ','РАС'],'Давайте по одному короткому заданию. Можно показать его первым и сделать паузу, когда ребёнку нужно время.'],
+  [['ЗРР','ОНР','ФФНР','Дислалия','Дизартрия','Алалия','Апраксия речи','Заикание','Ринолалия'],
+   'Дайте ребёнку время ответить. В совместной игре можно принять жест, взгляд или слово, когда это подходит заданию.'],
+  [['Другое'],'Если специалист дал рекомендации для домашних занятий, используйте их при выборе игры и подсказок.']
+]
+function diagnosisTips(s){
+ const tips=diagnosisGroups.filter(([labels])=>labels.some(label=>s.diagnoses?.includes(label)))
+ if(!tips.length)return ''
+ return '<div class="note"><h3>Как адаптировать игру</h3>'+tips.map(([,text])=>'<p>'+text+'</p>').join('')+'</div>'
+}
+function diagnosisPicker(s){
+ const labels=diagnosisGroups.flatMap(([label])=>label)
+ s.diagnoses??=[]
+ page('Заключение','Что указано в заключении?','<small>Выберите формулировки, чтобы увидеть подсказки для совместной игры. Можно пропустить.</small>',
+   [...labels.map(label=>btn(label,button=>{
+     const selected=!s.diagnoses.includes(label)
+     s.diagnoses=selected?[...s.diagnoses,label]:s.diagnoses.filter(x=>x!==label)
+     button.classList.toggle('on',selected)
+     button.setAttribute('aria-pressed',String(selected))
+     remember()
+   },'multi')),next('q/0'),skip(()=>{s.diagnoses=[];enter('q/0')})])
+ A.querySelectorAll('#actions .multi').forEach((button,index)=>{
+   const selected=s.diagnoses.includes(labels[index])
+   button.classList.toggle('on',selected)
+   button.setAttribute('aria-pressed',String(selected))
+ })
+}
+const resultPoints=(yes,answered)=>Math.round(resultMax*yes/answered)
+function gauge(value){return '<svg class="gauge" viewBox="0 0 320 182" data-value="'+value+'" aria-label="Шкала"><defs><linearGradient id="gr"><stop stop-color="#ef6947"/><stop offset=".22" stop-color="#ff9d23"/><stop offset=".38" stop-color="#ffda12"/><stop offset=".60" stop-color="#ffe122"/><stop offset=".78" stop-color="#91cd50"/><stop offset="1" stop-color="#18ac80"/></linearGradient></defs><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="#f3f5ef" stroke-width="31" stroke-linecap="round"/><path d="M25 151A135 135 0 0 1 295 151" fill="none" stroke="url(#gr)" stroke-width="22" stroke-linecap="round"/>'+Array.from({length:21},(_,i)=>'<path d="M44 151h'+(i%5?5:10)+'" transform="rotate('+i*9+' 160 151)" stroke="#97b1a7" stroke-width="2.5" stroke-linecap="round"/>').join('')+'<g id="pin"><path d="M10 151L53 144L53 158Z" fill="#204853" stroke="#204853" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="151" r="7" stroke="white" fill="#204853" stroke-width="3"/></g><g text-anchor="middle" fill="#17384b" font-weight="750"><text x="25" y="181" font-size="13">0</text><text x="295" y="181" font-size="13">'+(typeof value==='number'?resultMax:'')+'</text><text x="160" y="132" font-size="57" id="num"></text><text x="160" y="159" font-size="13" fill="#526f72">'+(value==='intro'?'Начнём?':value==='goal'?'Наш маршрут':'баллов из '+resultMax)+'</text></g></svg>'}
+function animate(){const el=A.querySelector('svg.gauge'),k=el.dataset.value,t=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,seq=[22,69,53,79,73,43,59,32,22]
 function tick(x){if(!el.isConnected)return;let p=Math.max(0,x-t),u=reduced?1:Math.min(1,p/1650),v,display
 if(k==='intro'){let j=p/1000%8,i=Math.floor(j);v=seq[i]+(seq[i+1]-seq[i])*(1-Math.cos(Math.PI*(j-i)))/2;display=reduced?'?':Math.round(v);if(reduced)v=50}
-else{v=(k==='goal'?92:+k)*(1-(1-u)**3);display=k==='goal'?(u===1?'★':Math.round(v)):Math.round(v)+'%'}
+else{const progress=1-(1-u)**3;v=(k==='goal'?92:100*(+k)/resultMax)*progress;display=k==='goal'?'★':Math.round((+k)*progress)}
 el.querySelector('#pin').setAttribute('transform','rotate('+v*1.8+' 160 151)');el.querySelector('#num').textContent=display;if(!reduced&&(k==='intro'||u<1))requestAnimationFrame(tick)}
 requestAnimationFrame(tick)}
 const ageNames=['До двух лет','2 года','3 года','4 года','5 лет','6 лет','7 лет и старше']
@@ -279,9 +312,9 @@ function bridge(){let a=overview();page('Опрос завершён',a.length?(
 function specific(o){let map={ask:'Попробуйте дать ребёнку возможность самому попросить о продолжении.',turn:'В игре стоит потренировать обмен ходами и паузу для ответа.',imit:'Покажите одно знакомое движение и оставьте время на повтор.',voice:'Попробуйте короткую игру с голосом по очереди.',echo:'Пока может понадобиться образец звука или слова.',hear:'Понаблюдайте, как ребёнок узнаёт знакомые звуки вокруг.',phon:'Попробуйте вместе послушать, чем различаются похожие звуки.',syll:'Обратите внимание, все ли части знакомого слова слышны и идут по порядку.',under:'Понаблюдайте, когда для понимания просьбы нужен жест или повтор.',space:'Потренируйте в игре понимание слов о расположении предметов.',words:'Дайте время самостоятельно назвать знакомую вещь или действие.',phrase:'Попробуйте связать два знакомых слова в одной просьбе.',grammar:'Потренируйте изменение формы знакомых слов в короткой фразе.',talk:'Поддержите разговор ещё одной репликой и подождите ответа.',story:'Картинки помогут связать события в короткий рассказ.',feel:'Обсудите, как герой себя чувствует и что с ним случилось.',att:'Начните с одного заметного отличия между двумя картинками.',memory:'Проверьте в игре, сколько частей просьбы ребёнок запоминает без повторения.',order:'Разберите знакомое дело по шагам и восстановите их порядок.',group:'Вместе разложите знакомые предметы по смыслу.',why:'Предложите объяснить причину знакомого события.'}
 let q=o.qs.find(q=>state.answers[q.id]==='no')||o.qs.find(q=>state.answers[q.id]==='help')
 return q&&map[q.skill]||o.txt}
-function result(){let g=overview(),v=Object.values(state.answers).filter(a=>a!=='skip'),ok=v.filter(a=>a==='yes').length,weak=g.filter(o=>o.r),good=g.filter(o=>!o.r)
+function result(){let g=overview(),v=Object.values(state.answers).filter(a=>['yes','help','no'].includes(a)),ok=v.filter(a=>a==='yes').length,weak=g.filter(o=>o.r),good=g.filter(o=>!o.r)
 function row(o){return '<div class="skill"><span class="badge '+(o.r?'':'ok')+'">'+(o.r?['💬','👂','🤝','<svg width="36" height="36" viewBox="0 0 40 40" aria-label="Рот"><path fill="#de504c" d="M2 19Q14 7 20 13Q26 7 38 19Q20 43 2 19Z"/><path fill="#822e39" d="M6 19Q20 16 34 19Q20 34 6 19Z"/><path fill="white" d="M9 19Q20 17 31 19Q20 24 9 19"/></svg>','📖','💡'][groups.findIndex(v=>v[0]===o.title)]:'✓')+'</span><div><h3>'+o.title+'</h3><strong>'+(o.n?'Требует внимания':o.h?'Получается не всегда или с помощью':'Получается самостоятельно')+'</strong><details><summary>Посмотреть ответы</summary>'+o.qs.map(q=>'<p>'+q.text.replaceAll('{name}',state.name)+'<small>'+label14(state,q)+'</small></p>').join('')+'</details></div></div>'}
-page('Результаты · '+state.age,weak.length?'Что требует внимания?':'На что можно опереться?',(v.length>=4?'<small>На шкале — доля ответов «Да» без учёта пропусков.</small>':'<small>Ответов для общей шкалы пока мало.</small>')+weak.map(row).join('')+(false?'<details><summary>Другие направления · '+(weak.length-2)+'</summary>'+weak.slice(2).map(row).join('')+'</details>':'')+(good.length?'<details '+(!weak.length?'open':'')+'><summary>Что получается самостоятельно</summary>'+good.map(row).join('')+'</details>':''),[go(weak.length?(v.length>=4&&Math.round(ok/v.length*100)<=45?'Как выбрать занятия?':'А теперь отличная новость'):'Что попробовать дальше?',()=>enter('good'))],v.length>=4?gauge(Math.round(ok/v.length*100)):null,'results')}
+page('Результаты · '+state.age,weak.length?'Что требует внимания?':'На что можно опереться?',(v.length>=4?'<small>Долю ответов «Да» мы переводим в баллы по шкале от 0 до 79. Пропущенные ответы не учитываются.</small>':'<small>Ответов для общей шкалы пока мало.</small>')+diagnosisTips(state)+weak.map(row).join('')+(false?'<details><summary>Другие направления · '+(weak.length-2)+'</summary>'+weak.slice(2).map(row).join('')+'</details>':'')+(good.length?'<details '+(!weak.length?'open':'')+'><summary>Что получается самостоятельно</summary>'+good.map(row).join('')+'</details>':''),[go(weak.length?(v.length>=4&&Math.round(ok/v.length*100)<=45?'Как выбрать занятия?':'А теперь отличная новость'):'Что попробовать дальше?',()=>enter('good'))],v.length>=4?gauge(resultPoints(ok,v.length)):null,'results')}
 const topicsList={роботы:'🤖 Роботы',животные:'🐾 Животные',транспорт:'🚂 Транспорт и поезда',музыка:'🥁 Музыка',космос:'🚀 Космос',динозавры:'🦕 Динозавры',сказки:'🏰 Сказки',природа:'🌳 Природа',игрушки:'🧸 Игрушки'}
 const goalNames={ask:'Просить о помощи',turn:'Играть по очереди',imit:'Повторять движения',oral:'Гимнастика для губ и языка',voice:'Тянуть звуки и менять громкость',echo:'Подражать звукам',hear:'Узнавать звуки вокруг',phon:'Различать звуки речи',syll:'Говорить слова по слогам',auto:'Закреплять поставленные звуки',under:'Понимать просьбы',space:'Различать «в», «на», «под»',words:'Учить новые слова',phrase:'Говорить фразами',grammar:'Согласовывать слова',talk:'Вести диалог',story:'Рассказывать истории',feel:'Понимать эмоции',att:'Удерживать внимание',memory:'Запоминать на слух',order:'Действовать по порядку',group:'Находить общее',why:'Объяснять причины'}
 for(let k of keys)S[k].parent=goalNames[k]
@@ -299,10 +332,10 @@ function ways12(s){
  page('Общение','Как обычно отвечает '+s.name+'?','<small>Выберите все способы, которыми ребёнок пользуется в игре.</small>',[...LV.map((t,i)=>btn(t,()=>{stack.pop();s.ways=s.ways.includes(i)?s.ways.filter(v=>v!==i):[...s.ways,i];remember();update()},'one way12')),go('Продолжить',()=>{s.level=Math.max(...s.ways);enter((s.words==='Пока ни одного'&&s.level>=2||s.words==='1–5'&&s.level===4)?'clarify':'visit')})],10);update()
 }
 function good12(s){
- const v=Object.values(s.answers).filter(a=>['yes','help','no'].includes(a)),pct=v.length<4?null:Math.round(100*v.filter(a=>a==='yes').length/v.length)
- if(pct!==null&&pct<=45&&!s.trialDone)return page('Подбор занятий · '+pct+'% ответов «Да»','Сначала пройдите тест с ребёнком','<p>Проверьте вместе, какие задания сейчас подходят. Обсудите наблюдения с логопедом, чтобы выбрать подходящий уровень и вид помощи.</p><small>Процент отражает ваши ответы. По нему нельзя определить задержку развития.</small><h3>В игре можно тренировать</h3>'+['понимание просьб','общение по очереди','подражание звукам и движениям'].map(t=>'<div class="perk">'+t+'</div>').join(''),[go('Пройти тест с ребёнком',()=>{s.trial=[];enter('trial0')}),skip(()=>enter('goals'),'Составить план без теста')],0)
- const title=pct===null?'Начнём с совместной игры':s.trialDone?'Как продолжить дома':'Занятия помогут тренировать навыки в игре'
- page(s.trialDone?'После игры':pct===null?'Ваш план':'Отличная новость',title,(s.trialDone?'<p>'+s.trial.map((t,i)=>['Просьба','Повторение','Общение'][i]+' — '+t.toLowerCase()).join('<br>')+'</p><small>Покажите наблюдения логопеду. Игры можно использовать между встречами.</small>':'')+'<h3>За четыре месяца '+s.name+' может заметно улучшить свои навыки</h3><small>Возможные цели при регулярных занятиях</small>'+fourGoals(s).map(text=>'<div class="perk">'+text+'</div>').join(''),[next('goals','Составим план')],s.trialDone?1:gauge('goal'))
+ const v=Object.values(s.answers).filter(a=>['yes','help','no'].includes(a)),yes=v.filter(a=>a==='yes').length,low=v.length>=4&&Math.round(100*yes/v.length)<=45
+ if(low&&!s.trialDone)return page('Подбор занятий · '+resultPoints(yes,v.length)+' из '+resultMax,'Сначала пройдите тест с ребёнком','<p>Проверьте вместе, какие задания сейчас подходят. Обсудите наблюдения с логопедом, чтобы выбрать подходящий уровень и вид помощи.</p><small>Результат отражает ваши ответы. По нему нельзя определить задержку развития.</small>'+diagnosisTips(s)+'<h3>В игре можно тренировать</h3>'+['понимание просьб','общение по очереди','подражание звукам и движениям'].map(t=>'<div class="perk">'+t+'</div>').join(''),[go('Пройти тест с ребёнком',()=>{s.trial=[];enter('trial0')}),skip(()=>enter('goals'),'Составить план без теста')],0)
+ const title=v.length<4?'Начнём с совместной игры':s.trialDone?'Как продолжить дома':'Занятия помогут тренировать навыки в игре'
+ page(s.trialDone?'После игры':v.length<4?'Ваш план':'Отличная новость',title,(s.trialDone?'<p>'+s.trial.map((t,i)=>['Просьба','Повторение','Общение'][i]+' — '+t.toLowerCase()).join('<br>')+'</p><small>Покажите наблюдения логопеду. Игры можно использовать между встречами.</small>':'')+diagnosisTips(s)+'<h3>За четыре месяца '+s.name+' может заметно улучшить свои навыки</h3><small>Возможные цели при регулярных занятиях</small>'+fourGoals(s).map(text=>'<div class="perk">'+text+'</div>').join(''),[next('goals','Составим план')],s.trialDone?1:gauge('goal'))
 }
 function trial13(s,j){
  const older=Number(s.band)>=4&&Number(s.band)<12&&s.level>=3
@@ -328,9 +361,9 @@ case 'intro':return page('Займёт около 5 минут','Что уже �
 case 'words':return page('Первые слова','Сколько разных слов говорит '+n+'?','<p>Считайте и домашние слова, если они всегда означают одно и то же.</p>',choices(['Пока ни одного','1–5','6–10','11–50','Больше 50','Трудно сказать'],'words','level'),2)
 case 'level':return ways12(s)
 case 'clarify':return page('Уточним ответ','Какой вариант подходит сейчас?','<p>Вы отметили «'+s.words+'» и «'+LV[s.level]+'». Уточним, чтобы игра была по силам.</p>',[btn('Обычно показывает или выбирает',()=>{s.level=0;s.ways=[0];enter('visit')},'one'),btn('Обычно повторяет звук',()=>{s.level=1;s.ways=[1];enter('visit')},'one'),next('words','Исправить количество слов')],3)
-case 'visit':return page('Знакомство','Вы уже были у логопеда?','',[btn('Нет',()=>enter('q/0')),btn('Да',()=>enter('dx'),'green'),skip(()=>enter('q/0'))],0)
-case 'dx':return page('По желанию','У вас есть заключение с диагнозом?','',[btn('Нет',()=>enter('q/0')),btn('Да',()=>enter('dxlist'),'green'),skip(()=>enter('q/0'))],1)
-case 'dxlist':return page('Заключение','Что указано в заключении?','<small>Можно выбрать несколько формулировок. Можно пропустить этот вопрос.</small>',[...['ЗРР','ОНР','ФФНР','Дислалия','Дизартрия','Алалия','Апраксия речи','Заикание','Ринолалия','РАС','СДВГ','Нарушение слуха','Другое'].map(t=>btn(t,b=>b.classList.toggle('on'),'multi')),next('q/0'),skip(()=>enter('q/0'))])
+case 'visit':return page('Знакомство','Вы уже были у логопеда?','',[btn('Нет',()=>{s.diagnoses=[];enter('q/0')}),btn('Да',()=>enter('dx'),'green'),skip(()=>{s.diagnoses=[];enter('q/0')})],0)
+case 'dx':return page('По желанию','У вас есть заключение с диагнозом?','',[btn('Нет',()=>{s.diagnoses=[];enter('q/0')}),btn('Да',()=>enter('dxlist'),'green'),skip(()=>{s.diagnoses=[];enter('q/0')})],1)
+case 'dxlist':return diagnosisPicker(s)
 case 'team':return page('Наша команда','Кто создаёт занятия?','<p>Логопеды, психологи и ABA-специалисты придумывают игры и подсказки для вас.</p><div class="tile"><b>Как работает подход ABA</b><p>Ребёнок тянется к банке? Подождите. При необходимости подскажите жест или слово «открой». После просьбы сразу откройте банку.</p></div><small>В следующей игре можно дать чуть меньше подсказок.</small>',[next('q/3','Продолжить знакомство')],'<div class="feature"><img class="face" alt="Александра Карачинцева" src="img/70.webp"><h2>Александра Карачинцева</h2><small>Основатель проекта · психолог · поведенческий аналитик<br>Специалист по запуску речи</small></div>')
 case 'showcase':{let early=s.level<2,mid=s.level===2
 return page('Играем вместе','Первые изменения можно заметить уже через несколько недель','<p>При регулярных занятиях присмотритесь к тому, как '+n+' '+(early?'начинает игру. Бывает, что вместо ожидания подсказки ребёнок сам протягивает руку или зовёт взрослого.':mid?'просит продолжения. Сначала вы слышите «ещё», а со временем можете услышать и первую фразу «ещё сок».':'рассказывает о событиях. Иногда первой переменой становится целая история вместо отдельных ответов на вопросы.')+'</p><small>В играх есть подсказки для вас. Повторять знакомые слова можно за завтраком, на прогулке и перед сном.</small>',[next('q/8','Продолжить')],'<div>'+scene(early?6:mid?10:0)+'<div style="margin-top:28px">'+demo(early?[26,23,10]:mid?[31,41,53]:[42,16,14])+'</div></div>')}
@@ -350,6 +383,7 @@ try{diaryStore.setItem(storeKey,JSON.stringify(next));kids=next;onSuccess()}catc
 function current(){return read('localStorage',storeKey)||kids}
 function index(id){return kids.findIndex(p=>p.at(-1).id===id)}
 function commit(){if(!window.diaryUser)return diaryLogin('resume');if(state.sample){home();return}let next=clone(current()),i=next.findIndex(p=>p.at(-1).id===state.id),s=clone(state)
+delete s.diagnoses
 if(i===-1){i=next.length;next.push([])}
 if(!next[i].some(z=>z.run===s.run)){s.date=date();s.start=Date.now();s.log=[];s.days={};makeDay(s);next[i].push(s)}
 writeKids(next,()=>{ready=false;stack=[];try{diaryDraft.removeItem(storeKey)}catch{}bindFirstGame(s.run);day(i)},commit)}
@@ -359,7 +393,6 @@ function workshop(s){
  const milestones=[1,3,7,14],next=milestones.find(x=>x>total)||7*(1+Math.floor(total/7))
  return '<aside class="family11">'+scene(9)+'<div><h2>Наши достижения</h2><p>Дней вместе — '+total+' · Следующая награда за '+next+' дней</p><div class="trail11"><i style="width:'+100*total/next+'%"></i></div><div class="prizes11">'+[1,3,7,14,...(total>=14?[next]:[])].map((n,j)=>'<div class="'+(n>total?'future11':'')+'"><img src="'+awards11[j%4]+'" alt=""><b>'+n+(n===1?' день':n===3?' дня':' дней')+'</b></div>').join('')+'</div><small>За день с игрой добавляется один шаг. Пропуски не отнимают награды.</small></div></aside>'
 }
-function goalLine(s){return (s.goals||[s.goal]).map(k=>goalNames[k]).join(' · ')}
 function today(){kids=current();let last=read('localStorage',storeKey+'Last'),id=last?index(last):-1
 if(!kids.length)return location.replace('/games/segodnya/free.html');day(id<0?kids.length-1:id)}
 function day(i){
@@ -371,7 +404,7 @@ history.replaceState(null,'','/games/segodnya/')
 document.title='Занятие на сегодня — Игровой логопед'
 state=s;let d=makeDay(s),done=d.today.filter(m=>finished(s,m)).length
 if(done)afterFirstGame(s.run)
-page(esc(s.name)+' · День '+d.number,'Занятие на сегодня','<div class="row"><p>'+goalLine(s)+'</p><b>'+done+' из '+d.today.length+' пройдено</b></div><div class="rail"><i style="width:'+100*done/d.today.length+'%"></i></div><div class="taskgrid">'+d.today.map((m,j)=>card7(m,j,s)).join('')+'</div><small>'+(hosted?'Если игра не отмечает результат автоматически, нажмите «Задание выполнено» в игре.':'В автономной версии выполните задание вместе и завершите его на экране. Связь с игровым движком доступна в локальной сборке.')+'</small>'+workshop({...s,log:allLogs(kids[i])}),[go('Посмотреть продолжение',()=>more(i)),btn('Дневник',()=>profilePage(i),'one')])
+page(esc(s.name)+' · День '+d.number,'Занятие на сегодня','<div class="row day-progress"><b>'+done+' из '+d.today.length+' пройдено</b></div><div class="rail"><i style="width:'+100*done/d.today.length+'%"></i></div><div class="taskgrid">'+d.today.map((m,j)=>card7(m,j,s)).join('')+'</div><small>'+(hosted?'Если игра не отмечает результат автоматически, нажмите «Задание выполнено» в игре.':'В автономной версии выполните задание вместе и завершите его на экране. Связь с игровым движком доступна в локальной сборке.')+'</small>'+workshop({...s,log:allLogs(kids[i])}),[go('Посмотреть продолжение',()=>more(i)),btn('Дневник',()=>profilePage(i),'one')])
 }
 function finished(s,m){return s.log.some(x=>x.date===date()&&x.task===m.key&&x.n!==3)}
 function card7(m,j,s){let done=finished(s,m)

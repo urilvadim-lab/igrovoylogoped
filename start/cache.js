@@ -1,4 +1,4 @@
-import {openDiary} from './sync.js?v=day31'
+import {openDiary} from './sync.js?v=day34'
 const utf=new TextEncoder()
 const encode=bytes=>{
  let s=''
@@ -9,7 +9,8 @@ const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
 export async function connect(session,id,allowFallback,first=false){
  const {token,email}=session()
  const same=()=>session()?.token===token&&session()?.email===email
- const name='igl:plan:'+id
+ const oldName='igl:plan:'+id
+ const name='igl:plan:disk:'+id
  const aes=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',utf.encode('igl:plan:v1:'+id+':'+token)),'AES-GCM',false,['encrypt','decrypt'])
  async function cache(data,rev){
   try{
@@ -22,11 +23,12 @@ export async function connect(session,id,allowFallback,first=false){
  }
  let cached
  try{
-  const blob=localStorage.getItem(name)
+  const current=localStorage.getItem(name)
+  const blob=current||localStorage.getItem(oldName)
   if(blob&&allowFallback){
    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(blob.slice(0,16))},aes,decode(blob.slice(16)))
    const value=JSON.parse(new TextDecoder().decode(raw))
-   if(Date.now()-value.at<7*86400000&&value.data?.iglFamily7?.length)cached=value
+   if(Date.now()-value.at<7*86400000&&value.data?.iglFamily7?.length)cached=current?value:{...value,rev:0}
   }
  }catch{}
  if(!cached&&first)cached={data:{},rev:0}

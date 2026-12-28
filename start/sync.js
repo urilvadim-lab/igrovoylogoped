@@ -1,4 +1,35 @@
-export async function openDiary(session,request=fetch,initial) {
+import {openDiskDiary} from './disk-diary.js?v=day34'
+import {hasRecords,reconcile} from './reconcile.js?v=31'
+
+export async function openDiary(session,request=fetch,initial){
+  if(initial&&initial.rev>0)return openDiskDiary(session,request,initial)
+  if(initial){
+    let remote
+    return {data:initial.data,get revision(){return remote?.revision??0},async save(data){
+      if(!remote){
+        const current=await openDiary(session,request)
+        if(current.revision!==0)throw Object.assign(Error('Обновим записи перед сохранением.'),{status:409})
+        remote=current
+      }
+      return remote.save(data)
+    }}
+  }
+  const disk=await openDiskDiary(session,request)
+  if(disk.revision)return disk
+  const legacy=await openLegacyDiary(session,request)
+  if(!hasRecords(legacy.data))return disk
+  try{
+    await disk.save(legacy.data)
+  }catch(error){
+    if(error.status!==409)throw error
+    const fresh=await openDiskDiary(session,request)
+    const merged=reconcile(fresh.data,legacy.data)
+    if(JSON.stringify(merged)!==JSON.stringify(fresh.data))await fresh.save(merged)
+  }
+  return openDiskDiary(session,request)
+}
+
+export async function openLegacyDiary(session,request=fetch) {
   const {email,token}=session()||{}
   if(!email||!token)throw Error('Войдите в кабинет')
   const same=()=>session()?.email===email&&session()?.token===token
@@ -17,13 +48,6 @@ export async function openDiary(session,request=fetch,initial) {
     }
     return r.json()
   }
-  let {rev,data}=initial??await send({})
-  let queue=Promise.resolve()
-  return {data,get revision(){return rev},save(snapshot){
-    const filtered=Object.fromEntries(Object.entries(snapshot).filter(([k])=>
-      ['iglFamily7','iglTeacher10','iglMode19','iglFamily7Last'].includes(k)||/^pupil18:[a-z0-9_-]+$/i.test(k)))
-    const copy=structuredClone(filtered)
-    queue=queue.catch(()=>{}).then(async()=>{return rev=(await send({rev,data:copy})).rev})
-    return queue
-  }}
+  const {rev,data}=await send({})
+  return {data,revision:rev}
 }
