@@ -48,7 +48,7 @@ if(![2,11,26,32,50,51,52,53,54].includes(id)){
 window.familyDone=(n)=>{if(n!==id||a.dataset.done)return
 localStorage.setItem('iglOutcome:'+token,JSON.stringify({id,stamp:Date.now(),kind:'task'}))
 a.textContent='✓ Шаг выполнен · К плану';a.dataset.done='1'
-const sent=import('/start/game-sync.js').then(m=>m.saveStep(pending,Date.now())).catch(()=>false)
+const sent=import('/start/game-sync.js?v=day30').then(m=>m.saveStep(pending,Date.now())).catch(()=>false)
 a.onclick=async e=>{e.preventDefault();a.textContent='Сохраняем шаг…';await Promise.race([sent,new Promise(resolve=>setTimeout(resolve,3000))]);location.assign(a.href)}
 sent.then(ok=>{if(ok)a.textContent='✓ Шаг сохранён · К плану'})
 }

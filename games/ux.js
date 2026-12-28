@@ -104,13 +104,13 @@
       document.addEventListener("pointerdown", wake); document.addEventListener("keydown", wake);
     } else if (wide) {
       document.body.classList.add("noside"); fit();
-      if (hints) {
+      if (hints && !window.iglCoach) {
         hints.classList.add("ux-glow");
         hints.addEventListener("click", function () { hints.classList.remove("ux-glow"); });
         setTimeout(function () { tip(hints, "Здесь вопросы для ребёнка и подсказки", "ux_tip_q"); }, 900);
       }
     }
-    if (canFS && wide) setTimeout(function () { tip(fsBtn, "Можно играть на весь экран", "ux_tip_fs"); }, 1200);
+    if (canFS && wide && !window.iglCoach) setTimeout(function () { tip(fsBtn, "Можно играть на весь экран", "ux_tip_fs"); }, 1200);
     return;
   }
 

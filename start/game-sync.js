@@ -1,10 +1,11 @@
-import {openDiary} from './sync.js'
+import {connect} from './cache.js?v=day30'
 export async function saveStep(pending,stamp){
  const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
  if(!session()?.email)return
  const owner=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(session().email.toLowerCase().trim())))).join('-')
  if(pending.owner!==owner)return
- const remote=await openDiary(session)
+ if(localStorage.getItem('diary:v1:'+owner))return false
+ const remote=await connect(session,owner,false)
  const child=remote.data?.iglFamily7?.find(row=>row.at(-1)?.run===pending.run)?.at(-1)
  if(!child)return
  const game=child.days?.[pending.date]?.today?.find(x=>x.key===pending.task&&x.id===pending.id)

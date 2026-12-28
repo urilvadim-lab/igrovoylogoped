@@ -1,4 +1,4 @@
-export async function openDiary(session,request=fetch) {
+export async function openDiary(session,request=fetch,initial) {
   const {email,token}=session()||{}
   if(!email||!token)throw Error('Войдите в кабинет')
   const same=()=>session()?.email===email&&session()?.token===token
@@ -17,13 +17,13 @@ export async function openDiary(session,request=fetch) {
     }
     return r.json()
   }
-  let {rev,data}=await send({})
+  let {rev,data}=initial??await send({})
   let queue=Promise.resolve()
   return {data,get revision(){return rev},save(snapshot){
     const filtered=Object.fromEntries(Object.entries(snapshot).filter(([k])=>
       ['iglFamily7','iglTeacher10','iglMode19','iglFamily7Last'].includes(k)||/^pupil18:[a-z0-9_-]+$/i.test(k)))
     const copy=structuredClone(filtered)
-    queue=queue.catch(()=>{}).then(async()=>{rev=(await send({rev,data:copy})).rev})
+    queue=queue.catch(()=>{}).then(async()=>{return rev=(await send({rev,data:copy})).rev})
     return queue
   }}
 }

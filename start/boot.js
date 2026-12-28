@@ -1,4 +1,4 @@
-import {openDiary} from './sync.js?v=day29'
+import {connect} from './cache.js?v=day30'
 const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
 const status=document.createElement('div')
 status.setAttribute('role','status')
@@ -21,16 +21,18 @@ async function boot(){
  }
  const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(login.email.toLowerCase().trim())))).join('-')
  const key='diary:v1:'+id
- const remote=await openDiary(session)
+ const first=daily&&location.hash==='#resume'&&!!sessionStorage.getItem('iglGuest')&&!localStorage.getItem(key)&&Math.abs(Date.now()-Number(login.checkedAt))<300000
+ const remote=await connect(session,id,daily||location.hash==='#cab',first)
  if(session()?.token!==login.token||session()?.email!==login.email)throw Error('Смена пользователя')
  const previous=JSON.parse(localStorage.getItem(key)||'null')
  let data=remote.data||{}
  const valid=k=>['iglFamily7','iglTeacher10','iglFamily7Last','iglMode19'].includes(k)||/^pupil18:[a-z0-9_-]+$/i.test(k)
  let baseline=String(remote.revision),retry=0
- let timer,version=0,saving=Promise.resolve(true)
+ let busy=0,timer,version=0,saving=Promise.resolve(true)
  function flush(){
   timer=null
   const target=version
+  busy++
   saving=remote.save(data).then(()=>{
    baseline=String(remote.revision)
    retry=0
@@ -40,13 +42,16 @@ async function boot(){
    status.textContent='Дневники сохранены';return true
   }).catch(e=>{
    if(target!==version)return false
-   if((e.status===429||[502,503,504].includes(e.status)||e instanceof TypeError)&&retry<2)timer=setTimeout(flush,3000*++retry)
-   status.textContent='Дневник сохранён только на этом устройстве. Можно продолжать занятие. '+e.message;return false})
+   if(e.status===429||[500,502,503,504,507].includes(e.status)||e.name==='TimeoutError'||e instanceof TypeError){
+    if(retry<2)timer=setTimeout(flush,3000*++retry)
+   }else retry=0
+   status.textContent='Дневник сохранён только на этом устройстве. Можно продолжать занятие. '+e.message;return false}).finally(()=>busy--)
  }
  function changed(){
   version++
   localStorage.setItem(key,JSON.stringify(data))
   localStorage.setItem(key+":base",baseline)
+  remote.rememberDraft(data)
   status.textContent='Сохраняем дневники…'
   clearTimeout(timer)
   timer=setTimeout(flush,450)
@@ -67,8 +72,8 @@ async function boot(){
   }
   return
  }
- if(previous&&!version)localStorage.removeItem(key)
- if(!data.iglFamily7?.length&&!data.iglTeacher10?.length){
+ if(previous&&!version){if(remote.offline)changed();else localStorage.removeItem(key)}
+ if(!remote.offline&&!data.iglFamily7?.length&&!data.iglTeacher10?.length){
   const legacy=Object.fromEntries(Object.keys(localStorage).filter(valid).map(k=>[k,JSON.parse(localStorage.getItem(k))]))
   if((legacy.iglFamily7?.length||legacy.iglTeacher10?.length)&&confirm('Перенести прежние профили детей и учеников в этот аккаунт? Подтвердите, что все записи принадлежат вам.')){
    data=legacy
@@ -84,7 +89,12 @@ async function boot(){
    sessionStorage.setItem(key,sessionStorage.getItem('iglGuest'));sessionStorage.removeItem('iglGuest')
   }
   window.diaryFlush=()=>{if(timer){clearTimeout(timer);flush()}return saving}
-  if(!version)status.textContent='Дневники синхронизированы'
+  if(!version)status.textContent=remote.offline?'Сервер временно недоступен. Открыта последняя копия на этом устройстве.':'Дневники синхронизированы'
+  const retrySave=()=>{
+   if(!busy&&!timer&&version&&localStorage.getItem(key)===JSON.stringify(data)&&session()?.token===login.token&&session()?.email===login.email)flush()
+  }
+  addEventListener('online',retrySave)
+  setInterval(()=>{if(!document.hidden&&retry>0)retrySave()},60000)
   window.diaryStore={
    getItem(k){return valid(k)?JSON.stringify(data[k]??null):localStorage.getItem(k)},
    setItem(k,v){

@@ -1,0 +1,14 @@
+#walkReplay{display:none}
+@media(max-width:900px){#walkReplay{display:inline-flex!important;align-items:center;justify-content:center;min-width:30px;flex:0 0 32px;padding:4px}}
+.walkFocus,.walkCoach{position:fixed;box-sizing:border-box;z-index:2147483645}
+.walkFocus{border-radius:18px;pointer-events:none;box-shadow:0 0 0 3px #ffd26b,0 0 0 200vmax #142f40a6}
+.walkFocus:after{content:"";position:absolute;inset:-5px;border:3px solid #ffdc80;border-radius:22px;animation:walkGlow 1.65s ease-out infinite}
+@keyframes walkGlow{to{transform:scale(1.11);opacity:0}}
+.walkCoach{z-index:2147483646;background:#fffdf8;color:#19394a;width:min(358px,calc(100vw - 16px));border-radius:22px;padding:20px;box-shadow:0 10px 40px #0f304334;font:16px/1.45 Onest,system-ui,sans-serif;overflow:auto;text-align:left}
+.walkCoach small{font-weight:700;color:#116f62;font-size:13px}
+.walkCoach strong{display:block;font-size:21px;line-height:1.2;margin:8px 0}
+.walkCoach p{margin:0 0 16px;color:#365567}
+.walkCoach footer{display:flex;align-items:center;justify-content:space-between;padding:0;gap:8px}
+.walkCoach button{font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:#436071;background:none;border:0;padding:10px 2px}
+.walkCoach .walkGo{background:#116f62;color:white;border-radius:24px;padding:11px 18px;margin-left:auto}
+@media(prefers-reduced-motion:reduce){.walkFocus:after{animation:none}}
