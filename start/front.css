@@ -28,9 +28,6 @@ body p{text-wrap:pretty;line-height:1.55}
 .cta16 .primary15{gap:10px;align-items:center}
 .cta16 .primary15 span{font-size:14px}
 .welcome15 .picture15{position:relative}
-.front15 .welcome15 .heroSprite{background-image:url(/start/img/hero-sprite.webp);background-size:700% 100%;background-position:0 0;animation:heroSprite 8s steps(1,end) infinite}
-@keyframes heroSprite{0%,30%{background-position-x:0%}34%{background-position-x:16.667%}38%{background-position-x:33.333%}42%{background-position-x:50%}46%,58%{background-position-x:66.667%}62%,70%{background-position-x:83.333%}74%,88%{background-position-x:100%}92%,100%{background-position-x:0%}}
-@media(prefers-reduced-motion:reduce){.front15 .welcome15 .heroSprite{animation:none}}
 .spark16{position:absolute;color:#fff4b1;font-size:42px;left:46%;top:19%;animation:twinkle16 3.2s ease-in-out infinite;filter:drop-shadow(0 1px 5px #ffbd51)}
 .spark16+.spark16{left:40%;top:24%;font-size:26px;animation-delay:-1.6s}
 @keyframes twinkle16{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.05) rotate(25deg)}}
@@ -92,14 +89,14 @@ body .front15 .welcome15 h1{font-size:clamp(28px,2.9vw,38px)}
 .front15 section.clayStrip .clayStrip-lead{max-width:820px;margin-left:auto;margin-right:auto;font-size:17px;font-weight:500;line-height:1.55;color:#24404f;text-align:center}
 .front15 section.clayStrip .clayStrip-lead strong{color:#146f64;background:#dcefe6;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .clayStrip-stage{max-width:1060px;margin:40px auto 0}
-.clayStrip-imgwrap{position:relative;width:min(620px,100%);margin:0 auto}
+.clayStrip-imgwrap{position:relative;width:min(780px,100%);margin:0 auto}
 .clayStrip-imgwrap img{width:100%;height:auto;display:block}
 .clayStrip-tag{position:absolute;transform:translateX(-50%);z-index:5;background:#fffdf6;border:3px solid #33424e;border-radius:999px;padding:6px 12px;font-weight:800;font-size:16px;color:#193449;box-shadow:0 8px 18px rgba(90,60,20,.16);white-space:nowrap}
 .clayStrip-tag::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:#fffdf6;border-bottom:3px solid #33424e;border-right:3px solid #33424e;transform:translateX(-50%) rotate(45deg)}
-.clayStrip-track{position:relative;width:min(620px,100%);margin:36px auto 0;border-top:3px dashed #9db8ad}
+.clayStrip-track{position:relative;width:min(780px,100%);margin:36px auto 0;border-top:3px dashed #9db8ad}
 .clayStrip-dot{position:absolute;top:-17px;width:32px;height:32px;border-radius:50%;border:3px solid #33424e;color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;transform:translateX(-50%)}
 .clayStrip-dot.d1{background:#e9a63f}.clayStrip-dot.d2{background:#57a892}.clayStrip-dot.d3{background:#1d726a}.clayStrip-dot.d4{background:#c25724}
-.clayStrip-labels{display:flex;width:min(620px,100%);margin:26px auto 0;text-align:center}
+.clayStrip-labels{display:flex;width:min(780px,100%);margin:26px auto 0;text-align:center}
 .clayStrip-label{flex:0 0 18%;width:auto;text-align:center}
 .clayStrip-label:first-child{margin-left:13.5%}
 .clayStrip-label:nth-child(2){flex-basis:17.9%}
@@ -109,3 +106,28 @@ body .front15 .welcome15 h1{font-size:clamp(28px,2.9vw,38px)}
 .clayStrip-label span{display:block;font-size:14.5px;line-height:1.5;color:#27465a}
 .clayStrip-label .l1{color:#9a6414}.clayStrip-label .l2{color:#1f6b58}.clayStrip-label .l3{color:#146f64}.clayStrip-label .l4{color:#a8481b}
 @media(max-width:700px){.front15 .clayStrip-title{font-size:24px}.front15 section.clayStrip .clayStrip-lead{font-size:15px}.clayStrip-tag{font-size:11.5px;padding:5px 8px}.clayStrip-labels{display:flex;height:auto}.clayStrip-label{position:static;transform:none;width:auto}.clayStrip-label span{display:none}.clayStrip-label b{font-size:12.5px}.clayStrip-dot{width:26px;height:26px;font-size:13px;top:-14px}.clayStrip-track .clayStrip-dot:nth-child(1){left:23.4%!important}.clayStrip-track .clayStrip-dot:nth-child(2){left:40.4%!important}.clayStrip-track .clayStrip-dot:nth-child(3){left:58.3%!important}.clayStrip-track .clayStrip-dot:nth-child(4){left:76.5%!important}}
+
+/* clayStrip layers animation (fast, once on view, holds final) */
+.clayStrip-imgwrap{aspect-ratio:1536/1024}
+.clayStrip-layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.clayStrip-base{z-index:1}
+.clayStrip-col{z-index:2}
+.clayStrip .clayStrip-col,.clayStrip .clayStrip-tag{animation-play-state:paused}
+.clayStrip.run .clayStrip-col,.clayStrip.run .clayStrip-tag{animation-play-state:running}
+.cs1{animation:clayGrow1 4.6s linear 1 both}
+.cs2{animation:clayGrow2 4.6s linear 1 both}
+.cs3{animation:clayGrow3 4.6s linear 1 both}
+.cs4{animation:clayGrow4 4.6s linear 1 both}
+@keyframes clayGrow1{0%,5%{clip-path:inset(82.9% 0 0 0)}22%,100%{clip-path:inset(57.7% 0 0 0)}}
+@keyframes clayGrow2{0%,24%{clip-path:inset(82.5% 0 0 0)}40%,100%{clip-path:inset(43.8% 0 0 0)}}
+@keyframes clayGrow3{0%,42%{clip-path:inset(82.7% 0 0 0)}58%,100%{clip-path:inset(30.3% 0 0 0)}}
+@keyframes clayGrow4{0%,60%{clip-path:inset(82.7% 0 0 0)}76%,100%{clip-path:inset(14.3% 0 0 0)}}
+.clayStrip-imgwrap .clayStrip-tag:nth-of-type(1){animation:clayTag1 4.6s linear 1 both}
+.clayStrip-imgwrap .clayStrip-tag:nth-of-type(2){animation:clayTag2 4.6s linear 1 both}
+.clayStrip-imgwrap .clayStrip-tag:nth-of-type(3){animation:clayTag3 4.6s linear 1 both}
+.clayStrip-imgwrap .clayStrip-tag:nth-of-type(4){animation:clayTag4 4.6s linear 1 both}
+@keyframes clayTag1{0%,21%{opacity:0;transform:translateX(-50%) scale(.6)}22%{opacity:1;transform:translateX(-50%) scale(1.08)}24%,100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes clayTag2{0%,39%{opacity:0;transform:translateX(-50%) scale(.6)}40%{opacity:1;transform:translateX(-50%) scale(1.08)}42%,100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes clayTag3{0%,57%{opacity:0;transform:translateX(-50%) scale(.6)}58%{opacity:1;transform:translateX(-50%) scale(1.08)}60%,100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes clayTag4{0%,75%{opacity:0;transform:translateX(-50%) scale(.6)}76%{opacity:1;transform:translateX(-50%) scale(1.08)}78%,100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.clayStrip .clayStrip-col{animation:none;clip-path:inset(0 0 0 0)}.clayStrip .clayStrip-tag{animation:none;opacity:1}}
