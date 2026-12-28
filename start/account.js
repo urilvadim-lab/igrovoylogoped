@@ -602,7 +602,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted){kids=current();navbar();i
 if(location.hash==='#resume'&&window.diaryUser&&!draft())today();else if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/games/segodnya/');resume()}
 else if(location.hash==='#family18'){state=start();ready=true;enter('years')}
 else if(location.hash==='#teacher'){if(!saveAfterLogin())teacher()}
-else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);if(draft())resume();else{state=start();ready=true;enter('role')}}else home()
+else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);kids=current();if(draft())resume();else if(kids.length){let last=read('localStorage',storeKey+'Last'),id=last?index(last):-1;profilePage(id<0?kids.length-1:id)}else{state=start();ready=true;enter('role')}}else home()
 function bindFirstGame(run){
  const k='iglWelcomeOffer'
  const item=JSON.parse(sessionStorage.getItem(k)||'null')
