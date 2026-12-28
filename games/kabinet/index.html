@@ -210,7 +210,7 @@ main.s{max-width:900px;margin:0 auto;padding:34px 22px 56px;min-height:calc(100v
 
 .payment-way footer>span:last-child{color:#1b756e!important}
 </style>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day36">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day38">
 <style>
 :root{--cream:#FAF5EB;--paper:#FFFDF8;--ink:#193449;--ink2:#4f6475;--line:#e9dfcd;--terra:#1d726a;--hl:#c25724}
 body{background:var(--cream)}
@@ -408,7 +408,7 @@ function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r
 var NY_END=Date.parse("2026-12-31T23:59:59+03:00");
 function about(){return '<div class="about-sub"><b>Что даёт подписка</b><ul><li>все игры и артикуляционная гимнастика целиком</li><li>новое «Занятие на сегодня» каждый день</li><li>до&nbsp;3&nbsp;устройств, без рекламы</li></ul><p>После входа выберите способ оплаты — покажем подходящие тарифы и стоимость подписки.</p></div>';}
 /* Доступ к онлайн-занятиям подтверждает только свежий ответ сервера. */
-function onlineAllowed(){return !!(st&&st.ok===true&&(st.full===true||(st.access===true&&Number(st.paidUntil)>Date.now())));}
+function onlineAllowed(){if(st)return !!(st.ok===true&&(st.full===true||(st.access===true&&Number(st.paidUntil)>Date.now())));try{var c=JSON.parse(localStorage.getItem("igl_cab")||"{}");return !!(c.token&&((c.access&&c.paidUntil>Date.now())||(c.full&&c.fullUntil>Date.now())))}catch(e){return false}}
 function onlineLocked(){return '<div class="box" style="margin-top:14px"><h2>Онлайн-занятия с учеником</h2><p>Для начала нужно проверить подписку. Для создания занятия нужна действующая подписка.</p><button class="b ln" id="onlineCheck" type="button">Проверить подписку</button></div>';}
 
 function payoutRequestBox(d){var reqs=d.requests||[],open=reqs.filter(function(r){return r.status==='Новая'||r.status==='Принята';})[0],history=reqs.map(function(r){return '<div class="blogger-sale"><b>'+rub(r.amount)+' · '+esc(r.status)+'</b><br><span class="small">Заявка от '+(r.requestedAt?day(r.requestedAt):'—')+(r.status==='Выплачено'&&r.paidAt?' · переведено '+day(r.paidAt):'')+'</span></div>';}).join('');var form=d.canRequestPayout?'<label class="lbl" for="payoutDetails">Реквизиты для перевода</label><textarea class="inp" id="payoutDetails" rows="3" maxlength="300" placeholder="Номер карты или телефон СБП, банк, имя получателя"></textarea><p class="small">Реквизиты увидит только владелец сайта. После принятия заявки перевод будет выполнен в течение 3 рабочих дней.</p><button class="b" type="button" id="requestPayout">Запросить '+rub(d.pending)+'</button>':open?'<p><b>Заявка '+rub(open.amount)+': '+esc(open.status.toLowerCase())+'.</b></p><p class="small">'+(open.status==='Принята'?'После принятия перевод будет выполнен в течение 3 рабочих дней.':'Владелец проверит заявку и примет её.')+'</p>':'<p class="small">Запросить выплату можно, когда накопится '+rub(d.minPayout||500)+'. Сейчас доступно '+rub(d.pending||0)+'.</p>';return '<section class="blogger-payout"><h2>Запрос выплаты</h2>'+form+(history?'<h3 style="margin-top:20px">История запросов</h3>'+history:'')+'</section>';}
