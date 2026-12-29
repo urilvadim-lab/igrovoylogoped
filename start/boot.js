@@ -1,7 +1,7 @@
 import {reconcile,hasRecords} from './reconcile.js?v=31'
 import {connect} from './cache.js?v=day34'
 const session=()=>JSON.parse(localStorage.getItem('igl_cab')||'null')
-const accountScript='/start/account.js?v=day43'
+const accountScript='/start/account.js?v=day44'
 const status=document.createElement('div')
 status.setAttribute('role','status')
 status.style.cssText='text-align:center;padding:8px;color:#14675e'

@@ -58,13 +58,18 @@ function planOptions(s){
  {
   for(const item of [...M,...DB.guided]){
    const g=get(item.id);
-   if(!g?.auto||g.id===56||item.min>level||!(g.access==='full'||partial.has(g.id)))continue;
+   if(!g?.auto||[32,33,56].includes(g.id)||item.min>level||!(g.access==='full'||partial.has(g.id)))continue;
    if(item.guided&&!goals.includes(item.tags[0]))continue;
    
    let m={...item,action:firstInstruction[item.key]||item.action,guided:!!item.guided,title:g.name,preview:g.preview};
    if(m.guided)m.themes=[...new Set(M.filter(q=>q.id===g.id).flatMap(q=>q.themes))];
    add(m);
   }
+ }
+ // A full six-game subscriber plan may otherwise lose one slot to the separate warm-up.
+ if(level>=1&&+s.time===6&&window.iglHasPaidAccess?.()&&new Set(pool.map(m=>m.id)).size<6){
+  const extra=M.find(m=>m.id===63&&m.min<=level)
+  if(extra&&!pool.some(m=>m.id===extra.id))add({...extra,title:get(extra.id).name,preview:get(extra.id).preview})
  }
  return pool.sort((a,b)=>b.rank-a.rank||a.key.localeCompare(b.key));
 }
@@ -98,7 +103,7 @@ function nextPool(s){
    const ranked=candidates({...s,themes:s.themes||[],answers:s.answers||{},goal:k});
    for(const m of ranked){
     const g=get(m.id);
-    if(g.access==='full'||used.has(m.id)||later.some(y=>y.id===m.id)||m.id===56)continue;
+    if([32,33].includes(m.id)||g.access==='full'||used.has(m.id)||later.some(y=>y.id===m.id)||m.id===56)continue;
     if(m.id===61&&s.level===0&&k!=='phon')continue;
     if(!m.tags.includes(k))continue;
     later.push({...m,goal:k,title:g.name,guided:false,preview:g.preview});if(later.length>=6)break;
@@ -128,7 +133,7 @@ function swapTask(s,index,key){
  let m=key?options.find(a=>a.key===key):options.find(a=>a.tags.includes(old.goal))||options[0];
  if(!m)return day;
  day.today[index]={...m,goal:m.tags.includes(old.goal)?old.goal:m.goal};
- day.later=day.later.filter(v=>v.id!==m.id);
+ day.later=(day.later||[]).filter(v=>v.id!==m.id);
  return day;
 }
 function fourGoals(s){
@@ -395,20 +400,41 @@ function workshop(s){
 }
 function today(){kids=current();let last=read('localStorage',storeKey+'Last'),id=last?index(last):-1
 if(!kids.length)return location.replace('/games/segodnya/free.html');day(id<0?kids.length-1:id)}
+function dailyWarm(count){
+ const full=count>=3&&window.iglHasPaidAccess?.()
+ const name=full?'Артикуляционная гимнастика':'Разминка для язычка'
+ const url=id=>'/games/lesson.html?l='+id+'&amp;today=family-warm'
+ const alt=full?'<a class="btn quiet" href="'+url(32)+'">Короткая · 5 минут</a>':''
+ return '<article class="dayGame dayWarm"><a class="dayCover" aria-label="'+name+'" href="'+url(full?33:32)+'"><img src="/platform/img/warm.jpg" alt=""></a><div><small>Перед играми · по желанию</small><h3>'+name+'</h3><p>Рекомендуем начать с '+(full?'упражнений для губ и языка.':'пяти минут разминки для губ и языка.')+'</p><b>Без отметки в дневнике</b></div><div><a class="btn primary" href="'+url(full?33:32)+'">'+(full?'Начать гимнастику':'Начать разминку')+'</a>'+alt+'</div></article>'
+}
 function day(i){
 ready=false;stack=[];step='day';let s=kids[i]?.at(-1);if(!s)return cab()
 try{diaryStore.setItem(storeKey+'Last',JSON.stringify(s.id))}catch{}
 if(!s.days[date()]||s.days[date()].today.some(m=>!m.id)){let next=clone(current()),j=next.findIndex(p=>p.at(-1).id===s.id);if(j<0)return cab();makeDay(next[j].at(-1));return writeKids(next,()=>day(j),()=>day(i))}
+// Preserve previous records. Only replace outstanding warm-up slots when there is a suitable game.
+if(s.days[date()].today.some(m=>[32,33].includes(m.id)&&!finished(s,m))){
+ const next=clone(current()),draft=next[i].at(-1),tasks=draft.days[date()].today
+ let changed=false
+ tasks.forEach((m,j)=>{
+  if([32,33].includes(m.id)&&!finished(s,m)){
+   swapTask(draft,j)
+   if(tasks[j]!==m)changed=true
+  }
+ })
+ if(changed)return writeKids(next,()=>day(i),()=>day(i))
+}
 if(!document.querySelector('base')){let base=document.createElement('base');base.href='/start/';document.head.prepend(base)}
 history.replaceState(null,'','/games/segodnya/')
 document.title='Занятие на сегодня — Игровой логопед'
-state=s;let d=makeDay(s),done=d.today.filter(m=>finished(s,m)).length
+state=s;let d=makeDay(s)
+const games=d.today.map((m,j)=>({m,j})).filter(({m})=>![32,33].includes(m.id))
+const done=games.filter(({m})=>finished(s,m)).length
 if(done)afterFirstGame(s.run)
-page(esc(s.name)+' · День '+d.number,'Занятие на сегодня','<div class="row day-progress"><b>'+done+' из '+d.today.length+' пройдено</b></div><div class="rail"><i style="width:'+100*done/d.today.length+'%"></i></div><div class="taskgrid">'+d.today.map((m,j)=>card7(m,j,s)).join('')+'</div><small>'+(hosted?'Если игра не отмечает результат автоматически, нажмите «Задание выполнено» в игре.':'В автономной версии выполните задание вместе и завершите его на экране. Связь с игровым движком доступна в локальной сборке.')+'</small>'+workshop({...s,log:allLogs(kids[i])}),[go('Посмотреть продолжение',()=>more(i)),btn('Дневник',()=>profilePage(i),'one')])
+page(esc(s.name)+' · День '+d.number,'Занятие на сегодня','<div class="row day-progress"><b>'+done+' из '+games.length+' пройдено</b></div><div class="rail"><i style="width:'+100*done/Math.max(1,games.length)+'%"></i></div>'+dailyWarm(games.length)+'<div class="taskgrid">'+games.map(({m,j},i)=>card7(m,j,s,i)).join('')+'</div><small>'+(hosted?'Если игра не отмечает результат автоматически, нажмите «Задание выполнено» в игре.':'В автономной версии выполните задание вместе и завершите его на экране. Связь с игровым движком доступна в локальной сборке.')+'</small>'+workshop({...s,log:allLogs(kids[i])}),[go('Посмотреть продолжение',()=>more(i)),btn('Дневник',()=>profilePage(i),'one')])
 }
 function finished(s,m){return s.log.some(x=>x.date===date()&&x.task===m.key&&x.n!==3)}
-function card7(m,j,s){let done=finished(s,m)
-return '<article class="dayGame"><button class="dayCover" onclick="runTask('+j+')" aria-label="Играть · '+esc(m.title)+'">'+pic(get(m.id))+'</button><div><small>Игра '+(j+1)+' · '+esc(window.iglHasPaidAccess?.()?'Открыто целиком':m.preview||'')+'</small><h3>'+esc(m.title)+'</h3>'+(done?'<span class="played-today"><span aria-hidden="true">★</span> Пройдена сегодня</span>':'')+'<p>'+esc(m.action)+'</p><b>'+esc(goalNames[m.goal]||'')+'</b></div><div><button class="btn primary" onclick="runTask('+j+')">'+(done?'Повторить игру':'Начать игру')+'</button>'+(done?'':'<button class="btn quiet" onclick="replacement('+j+')">Заменить игру</button>')+'</div></article>'}
+function card7(m,j,s,number=j){let done=finished(s,m)
+return '<article class="dayGame"><button class="dayCover" onclick="runTask('+j+')" aria-label="Играть · '+esc(m.title)+'">'+pic(get(m.id))+'</button><div><small>Игра '+(number+1)+' · '+esc(window.iglHasPaidAccess?.()?'Открыто целиком':m.preview||'')+'</small><h3>'+esc(m.title)+'</h3>'+(done?'<span class="played-today"><span aria-hidden="true">★</span> Пройдена сегодня</span>':'')+'<p>'+esc(m.action)+'</p><b>'+esc(goalNames[m.goal]||'')+'</b></div><div><button class="btn primary" onclick="runTask('+j+')">'+(done?'Повторить игру':'Начать игру')+'</button>'+(done?'':'<button class="btn quiet" onclick="replacement('+j+')">Заменить игру</button>')+'</div></article>'}
 function replacement(j){let s=state,d=makeDay(s);step='swap';let options=planOptions(s).filter(a=>!d.today.some(x=>x.key===a.key||(a.id&&a.id===x.id)))
 if(!options.length)return page('День '+d.number,'Все подходящие игры уже в плане','<p>Можно повторить любую из них или посмотреть другие занятия в каталоге.</p>',[go('К плану на сегодня',today),btn('Все занятия',()=>location.assign(catalog),'one')],1)
 page('Замена · День '+d.number,'Во что сыграем вместо «'+d.today[j].title+'»?', '<p>Заменим только эту игру. Остальной план останется прежним.</p><div class="taskgrid">'+options.slice(0,9).map((m,i)=>'<div class="tile">'+(m.id?pic(get(m.id)):homeScene(m))+'<h3>'+m.title+'</h3><p>'+m.action+'</p><div class="spacer"></div><button class="btn primary" data-slot="'+i+'">Выбрать</button></div>').join('')+'</div>',[skip(today,'Оставить как есть')])

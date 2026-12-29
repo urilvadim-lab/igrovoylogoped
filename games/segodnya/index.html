@@ -13,6 +13,10 @@
 @media(max-width:760px){#app .dayGame{grid-template-columns:1fr;gap:12px;padding:14px}}
 .played-today{display:inline-block;margin:2px 0;padding:4px 10px;border-radius:20px;background:#fff0c8;color:#654600;font-size:13px;font-weight:700}
 .bootWait{text-align:center;color:#14675e;padding:56px 20px;font-size:17px;line-height:1.5}
+#app .dayWarm{background:#e5f5ec;border-color:#cfe7d8;margin:0 0 16px}
+#app .dayWarm .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;line-height:1.2;min-height:44px}
+#app .dayWarm small{color:#246759}
+@media(max-width:760px){#app .dayWarm{grid-template-columns:78px 1fr;gap:12px}#app .dayWarm .dayCover img{aspect-ratio:1;object-fit:contain}#app .dayWarm h3{font-size:18px}#app .dayWarm p{font-size:14px}#app .dayWarm>div:last-child{grid-column:1/-1}}
 </style></head>
 <body><main><header class="daily-platform"><div class="inside"><a class="brand" id="brand" href="https://igrovoylogoped.ru/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><button type="button" class="hamb" aria-label="Меню" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))"><span aria-hidden="true">☰</span></button><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav></div></header><script>(function(){
 var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
@@ -62,4 +66,4 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
     document.querySelectorAll('.ad,.sub,header .btn.small').forEach(node => node.remove());
   }
 })();</script><div id="app"><p class="bootWait">Загружаем… Подождите немного, сейчас всё появится.</p></div><footer><small class="legal">Игровой логопед</small><a href="/test-rechi/">Тест речи</a></footer></main>
-<script src="/platform/newyear.js"></script><script src="data.js"></script><script type="module" src="boot.js?v=day43"></script></html>
+<script src="/platform/newyear.js"></script><script src="data.js"></script><script type="module" src="boot.js?v=day44"></script></html>

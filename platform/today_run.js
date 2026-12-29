@@ -4,17 +4,18 @@
 (function () {
   var mode = new URLSearchParams(location.search).get("today");
   /* разминка перед тремя играми: в финале запоминаем, что сделана, и ведём обратно в занятие */
-  if (mode === "warm") {
+  if (mode === "warm" || mode === "family-warm") {
+    var warmReturn = mode === "family-warm" ? "/games/segodnya/#today" : "/games/segodnya/#go";
     var back = function () {
       var a = document.querySelector('#modal.show #mcard .mnav a[href="index.html"]');
       if (a) {
-        try { localStorage.setItem("igl_warm", new Date().toLocaleDateString("sv")); } catch (e) {}
-        a.href = "/games/segodnya/#go"; a.textContent = "Дальше: к играм ›";
+        if (mode === "warm") try { localStorage.setItem("igl_warm", new Date().toLocaleDateString("sv")); } catch (e) {}
+        a.href = warmReturn; a.textContent = "Дальше: к играм ›";
       }
       var top = document.querySelector('a[href="index.html"][title="Все занятия"]');
-      if (top) { top.href = "/games/segodnya/#go"; top.textContent = "‹ К занятию на сегодня"; top.title = "Занятие на сегодня"; }
+      if (top) { top.href = warmReturn; top.textContent = "‹ К занятию на сегодня"; top.title = "Занятие на сегодня"; }
     };
-    new MutationObserver(back).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    back(); new MutationObserver(back).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     back();
     return;
   }

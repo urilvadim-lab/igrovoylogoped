@@ -27,6 +27,7 @@
 #free .games15 span{display:none}
 #free .games15 small{font-size:12px}
 }
+#faq .rd-faq-head h2{font-size:clamp(23px,3vw,36px);white-space:nowrap;letter-spacing:-.04em}
 section#free.rd-free,section#how.rd-how:not([hidden]){scroll-margin-top:0}
 #free .games15 small{padding-bottom:10px}
 #free .games15 a::after{margin-top:auto}

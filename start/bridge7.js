@@ -1,4 +1,5 @@
 (()=>{const q=new URLSearchParams(location.search),id=Number(q.get('l')),token=q.get('familyTask')
+if(!token&&['warm','family-warm'].includes(q.get('today')))return
 if(!token&&q.get('from')==='home'&&[46,11,54,53].includes(id)){
 const css=document.createElement('style')
 css.textContent=`
