@@ -187,7 +187,7 @@ function fourGoals(s){
  };
  return options.sort((a,b)=>weight(b[0])-weight(a[0])).slice(0,3).map(v=>v[1]);
 }
-const A=document.getElementById('app'),btn=(t,f,c='')=>[t,f,c],go=(t,f)=>btn(t,f,'primary'),skip=(f,t='Пропустить')=>btn(t,f,'quiet'),pick=(a,f,c='')=>a.map((t,i)=>btn(t,()=>f(i,t),c)),pic=g=>'<img class="thumb" src="'+images[g.cover]+'" alt="">',tag=t=>'<span class="tag">'+t+'</span>',esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),date=(d=Date.now())=>new Date(d).toLocaleDateString('ru')
+const A=document.getElementById('app'),btn=(t,f,c='')=>[t,f,c],go=(t,f)=>btn(t,f,'primary'),skip=(f,t='Пропустить')=>btn(t,f,'quiet'),pick=(a,f,c='')=>a.map((t,i)=>btn(t,()=>f(i,t),c)),pic=g=>'<img class="thumb" src="'+(Number(g.id)===33?'/platform/img/gym.jpg':images[g.cover])+'" alt="">',tag=t=>'<span class="tag">'+t+'</span>',esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),date=(d=Date.now())=>new Date(d).toLocaleDateString('ru')
 const storeKey='iglFamily7',catalog=location.protocol.startsWith("http")?"/games/":"https://igrovoylogoped.ru/games/",clone=structuredClone,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8)
 let state={},stack=[],kids=[],step='home',profile=-1,ready=false
 function read(storage,key){try{return JSON.parse((storage==='localStorage'?diaryStore:diaryDraft).getItem(key)||'null')}catch{return null}}
@@ -405,7 +405,7 @@ function dailyWarm(count){
  const name=full?'Артикуляционная гимнастика':'Разминка для язычка'
  const url=id=>'/games/lesson.html?l='+id+'&amp;today=family-warm'
  const alt=full?'<a class="btn quiet" href="'+url(32)+'">Короткая · 5 минут</a>':''
- return '<article class="dayGame dayWarm"><a class="dayCover" aria-label="'+name+'" href="'+url(full?33:32)+'"><img src="/platform/img/warm.jpg" alt=""></a><div><small>Перед играми · по желанию</small><h3>'+name+'</h3><p>Рекомендуем начать с '+(full?'упражнений для губ и языка.':'пяти минут разминки для губ и языка.')+'</p><b>Без отметки в дневнике</b></div><div><a class="btn primary" href="'+url(full?33:32)+'">'+(full?'Начать гимнастику':'Начать разминку')+'</a>'+alt+'</div></article>'
+ return '<article class="dayGame dayWarm"><a class="dayCover" aria-label="'+name+'" href="'+url(full?33:32)+'"><img src="/platform/img/gym.jpg" alt=""></a><div><small>Перед играми · по желанию</small><h3>'+name+'</h3><p>Рекомендуем начать с '+(full?'упражнений для губ и языка.':'пяти минут разминки для губ и языка.')+'</p><b>Без отметки в дневнике</b></div><div><a class="btn primary" href="'+url(full?33:32)+'">'+(full?'Начать гимнастику':'Начать разминку')+'</a>'+alt+'</div></article>'
 }
 function day(i){
 ready=false;stack=[];step='day';let s=kids[i]?.at(-1);if(!s)return cab()
