@@ -22,8 +22,8 @@
   }
 
   if (path === "/") {
-    /* цены, скидки, пробные игры и пробный подбор подписчику не нужны */
-    drop(".ny, .nyb, .nymini, #price, #free, #benefits, .buy");
+    /* цены и скидки подписчику не нужны */
+    drop(".ny, .nyb, .nymini, #price, #benefits, .buy");
     all(".stage-try").forEach(function (a) { a.textContent = "Открыть занятие"; });
     all(".ticks li").forEach(function (x) { if (x.textContent === "Есть бесплатные занятия") x.remove(); });
     all("header a.btn").forEach(function (a) { button(a, "Занятие на сегодня", "/games/segodnya/"); });
@@ -37,7 +37,7 @@
     all(".trial h3").forEach(function (x) { x.textContent = "Занятие на каждый день"; });
     all(".trial p").forEach(function (x) { x.textContent = "Всё в занятии открыто целиком."; });
     all(".trial a.btn").forEach(function (a) { button(a, "Открыть занятие →"); });
-    all('a[href="#free"]').forEach(function (a) { a.setAttribute("href", "/games/"); });
+    drop('#free .rd-kicker, .hr-note');
     all('a[href="#price"]').forEach(function (a) { a.setAttribute("href", "/games/kabinet/"); });
   }
 

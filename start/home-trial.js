@@ -11,7 +11,7 @@ shelf.after(cta)
 let frame,active,choice
 const move=()=>{const y=(player.hidden?shelf:player).getBoundingClientRect().top+scrollY-(document.querySelector('body>header')?.offsetHeight||0)-16;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 function stop(){if(frame){frame.src='about:blank';frame.remove();frame=null}}
-function back(){$('#how').hidden=false;stop();section.classList.remove('inGame');player.hidden=true;shelf.hidden=cta.hidden=false;active.focus({preventScroll:true});move()}
+function back(scroll=true){$('#how').hidden=false;stop();section.classList.remove('inGame');player.hidden=true;shelf.hidden=cta.hidden=false;active.focus({preventScroll:true});if(scroll)move()}
 function choices(){
  const box=document.createElement('div')
  box.className='otherGames'
@@ -28,16 +28,10 @@ function choices(){
  player.append(box)
 }
 function end(){
- stop();player.classList.add('ending')
- const how=$('#how')
- how.hidden=true
- player.innerHTML='<div class="trialEnd"><div class="storyScene" role="img" aria-label="Папа и сын играют с роботом"></div><div class="storyText"></div></div>'
- const text=player.querySelector('.storyText')
- text.innerHTML=how.lastElementChild.innerHTML
- const link=text.querySelector('a')
- link.className='meetHome';link.textContent='Подобрать занятия для вашего ребёнка →'
- const h=text.querySelector('h2');h.tabIndex=-1
- choices();h.focus({preventScroll:true});move()
+ back(false)
+ const how=$('#how'),title=how.querySelector('h2')
+ title.tabIndex=-1;title.focus({preventScroll:true})
+ how.scrollIntoView({block:'start'})
 }
 function play(i){
  stop();player.classList.remove('ending','ready');player.dataset.game=i;choice=i;active=cards[i]
@@ -78,5 +72,5 @@ addEventListener('pageshow',e=>{if(e.persisted&&active)back()})
  const art=document.querySelector('.welcome15 .picture15')
  const rays=document.createElement('span');rays.className='rays18';rays.setAttribute('aria-hidden','true')
  for(let j=0;j<7;j++){const star=document.createElement('i');star.textContent='✦';star.style.setProperty('--x',(j-3)*1.25+'em');star.style.setProperty('--y',(-4+Math.abs(j)*.12+Math.abs(3-j)*.76)+'em');rays.append(star)}
- art.append(rays)
+ art?.append(rays)
 })()

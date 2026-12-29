@@ -1157,7 +1157,7 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
         <h1><span>Профессиональные занятия</span> <em>по запуску и развитию речи</em></h1>
         <p class="hr-sub">Индивидуальная программа для каждого ребёнка. <b>Занимайтесь дома или вместе с логопедом.</b> Подберите игры для ребёнка и смотрите его успехи в дневнике.</p>
         <div class="hr-cta">
-          <a class="hr-btn hr-btn-main btn main" href="#why"><span class="hr-tri" aria-hidden="true">▶</span><span class="on-pc">Попробовать занятия</span><span class="on-phone">Посмотреть занятия</span></a>
+          <a class="hr-btn hr-btn-main btn main" href="#free"><span class="hr-tri" aria-hidden="true">▶</span><span class="on-pc">Попробовать занятия</span><span class="on-phone">Попробовать занятия</span></a>
           <a class="hr-btn hr-btn-ghost btn line" href="/start/#role">Подобрать программу <span class="hr-arr" aria-hidden="true">→</span></a>
         </div>
         <p class="hr-note">Первые игры — бесплатно, прямо на сайте</p>
@@ -1208,7 +1208,7 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
 <section class="rd-free" id="free">
   <div class="rd-wrap">
     <div class="rd-sec-head">
-      <div><p class="rd-kicker">Попробуйте без оплаты</p><h2>Поиграйте вместе</h2></div>
+      <div><p class="rd-kicker">Попробуйте без оплаты</p><h2>Попробуйте игры</h2></div>
       <a class="rd-textlink" href="/games/">Все занятия <span aria-hidden="true">→</span></a>
     </div>
     <div class="games15">
@@ -1381,7 +1381,7 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
       <h2>Онлайн-занятия со встроенной видеосвязью</h2>
       <div class="pros-news"><b>Новинка!</b> Занимайтесь с детьми прямо на платформе, показывайте игры и наблюдайте за реакцией ребёнка.</div>
       <p>Для очной работы подберите готовые игры по нужному речевому навыку. Подписка позволяет использовать их в занятиях со своими клиентами.</p>
-      <a class="rd-btn rd-btn-terra" href="/games/">Посмотреть занятия</a>
+      <a class="rd-btn rd-btn-terra" href="/games/">Попробовать занятия</a>
     </div>
     <div class="call" aria-label="Пример онлайн-занятия с демонстрацией экрана">
       <div class="call-top"><i></i><i></i><i></i><span>Онлайн-занятие · демонстрация экрана</span></div>
@@ -1448,7 +1448,7 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
     </div>
   </div>
 </section>
-</main><script src="/start/home-trial.js"></script>
+</main><script src="/start/home-trial.js?v=home2912"></script>
 
 <footer class="rd-footer">
   <div class="rd-wrap">
@@ -1640,7 +1640,7 @@ start('hear');
 (function(){if(Date.now()<=Date.parse("2026-12-31T23:59:59+03:00"))return;
 var s=document.getElementById('saveSum'),y=document.getElementById('saveYear');if(s)s.textContent='на 1699\u00a0₽';if(y)y.textContent='3990\u00a0₽'})();
 </script>
-<div class="mbar"><a class="btn main rd-btn rd-btn-teal" href="/start/#role"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a></div>
+<div class="mbar"><a class="btn main rd-btn rd-btn-teal" href="/start/#role"><span class="on-pc">Попробовать задание</span><span class="on-phone">Попробовать занятия</span></a></div>
 
 <style id="home-phone"></style>
 <link rel="stylesheet" href="/start/redesign.css?v=3">
@@ -1710,7 +1710,7 @@ c.querySelector('.sum').textContent=p[0]+'\u00a0₽';c.querySelector('.per').tex
 })();
 </script>
 <script src="/platform/sounds.js"></script>
-<script src="/platform/subscriber.js"></script>
+<script src="/platform/subscriber.js?v=home2912"></script>
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
@@ -1903,5 +1903,25 @@ c.querySelector('.sum').textContent=p[0]+'\u00a0₽';c.querySelector('.per').tex
   }
 })();
 </script>
-</body>
+<link rel="stylesheet" href="/compact.css?v=home2912"><script>
+(()=>{
+ const groups=[...document.querySelectorAll('#tour16 .rd-group')]
+ const bar=document.createElement('div')
+ bar.className='directions';bar.setAttribute('role','group');bar.setAttribute('aria-label','Направления занятий')
+ groups[0].before(bar)
+ const buttons=groups.map((g,i)=>{
+  const b=document.createElement('button')
+  b.type='button';b.textContent=g.textContent
+  g.nextElementSibling.id='direction-'+i
+  b.setAttribute('aria-controls',g.nextElementSibling.id)
+  b.onclick=()=>select(i)
+  bar.append(b);return b
+ })
+ function select(i){groups.forEach((g,j)=>{
+  g.hidden=true;g.nextElementSibling.hidden=i!==j
+  buttons[j].setAttribute('aria-pressed',String(i===j))
+ })}
+ select(0)
+})()
+</script></body>
 </html>
