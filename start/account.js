@@ -3,7 +3,7 @@ const get=id=>L.find(g=>g.id===id),uniq=a=>[...new Set(a)],keys=Object.keys(S),b
 const related={ask:['words','turn'],turn:['ask','talk'],imit:['turn'],oral:['imit'],voice:['echo'],echo:['voice','words'],hear:['att'],phon:['memory','hear'],syll:['echo','memory'],auto:['syll'],under:['space','words'],space:['under'],words:['ask','under'],phrase:['words','ask'],grammar:['phrase','words'],talk:['ask','turn'],story:['order','phrase'],feel:['talk'],att:['under'],memory:['phon','att'],order:['story','under'],group:['att','words'],why:['under','story']}
 function scores(s){
 let rr=Object.fromEntries(keys.map(k=>[k,{yes:0,help:0,no:0,skip:0}]))
-(F[s.band]||[]).forEach(q=>rr[q.skill][s.answers[q.id]||'skip']++)
+;(F[s.band]||[]).forEach(q=>rr[q.skill][s.answers[q.id]||'skip']++)
 return rr}
 function priority(s,k){let r=scores(s)[k],n=r.yes+r.help+r.no;return (n?(r.help+2*r.no)/n:0)+(s.level<2&&['ask','turn','echo'].includes(k)?.3:0)}
 function candidates(s){
