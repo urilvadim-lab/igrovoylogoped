@@ -593,13 +593,11 @@ footer{padding-bottom:50px}
 <!--/seo-->
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/2.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/start/img/1.woff2"><link rel="stylesheet" href="/platform/platform.css?v=day42">
 <meta property="og:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg">
+<link rel="stylesheet" href="/popfix-live.css?v=28">
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114300635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<header><div class="w">
-  <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/" class="cur">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header><script>(function(){
+<header class="hr-head" id="hrHead"><div class="hr-head-in"><a class="hr-logo" id="brand" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav class="hr-nav" id="hrNav" aria-label="Основное меню"><a href="/games/" class="hr-cur">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/" class="hr-login">Войти</a></nav><button class="hr-burger" id="hrBurger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hrNav">☰</button></div></header><script>(function(){
 var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
 if(nav){
   var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.textContent='☰';head.appendChild(b);
@@ -727,5 +725,6 @@ else{var p=document.querySelector('.sub > div');if(p){var d=document.createEleme
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
+<script>(function(){var b=document.getElementById('hrBurger'),n=document.getElementById('hrNav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(){n.classList.remove('open');b.textContent='\u2630';b.setAttribute('aria-expanded','false');});}})();</script>
 </body>
 </html>

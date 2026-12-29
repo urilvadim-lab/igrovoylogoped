@@ -476,12 +476,10 @@ body{background:linear-gradient(180deg,#fdeedd 0,#faf5eb 620px) no-repeat,var(--
 </script>
 <!-- /Yandex.Metrika counter -->
 <style>footer .req2{width:100%;font-size:13px;line-height:1.6;margin:6px 0 0}</style>
+<link rel="stylesheet" href="/popfix-live.css?v=28">
 </head>
 <body>
-<header><div class="w">
-  <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="cur">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header>
+<header class="hr-head" id="hrHead"><div class="hr-head-in"><a class="hr-logo" id="brand" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav class="hr-nav" id="hrNav" aria-label="Основное меню"><a href="/games/">Все занятия</a><a href="/games/segodnya/" class="hr-cur">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/" class="hr-login">Войти</a></nav><button class="hr-burger" id="hrBurger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hrNav">☰</button></div></header>
 <script>window.LESSONS={"po-shchuchemu-veleniyu": 56, "ptichka-za-golosom": 54, "tyanem-potyanem": 48, "povtoryushka": 47, "razbudi-robota": 40, "pokazhi-gde": 35, "chto-zvuchit": 11, "duem-i-plyvem": 5, "golosovoy-zverek": 7, "ferma": 4, "hochu": 10, "povtori-za-mnoj": 22, "raz-dva-tri-pauza": 23, "sedobnoe-nesedobnoe": 24, "najdi-takoj-zhe": 25, "kto-eto-chto": 58, "eto-chto": 57, "chto-dat-mishke": 51, "avtomoyka": 53, "sostav-predlozhenie": 45, "komandir-robota": 41, "razlozhi-po-gruppam": 37, "poprosi-igrushku": 39, "razminka-dlya-yazychka": 32, "artikulyacionnaya-gimnastika": 33, "najdi-paru": 9, "slogovaya-struktura": 6, "zvuki-i-slogi": 8, "pervye-slova": 26, "ku-ku-kto-tam": 27, "oj-bah-nyam": 28, "barabanchik": 29, "dogovori-slovechko": 30, "pervaya-fraza": 31, "oy-smotri": 50, "kuda-poehala-mashina": 52, "dlya-chego": 49, "rasskazhi-pro-robota": 42, "kotenok-shalun": 43, "on-ili-ona": 46, "mnogo-chego": 44, "uslysh-zvuk-sh": 36, "bolshoy-i-malenkiy": 38, "zvuk-sh-dorozhka": 34, "gde-myachik": 2, "rasskazyvaem-po-kartinkam": 1, "tualetnye-dela-tyomy": 3, "den-v-detskom-sadu": 12, "chya-veshch": 13, "kto-chto-chuvstvuet": 14, "chto-zdes-ne-tak": 15, "rasskazhi-po-kartinke": 16, "u-nego-ili-u-neyo": 17, "odin-mnogo": 18, "vyberi-pravilnuyu-kartinku": 19, "kto-chto-delaet": 20, "davaj-poznakomimsya": 21, "kakoy": 55};</script>
 <main>
   <div class="title hello"><img class="boy" src="/platform/img/toddler_happy.png" alt=""><div><h1>Занятие на сегодня</h1><p id="sub">Два вопроса, и покажем три игры. Регистрация для пробы не нужна.</p></div><div class="toys" aria-hidden="true"><img class="bl" src="/platform/img/balloon.png" alt=""><img class="py" src="/platform/img/pyramid.png" alt=""></div></div>
@@ -601,5 +599,6 @@ fetch('/games/').then(function(r){return r.text()}).then(function(t){
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
+<script>(function(){var b=document.getElementById('hrBurger'),n=document.getElementById('hrNav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(){n.classList.remove('open');b.textContent='\u2630';b.setAttribute('aria-expanded','false');});}})();</script>
 </body>
 </html>

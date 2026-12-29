@@ -30,7 +30,8 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
     if(active || here === '/games/kabinet/') links.push(['/games/pomosch/','Помощь']);
     const html = links.map(([href, label]) => {
       const current = here === href ? ' class="cur" aria-current="page"' : '';
-      return '<a href="' + href + '"' + current + '>' + label + '</a>';
+      var cls = href === '/games/kabinet/' ? (here === href ? ' class="hr-login cur" aria-current="page"' : ' class="hr-login"') : current;
+      return '<a href="' + href + '"' + cls + '>' + label + '</a>';
     }).join('');
     const cur = [...nav.querySelectorAll('a')].map(a => a.getAttribute('href') + '|' + a.textContent.trim() + '|' + (a.classList.contains('cur') ? '1' : ''));
     const want = links.map(([href, label]) => href + '|' + label + '|' + (here === href ? '1' : ''));

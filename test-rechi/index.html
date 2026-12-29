@@ -267,13 +267,11 @@ body>header nav a{font-size:15px;font-weight:600;line-height:1.6;padding:9px 14p
 body>header nav a[href="/games/"]{background:#dfeee9;color:#14534d;font-weight:700;border:2px solid #1d726a;border-radius:999px;padding:9px 18px}
 body>header nav a[href="/games/"].cur{background:#1d726a;color:#fff}
 </style>
+<link rel="stylesheet" href="/popfix-live.css?v=28">
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114300635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<header><div class="w">
-  <a class="logo" href="/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/" class="cur">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header><script>(function(){
+<header class="hr-head" id="hrHead"><div class="hr-head-in"><a class="hr-logo" id="brand" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav class="hr-nav" id="hrNav" aria-label="Основное меню"><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/" class="hr-cur">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/" class="hr-login">Войти</a></nav><button class="hr-burger" id="hrBurger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hrNav">☰</button></div></header><script>(function(){
 var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
 if(nav){
   var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.textContent='☰';head.appendChild(b);
@@ -432,5 +430,7 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
 <script src="/test-rechi/interp.js"></script>
 <script src="/test-rechi/app.js"></script>
 
+<script>(function(){var b=document.getElementById('hrBurger'),n=document.getElementById('hrNav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(){n.classList.remove('open');b.textContent='\u2630';b.setAttribute('aria-expanded','false');});}})();</script>
+<script src="/platform/newyear.js"></script>
 </body>
 </html>

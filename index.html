@@ -1072,15 +1072,13 @@ body .logo span{border-bottom:0;padding-bottom:4px;background:linear-gradient(90
 </script>
 <!-- /Yandex.Metrika counter -->
 <meta property="og:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://igrovoylogoped.ru/platform/img/og_platform.jpg">
+<link rel="stylesheet" href="popfix-live.css?v=28">
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/114300635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <div class="ny">🎄 Новогодняя скидка на 3 и 12 месяцев до 31 декабря <a href="#ny">Посмотреть</a></div>
-<header><div class="w">
-  <a class="logo" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a>
-  <nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav>
-</div></header><script>(function(){
+<header class="hr-head" id="hrHead"><div class="hr-head-in"><a class="hr-logo" id="brand" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav class="hr-nav" id="hrNav" aria-label="Основное меню"><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/" class="hr-login">Войти</a></nav><button class="hr-burger" id="hrBurger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hrNav">☰</button></div></header><script>(function(){
 var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
 if(nav){
   var b=document.createElement('button');b.type='button';b.className='burger';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');b.textContent='☰';head.appendChild(b);
@@ -1131,19 +1129,151 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
 
 <link rel="stylesheet" href="/start/front.css?v=day37"><link rel="stylesheet" href="/start/home-trial.css">
 <main class="front15">
-<section class="welcome15">
-<div>
-<h1><span>Профессиональные занятия</span><span style="color:#bb5024;display:block">по запуску и развитию речи</span></h1>
-<p>Индивидуальная программа для каждого ребёнка. <strong>Занимайтесь дома или вместе с логопедом.</strong> Подберите игры для ребёнка и смотрите его успехи в дневнике.</p>
-<div class="cta16"><a class="primary15" href="#free">▶ Попробовать занятия</a><a href="/start/#role">Подобрать программу →</a></div>
-<div class="freshGames">Более 60 занятий · регулярно пополняются и обновляются</div>
-</div><div class="picture15" role="img" aria-label="Папа с дочкой вместе строят башню из кубиков"><span class="talk17 dad17" aria-hidden="true">Что поставим?</span><span class="talk17 kid17" aria-hidden="true">Крышу!</span></div></section>
-<section class="clayStrip"><h2 class="clayStrip-title">От первых просьб — к связной речи</h2><p class="clayStrip-lead">Первые изменения многие родители замечают уже через <strong>пару недель</strong> регулярных игр.</p><div class="clayStrip-stage"><div class="clayStrip-imgwrap"><img class="clayStrip-layer clayStrip-base" src="/start/img/clay-layer-base.webp" alt=""><img class="clayStrip-layer clayStrip-col cs1" src="/start/img/clay-layer-col1.webp" alt=""><img class="clayStrip-layer clayStrip-col cs2" src="/start/img/clay-layer-col2.webp" alt=""><img class="clayStrip-layer clayStrip-col cs3" src="/start/img/clay-layer-col3.webp" alt=""><img class="clayStrip-layer clayStrip-col cs4" src="/start/img/clay-layer-col4.webp" alt=""><span class="clayStrip-tag" style="left:23.4%;top:48.7%">просит без слов</span><span class="clayStrip-tag" style="left:40.4%;top:34.8%">ма-ма!</span><span class="clayStrip-tag" style="left:57.9%;top:21.3%">мама, дай</span><span class="clayStrip-tag" style="left:76.5%;top:5.3%">я играл, потом…</span></div><div class="clayStrip-track"><span class="clayStrip-dot d1" style="left:23.4%">1</span><span class="clayStrip-dot d2" style="left:40.4%">2</span><span class="clayStrip-dot d3" style="left:57.9%">3</span><span class="clayStrip-dot d4" style="left:76.5%">4</span></div><div class="clayStrip-labels"><div class="clayStrip-label" style="left:33.9%"><b class="l1">1 · Просьбы</b><span>Показывает, просит и привлекает внимание взрослого.</span></div><div class="clayStrip-label" style="left:44.2%"><b class="l2">2 · Первые слова</b><span>Звуки складываются в слова, появляются первые обращения.</span></div><div class="clayStrip-label" style="left:55.0%"><b class="l3">3 · Фразы</b><span>Короткие фразы из двух-трёх слов в совместной игре.</span></div><div class="clayStrip-label" style="left:66.0%"><b class="l4">4 · Рассказы</b><span>Ребёнок рассказывает события и связные истории.</span></div></div></div></section>
-<script>(function(){var s=document.querySelector(".clayStrip");if(!s)return;if(!("IntersectionObserver" in window)){s.classList.add("run");return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.classList.add("run");io.disconnect();}});},{threshold:.35});io.observe(s);})();</script><section class="samples15" id="free"><span class="over15">Играйте прямо здесь</span><div class="top15"><h2>Поиграйте вместе</h2><a href="/games/">Все занятия →</a></div>
-<div class="games15"><a href="/games/lesson.html?l=46"><img src="/start/img/51.jpg" alt=""><b>Он или она? →</b><span>Послушайте детские голоса. Машинка — она, а банан?</span><small>7 раундов</small></a><a href="/games/lesson.html?l=11"><img src="/start/img/15.jpg" alt=""><b>Что звучит? →</b><span>Послушайте звук и найдите на картинке, что звучит.</span><small>Открыто целиком</small></a><a href="/games/lesson.html?l=54"><img src="/start/img/10.jpg" alt=""><b>Птичка за голосом →</b><span>Потяните «а-а-а» и меняйте высоту голоса. Можно играть и без микрофона.</span><small>2 полёта</small></a><a href="/games/lesson.html?l=14"><img src="/start/img/61.jpg" alt=""><b>Кто что чувствует?</b><span>Назовите эмоцию героя и расскажите, почему он так себя чувствует.</span><small>Уровень 3 · Эмоции и связная речь</small></a></div>
+<!-- ================= HERO (pop-fix) ================= -->
+<div class="hr">
+<section class="hero hr-hero" id="hrHero">
+    <div class="hr-stage">
+
+      <div class="hr-pic" id="hrPic">
+        <img class="hr-art" src="/pop/img/hero-plate.webp" width="1536" height="934" alt="Клеевая pop-up книга: домик на холме, деревья, цветы и страницы-полянки">
+
+        <div class="hr-ch hr-bunny" data-bub="b1" style="--pd:.55s;--idle:6.8s"><img src="/pop/img/ch-bunny.webp" alt="Зайчик"></div>
+        <div class="hr-ch hr-dog" data-bub="b1" style="--pd:.68s;--idle:7.4s"><img src="/pop/img/ch-dog.webp" alt="Щенок"></div>
+        <div class="hr-ch hr-girl" data-bub="b2" style="--pd:.82s;--idle:7s"><img src="/pop/img/ch-girl.webp" alt="Девочка"></div>
+        <div class="hr-ch hr-dino" data-bub="b2" style="--pd:.94s;--idle:6.4s"><img src="/pop/img/ch-dino.webp" alt="Динозаврик"></div>
+        <div class="hr-ch hr-boy" data-bub="b2" style="--pd:1.04s;--idle:7.8s"><img src="/pop/img/ch-boy.webp" alt="Мальчик"></div>
+        <div class="hr-bushpiece" aria-hidden="true"><img src="/stages-fix/img/bush-light-codex.webp" alt=""></div>
+        <div class="hr-boyup" aria-hidden="true"><img src="/stages-fix/img/boy-arms-full.webp" alt=""></div>
+
+        <span class="hr-bubble b1"><span class="hr-bub">МА-МА!</span></span>
+        <span class="hr-bubble b2"><span class="hr-bub">ДАЙ!</span></span>
+
+        <div class="hr-bird" id="hrBird" role="button" tabindex="0" aria-label="Птичка">
+          <div class="hr-bird-in"><i class="bf bf1"></i><i class="bf bf2"></i></div>
+        </div>
+      </div>
+
+      <div class="hr-copy">
+        <h1><span>Профессиональные занятия</span> <em>по запуску и развитию речи</em></h1>
+        <p class="hr-sub">Индивидуальная программа для каждого ребёнка. <b>Занимайтесь дома или вместе с логопедом.</b> Подберите игры для ребёнка и смотрите его успехи в дневнике.</p>
+        <div class="hr-cta">
+          <a class="hr-btn hr-btn-main btn main" href="#why"><span class="hr-tri" aria-hidden="true">▶</span><span class="on-pc">Попробовать занятия</span><span class="on-phone">Посмотреть занятия</span></a>
+          <a class="hr-btn hr-btn-ghost btn line" href="/start/#role">Подобрать программу <span class="hr-arr" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hr-note">Первые игры — бесплатно, прямо на сайте</p>
+        <p class="pf-facts"><span><i>✓</i>64 занятия на платформе</span><span><i>✓</i>Подсказки для взрослого</span></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= Этапы речи (pop-fix) ================= -->
+  <noscript><style>.va2-balloon{bottom:64%!important}</style></noscript>
+<section class="va2" id="va2" aria-labelledby="va2Title">
+    <div class="va2-in">
+      <h2 id="va2Title">От первых просьб — к связной речи</h2>
+      <p class="va2-lead">Регулярные игры дают результат: первые изменения родители замечают уже через <strong>пару недель</strong>. Вот как речь формируется по шагам:</p>
+      <div class="va2-scene">
+        <div class="va2-list">
+          <p class="va2-kicker">Этапы развития речи <span aria-hidden="true">↑</span></p>
+          <button type="button" class="va2-lab on" data-step="0" aria-pressed="true" style="bottom:6%"><span class="va2-name">Просьбы</span><span class="va2-desc">Показывает и просит жестами — без слов</span></button>
+          <button type="button" class="va2-lab" data-step="1" aria-pressed="false" style="bottom:26%"><span class="va2-name">Первые слова</span><span class="va2-desc">«ма-ма!» — звуки складываются в слова</span></button>
+          <button type="button" class="va2-lab" data-step="2" aria-pressed="false" style="bottom:46%"><span class="va2-name">Фразы</span><span class="va2-desc">«мама, дай» — фразы из двух-трёх слов</span></button>
+          <button type="button" class="va2-lab" data-step="3" aria-pressed="false" style="bottom:64%"><span class="va2-name">Рассказы</span><span class="va2-desc">«я играл, потом…» — рассказывает, что было</span></button>
+        </div>
+        <div class="va2-sky">
+          <img class="va2-cloud vc1" src="stages-fix/img/hr_cloud1.webp" alt="">
+          <img class="va2-cloud vc2" src="stages-fix/img/hr_cloud2.webp" alt="">
+          <img class="va2-cloud vc3" src="stages-fix/img/hr_cloud3.webp" alt="">
+          
+          <img class="va2-ground" src="stages-fix/img/hr_ground.webp" alt="">
+          <div class="sg3-line" style="bottom:6%"></div>
+          <div class="sg3-line" style="bottom:26%"></div>
+          <div class="sg3-line" style="bottom:46%"></div>
+          <div class="sg3-line" style="bottom:64%"></div>
+          <div class="va2-balloon" id="va2Balloon" role="button" tabindex="0" aria-label="Воздушный шар: следующий этап" style="bottom:6%">
+            <img class="va2-bimg" src="stages-fix/img/hr_balloon.webp" alt="Девочка и мальчик в воздушном шаре"><img class="va2-flame" src="stages-fix/img/hr_flame.webp" alt="">
+            <span class="sg3-bub" id="va2Bub">просит без слов</span>
+          </div>
+        </div>
+      </div>
+      <p class="va2-foot">Четыре шага — от первых просьб до связных рассказов. Первые изменения обычно видны уже через пару недель регулярных игр. Шар летит за мышкой: ведите курсор вверх и вниз по сцене.</p>
+    </div>
+  </section>
+
+  </section>
+</div>
+
+<!-- ================= FREE GAMES ================= -->
+<section class="rd-free" id="free">
+  <div class="rd-wrap">
+    <div class="rd-sec-head">
+      <div><p class="rd-kicker">Попробуйте без оплаты</p><h2>Поиграйте вместе</h2></div>
+      <a class="rd-textlink" href="/games/">Все занятия <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="games15">
+      <a href="/games/lesson.html?l=46"><img loading="lazy" src="/start/img/51.jpg" alt="" width="768" height="480"><b>Он или она?</b><span>Послушайте детские голоса. Машинка — она, а банан?</span><small>7 раундов</small></a>
+      <a href="/games/lesson.html?l=11"><img loading="lazy" src="/start/img/15.jpg" alt="" width="768" height="480"><b>Что звучит?</b><span>Послушайте звук и найдите на картинке, что звучит.</span><small>Открыто целиком</small></a>
+      <a href="/games/lesson.html?l=54"><img loading="lazy" src="/start/img/10.jpg" alt="" width="768" height="480"><b>Птичка за голосом</b><span>Потяните «а-а-а» и меняйте высоту голоса. Можно играть и без микрофона.</span><small>2 полёта</small></a>
+      <a href="/games/lesson.html?l=14"><img loading="lazy" src="/start/img/61.jpg" alt="" width="768" height="480"><b>Кто что чувствует?</b><span>Назовите эмоцию героя и расскажите, почему он так себя чувствует.</span><small>Уровень 3 · Эмоции и связная речь</small></a>
+    </div>
+  </div>
 </section>
-<section id="how" class="together15"><div class="picture15" role="img" aria-label="Мама и дочка вместе рассматривают книгу"></div>
-<div><span class="over15">Знакомство займёт 5 минут</span><h2>Персональный план для вашего ребёнка</h2><p>Какие слова ребёнок уже говорит? Что любит больше — машинки или животных?</p><p>Ответьте на несколько вопросов. Мы подберём игры по возрасту, речевым навыкам и интересам ребёнка и составим план на каждый день.</p><a class="primary15" href="/start/#role">Подобрать занятия для вашего ребёнка →</a></div></section><section id="tour16"><span class="over15">64 занятия на платформе</span><div class="top15"><h2>Что будем развивать?</h2><a href="/games/">Весь каталог →</a></div><h3 class="tourTitle">Первые слова и звуки</h3><div class="set16"><a href="/games/lesson.html?l=4"><img loading="lazy" src="/start/img/18.jpg" alt=""><b>Кто как говорит: ферма →</b></a><a href="/games/lesson.html?l=40"><img loading="lazy" src="/start/img/13.jpg" alt=""><b>Разбуди робота →</b></a><a href="/games/lesson.html?l=5"><img loading="lazy" src="/start/img/16.jpg" alt=""><b>Дуем и плывём →</b></a></div><h3 class="tourTitle">Понимание речи</h3><div class="set16"><a href="/games/lesson.html?l=2"><img loading="lazy" src="/start/img/56.jpg" alt=""><b>Где мячик? →</b></a><a href="/games/lesson.html?l=25"><img loading="lazy" src="/start/img/23.jpg" alt=""><b>Найди такой же →</b></a><a href="/games/lesson.html?l=51"><img loading="lazy" src="/start/img/31.jpg" alt=""><b>Что дать Мишке? →</b></a></div><h3 class="tourTitle">Фразы и рассказы</h3><div class="set16"><a href="/games/lesson.html?l=14"><img loading="lazy" src="/start/img/61.jpg" alt=""><b>Кто что чувствует? →</b></a><a href="/games/lesson.html?l=15"><img loading="lazy" src="/start/img/62.jpg" alt=""><b>Что здесь не так? →</b></a><a href="/games/lesson.html?l=16"><img loading="lazy" src="/start/img/63.jpg" alt=""><b>Расскажи по картинке →</b></a></div><h3 class="tourTitle">Внимание и подражание</h3><div class="set16"><a href="/games/lesson.html?l=63"><img loading="lazy" src="/start/img/8.jpg" alt=""><b>Светлячки в лесу →</b></a><a href="/games/lesson.html?l=47"><img loading="lazy" src="/start/img/12.jpg" alt=""><b>Повторюшка →</b></a><a href="/games/lesson.html?l=22"><img loading="lazy" src="/start/img/20.jpg" alt=""><b>Повтори за мной →</b></a></div></section></main><script src="/start/home-trial.js"></script><section id="team">
+
+<!-- ================= PERSONAL PLAN ================= -->
+<section id="how" class="rd-how">
+  <div class="rd-how-media">
+    <img src="/stages-fix/img/hr_personal.webp" alt="Мама и дочка вместе рассматривают книгу" width="768" height="512" loading="lazy"><img class="pfly pf-bunny" src="/stages-fix/img/hr_fly-bunny.webp" alt=""><img class="pfly pf-star" src="/stages-fix/img/hr_fly-star.webp" alt=""><img class="pfly pf-fox" src="/stages-fix/img/hr_fly-fox.webp" alt=""><img class="pfly pf-butter" src="/stages-fix/img/hr_fly-butterfly.webp" alt=""><img class="pfly pf-deer" src="/stages-fix/img/hr_fly-deer.webp" alt=""><img class="pfly pf-star2" src="/stages-fix/img/hr_fly-star2.webp" alt=""><img class="pfly pf-bird" src="/stages-fix/img/hr_fly-bird.webp" alt="">
+  </div>
+  <div class="rd-how-copy">
+    <p class="rd-kicker">Знакомство займёт 5 минут</p>
+    <h2>Персональный план для вашего ребёнка</h2>
+    <p>Какие слова ребёнок уже говорит? Что любит больше — машинки или животных?</p>
+    <p>Ответьте на несколько вопросов. Мы подберём игры по возрасту, речевым навыкам и интересам ребёнка и составим план на каждый день.</p>
+    <a class="primary15 rd-btn rd-btn-teal" href="/start/#role">Подобрать занятия для вашего ребёнка <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ================= CATALOG ================= -->
+<section id="tour16" class="rd-tour">
+  <div class="rd-wrap">
+    <div class="rd-sec-head">
+      <div><p class="rd-kicker">Каталог · 64 занятия</p><h2>Что будем развивать?</h2></div>
+      <a class="rd-textlink" href="/games/">Весь каталог <span aria-hidden="true">→</span></a>
+    </div>
+
+    <h3 class="rd-group">Первые слова и звуки</h3>
+    <div class="rd-cards">
+      <a href="/games/lesson.html?l=4"><img loading="lazy" src="/stages-fix/img/hr_farm.webp" alt="" width="768" height="480"><b>Кто как говорит: ферма <span aria-hidden="true">→</span></b></a>
+      <a href="/games/po-shchuchemu-veleniyu/"><img loading="lazy" src="/stages-fix/img/hr_pike.webp" alt="" width="768" height="480"><b>По щучьему велению <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=5"><img loading="lazy" src="/stages-fix/img/hr_duem.webp" alt="" width="768" height="480"><b>Дуем и плывём <span aria-hidden="true">→</span></b></a>
+    </div>
+
+    <h3 class="rd-group">Понимание речи</h3>
+    <div class="rd-cards">
+      <a href="/games/lesson.html?l=2"><img loading="lazy" src="/start/img/56.jpg" alt="" width="768" height="480"><b>Где мячик? <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=25"><img loading="lazy" src="/start/img/23.jpg" alt="" width="768" height="480"><b>Найди такой же <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=51"><img loading="lazy" src="/start/img/31.jpg" alt="" width="768" height="480"><b>Что дать Мишке? <span aria-hidden="true">→</span></b></a>
+    </div>
+
+    <h3 class="rd-group">Фразы и рассказы</h3>
+    <div class="rd-cards">
+      <a href="/games/lesson.html?l=14"><img loading="lazy" src="/start/img/61.jpg" alt="" width="768" height="480"><b>Кто что чувствует? <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=15"><img loading="lazy" src="/start/img/62.jpg" alt="" width="768" height="480"><b>Что здесь не так? <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=16"><img loading="lazy" src="/start/img/63.jpg" alt="" width="768" height="480"><b>Расскажи по картинке <span aria-hidden="true">→</span></b></a>
+    </div>
+
+    <h3 class="rd-group">Внимание и подражание</h3>
+    <div class="rd-cards">
+      <a href="/games/lesson.html?l=63"><img loading="lazy" src="/start/img/8.jpg" alt="" width="768" height="480"><b>Светлячки в лесу <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=47"><img loading="lazy" src="/start/img/12.jpg" alt="" width="768" height="480"><b>Повторюшка <span aria-hidden="true">→</span></b></a>
+      <a href="/games/lesson.html?l=22"><img loading="lazy" src="/start/img/20.jpg" alt="" width="768" height="480"><b>Повтори за мной <span aria-hidden="true">→</span></b></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section id="team">
   <div class="w">
     <div class="head center"><h2>Кто разрабатывает занятия</h2><p>Основатель проекта: Александра Карачинцева.</p></div>
     <div class="author">
@@ -1164,106 +1294,173 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
   </div>
 </section>
 
-<section class="band" id="benefits">
-  <div class="w">
-    <div class="head center"><span class="eyebrow">Что даёт подписка</span><h2>Не нужно покупать каждое занятие отдельно</h2></div>
-    <div class="gets">
-      <div><img class="getic" src="/platform/img/ic_box.webp" alt="" loading="lazy"><h3>Все занятия по одной подписке</h3><p>От первых звуков и слов до фраз и рассказа.</p></div>
-      <div><img class="getic" src="/platform/img/calendar.webp" alt="" loading="lazy"><h3>Занятие на каждый день</h3><p>Не нужно самостоятельно искать и подбирать упражнения.</p></div>
-      <div><img class="getic" src="/platform/img/ic_mouth.webp" alt="" loading="lazy"><h3>Артикуляционная гимнастика</h3><p>Все упражнения для губ и языка.</p></div>
-      <div><img class="getic" src="/platform/img/ic_bulb.webp" alt="" loading="lazy"><h3>Подсказки для взрослого</h3><p>Понятно, как проводить занятие.</p></div>
-      <div><img class="getic" src="/platform/img/ic_gift.webp" alt="" loading="lazy"><h3>Новые занятия без доплаты</h3><p>Набор пополняется, и всё новое входит в подписку.</p></div>
-      <div><img class="getic" src="/platform/img/ic_laptop.webp" alt="" loading="lazy"><h3>Без установки</h3><p>Всё открывается в браузере.</p></div>
+<!-- ================= BENEFITS ================= -->
+<section id="benefits" class="rd-benefits">
+  <div class="rd-wrap">
+    <div class="rd-sec-head rd-sec-head-c">
+      <p class="rd-kicker">Что даёт подписка</p>
+      <h2>Не нужно покупать каждое занятие отдельно</h2>
+    </div>
+    <div class="rd-gets">
+      <div class="rd-get"><span class="rd-get-ic rd-tint-mint"><img src="/platform/img/ic_box.webp" alt="" loading="lazy"></span><div><h3>Все занятия по одной подписке</h3><p>От первых звуков и слов до фраз и рассказа.</p></div></div>
+      <div class="rd-get"><span class="rd-get-ic rd-tint-sand"><img src="/platform/img/calendar.webp" alt="" loading="lazy"></span><div><h3>Занятие на каждый день</h3><p>Не нужно самостоятельно искать и подбирать упражнения.</p></div></div>
+      <div class="rd-get"><span class="rd-get-ic rd-tint-peach"><img src="/platform/img/ic_mouth.webp" alt="" loading="lazy"></span><div><h3>Артикуляционная гимнастика</h3><p>Все упражнения для губ и языка.</p></div></div>
+      <div class="rd-get"><span class="rd-get-ic rd-tint-honey"><img src="/platform/img/ic_bulb.webp" alt="" loading="lazy"></span><div><h3>Подсказки для взрослого</h3><p>Понятно, как проводить занятие.</p></div></div>
+      <div class="rd-get"><span class="rd-get-ic rd-tint-lilac"><img src="/platform/img/ic_gift.webp" alt="" loading="lazy"></span><div><h3>Новые занятия без доплаты</h3><p>Набор пополняется, и всё новое входит в подписку.</p></div></div>
+      <div class="rd-get"><span class="rd-get-ic rd-tint-mint"><img src="/platform/img/ic_laptop.webp" alt="" loading="lazy"></span><div><h3>Без установки</h3><p>Всё открывается в браузере.</p></div></div>
     </div>
     <div class="save">
       <img src="/platform/img/ic_piggy.webp" alt="Копилка" loading="lazy">
       <div><h3>Год выгоднее, чем оплата по месяцам: <em id="saveSum">на 3299&nbsp;₽</em> в первый год</h3>
       <p>12 месяцев помесячно: 299&nbsp;+ 11&nbsp;×&nbsp;490&nbsp;= 5689&nbsp;₽. Годовая подписка: <span id="saveYear">2390&nbsp;₽ по новогодней цене</span>. Расчёт для новых подписчиков.</p></div>
-      <a class="btn main" href="/games/kabinet/?plan=12">Выбрать год</a>
+      <a class="rd-btn rd-btn-terra" href="/games/kabinet/?plan=12">Выбрать год</a>
     </div>
   </div>
 </section>
 
-
-
-<section class="nyb band" id="ny">
-  <div class="w"><div class="box">
+<!-- ================= NEW YEAR ================= -->
+<section class="nyb rd-ny" id="ny">
+  <div class="rd-wrap"><div class="box">
     <div class="tx">
       <h2>Новогодние цены <span>до 31 декабря</span></h2>
       <p><span class="ln">3 месяца: <b>799&nbsp;₽</b> вместо 1290&nbsp;₽</span><span class="ln">12 месяцев: <b>2390&nbsp;₽</b> вместо 3990&nbsp;₽</span><span class="ln small">Скидка на первую оплату</span></p>
-      <a class="btn light" href="#price">Выбрать подписку</a>
+      <a class="rd-btn rd-btn-cream" href="#price">Выбрать подписку</a>
     </div>
-    <img src="/platform/img/ny_santa.jpg" alt="Дед Мороз с ёлкой и подарками">
+    <img src="/platform/img/ny_santa.jpg" alt="Дед Мороз с ёлкой и подарками" width="2172" height="724" loading="lazy">
   </div></div>
 </section>
 
-<section class="band" id="price">
+<!-- ================= PRICE ================= -->
+<section id="price" class="rd-price">
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="w">
-    <div class="head center"><h2>Одна подписка на все занятия</h2><p class="promo15">Есть промокод? Введите его при оформлении подписки перед оплатой.</p><p>Выберите только срок. Отключить продление можно в кабинете.</p></div>
+  <div class="rd-wrap">
+    <div class="rd-sec-head rd-sec-head-c">
+      <p class="rd-kicker">Тарифы</p>
+      <h2>Одна подписка на все занятия</h2>
+      <p class="rd-price-sub">Выберите только срок. Отключить продление можно в кабинете.</p>
+      <p class="rd-price-promo">Есть промокод? Введите его при оформлении подписки перед оплатой.</p>
+    </div>
     <div class="prices">
-      <div class="price"><h3>1 месяц</h3><div class="sum">299&nbsp;₽</div><div class="per">первый месяц</div><p class="terms">Дальше 490&nbsp;₽ каждый месяц. Цена первого месяца для новых подписчиков.</p><a class="btn line" href="/games/kabinet/?plan=1">Начать за 299&nbsp;₽</a></div>
-      <div class="price hit"><span class="flag">★ Советуем</span><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>3 месяца</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">799&nbsp;₽<s>1290&nbsp;₽</s></div><div class="per">около 266&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 1290&nbsp;₽ каждые 3 месяца.</p><a class="btn main" href="/games/kabinet/?plan=3">Выбрать 3 месяца</a></div>
-      <div class="price"><svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg><h3>12 месяцев</h3><span class="nytag">🎄 Новогодняя цена</span><div class="sum">2390&nbsp;₽<s>3990&nbsp;₽</s></div><div class="per">около 199&nbsp;₽ в месяц</div><p class="terms">Скидка на первую оплату. Дальше 3990&nbsp;₽ раз в год.</p><a class="btn line" href="/games/kabinet/?plan=12">Выбрать год</a></div>
+      <div class="price">
+        <h3>1 месяц</h3>
+        <div class="sum">299&nbsp;₽</div>
+        <div class="per">первый месяц</div>
+        <p class="terms">Дальше 490&nbsp;₽ каждый месяц. Цена первого месяца для новых подписчиков.</p>
+        <a class="rd-btn rd-btn-ghost" href="/games/kabinet/?plan=1">Начать за 299&nbsp;₽</a>
+      </div>
+      <div class="price hit">
+        <span class="flag">★ Советуем</span>
+        <svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg>
+        <h3>3 месяца</h3>
+        <span class="nytag">Новогодняя цена</span>
+        <div class="sum">799&nbsp;₽<s>1290&nbsp;₽</s></div>
+        <div class="per">около 266&nbsp;₽ в месяц</div>
+        <p class="terms">Скидка на первую оплату. Дальше 1290&nbsp;₽ каждые 3 месяца.</p>
+        <a class="rd-btn rd-btn-honey" href="/games/kabinet/?plan=3">Выбрать 3 месяца</a>
+      </div>
+      <div class="price">
+        <svg class="gift" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="29" width="46" height="29" rx="6" fill="#C4561F"/><rect x="5" y="20" width="54" height="13" rx="5" fill="#d96a30"/><rect x="27" y="20" width="10" height="38" fill="#F7C64B"/><path d="M32 20C24 5 11 8 15 15c2 4 9 5 17 5zM32 20c8-15 21-12 17-5-2 4-9 5-17 5z" fill="#F7C64B" stroke="#e0a82a" stroke-width="2"/></svg>
+        <h3>12 месяцев</h3>
+        <span class="nytag">Новогодняя цена</span>
+        <div class="sum">2390&nbsp;₽<s>3990&nbsp;₽</s></div>
+        <div class="per">около 199&nbsp;₽ в месяц</div>
+        <p class="terms">Скидка на первую оплату. Дальше 3990&nbsp;₽ раз в год.</p>
+        <a class="rd-btn rd-btn-ghost" href="/games/kabinet/?plan=12">Выбрать год</a>
+      </div>
     </div>
     <p class="paynote">Оплата картой, СБП, SberPay, T-Pay</p>
     <a class="usdnote" href="/games/kabinet/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span><b>Из-за рубежа: картой зарубежного банка в долларах</b>6,99&nbsp;$ в месяц · 17,99&nbsp;$ за 3 месяца · 49&nbsp;$ за год. Оплата в личном кабинете.</span></a>
   </div>
 </section>
 
-<section id="pros">
-  <div class="w">
-    <div class="pros"><div><h2>Специалистам</h2><div class="pros-news"><b>Новинка! Онлайн-занятия со встроенной видеосвязью.</b></div><p>Занимайтесь с детьми прямо на платформе, показывайте игры и наблюдайте за реакцией ребёнка.</p><p>Для очной работы подберите готовые игры по нужному речевому навыку. Подписка позволяет использовать их в занятиях со своими клиентами.</p><a class="btn main" href="/games/">Посмотреть занятия</a></div>
-      <div class="call" aria-label="Пример онлайн-занятия с демонстрацией экрана">
-        <div class="call-top"><i></i><i></i><i></i><span>Онлайн-занятие · демонстрация экрана</span></div>
-        <div class="call-body">
-          <div class="call-screen"><img src="/platform/img/t1a.jpg" alt="На общем экране занятие «Что звучит?»" loading="lazy"><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1 4 7-3 1.5-4-7-6 5z" fill="#193449" stroke="#fff" stroke-width="1.5"/></svg><span class="yay" aria-hidden="true">Молодец! ★</span></div>
-          <div class="call-people">
-            <figure class="who-a"><img src="/games/assets/narrator_thumbs.png" alt="" loading="lazy"><figcaption>Специалист</figcaption></figure>
-            <figure class="who-b"><img src="/games/assets/sprite_p_olya_joy.png" alt="" loading="lazy"><figcaption>Ребёнок</figcaption></figure>
-          </div>
-        </div>
-        <div class="call-bar" aria-hidden="true"><b>🎤</b><b>📷</b><b class="on">🖥</b><b class="end">✕</b></div>
-      </div></div>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="w faq">
-    <div class="head center"><h2>Частые вопросы</h2></div>
-    <details><summary>Заменяют ли игровые занятия работу со специалистом?</summary><p>Нет. Это материал для совместной практики дома и для занятий специалиста. Если речь ребёнка вас беспокоит, обратитесь к специалисту.</p></details>
-    <details><summary>С чего начать?</summary><p>Выберите описание, похожее на речь вашего ребёнка сейчас, и начните с бесплатных заданий. Ориентируйтесь на этап речи, а не только на возраст.</p></details>
-    <details><summary>Что делать взрослому во время занятия?</summary><p>Быть рядом: называть то, что на экране, делать паузу, ждать ответа и поддерживать попытки.</p></details>
-    <details><summary>На чём можно заниматься?</summary><p>В браузере. Удобнее всего на компьютере или планшете: картинки крупнее. В некоторых играх можно использовать микрофон.</p></details>
-    <details><summary>Как отключить подписку?</summary><p>Подписка продлевается автоматически. Продление отключается в личном кабинете.</p></details>
-  </div>
-</section>
-
-<section class="finsec">
-  <div class="w"><div class="final">
-    <div class="tx"><h2>Начните с пробного занятия</h2><p>Сядьте рядом с ребёнком и подберите занятие под ваш запрос.</p><a class="btn light" href="/games/segodnya/">Попробовать занятие</a><a class="buy light" href="#price">Выбрать подписку</a></div>
-    <div class="sc">
-      <svg viewBox="0 0 2172 724" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Глиняная Александра машет рукой в игровом уголке">
-        <image href="/platform/img/final_alex.jpg" width="2172" height="724"/>
-        <text class="say-t" x="1479" y="102">Привет!</text>
-        <text class="say-t sm" x="1891" y="152">Играем?</text>
-      </svg>
+<!-- ================= SPECIALISTS ================= -->
+<section id="pros" class="rd-pros">
+  <div class="rd-wrap rd-pros-grid">
+    <div class="rd-pros-copy">
+      <p class="rd-kicker">Специалистам</p>
+      <h2>Онлайн-занятия со встроенной видеосвязью</h2>
+      <div class="pros-news"><b>Новинка!</b> Занимайтесь с детьми прямо на платформе, показывайте игры и наблюдайте за реакцией ребёнка.</div>
+      <p>Для очной работы подберите готовые игры по нужному речевому навыку. Подписка позволяет использовать их в занятиях со своими клиентами.</p>
+      <a class="rd-btn rd-btn-terra" href="/games/">Посмотреть занятия</a>
     </div>
-  </div></div>
+    <div class="call" aria-label="Пример онлайн-занятия с демонстрацией экрана">
+      <div class="call-top"><i></i><i></i><i></i><span>Онлайн-занятие · демонстрация экрана</span></div>
+      <div class="call-body">
+        <div class="call-screen"><img src="/platform/img/t1a.jpg" alt="На общем экране занятие «Что звучит?»" loading="lazy"><svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 11-7 1 4 7-3 1.5-4-7-6 5z" fill="#16303F" stroke="#fff" stroke-width="1.5"/></svg><span class="yay" aria-hidden="true">Молодец! ★</span></div>
+        <div class="call-people">
+          <figure class="who-a"><img src="/games/assets/narrator_thumbs.png" alt="" loading="lazy"><figcaption>Специалист</figcaption></figure>
+          <figure class="who-b"><img src="/games/assets/sprite_p_olya_joy.png" alt="" loading="lazy"><figcaption>Ребёнок</figcaption></figure>
+        </div>
+      </div>
+      <div class="call-bar" aria-hidden="true"><b>🎤</b><b>📷</b><b class="on">🖥</b><b class="end">✕</b></div>
+    </div>
+  </div>
 </section>
 
-<section class="more band">
-  <div class="w">
-    <h3>Другая помощь семье</h3>
-    <div class="serv">
+<!-- ================= FAQ ================= -->
+<section id="faq" class="rd-faq">
+  <div class="rd-wrap rd-faq-grid">
+    <div class="rd-faq-head">
+      <p class="rd-kicker">Вопросы</p>
+      <h2>Частые вопросы</h2>
+      <p class="rd-faq-note">Коротко о том, как устроены занятия и подписка.</p>
+      <a class="rd-textlink" href="/games/pomosch/">Задать вопрос <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rd-faq-list">
+      <details><summary>Заменяют ли игровые занятия работу со специалистом?</summary><p>Нет. Это материал для совместной практики дома и для занятий специалиста. Если речь ребёнка вас беспокоит, обратитесь к специалисту.</p></details>
+      <details><summary>С чего начать?</summary><p>Выберите описание, похожее на речь вашего ребёнка сейчас, и начните с бесплатных заданий. Ориентируйтесь на этап речи, а не только на возраст.</p></details>
+      <details><summary>Что делать взрослому во время занятия?</summary><p>Быть рядом: называть то, что на экране, делать паузу, ждать ответа и поддерживать попытки.</p></details>
+      <details><summary>На чём можно заниматься?</summary><p>В браузере. Удобнее всего на компьютере или планшете: картинки крупнее. В некоторых играх можно использовать микрофон.</p></details>
+      <details><summary>Как отключить подписку?</summary><p>Подписка продлевается автоматически. Продление отключается в личном кабинете.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="rd-final-sec">
+  <div class="rd-wrap">
+    <div class="final">
+      <div class="tx">
+        <h2>Начните с пробного занятия</h2>
+        <p>Сядьте рядом с ребёнком и подберите занятие под ваш запрос.</p>
+        <a class="btn light rd-btn rd-btn-cream" href="/games/segodnya/">Попробовать занятие</a>
+        <a class="buy light" href="#price">Выбрать подписку</a>
+      </div>
+      <div class="sc">
+        <svg viewBox="0 0 2172 724" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Глиняная Александра машет рукой в игровом уголке">
+          <image href="/platform/img/final_alex.jpg" width="2172" height="724"/>
+          <text class="say-t" x="1479" y="102">Привет!</text>
+          <text class="say-t sm" x="1891" y="152">Играем?</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MORE ================= -->
+<section class="rd-more">
+  <div class="rd-wrap">
+    <div class="rd-sec-head rd-sec-head-c"><p class="rd-kicker">Ещё помощь</p><h3>Другая помощь семье</h3></div>
+    <div class="rd-serv">
       <a href="/aleksandra-karachintseva/speech/"><img src="/assets/clay_speech.jpg" alt="" width="1000" height="750" loading="lazy"><b>Работа над речью</b><span>Когда домашних занятий недостаточно и нужна помощь специалиста.</span><em>Подробнее →</em></a>
       <a href="/aleksandra-karachintseva/products/"><img src="/assets/clay_toilet.jpg" alt="" width="1000" height="750" loading="lazy"><b>Курс и руководства</b><span>Туалетный навык и поведение: материалы для родителей.</span><em>Посмотреть →</em></a>
       <a href="/aleksandra-karachintseva/behavior/"><img src="/assets/clay_behavior.jpg" alt="" width="1000" height="750" loading="lazy"><b>Трудности с поведением</b><span>Разбор ситуации и план действий для семьи.</span><em>Подробнее →</em></a>
     </div>
   </div>
 </section>
+</main><script src="/start/home-trial.js"></script>
 
-<footer><div class="w"><span>© Игровой логопед</span><a href="/test-rechi/">Тест речи</a><a href="/aleksandra-karachintseva/">Александра Карачинцева</a><a href="/aleksandra-karachintseva/">Консультации и услуги</a><a href="/aleksandra-karachintseva/products/">Курс и руководства</a><a href="/articles/">Статьи для родителей</a><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a><a href="/payment/">Оплата и возврат</a><a href="/games/pomosch/">Помощь и связь</a><p class="req2">© Александра Карачинцева, самозанятая, ИНН 910317008120. <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a> · <a href="tel:+79268669907">+7 926 866-99-07</a>. Материалы сайта не заменяют консультацию специалиста.</p></div></footer>
+<footer class="rd-footer">
+  <div class="rd-wrap">
+    <div class="rd-foot-top">
+      <a class="rd-foot-brand" href="/"><img src="/platform/img/logo_b.png" alt="">Игровой логопед</a>
+      <div class="rd-foot-links">
+        <a href="/test-rechi/">Тест речи</a><a href="/aleksandra-karachintseva/">Александра Карачинцева</a><a href="/aleksandra-karachintseva/">Консультации и услуги</a><a href="/aleksandra-karachintseva/products/">Курс и руководства</a><a href="/articles/">Статьи для родителей</a><a href="/oferta/">Оферта</a><a href="/privacy/">Конфиденциальность</a><a href="/payment/">Оплата и возврат</a><a href="/games/pomosch/">Помощь и связь</a>
+      </div>
+    </div>
+    <p class="rd-foot-legal">© Александра Карачинцева, самозанятая, ИНН 910317008120. <a href="mailto:igrovoylogoped@gmail.com">igrovoylogoped@gmail.com</a> · <a href="tel:+79268669907">+7 926 866-99-07</a>. Материалы сайта не заменяют консультацию специалиста.</p>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -1443,90 +1640,10 @@ start('hear');
 (function(){if(Date.now()<=Date.parse("2026-12-31T23:59:59+03:00"))return;
 var s=document.getElementById('saveSum'),y=document.getElementById('saveYear');if(s)s.textContent='на 1699\u00a0₽';if(y)y.textContent='3990\u00a0₽'})();
 </script>
-<div class="mbar"><a class="btn main" href="/start/#role"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a></div>
+<div class="mbar"><a class="btn main rd-btn rd-btn-teal" href="/start/#role"><span class="on-pc">Попробовать задание</span><span class="on-phone">Посмотреть занятия</span></a></div>
 
-<style id="home-phone">
-.forwho b{display:inline;font:inherit;color:inherit}
-/* меню: общий класс .open (круглая метка) делал открытое меню овалом */
-header nav.open{border-radius:0!important;align-self:auto!important}
-@media (max-width:700px){
-body .forwho{font-size:17px;line-height:1.7}
-body .forwho b{display:inline;font-weight:800;color:#1c3346}
-body .forwho b.athome{background:#ffe7a8;border-radius:6px;padding:1px 7px}
-body .forwho span{font-size:15px}
-}
-/* главная на телефоне (01.12.2026): компактные карточки, чтобы экранов было вдвое меньше */
-@media (max-width:700px){
-body section{padding-top:28px!important;padding-bottom:28px!important}
-body section .head{margin-bottom:16px!important}
-body section .head h2{font-size:23px!important;line-height:1.2!important;margin-bottom:8px!important}
-body section .head p{font-size:15px!important;line-height:1.45!important}
-/* 1. варианты ребёнка: три строки с маленькой картинкой */
-body .picks{display:flex!important;flex-direction:column!important;gap:10px!important}
-body .picks .pick{display:grid!important;grid-template-columns:96px 1fr!important;grid-template-rows:auto auto!important;column-gap:12px!important;align-items:center!important;text-align:left!important;padding:8px!important}
-body .picks .pick img{grid-row:1/3;width:96px!important;height:80px!important;object-fit:cover!important;border-radius:12px!important;margin:0!important}
-body .picks .pt{font-size:15.5px!important;line-height:1.3!important;margin:0!important;padding:0!important;text-align:left!important;align-self:end}
-body .picks .pn{font-size:13px!important;margin:3px 0 0!important;padding:0!important;text-align:left!important;align-self:start}
-body .picks .pb{display:none!important}
-body .picks .pn::after{content:" · что тренируем ›"}
-/* 2. примеры занятий: сетка по две */
-body .ovw,body .more6-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-body .ovw figure,body .more6-grid figure{margin:0!important;display:flex;flex-direction:column}
-body .ovw img,body .more6-grid img,body .more6-grid figure>div{width:100%!important;height:108px!important;object-fit:cover!important}
-body .more6-grid figure>div{overflow:hidden}
-body .ovw figcaption,body .more6-grid figcaption{padding:8px 8px 10px!important;text-align:center}
-body .ovw figcaption b,body .more6-grid figcaption b{font-size:13.5px!important;line-height:1.25!important;display:block;margin-bottom:3px}
-body .ovw figcaption span,body .more6-grid figcaption span{font-size:12px!important;line-height:1.35!important;display:block}
-/* 3. шаги и команда: строки со значком слева */
-body .steps,body .teamgrid{display:flex!important;flex-direction:column!important;gap:8px!important}
-body .steps .step{display:grid!important;grid-template-columns:56px 1fr!important;column-gap:12px!important;align-items:center!important;text-align:left!important;padding:10px 12px!important}
-body .steps .step .stepic{grid-row:1/3;width:56px!important;height:56px!important;margin:0!important;object-fit:contain}
-body .steps .step::before,body .steps .step>b:first-child{display:none!important}
-body .steps h3{font-size:15.5px!important;margin:0 0 2px!important;text-align:left!important}
-body .steps p{font-size:13px!important;line-height:1.4!important;margin:0!important;text-align:left!important}
-body .teamgrid>div{display:grid!important;grid-template-columns:52px 1fr!important;column-gap:12px!important;align-items:center;text-align:left!important;padding:10px 12px!important}
-body .teamgrid img{grid-row:1/3;width:52px!important;height:52px!important;object-fit:contain;margin:0!important}
-body .teamgrid b{font-size:15px!important}body .teamgrid span{font-size:13px!important;line-height:1.4!important}
-body .author .ph img{max-height:230px!important;width:auto!important;margin:0 auto!important;display:block}
-body .author li{font-size:14px!important;line-height:1.4!important}
-/* 4. что даёт подписка: сетка по две */
-body .gets{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-body .gets>div{padding:10px 8px!important;text-align:center!important;margin:0!important}
-body .gets .getic{width:52px!important;height:52px!important;margin:0 auto 6px!important;object-fit:contain;display:block}
-body .gets h3{font-size:13.5px!important;line-height:1.25!important;margin:0 0 4px!important}
-body .gets p{font-size:12px!important;line-height:1.35!important;margin:0!important}
-/* 5. бесплатные занятия: компактные карточки по две */
-body .games{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
-body .games .game{display:flex!important;flex-direction:column}
-body .games .who{padding:8px!important;gap:6px!important;font-size:12px!important;line-height:1.25!important;min-height:62px}
-body .games .who i{width:24px!important;height:24px!important;font-size:13px!important;flex:none;line-height:24px!important}
-body .games .cover,body .games .cover img{height:96px!important;object-fit:cover!important}
-body .games .body{padding:8px!important;display:flex;flex-direction:column;flex:1}
-body .games h3{font-size:14.5px!important;line-height:1.25!important;margin:0 0 6px!important}
-body .games .roles,body .games .fit{display:none!important}
-body .games .body .btn{margin-top:auto!important;width:100%!important;min-height:40px!important;font-size:13px!important;padding:8px!important}
-/* 6. услуги: строки */
-body .serv{display:flex!important;flex-direction:column!important;gap:8px!important}
-body .serv a{display:grid!important;grid-template-columns:84px 1fr!important;column-gap:12px;align-items:center;text-align:left!important;padding:8px!important}
-body .serv img{grid-row:1/4;width:84px!important;height:72px!important;object-fit:cover!important;margin:0!important}
-body .serv b{font-size:14.5px!important;margin:0!important;padding:0!important}body .serv span{font-size:12.5px!important;line-height:1.35!important;margin:0!important;padding:0!important}body .serv em{display:none!important}
-}
-@media (max-width:700px){
-body .teamgrid>div>b,body .teamgrid>div>span{text-align:left!important;justify-self:start}
-body.ph-guest .hero .golink{display:none!important}
-/* блок с Дедом Морозом на телефоне убран: цены со скидкой есть в тарифах и в верхней полосе */
-body.ph-guest #ny{display:none!important}
-/* копилка «Год выгоднее»: меньше */
-body .save{grid-template-columns:52px 1fr!important;gap:10px 12px!important;padding:14px!important;margin-top:14px!important;border-radius:20px!important;text-align:left!important;align-items:center!important}
-body .save img{width:52px!important;height:auto!important;margin:0!important}
-body .save h3{font-size:15px!important;line-height:1.3!important}
-body .save p{font-size:12px!important;line-height:1.4!important;margin-top:5px!important}
-body .save>.btn{grid-column:1/-1!important;width:100%!important;min-height:42px!important;font-size:14.5px!important;padding:9px!important}
-/* нижняя кнопка появляется только между блоком «Вы будете знать, что делать» и бесплатными занятиями */
-body .mbar.ph-off{transform:translateY(110%);visibility:hidden}
-body .mbar{transition:transform .25s,visibility .25s}
-}
-</style>
+<style id="home-phone"></style>
+<link rel="stylesheet" href="/start/redesign.css?v=3">
 <script id="home-phone-js">
 /* телефон (01.12.2026): первая кнопка ведёт к блоку «Для родителей», чтобы его не пропускали;
    нижняя кнопка появляется после прогревающих блоков и ведёт к бесплатным занятиям. Подписчику кнопки меняет subscriber.js: их не трогаем. */
@@ -1597,5 +1714,194 @@ c.querySelector('.sum').textContent=p[0]+'\u00a0₽';c.querySelector('.per').tex
 <script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
+<script src="/start/redesign.js?v=3"></script>
+<script>
+(function(){
+  var head=document.getElementById('hrHead');
+  var burger=document.getElementById('hrBurger');
+  var nav=document.getElementById('hrNav');
+  var pic=document.getElementById('hrPic');
+  var bird=document.getElementById('hrBird');
+  if(head){
+    var onScroll=function(){ head.classList.toggle('scrolled',(window.scrollY||0)>8); };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  }
+  if(burger&&nav){
+    burger.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded',open?'true':'false');
+      burger.textContent=open?'✕':'☰';
+    });
+    nav.addEventListener('click',function(){ nav.classList.remove('open'); burger.textContent='☰'; burger.setAttribute('aria-expanded','false'); });
+  }
+  if(pic){
+    pic.addEventListener('click',function(e){
+      var ch=e.target.closest&&e.target.closest('.hr-ch');
+      if(ch){
+        ch.classList.remove('is-hop'); void ch.offsetWidth; ch.classList.add('is-hop');
+        var boyUp=document.querySelector('.hr-boyup'); if(boyUp&&ch.classList.contains('hr-boy')){ boyUp.classList.remove('is-hop'); void boyUp.offsetWidth; boyUp.classList.add('is-hop'); }
+        var key=ch.getAttribute('data-bub');
+        var bub=key&&pic.querySelector('.hr-bubble.'+key+' .hr-bub');
+        if(bub){ bub.classList.remove('is-pulse'); void bub.offsetWidth; bub.classList.add('is-pulse'); }
+        return;
+      }
+      var b=e.target.closest&&e.target.closest('.hr-bub');
+      if(b){ b.classList.remove('is-pulse'); void b.offsetWidth; b.classList.add('is-pulse'); }
+    });
+    pic.addEventListener('animationend',function(e){
+      var t=e.target;
+      if(e.animationName==='chHop'){ var ch=t.closest&&t.closest('.hr-ch'); if(ch) ch.classList.remove('is-hop'); }
+      if(e.animationName==='hrBubPulse'&&t.classList) t.classList.remove('is-pulse');
+    });
+  }
+  if(bird){
+    var pulse=function(){
+      bird.classList.remove('is-burst'); void bird.offsetWidth; bird.classList.add('is-burst');
+      clearTimeout(bird._t); bird._t=setTimeout(function(){ bird.classList.remove('is-burst'); },650);
+    };
+    bird.addEventListener('click',function(e){ e.stopPropagation(); pulse(); });
+    bird.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pulse(); } });
+  }
+
+  /* ---- Вариант A (pop-fix): шар с инерцией летит за мышкой ---- */
+  var va2=document.getElementById('va2');
+  if(va2){
+    var va2Labs=[].slice.call(va2.querySelectorAll('.va2-lab'));
+    var va2Lines=[].slice.call(va2.querySelectorAll('.sg3-line'));
+    var va2Balloon=document.getElementById('va2Balloon');
+    var va2Bub=document.getElementById('va2Bub');
+    var va2Sky=va2.querySelector('.va2-sky');
+    var VA2_BOTTOMS=[6,26,46,64];
+    var VA2_LEFTS=[18,24,30,36];
+    var VA2_TEXTS=['просит без слов','«ма-ма!»','«мама, дай»','«я играл, потом…»'];
+    var va2Reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var va2Cur=0, va2Timer=null, va2SwapT=null, va2User=false, va2Started=false;
+    var va2Pos=VA2_BOTTOMS[0], va2Target=VA2_BOTTOMS[0];
+    var va2T0=Date.now();
+    function va2Paint(i){
+      va2Labs.forEach(function(el){
+        var on=+el.getAttribute('data-step')===i;
+        el.classList.toggle('on',on);
+        el.setAttribute('aria-pressed', on?'true':'false');
+      });
+      va2Lines.forEach(function(el,k){ el.classList.toggle('on',k===i); });
+    }
+    function va2SwapBubble(i){
+      if(!va2Bub) return;
+      if(va2SwapT) clearTimeout(va2SwapT);
+      va2Bub.classList.add('swap');
+      va2SwapT=setTimeout(function(){
+        va2Bub.textContent=VA2_TEXTS[i];
+        va2Bub.classList.remove('swap');
+      },180);
+    }
+    function va2StageFor(bottomPct){
+      var best=0, bd=1e9;
+      VA2_BOTTOMS.forEach(function(b,i){ var d=Math.abs(b-bottomPct); if(d<bd){ bd=d; best=i; } });
+      return best;
+    }
+    function va2ApplyPos(){
+      if(va2Balloon) va2Balloon.style.bottom=va2Pos.toFixed(2)+'%';
+    }
+    function va2Tick(){
+      if(!va2Started) return;
+      va2Pos += (va2Target-va2Pos)*0.022;
+      if(Math.abs(va2Target-va2Pos)<0.05) va2Pos=va2Target;
+      var va2Ph=(Date.now()-va2T0)/1000;
+      var va2Bob=Math.sin(va2Ph*1.4+0.6)*0.7;
+      if(va2Balloon) va2Balloon.style.bottom=(va2Pos+va2Bob).toFixed(2)+'%';
+      if(va2Balloon){
+        var li=VA2_LEFTS[3];
+        for(var k=0;k<3;k++){ if(va2Pos<=VA2_BOTTOMS[k+1]){ var tt=(va2Pos-VA2_BOTTOMS[k])/(VA2_BOTTOMS[k+1]-VA2_BOTTOMS[k]); li=VA2_LEFTS[k]+(VA2_LEFTS[k+1]-VA2_LEFTS[k])*Math.max(0,Math.min(1,tt)); break; } }
+        li += Math.sin(va2Ph*0.9)*2.6 + Math.sin(va2Ph*2.3+1.7)*1.1;
+        if(li<4) li=4; if(li>58) li=58;
+        va2Balloon.style.left=li.toFixed(2)+'%';
+        va2Balloon.style.transform='rotate('+(Math.cos(va2Ph*0.9)*2.2).toFixed(2)+'deg)';
+      }
+      var st=va2StageFor(va2Pos);
+      if(st>va2Cur){ var bUp=(VA2_BOTTOMS[va2Cur]+VA2_BOTTOMS[va2Cur+1])/2+3; if(va2Pos<=bUp) st=va2Cur; }
+      else if(st<va2Cur){ var bDn=(VA2_BOTTOMS[va2Cur-1]+VA2_BOTTOMS[va2Cur])/2-3; if(va2Pos>=bDn) st=va2Cur; }
+      if(st!==va2Cur){ va2Cur=st; va2Paint(st); va2SwapBubble(st); }
+      requestAnimationFrame(va2Tick);
+    }
+    function va2SetTarget(i){
+      if(i<0||i>3) return;
+      va2Target=VA2_BOTTOMS[i];
+    }
+    function va2Set(i,instant,paintNow){
+      if(i<0||i>3) return;
+      va2Target=VA2_BOTTOMS[i];
+      if(instant){ va2Pos=va2Target; va2ApplyPos(); }
+      if(paintNow){ va2Cur=i; va2Paint(i); va2SwapBubble(i); }
+    }
+    function va2Stop(){ if(va2Timer){ clearInterval(va2Timer); va2Timer=null; } }
+    function va2Cycle(){
+      if(va2Reduced) return;
+      va2Stop();
+      va2Timer=setInterval(function(){ if(!va2User) va2SetTarget((va2Cur+1)%4); },3400);
+    }
+    function va2Start(){
+      if(va2Started) return;
+      va2Started=true;
+      va2Pos=VA2_BOTTOMS[0]; va2Target=VA2_BOTTOMS[0]; va2ApplyPos();
+      requestAnimationFrame(va2Tick);
+      setTimeout(va2Cycle,1200);
+    }
+    va2Labs.forEach(function(el){
+      el.addEventListener('click',function(){
+        var i=+el.getAttribute('data-step');
+        if(i<0||i>3) return;
+        va2User=true; va2Stop(); va2Started=true;
+        va2Set(i,false,true);
+      });
+    });
+    if(va2Balloon){
+      var va2Next=function(){
+        va2User=true; va2Stop(); va2Started=true;
+        va2SetTarget((va2Cur+1)%4);
+      };
+      va2Balloon.addEventListener('click',va2Next);
+      va2Balloon.addEventListener('keydown',function(ev){
+        if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); va2Next(); }
+      });
+    }
+    if(va2Sky){
+      var va2IdleT=null;
+      va2Sky.addEventListener('pointermove',function(ev){
+        if(ev.pointerType==='touch') return;
+        var rect=va2Sky.getBoundingClientRect();
+        if(!rect.height) return;
+        var rel=1-(ev.clientY-rect.top)/rect.height;
+        va2Target=Math.max(VA2_BOTTOMS[0],Math.min(VA2_BOTTOMS[3],rel*100));
+        va2User=true; va2Stop(); va2Started=true;
+        if(va2IdleT) clearTimeout(va2IdleT);
+        va2IdleT=setTimeout(function(){ va2User=false; va2Cycle(); },5000);
+      });
+    }
+    va2.addEventListener('mouseenter',va2Stop);
+    va2.addEventListener('mouseleave',function(){ va2User=false; va2Cycle(); });
+    va2.addEventListener('focusin',va2Stop);
+    va2.addEventListener('focusout',function(ev){
+      if(!va2.contains(ev.relatedTarget)){ va2User=false; va2Cycle(); }
+    });
+    va2Paint(0);
+    if(!('IntersectionObserver' in window)||va2Reduced){
+      va2Started=true;
+      va2Pos=va2Target=VA2_BOTTOMS[va2Reduced?3:0];
+      va2ApplyPos();
+      if(!va2Reduced){ requestAnimationFrame(va2Tick); va2Cycle(); }
+      else { va2Cur=3; va2Paint(3); if(va2Bub) va2Bub.textContent=VA2_TEXTS[3]; }
+    }else{
+      var va2Io=new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if(en.isIntersecting){ va2Start(); va2Io.disconnect(); }
+        });
+      },{threshold:.15});
+      va2Io.observe(va2);
+    }
+  }
+})();
+</script>
 </body>
 </html>
