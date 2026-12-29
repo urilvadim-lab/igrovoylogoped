@@ -1623,12 +1623,54 @@ body.gxl .stage{min-width:0}
 
 <script src="sp.js"></script>
 
-<link rel="stylesheet" href="adj.css?v=20261219">
-
-<script src="set_adj.js"></script>
-
-<script src="adj.js?v=20261221"></script>
-
+<script>
+window.__ADJ_DIAGNOSTICS = {runtimeError:"", dataRuntimeError:"", cssFailed:false, dataFailed:false, scriptFailed:false};
+window.addEventListener("error",function(e){
+  var f=String(e.filename||"");
+  if(/(?:^|\/)set_adj\.js(?:\?|$)/i.test(f)) window.__ADJ_DIAGNOSTICS.dataRuntimeError=String(e.message||"ошибка в set_adj.js");
+  else if(/(?:^|\/)adj(?:-r2)?\.js(?:\?|$)/i.test(f)) window.__ADJ_DIAGNOSTICS.runtimeError=String(e.message||"ошибка в adj-r2.js");
+},true);
+</script>
+<link rel="stylesheet" href="adj-r2.css?v=20261230r2" onerror="window.__ADJ_DIAGNOSTICS.cssFailed=true">
+<script src="set_adj.js?v=20261230r2" onerror="window.__ADJ_DIAGNOSTICS.dataFailed=true"></script>
+<script src="adj-r2.js?v=20261230r2" onerror="window.__ADJ_DIAGNOSTICS.scriptFailed=true"></script>
+<script>
+(function(){
+  function fail(target,label,detail){
+    console.error("[Он или она?] "+label,detail||"");
+    var root=target;
+    if(root&&root.querySelector) root=root.querySelector(".pronoun-root")||root;
+    if(!root||!root.appendChild) root=document.querySelector(".slide.active .pronoun-root");
+    if(!root) return;
+    root.innerHTML="";
+    var box=document.createElement("div");
+    box.setAttribute("role","alert");
+    box.style.cssText="position:absolute;inset:0;z-index:30;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;background:#fffaf1;color:#4a3b2e;font:700 clamp(16px,2.1cqw,24px)/1.4 system-ui,sans-serif";
+    var title=document.createElement("strong"); title.textContent="Игра не загрузилась";
+    var copy=document.createElement("span"); copy.textContent="Обновите игру. Если ошибка повторится, пришлите нам этот экран.";
+    var info=document.createElement("small"); info.style.cssText="font:600 13px/1.4 system-ui,sans-serif;color:#796b5e;overflow-wrap:anywhere";
+    info.textContent="Причина: "+String(label||"неизвестная ошибка")+(detail?" — "+String(detail):"");
+    var button=document.createElement("button"); button.type="button"; button.textContent="Обновить игру";
+    button.style.cssText="justify-self:center;border:0;border-radius:999px;padding:11px 20px;background:#26776d;color:white;font:800 16px system-ui,sans-serif;cursor:pointer";
+    button.onclick=function(){location.reload()};
+    box.append(title,copy,info,button); root.appendChild(box);
+  }
+  if(!window.ADJ_GAME){
+    var d=window.__ADJ_DIAGNOSTICS||{};
+    var why=d.dataFailed?"не загрузился set_adj.js":d.dataRuntimeError?"ошибка в set_adj.js":d.scriptFailed?"не загрузился adj-r2.js":d.runtimeError?"ошибка в adj-r2.js":d.cssFailed?"не загрузился adj.css":"модуль игры не запустился";
+    console.error("[Он или она?] Модуль не инициализирован",why,d.dataRuntimeError||d.runtimeError||"");
+    var ng=window.NG;
+    if(ng&&ng.groups&&ng.pics&&ng.titles&&ng.aims&&ng.plans){
+      var name=window.ADJ_SET&&window.ADJ_SET.name||"Он или она?";
+      var ix=ng.groups.findIndex(function(g){return g&&g.name===name});
+      var group=ix>=0?21+ix:21+ng.groups.length;
+      if(ix<0){ng.groups.push({name:name});ng.titles.push(window.ADJ_SET&&window.ADJ_SET.title||"Развитие речи: он или она?");ng.aims.push(window.ADJ_SET&&window.ADJ_SET.aim||"местоимения «он» и «она»");ng.plans.push(window.ADJ_SET&&window.ADJ_SET.plan||[])}
+      if(!ng.pics.some(function(p){return p&&p.t==="adj"})) ng.pics.push({kind:"ng",t:"adj",g:group,wide:true,title:"Он или она?",level:"",n:1,total:1,info:{skill:"Местоимения «он» и «она».",say:""}});
+    }
+    window.ADJ_GAME={make:function(s){fail(s,why,d.dataRuntimeError||d.runtimeError||"")},render:function(){},side:function(){},stop:function(){},pos:function(p){return "Задание "+p.n+" из "+p.total},order:function(){return [0]},fail:fail};
+  } else window.ADJ_GAME.fail=window.ADJ_GAME.fail||fail;
+})();
+</script>
 <link rel="stylesheet" href="povt.css">
 
 <script src="set_povt.js"></script>
@@ -3713,6 +3755,7 @@ const slides=PICS.map(p=>{
 
   if(p.kind==="gx"){ tilt.appendChild(s); makeGX(s,p); return s; }
 
+  if(p.t==="adj"){ tilt.appendChild(s); try{ ADJ_GAME.make(s,p); }catch(err){ ADJ_GAME.fail(s,"ошибка при создании сцены",err&&err.message||err); } return s; }
   if(p.kind==="ng"){ tilt.appendChild(s); NG.make(s,p); return s; }
 
   if(p.kind==="speech4"){tilt.appendChild(s);s.innerHTML='<div class="speech4"></div>';return s} if(p.kind==="pike"){ tilt.appendChild(s); PK.make(s,p); return s; }
@@ -4500,6 +4543,7 @@ function renderSide(){if(PICS[cur].kind==="speech4")return;
 
   if(p.kind==="gx"){ gxSide(); return; }
 
+  if(p.t==="adj"){ try{ ADJ_GAME.side(); }catch(err){ console.error("[Он или она?] Ошибка панели",err); ADJ_GAME.fail(slides[cur],"ошибка панели",err&&err.message||err); } return; }
   if(p.kind==="ng"){ NG.side(); return; }
 
   if(p.kind==="pike"){ PK.side(); return; }
@@ -4856,7 +4900,7 @@ function updateUI(){
 
   const o=orderOf(cur), ix=o.indexOf(sub), N=p.animals?p.animals.length:0;
 
-  $("pos").textContent=p.kind==="gym"?`Упражнение ${cur+1} из ${PICS.length}`:p.kind==="ng"?NG.pos(p):p.kind==="pike"?PK.pos(p):ball?"Перетащите мячик":p.kind==="gx"?(p.t==="tell"?(sub<=8?`Вопрос ${sub} из 8`:"Составляем рассказ"):(G_ROUND.includes(p.t)?gPos():(p.meet2?("Вопрос "+Math.min(Math.max(sub,1),p.meet2.steps.length)+" из "+p.meet2.steps.length):(p.pos||"")))):(p.kind==="blow"?"Дуйте или гудите":p.kind==="voice"?"Говорите любой звук":p.kind==="want"?`Раунд ${sub} из ${p.rounds.length}`:p.kind==="hear"?`Звук ${sub} из ${p.sounds.length}`:p.kind==="chain"?`${sub} из ${p.items.length}`:p.kind==="memory"?"Находим пары":p.kind==="syll"?`Слово ${sub} из ${p.words.length}`:p.kind==="sounds"?(sub===0?(p.mixed?"Все картинки":"Все животные"):(sub<=N?`${p.mixed?"Картинка":"Животное"} ${sub} из ${N}`:(p.mixed?"Угадай звук":"Угадай, кто говорит"))):(p.cols?(sub>0?`Эпизод ${sub} из ${n}`:"Вся картинка: расскажи по порядку"):"Картинка целиком"));
+  $("pos").textContent=p.kind==="gym"?`Упражнение ${cur+1} из ${PICS.length}`:p.t==="adj"?ADJ_GAME.pos(p):p.kind==="ng"?NG.pos(p):p.kind==="pike"?PK.pos(p):ball?"Перетащите мячик":p.kind==="gx"?(p.t==="tell"?(sub<=8?`Вопрос ${sub} из 8`:"Составляем рассказ"):(G_ROUND.includes(p.t)?gPos():(p.meet2?("Вопрос "+Math.min(Math.max(sub,1),p.meet2.steps.length)+" из "+p.meet2.steps.length):(p.pos||"")))):(p.kind==="blow"?"Дуйте или гудите":p.kind==="voice"?"Говорите любой звук":p.kind==="want"?`Раунд ${sub} из ${p.rounds.length}`:p.kind==="hear"?`Звук ${sub} из ${p.sounds.length}`:p.kind==="chain"?`${sub} из ${p.items.length}`:p.kind==="memory"?"Находим пары":p.kind==="syll"?`Слово ${sub} из ${p.words.length}`:p.kind==="sounds"?(sub===0?(p.mixed?"Все картинки":"Все животные"):(sub<=N?`${p.mixed?"Картинка":"Животное"} ${sub} из ${N}`:(p.mixed?"Угадай звук":"Угадай, кто говорит"))):(p.cols?(sub>0?`Эпизод ${sub} из ${n}`:"Вся картинка: расскажи по порядку"):"Картинка целиком"));
 
   $("modeAll").style.display=$("modePanel").style.display=custom?"none":""; $("resetBall").style.display=ball?"":"none";
 
@@ -4894,6 +4938,7 @@ function orderOf(i){
 
   if(p.t==="tell"){ for(let k=1;k<=9;k++) a.push(k); return a; }
 
+  if(p.t==="adj") return ADJ_GAME.order(p);
   if(p.kind==="ng") return NG.order(p);
 
   return [0];
@@ -4926,7 +4971,7 @@ function next(){if(PICS[cur].kind==="speech4")return; const o=orderOf(cur), ix=o
 
 function onEnter(){if(PICS[cur].kind==="speech4")return runSpeech(PICS[cur]);
 
-  const p=PICS[cur]; if(p.kind!=="blow"&&p.kind!=="voice") stopMic(); chainStop(); NG.stop(); PK.stop(); GYM.stop(); if(p.kind==="gym"){ GYM.enter(); return; } if(p.kind==="ng"){ NG.render(); return; } if(p.kind==="pike"){ PK.enter(); return; } if(p.kind==="gx"){ gxRender(); return; } if(p.kind==="want"){ wantRender(); return; } if(p.kind==="hear"){ hearStart(); return; } if(p.kind==="chain"){ chainRender(); return; } if(p.kind==="syll"){ sylRender(); return; } if(p.kind!=="sounds") return;
+  const p=PICS[cur]; if(p.kind!=="blow"&&p.kind!=="voice") stopMic(); chainStop(); NG.stop(); PK.stop(); GYM.stop(); if(p.kind==="gym"){ GYM.enter(); return; } if(p.t==="adj"){ try{ ADJ_GAME.render(); }catch(err){ ADJ_GAME.fail(slides[cur],"ошибка отрисовки",err.message); } return; } if(p.kind==="ng"){ NG.render(); return; } if(p.kind==="pike"){ PK.enter(); return; } if(p.kind==="gx"){ gxRender(); return; } if(p.kind==="want"){ wantRender(); return; } if(p.kind==="hear"){ hearStart(); return; } if(p.kind==="chain"){ chainRender(); return; } if(p.kind==="syll"){ sylRender(); return; } if(p.kind!=="sounds") return;
 
   const N=p.animals.length, big=slides[cur].querySelector(".bigc");
 

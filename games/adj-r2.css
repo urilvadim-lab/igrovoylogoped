@@ -1,0 +1,68 @@
+/* «Он или она?»: кадр 16:9, размеры в cqw/cqh; приставка pronoun-. Слева девочка, справа мальчик, предмет в центре */
+.pronoun-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pronoun-glow{position:absolute;left:50%;top:48%;width:36cqw;height:36cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.25) 45%,rgba(255,255,255,0) 70%);pointer-events:none;transition:opacity .6s}
+.pronoun-given .pronoun-glow{opacity:0}
+/* плашка сверху: вопрос, потом ответ */
+.pronoun-say{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:7;width:max-content;max-width:60%;background:rgba(255,252,246,.96);border-radius:2cqw;padding:1cqh 2.6cqw;font-weight:800;font-size:3cqw;line-height:1.2;color:#4a3b2e;text-align:center;box-shadow:0 .5cqh 1.6cqh rgba(90,60,25,.12)}
+.pronoun-say.pop{animation:adsay .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes adsay{from{transform:translateX(-50%) scale(.9);opacity:.4}}
+.pronoun-pr{color:#2f7fb8}
+.pronoun-say em{font-style:normal;color:#d0621f}
+.pronoun-gap{display:inline-block;margin-left:.2em;min-width:16cqw;color:#b79a70;border-bottom:.35cqw dashed #c4a77d}
+.pronoun-gap.on{color:#4a3b2e;border-bottom-color:transparent;animation:gxpop .5s cubic-bezier(.3,1.5,.5,1) both}
+.pronoun-gap.peek{color:#8a7560;border-bottom-color:#f0a62b;animation:adpeek 1s ease-in-out 2}
+@keyframes adpeek{50%{transform:scale(1.07)}}
+/* дети: целиком, на них нажимает взрослый */
+.pronoun-kid{position:absolute;transform:translateX(-50%);z-index:3;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:adkin .6s cubic-bezier(.3,1.5,.5,1) backwards}
+.pronoun-k1{animation-delay:.12s}
+@keyframes adkin{from{opacity:0;transform:translateX(-50%) translateY(12%)}}
+.pronoun-kid img{display:block;height:100%;width:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 .8cqh .7cqh rgba(80,50,20,.25));animation:adkbr 3.4s ease-in-out infinite;transition:filter .2s}
+.pronoun-k1 img{animation-delay:-1.6s}
+@keyframes adkbr{50%{transform:scale(1.012,.988)}}
+.pronoun-kid:hover img{filter:drop-shadow(0 0 .9cqw rgba(255,214,120,1)) drop-shadow(0 .8cqh .7cqh rgba(80,50,20,.25))}
+.pronoun-given .pronoun-kid{cursor:default}
+.pronoun-given .pronoun-kid:hover img{filter:drop-shadow(0 .8cqh .7cqh rgba(80,50,20,.25))}
+.pronoun-mouthopen{position:absolute;inset:0;opacity:0;transition:opacity .06s;pointer-events:none;filter:none!important}
+.pronoun-kid.talking .pronoun-mouthopen{opacity:1}
+.pronoun-tag{position:absolute;left:50%;bottom:calc(100% + 1cqh);transform:translateX(-50%);background:#b85c38;color:#fff;font-weight:800;font-size:2.5cqw;letter-spacing:.18cqw;padding:.7cqh 2.2cqw;border-radius:999px;box-shadow:0 .6cqh 1.4cqh rgba(90,50,20,.25);pointer-events:none;white-space:nowrap}
+.pronoun-k1 .pronoun-tag{background:#2f7fb8}
+.pronoun-voice{position:absolute;right:2cqw;top:2cqh;z-index:8;border:0;border-radius:999px;background:rgba(255,252,246,.94);color:#4a3b2e;font-weight:800;font-size:1.7cqw;padding:.9cqh 1.9cqw;cursor:pointer;box-shadow:0 .5cqh 1.4cqh rgba(90,60,25,.14)}
+.pronoun-kid.joy img{animation:adkjoy .7s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes adkjoy{30%{transform:translateY(-5cqh) scale(.98,1.03)}60%{transform:translateY(0) scale(1.03,.97)}}
+.pronoun-kid.no img{animation:adkno .8s ease-in-out}
+@keyframes adkno{20%{transform:rotate(-2.5deg)}45%{transform:rotate(2.5deg)}70%{transform:rotate(-1.5deg)}100%{transform:none}}
+.pronoun-kid.hint img{animation:adkhint 1s ease-in-out 2}
+@keyframes adkhint{50%{transform:scale(1.04);filter:drop-shadow(0 0 1.4cqw rgba(255,190,60,1))}}
+/* предмет: в центре на столе, потом в руках */
+.pronoun-table{position:absolute;left:50%;bottom:10%;height:30%;transform:translateX(-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 1cqh .9cqh rgba(80,50,20,.25))}
+.pronoun-thing{position:absolute;left:50%;bottom:36%;width:26%;height:33%;transform:translateX(-50%);z-index:5;transform-origin:50% 50%}
+.pronoun-shade{position:absolute;left:18%;right:18%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,55,20,.32) 0,rgba(90,55,20,.12) 50%,rgba(90,55,20,0) 72%);animation:adshade .75s cubic-bezier(.3,1.5,.5,1) .3s backwards;transition:opacity .3s}
+.pronoun-thing.held .pronoun-shade{opacity:0}
+@keyframes adshade{from{opacity:0;transform:scale(.3)}}
+.pronoun-hop{position:absolute;inset:0;transform-origin:50% 100%;animation:addrop .75s cubic-bezier(.3,1.35,.5,1) .3s backwards}
+.pronoun-thing.still .pronoun-hop{animation:none}
+@keyframes addrop{0%{opacity:0;transform:translateY(-55%) scale(.6)}55%{opacity:1;transform:translateY(0) scale(1.06,.9)}75%{transform:translateY(-5%) scale(.97,1.04)}100%{transform:none}}
+.pronoun-hop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;cursor:pointer;transform-origin:50% 100%;filter:drop-shadow(0 .6cqh .6cqh rgba(70,40,10,.22));animation:adbreathe 3.2s ease-in-out 1.1s infinite}
+.pronoun-thing.held .pronoun-hop img{animation:none;cursor:default}
+@keyframes adbreathe{50%{transform:scale(1.025,.975)}}
+/* нажатие на предмет в центре - прыжок; в руках - прыгает вместе с ребёнком (сдвиг делим на масштаб) */
+.pronoun-thing.joy .pronoun-hop{animation:adjoy .7s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes adjoy{30%{transform:translateY(-14%) rotate(-4deg)}60%{transform:translateY(0) scale(1.06,.93)}}
+.pronoun-thing.held.joy .pronoun-hop{animation:adjoyh .7s cubic-bezier(.3,1.4,.5,1) 2}
+@keyframes adjoyh{30%{transform:translateY(calc(-5cqh / var(--s)))}60%{transform:translateY(0)}}
+.pronoun-thing.no .pronoun-hop{animation:adno .55s ease-in-out}
+@keyframes adno{20%{transform:translateX(-3%) rotate(-3deg)}45%{transform:translateX(3%) rotate(3deg)}70%{transform:translateX(-1.5%) rotate(-1deg)}100%{transform:none}}
+/* похвала в центре: предмет к этому времени уже в руках */
+.pronoun-root .gx-praise{top:46%;left:50%;z-index:9}
+.pronoun-root .ng-btn{font-size:2.15cqw;padding:1.5cqh 2.8cqw}.pronoun-root .ng-btn.soft{font-size:1.75cqw;padding:1.2cqh 2cqw}
+.pronoun-root .ng-btn:disabled{opacity:.6;cursor:default}
+.pronoun-root .ng-act{left:25%;right:25%;flex-wrap:nowrap;gap:1.6cqw}
+@media (max-width:900px){.pronoun-root .ng-btn{font-size:2.9cqw}.pronoun-root .ng-btn.soft{font-size:2.4cqw}.pronoun-say{font-size:3.6cqw}.pronoun-root .gx-praise{font-size:4cqw;padding:1cqh 2.4cqw}.pronoun-voice{font-size:2.6cqw}.pronoun-tag{font-size:3.4cqw}}
+/* окно «Как играть» перед игрой */
+.pronoun-intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:12px;background:rgba(60,42,25,.45)}
+.pronoun-intro-box{width:min(460px,100%);max-height:100%;overflow:auto;background:#fffaf1;border-radius:22px;padding:20px 24px;box-shadow:0 18px 50px rgba(50,30,10,.35);color:#4a3b2e;text-align:center;animation:gxpop .35s both}
+.pronoun-intro h3{margin:0 0 10px;font-size:22px}
+.pronoun-intro p{margin:9px 0;font-size:16px;line-height:1.4}
+.pronoun-intro .ok{color:#3f7a52}
+.pronoun-intro .ng-btn{margin-top:8px;font-size:17px;padding:10px 30px}
+@media (max-height:480px){.pronoun-intro-box{padding:10px 18px}.pronoun-intro h3{font-size:18px;margin-bottom:4px}.pronoun-intro p{margin:4px 0;font-size:14px}.pronoun-intro .ng-btn{font-size:15px;padding:7px 24px;margin-top:4px}}
