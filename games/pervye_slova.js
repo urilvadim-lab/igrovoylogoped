@@ -103,7 +103,7 @@
   }
 
   const active = () => states.get(PICS[cur]);
-  const picture = name => { const image = document.createElement("img"); image.src = set.folder + name; image.alt = ""; image.draggable = false; return image; };
+  const picture = name => { const image = document.createElement("img"); if(name) image.src = set.folder + name; image.alt = ""; image.draggable = false; return image; };
   function button(label, kind, action, success) {
     const element = document.createElement("button");
     element.type = "button";

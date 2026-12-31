@@ -50,7 +50,9 @@
 
   /* ---------- птичка: кадры взмаха из Codex, крылья машут сами ---------- */
   const FRAMES = ["bird_up.webp", "bird_mid.webp", "bird_down.webp", "bird_mid.webp"];
+window.lessonWarmups.set(group,()=>{
   FRAMES.forEach(file => { const img = new Image(); img.src = set.folder + file; });
+});
   let noiseBuf = null;
   function whoosh() {
     if (muted) return;

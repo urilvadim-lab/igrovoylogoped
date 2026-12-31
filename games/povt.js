@@ -23,7 +23,9 @@ const active=()=>document.querySelector(".slide.active .pv-root");
 let mode="bunny", picked=false, turn=0;
 try{ const m=localStorage.getItem("pvhero"); if(m&&(S.heroes[m]||m==="both")) mode=m; }catch(e){}
 const setMode=m=>{ mode=m; try{ localStorage.setItem("pvhero",m); }catch(e){} };
+window.lessonWarmups.set(G,()=>{
 Object.values(S.heroes).forEach(H=>Object.values(H.img).forEach(src=>{ new Image().src=src; }));
+});
 
 /* ---------- микрофон ---------- */
 /* громкость в долях шкалы 0..1 (от -60 до -10 дБ); черта th настраивается по голосу или ползунком */

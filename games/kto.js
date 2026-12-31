@@ -22,8 +22,10 @@
   const CAT0 = {x:50, y:88, w:13.5}, CAT1 = {x:72, y:56.5, w:5.4};
   const BALL_CTR = {x:50, y:90, w:16}, BALL_HOME = {x:18.5, y:82, w:9.5};
   const ROT_ARRIVE = -170, ROT_HOME = -320;
+window.lessonWarmups.set(group,()=>{
   [BOY_C,BOY_O,BEAR_C,BEAR_O,BEAR_J,CAT_IMG,BALL_IMG].forEach(u => { const i = new Image(); i.src = u; });
   SET.rounds.forEach(r => { const i = new Image(); i.src = r.img; });
+});
   const isMuted = () => { try { return typeof muted !== "undefined" && muted; } catch(e){ return false; } };
   function snd(st, key, vol){
     if (!key || isMuted()) return;
