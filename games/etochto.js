@@ -22,7 +22,8 @@
   const BEAR_T = "assets/lib/bear_think.webp", BEAR_C = "assets/lib/bear_calm.webp",
         BEAR_O = "assets/lib/bear_open.webp", BEAR_J = "assets/lib/bear_joy.webp";
 window.lessonWarmups.set(group,()=>{
-  [OLYA_C,OLYA_O,BEAR_T,BEAR_C,BEAR_O,BEAR_J].forEach(u => { const i = new Image(); i.src = u; });
+  const first=[OLYA_C,OLYA_O,BEAR_T,BEAR_C,BEAR_O,BEAR_J].map(u => { const i = new Image(); i.src = u; return i; });
+  return first;
 });
   const isMuted = () => { try { return typeof muted !== "undefined" && muted; } catch(e){ return false; } };
   function snd(st, key, vol){

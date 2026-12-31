@@ -16,7 +16,7 @@ NG.pics.push({kind:"pike",g:G,wide:true,title:"По щучьему велени�
         say:"Взрослый включает микрофон (кнопка на экране), ждёт 2–3 секунды тишины для настройки и гудит вместе с малышом. Дальше щука сама ведёт игру: малыш будит её любым звуком, короткими «бум» помогает собрать цветы, длинным «а-а-а» — перелететь корягу, криком в пещеру зовёт друзей. Синенькие края экрана светятся, когда ход малыша звучать; погасли — слушаем. В конце — украшение полянки, танцы по очереди для каждого друга и общее пение. Игра получается даже с одним звуком."}});
 var PK=window.PK={groups:[],titles:[],aims:[],plans:[],pics:[],st:null,raf:0,lastTS:0};
 var pendingImages=[];
-window.lessonWarmups.set(G,()=>pendingImages.forEach(start=>start()));
+window.lessonWarmups.set(G,()=>{pendingImages.forEach(start=>start());return Object.values(IMG)});
 function loadImg(src){ var im=new Image(); pendingImages.push(()=>{ im.src=src; }); return im; }
 var IMG={
   bg:loadImg("img/new/bg_pike_world.jpg?v=12"),

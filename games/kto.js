@@ -23,8 +23,9 @@
   const BALL_CTR = {x:50, y:90, w:16}, BALL_HOME = {x:18.5, y:82, w:9.5};
   const ROT_ARRIVE = -170, ROT_HOME = -320;
 window.lessonWarmups.set(group,()=>{
-  [BOY_C,BOY_O,BEAR_C,BEAR_O,BEAR_J,CAT_IMG,BALL_IMG].forEach(u => { const i = new Image(); i.src = u; });
+  const first=[BOY_C,BOY_O,BEAR_C,BEAR_O,BEAR_J,CAT_IMG,BALL_IMG].map(u => { const i = new Image(); i.src = u; return i; });
   SET.rounds.forEach(r => { const i = new Image(); i.src = r.img; });
+  return first;
 });
   const isMuted = () => { try { return typeof muted !== "undefined" && muted; } catch(e){ return false; } };
   function snd(st, key, vol){

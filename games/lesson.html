@@ -1520,21 +1520,44 @@ const big=setTimeout(()=>{
  size();observer=new ResizeObserver(size);observer.observe(box);
 },Math.max(0,3000-performance.now()));
 function finish(){
+ frame.inert=false;frame.style.opacity="";
  done=true;clearTimeout(small);clearTimeout(big);clearTimeout(limit);observer?.disconnect();box.remove()
 }
-const limit=setTimeout(finish,30000);
-window.addEventListener('igl:first-frame',()=>requestAnimationFrame(()=>{
- const slide=frame.querySelector('.slide.active');
- if(!slide)return finish();
- const images=[...slide.querySelectorAll('img[src]')].filter(el=>el.getClientRects().length&&el.loading!=='lazy');
- const backgrounds=new Set();
- for(const el of [slide,...slide.querySelectorAll('[style*=background]')]){
- const bg=getComputedStyle(el).backgroundImage;
- for(const m of bg.matchAll(/url\("([^"]+)"\)/g))backgrounds.add(m[1])
- }
- for(const src of backgrounds){const img=new Image();img.src=src;images.push(img)}
- Promise.allSettled(images.map(img=>img.decode())).then(finish)
-}),{once:true});
+frame.inert=true;
+frame.style.opacity='0';
+let release;
+const timeout=new Promise(resolve=>{release=resolve});
+const limit=setTimeout(()=>{release();finish()},30000);
+const paint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function decode(images){
+ await Promise.allSettled(images.map(img=>img.decode()));
+}
+window.iglPrepare=async function(images,start){
+ try{
+  await Promise.race([decode(images),timeout]);
+  start();
+  const cache=new Map();
+  for(let pass=0;pass<3&&!done;pass++){
+   await paint();
+   const slide=frame.querySelector('.slide.active');
+   if(!slide)break;
+   const pending=[];
+   for(const el of [frame,slide,...slide.querySelectorAll('*')]){
+    if(el instanceof HTMLImageElement && el.src && (el.loading!=='lazy'||el.getClientRects().length)){
+     if(cache.get(el)!==el.src){cache.set(el,el.src);pending.push(el)}
+    }
+    const bg=getComputedStyle(el).backgroundImage;
+    for(const m of bg.matchAll(/url\("([^"]+)"\)/g)){
+     if(cache.has(m[1]))continue;
+     const img=new Image();img.src=m[1];cache.set(m[1],img);pending.push(img)
+    }
+   }
+   if(!pending.length)break;
+   await Promise.race([decode(pending),timeout]);
+  }
+  window.dispatchEvent(new Event('igl:first-frame'));
+ }finally{finish()}
+};
 window.addEventListener('pagehide',finish,{once:true})
 })();
 </script>
@@ -1716,7 +1739,7 @@ window.addEventListener("error",function(e){
 
 <script src="set_povt.js"></script>
 
-<script src="povt.js?v=20261231fast"></script>
+<script src="povt.js?v=20270101ready"></script>
 
 <link rel="stylesheet" href="repka.css">
 
@@ -1758,7 +1781,7 @@ window.addEventListener("error",function(e){
 
 <script src="set_ptichka.js"></script>
 
-<script src="ptichka.js?v=20261231fast"></script>
+<script src="ptichka.js?v=20270101ready"></script>
 
 <link rel="stylesheet" href="kakoy.css?v=2">
 
@@ -1778,19 +1801,19 @@ window.addEventListener("error",function(e){
 
 <script src="razminka2.js?v=diary27"></script>
 
-<script src="pike.js?v=20261231fast"></script>
+<script src="pike.js?v=20270101ready"></script>
 
 <link rel="stylesheet" href="etochto.css?v=20261225b">
 
 <script src="set_etochto.js"></script>
 
-<script src="etochto.js?v=20261231fast"></script>
+<script src="etochto.js?v=20270101ready"></script>
 
 <link rel="stylesheet" href="kto.css?v=20261225b">
 
 <script src="set_kto.js"></script>
 
-<script src="kto.js?v=20261231fast"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
+<script src="kto.js?v=20270101ready"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
 
 <script>
 
@@ -2648,7 +2671,7 @@ const LTITLE=["Занятие 1: рассказываем по картинка�
 
 const LAIM=["связный рассказ, предлоги, грамматику и умение отвечать на вопросы","предлоги «в», «на», «под», «за», «около» в игре с мячиком","последовательность действий и цельный рассказ: туалет и гигиена","звукоподражания и первые слова: слушаем, повторяем, пробуем сами","дыхание и голос: длинный выдох, гудение","слоговую структуру: от односложных слов до слов со стечением согласных","голос: говорим любой звук, и зверёк оживает","произнесение гласных, слогов и цепочек: логопед показывает, ребёнок повторяет","внимание, память и чёткое произнесение слов по слогам","просьбу: помогаем попросить «дай»","слуховое внимание: узнаём бытовые звуки","предлоги, падежи и связный рассказ: один день Оли в детском саду","род, число и падежи: чья это вещь и кому её отдадим","эмоции и их причины: называем, объясняем и ищем, что сказать","понимание бытовых ситуаций: находим, что не так, объясняем и исправляем","описание предмета по плану и устный рассказ: кто это, какой, что есть, где живёт, что делает","местоимения он и она: у него, у неё","единственное и множественное число существительных","понимание речи и словарь: что для чего нужно","связную речь: кто что делает, полные предложения","знакомство: рассказ о себе, ответы на вопросы и умение самому задавать вопросы",...NG.aims,...PK.aims];
 
-window.lessonWarmups.get(LESSON)?.();
+const initialImages=window.lessonWarmups.get(LESSON)?.()||[];
 window.lessonWarmups.clear();
 const keepIdx=PICS_ALL.map((p,i)=>i).filter(i=>grp(PICS_ALL[i])===LESSON);
 
@@ -5323,7 +5346,9 @@ if("ResizeObserver" in window) new ResizeObserver(fit).observe($("stage"));
 
 setFx(fxOn);
 
-slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym","pike","speech4"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick); window.dispatchEvent(new Event('igl:first-frame'));
+slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); window.iglPrepare(initialImages,()=>{
+ if(cur===0&&["syll","want","hear","chain","gx","ng","gym","pike","speech4"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
+});
 
 let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; localStorage.setItem("w3_"+LESSON,"1"); }catch(e){}
 

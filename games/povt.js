@@ -24,7 +24,7 @@ let mode="bunny", picked=false, turn=0;
 try{ const m=localStorage.getItem("pvhero"); if(m&&(S.heroes[m]||m==="both")) mode=m; }catch(e){}
 const setMode=m=>{ mode=m; try{ localStorage.setItem("pvhero",m); }catch(e){} };
 window.lessonWarmups.set(G,()=>{
-Object.values(S.heroes).forEach(H=>Object.values(H.img).forEach(src=>{ new Image().src=src; }));
+return Object.values(S.heroes).flatMap(H=>Object.values(H.img).map(src=>{const img=new Image();img.src=src;return img}));
 });
 
 /* ---------- микрофон ---------- */
