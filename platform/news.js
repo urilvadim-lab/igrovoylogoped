@@ -1,7 +1,7 @@
 /* Плашка о новинке: только тем, у кого есть доступ (подписка или служебный).
    Закрыли или перешли по ссылке - больше не показывается на этом устройстве. */
 (function () {
-  var KEY = "igl_news_test", UNTIL = Date.parse("2027-01-31T23:59:59+03:00");
+  var KEY = "igl_news_test", UNTIL = Date.parse("2026-12-30T23:59:59+03:00");
   var c = {};
   try {
     if (localStorage.getItem(KEY)) return;

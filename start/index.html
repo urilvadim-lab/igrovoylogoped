@@ -13,6 +13,25 @@
 @media(max-width:760px){#app .dayGame{grid-template-columns:1fr;gap:12px;padding:14px}}
 .played-today{display:inline-block;margin:2px 0;padding:4px 10px;border-radius:20px;background:#fff0c8;color:#654600;font-size:13px;font-weight:700}
 .bootWait{text-align:center;color:#14675e;padding:56px 20px;font-size:17px;line-height:1.5}
+</style><style>#app .journal46{min-width:0;overflow-wrap:anywhere}
+#app .journal46 .cover46{background:#154f49;padding:22px;border-radius:22px;position:relative;color:white;isolation:isolate}
+.cover46:after{content:"";position:absolute;inset:0 3% 0 auto;width:min(26%,140px);background:url(/platform/img/hub46.png) right center/200% auto no-repeat;z-index:-1}
+#app .cover46 a{color:white;font-size:15px;text-decoration:none}
+#app .journal46 .cover46 select{width:62%!important;max-width:62%!important;background:#ffe5a7;border:none;border-radius:12px;padding:8px 14px;max-width:70%;margin-top:12px;font-size:16px;color:#183d39}
+#app .cover46 h1{font-size:clamp(20px,3vw,28px);margin:12px 0 0;color:white;max-width:72%;text-align:left}
+#app .week46{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:18px 0 6px}
+#app .week46 button{min-width:0;display:grid;justify-items:center;gap:4px;padding:8px 0;background:#d9efe8;border:none;border-radius:12px;color:#18554e;font-size:13px;cursor:pointer}
+#app .week46 button:disabled{background:#f6f1e8;color:#6b6b66;cursor:default}
+#app .week46 b{font-size:18px}
+#app .week46 button[aria-pressed=true]{background:#175c53;color:white}
+#app .all46{color:#145c54;font-size:15px;background:none;border:none;padding:10px 0;cursor:pointer}
+#app .journal46 details{margin:14px 0}
+#app .journal46 summary{cursor:pointer;font-weight:650}
+#app .journal46 article.entry10{background:white;border-radius:18px;border:1px solid #e8e4da;padding:18px;margin:12px 0;flex-wrap:wrap}
+#app .journal46 article.entry10[hidden]{display:none}
+#app .journal46 .tabs10{flex-wrap:wrap}
+#app .journal46 select{min-width:0;max-width:100%}
+@media(max-width:600px){#app .journal46 .calendar10{grid-template-columns:repeat(7,1fr)}#app .journal46 .cover46{padding:16px}#app .journal46 .journal10{display:block}}
 </style></head>
 <body><main><header><div class="inside"><a class="brand" id="brand" href="https://igrovoylogoped.ru/"><img src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><button type="button" class="hamb" aria-label="Меню" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))"><span aria-hidden="true">☰</span></button><nav><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/#price">Тарифы</a><a href="/games/kabinet/">Войти</a></nav></div></header><script>(function(){
 var head=document.querySelector('header .w'),nav=head&&head.querySelector('nav');
@@ -62,4 +81,4 @@ try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[a-z0-9_-]
     document.querySelectorAll('.ad,.sub,header .btn.small').forEach(node => node.remove());
   }
 })();</script><div id="app"><p class="bootWait">Загружаем… Подождите немного, сейчас всё появится.</p></div><footer><small class="legal">Игровой логопед</small><a href="/test-rechi/">Тест речи</a></footer></main>
-<script src="data.js"></script><script type="module" src="boot.js?v=day42"></script></html>
+<script src="data.js"></script><script type="module" src="boot.js?v=hub46"></script></html>

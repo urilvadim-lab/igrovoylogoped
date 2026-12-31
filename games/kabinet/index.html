@@ -285,7 +285,84 @@ main .narrow>.box:has(#em)::before,main .narrow>.box:has(#cd)::before{content:""
 </script>
 <!-- /Yandex.Metrika counter -->
 <link rel="stylesheet" href="/popfix-live.css?v=29">
-</head>
+<style>
+#m:has(.hub){max-width:970px!important;width:94%!important;padding:30px 10px!important;margin:auto!important}
+#m .hub{max-width:none!important;width:100%;text-align:left}
+.hub .heading{display:flex;align-items:center;justify-content:space-between;margin:6px 0 22px;gap:8px;flex-wrap:wrap}
+#m .heading h1{margin:0;font:750 34px/1.2 Onest,sans-serif;letter-spacing:-1px}
+.heading button{color:#36585c;font:15px Onest;border:none;background:none;cursor:pointer}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+#m .tiles .tile{margin:0!important;position:relative;padding:26px!important;border-radius:24px!important;border:0!important;background:#d9efe8!important;box-shadow:none!important;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+#m .tiles [data-book]{background:#ffebc5!important}
+#m .tile h2{margin:0 0 6px;font:730 23px/1.2 Onest,sans-serif;letter-spacing:-.6px}
+#m .tile p{font:400 15px/1.45 Onest,sans-serif;max-width:65%;margin:0 0 20px;color:#365052;text-wrap:pretty}
+.tile img{position:absolute;right:3%;width:30%;height:72%;object-fit:contain;top:17%;pointer-events:none}
+#m .tile a{display:inline-block;margin-top:auto;border-radius:14px;background:#16645b;color:white;padding:12px 19px;font:650 15px Onest,sans-serif;text-decoration:none}
+#m [data-book].tile a{background:#fffaf0;color:#7e4218}
+.hub .list{border-radius:22px;background:white;padding:0 24px;box-shadow:0 6px 22px #6646110b;border:1px solid #ede7db}
+.list>details+details{border-top:1px solid #e8eee9}
+.list>details>summary{display:flex;align-items:center;gap:16px;cursor:pointer;padding:18px 0;list-style:none}
+.list>details>summary:after{content:'⌄';font:22px Arial;color:#307068;transform:translateY(-3px)}
+.list>details[open]>summary:after{transform:rotate(180deg)}
+.list>details>summary svg{width:24px;height:24px;color:#237267;flex:none}
+.list>details>summary b{font:680 18px Onest,sans-serif}
+.list>details>summary small{font:400 15px Onest,sans-serif;color:#50666b;margin-left:auto}
+.list>details>div{margin:0 auto 20px!important;max-width:620px}
+#m .hub .fam h2{text-align:left;font-size:22px}
+#m .fam img{aspect-ratio:2/1}
+.hub .familylinks{display:flex;flex-wrap:wrap;gap:12px 24px;padding:8px 0 20px}
+.hub .familylinks a{color:#1b625b}
+@media(max-width:770px){
+#m:has(.hub){padding:20px 4px!important}
+.tiles{grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+#m .tiles .tile{padding:18px!important;border-radius:19px!important}
+#m .tile h2{font-size:20px}
+#m .tile p{font-size:14px;margin-bottom:14px;max-width:69%}
+#m .tile a{font-size:14px;padding:10px 15px}
+.tile img{width:25%;right:4%;top:22%;height:68%}
+#m .heading h1{font-size:26px}.heading button{font-size:13px}.hub .heading{margin-bottom:14px}
+.hub .list{padding:0 16px}.list>details>summary{display:grid;grid-template-columns:23px 1fr 15px;gap:3px 12px;padding:14px 0}
+.list>details>summary svg{grid-row:1/3;width:21px}.list>details>summary b{font-size:16px}.list>details>summary small{grid-column:2;font-size:13px;margin:0}.list>details>summary:after{grid-column:3;grid-row:1/3}
+#m .fam>div{grid-template-columns:1fr}#m .fam a{display:grid;grid-template-columns:100px 1fr;padding-bottom:10px}#m .fam img{grid-row:1/4;height:100%;object-fit:cover}
+}
+
+#m:has(.hub){padding-top:48px!important}
+#m .tiles .tile{background:radial-gradient(circle at 80% 60%,#398e7b,transparent 50%),linear-gradient(125deg,#104845,#176055)!important;color:white;box-shadow:0 12px 25px -18px #204438!important;min-height:218px}
+#m .tiles [data-book]{background:linear-gradient(120deg,#ffdf9a,#ffbd6e)!important;color:#572e1a}
+#m .tile:first-child :is(h2,p){color:white}
+#m .tile h2{font-size:clamp(20px,2.1vw,26px);max-width:65%;text-wrap:balance}
+#m .tile p{max-width:54%;margin-top:5px}
+#m .tile a{background:#ffdf91;color:#3b3219;cursor:pointer}
+.art{background:url(/platform/img/hub46.png) no-repeat left center;background-size:200% auto;position:absolute;right:1%;width:43%;height:100%;top:0;pointer-events:none;filter:drop-shadow(0 10px 9px #47200622)}
+.book{background-position:right center}
+.hub .people,.hub .paper{background:#fffdfa;border-radius:24px;padding:22px 26px;margin:20px 0;box-shadow:0 9px 24px #70380409}
+.hub .flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hub .spread{justify-content:space-between}
+#m .hub .people h2,#m .paper h2{font:700 21px Onest;margin:0}
+.hub .kid{padding:14px 0;border-top:1px solid #ede7df;margin-top:8px;display:flex;gap:14px;align-items:center}
+.kid:last-child{padding-bottom:0}
+.kid b{display:block;font:700 17px Onest}
+.kid small,.paper small,.hub .demoNote{font:400 14px Onest;color:#596866}
+.kid .avatar{background:#ffebc1;color:#844514;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font:700 20px Onest}
+.kid:nth-child(odd) .avatar{background:#d5ede6;color:#195c54}
+.journal .art{width:16%;right:3%}
+.hub [hidden]{display:none!important}
+@media(max-width:770px){#m .tiles .tile{min-height:167px}#m .tile h2{font-size:20px}#m .tile p{max-width:59%}.art{width:38%}.hub .people,.hub .paper,.hub .journal{padding:16px}.hub .kid{gap:8px}.kid .avatar{width:32px;height:32px;flex:none}.kid small{font-size:12px}.hub .kid button{padding:9px;font-size:13px}.hub .dates{gap:3px}.dates button{font-size:12px}.hub .journal .art{width:31%}#m .journal h1{font-size:23px}.hub .drawer select{width:100%;margin-bottom:10px}.hub .flex{gap:8px}}
+
+#m .tile a{background:#ffdf91;color:#412b17}
+#m .tile[data-book] a{background:#175b53;color:white}
+#m .hub .people a{font:600 15px Onest;color:#175852;text-decoration:none}
+#m .hub .kid a{margin-left:auto;background:#e6f3eb;padding:10px 12px;border-radius:12px;white-space:nowrap}
+.hub .kid div{overflow-wrap:anywhere;min-width:0}
+#m .hub .heading .who2{margin:0;overflow-wrap:anywhere;max-width:100%}
+#m .hub .people .switch{display:inline-block;margin-top:12px;text-decoration:underline;font-size:14px}
+#m .hub .list>details>div{max-width:100%;overflow-wrap:anywhere}
+#m .hub .list #sb{box-shadow:none;padding:10px;border:none}
+#m .hub .list>details>summary small{text-align:right}
+#m .hub .list>details>summary b{margin-right:auto}
+#m .hub .list>details>summary{grid-template-columns:24px minmax(0,1fr) 16px}
+@media(max-width:770px){#m .hub .list>details>summary small{text-align:left}#m .hub .list>details>summary b{grid-column:2}#m .hub .list>details>summary:after{grid-column:3}}
+</style></head>
 <body>
 <header class="hr-head" id="hrHead"><div class="hr-head-in"><a class="hr-logo" id="brand" href="/"><img id="logoImg" src="/platform/img/logo_b.png" alt=""><span>Игровой <em>логопед</em></span></a><nav class="hr-nav" id="hrNav" aria-label="Основное меню"><a href="/games/">Все занятия</a><a href="/games/segodnya/">Занятие на сегодня</a><a href="/test-rechi/">Тест речи</a><a href="/games/kabinet/" class="hr-login hr-cur">Кабинет</a><a href="/games/pomosch/">Помощь</a></nav><button class="hr-burger" id="hrBurger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="hrNav">☰</button></div></header>
 <main class="s" id="m"></main>
@@ -376,7 +453,7 @@ function nextPlan(){return st.nextPlan||st.plan||"1";}
 function nextSum(){return (st.nextPrice||st.price)+"&nbsp;₽";}
 function planRows(){var k=st.plan||"1";return row("Тариф",TERMS[k].name+" · "+st.price+"&nbsp;₽");}
 function planNote(){return st.nextPlan?'<p class="small" style="margin:12px 0 0">Со следующего списания тариф: <b>'+TERMS[st.nextPlan].name+', '+nextSum()+'</b> '+TERMS[st.nextPlan].every+'.</p>':'';}
-function planBtn(){return st.plans?'<button class="b ln" id="chg" style="margin-top:16px">Сменить тариф</button>':'';}
+function planBtn(){return st.plans?'<button class="b ln" id="chg" style="margin-top:16px">Посмотреть и сменить тариф</button>':'';}
 /* что показать про подписку: только по ответу сервера */
 function subBox(v){
  if(v.full)return '<span class="badge">Служебный доступ</span><p style="margin:14px 0 0">Все занятия открыты без оплаты, поэтому тарифы здесь не показываются. Чтобы увидеть кабинет покупателя или оформить подписку, нажмите «Выйти» внизу и войдите с другой почтой.</p>';
@@ -431,7 +508,7 @@ code:function(){return '<div class="narrow"><div class="box"><h1>Введите 
 cab:function(){var v=get();return '<div class="cab"><h1>Мой кабинет</h1><p class="who2">'+esc(v.email)+'</p>'+
  '<div class="box" id="sb">'+subBox(v)+'</div>'+
  (st&&st.ok&&st.full===true?'<div style="margin-top:14px"><a class="b ln" href="?blogger_admin=1">Промокоды и выплаты</a></div>':'')+
-  (onlineAllowed()?'<div style="margin-top:14px;background:#e3f2ec;border-radius:24px;padding:26px;box-shadow:0 10px 28px rgba(23,83,91,.14)"><span style="display:inline-block;background:#ffd23f;color:#7a3b00;font:800 12px Onest,sans-serif;border-radius:999px;padding:5px 12px;letter-spacing:.06em">НОВОЕ · БЕТА</span><h1 style="margin:12px 0 8px;font-size:28px;color:#193449">Онлайн-занятия с учеником</h1><p style="margin:0 0 10px;font-size:17px;line-height:1.5;color:#193449;max-width:640px"><b>Работайте со своими учениками онлайн — прямо из личного кабинета.</b></p><p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#3d5a56;max-width:640px">Сейчас функция для специалистов доступна в тестовом режиме по вашей обычной подписке — бесплатно.</p><p style="margin:0;font-size:15px;line-height:1.6;color:#3d5a56;max-width:640px">Как это работает: нажмите кнопку ниже, включите камеру и микрофон, затем отправьте ссылку ученику кнопкой в комнате.</p><p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#6b7f7a">Дальше планируется отдельная тарификация для специалистов.</p><button class="b" id="onlineCreate" style="background:#1b756e;color:#fff;border:0;font-size:16px;padding:14px 28px;margin-top:16px;white-space:nowrap">Создать занятие с учеником →</button><img src="/platform/img/online_demo.jpg" alt="Логопед и ученик за столом с планшетом: занятие «Что звучит?»" style="width:100%;height:auto;display:block;border-radius:18px;margin-top:22px;box-shadow:0 14px 30px rgba(20,53,61,.25)"></div>':onlineLocked())+
+  (onlineAllowed()?'<div data-online style="margin-top:14px;background:#e3f2ec;border-radius:24px;padding:26px;box-shadow:0 10px 28px rgba(23,83,91,.14)"><span style="display:inline-block;background:#ffd23f;color:#7a3b00;font:800 12px Onest,sans-serif;border-radius:999px;padding:5px 12px;letter-spacing:.06em">НОВОЕ · БЕТА</span><h1 style="margin:12px 0 8px;font-size:28px;color:#193449">Онлайн-занятия с учеником</h1><p style="margin:0 0 10px;font-size:17px;line-height:1.5;color:#193449;max-width:640px"><b>Работайте со своими учениками онлайн — прямо из личного кабинета.</b></p><p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#3d5a56;max-width:640px">Сейчас функция для специалистов доступна в тестовом режиме по вашей обычной подписке — бесплатно.</p><p style="margin:0;font-size:15px;line-height:1.6;color:#3d5a56;max-width:640px">Как это работает: нажмите кнопку ниже, включите камеру и микрофон, затем отправьте ссылку ученику кнопкой в комнате.</p><p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:#6b7f7a">Дальше планируется отдельная тарификация для специалистов.</p><button class="b" id="onlineCreate" style="background:#1b756e;color:#fff;border:0;font-size:16px;padding:14px 28px;margin-top:16px;white-space:nowrap">Создать занятие с учеником →</button><img src="/platform/img/online_demo.jpg" alt="Логопед и ученик за столом с планшетом: занятие «Что звучит?»" style="width:100%;height:auto;display:block;border-radius:18px;margin-top:22px;box-shadow:0 14px 30px rgba(20,53,61,.25)"></div>':onlineLocked())+
  '<div class="blogger-area" id="blogger-area"></div>'+
  '<section class="go2"><h2>Занятие на сегодня</h2><p>Три игры, подобранные для вашего ребёнка.</p><div class="go2b"><a class="b" href="../segodnya/">Открыть занятие</a><a class="b ln" href="../">Все занятия</a></div></section>'+
  '<p class="err" id="er"></p>'+
@@ -554,15 +631,88 @@ else show("email");
 })();
 </script>
 <script src="/platform/platform.js?v=day36"></script>
-<script src="/platform/news.js"></script>
 <script src="/platform/feedback.js"></script>
 <script src="/platform/newyear.js"></script>
 <script>
- (()=>{const m=document.getElementById("m");
- function link(){if(!m||!m.querySelector("#sb")||document.getElementById("diaryAccess"))return;
- const el=document.createElement("section");el.id="diaryAccess";
- el.innerHTML='<a class="diary-card" href="/start/#cab"><img src="/platform/img/nav/narrator_book.png" alt=""><span><b>Дневник ребёнка</b><small>После игры здесь появится отметка. При желании добавьте наблюдение.</small></span><span class="diary-open">Открыть <span aria-hidden="true">→</span></span></a><div class="diary-actions"><a href="/start/#family18">Добавить ребёнка</a><a href="/start/#teacher">Я логопед</a></div>';m.prepend(el)}
- new MutationObserver(link).observe(m,{childList:true,subtree:true});link()})()
- </script><script>(function(){var b=document.getElementById('hrBurger'),n=document.getElementById('hrNav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(){n.classList.remove('open');b.textContent='\u2630';b.setAttribute('aria-expanded','false');});}})();</script>
+(()=>{
+ const m=document.getElementById('m');
+ let pending,owner;
+ function session(){return JSON.parse(localStorage.getItem('igl_cab')||'null')}
+ async function profiles(box){
+  try{
+   const user=session();
+   if(!user?.token||!user.email)return;
+   if(owner!==user.token){
+    owner=user.token;
+    pending=import('/start/disk-diary.js?v=day34').then(lib=>lib.openDiskDiary(session));
+   }
+   const {data}=await pending;
+   if(!box.isConnected||session()?.token!==user.token||session()?.email!==user.email)return;
+   if(!data)return;
+   const pro=data.iglMode19==='teacher',items=pro?data.iglTeacher10||[]:(data.iglFamily7||[]).map(p=>p.at(-1));
+   const url='/start/?journal='+(pro?'pupil':'child');
+   const h=box.querySelector('h2'),add=box.querySelector('a'),swap=m.querySelector('.switch');
+   h.textContent=pro?'Мои ученики':'Дети';
+   if(pro){
+    add.textContent='＋ Добавить ученика';add.href='/start/?journal=new#cab';
+    swap.textContent='Мои ученики и смена режима';swap.href='/start/#teacher';
+    const tile=m.querySelector('.tile');
+    tile.querySelector('h2').textContent='Занятие с учеником';
+    tile.querySelector('p').textContent='Подберите игры по цели занятия';
+    const link=tile.querySelector('a');link.textContent='К ученикам →';link.href='/start/#teacher';
+    m.querySelector('[data-book] h2').textContent='Дневники учеников';
+   }
+   const list=document.createDocumentFragment();
+   for(const kid of items){
+    if(!kid?.id||!kid.name)continue;
+    const row=document.createElement('div');row.className='kid';
+    row.innerHTML='<span class="avatar"></span><div><b></b><small></small></div><a>Дневник →</a>';
+    row.querySelector('b').textContent=kid.name;
+    row.querySelector('.avatar').textContent=String(kid.name).slice(0,1);
+    row.querySelector('small').textContent=pro?'Ученик':kid.age||'';
+    row.querySelector('a').href=url+'&id='+encodeURIComponent(kid.id)+'#cab';
+    list.append(row)
+   }
+   if(list.childNodes.length){
+    m.querySelector('[data-book] a').href=list.querySelector('a').href;
+    box.append(list)
+   }
+  }catch{pending=null;owner=null}
+ }
+ function update(){
+  const c=m.querySelector('.cab'),sb=c?.querySelector('#sb');
+  if(!sb||c.classList.contains('hub'))return;
+  const online=c.querySelector('[data-online]'),blog=c.querySelector('#blogger-area'),acc=c.querySelector('.acc'),go=c.querySelector('.go2'),fam=c.querySelector('.fam');
+  if(!go||!fam||!acc||!blog)return;
+  c.classList.add('hub');
+  const top=document.createElement('div');top.className='heading';
+  c.prepend(top);top.append(c.querySelector('h1'),c.querySelector('.who2'));
+  go.outerHTML='<div class="tiles"><div class="tile"><span class="art"></span><h2>Занятие на сегодня</h2><p>Игры, подобранные для вашего ребёнка</p><a href="/games/segodnya/">Начать занятие →</a></div><div class="tile" data-book><span class="art book"></span><h2>Дневник ребёнка</h2><p>История занятий и ваши наблюдения</p><a href="/start/#cab">Открыть дневник →</a></div></div>';
+  const grid=c.querySelector('.tiles');top.after(grid);
+  grid.insertAdjacentHTML('afterend','<section class="people"><div class="flex spread"><h2>Дети</h2><a href="/start/#family18">＋ Добавить ребёнка</a></div><a class="switch" href="/start/#teacher">Режим логопеда →</a></section><div class="list"></div>');
+  const list=c.querySelector('.list');
+  const switcher=c.querySelector('.switch');switcher.style.cssText='display:block;margin-bottom:16px';
+  acc.prepend(switcher);
+  const all=document.createElement('a');all.href='/games/';all.textContent='Все занятия →';all.style.cssText='display:block;margin:12px 0';
+  acc.append(all);
+  function row(name,sub,path,body){
+   const d=document.createElement('details');
+   d.innerHTML='<summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg><b></b><small></small></summary>';
+   d.querySelector('b').textContent=name;d.querySelector('small').textContent=sub;d.append(body);list.append(d);return d
+  }
+  if(online)row('Онлайн-занятия','Провести занятие с учеником','M3 5H15V19H3ZM15 10L22 6V18L15 14',online);
+  const partner=row('Кабинет блогера','Промокоды и выплаты','M4 20V12M12 20V4M20 20V8',blog);
+  const toggle=()=>{partner.hidden=!blog.textContent.trim()};
+  toggle();new MutationObserver(toggle).observe(blog,{childList:true});
+  const sub=row('Подписка',sb.querySelector('.badge')?.textContent||'Тарифы и оплата','M2 5H22V19H2ZM2 10H22M6 15H10',sb);
+  sub.open=!sb.querySelector('#chg,#lunbind')||!!sb.querySelector('.warn,#resume,#again')||location.search.includes('s=return')||location.hash==='#subscription';
+  row('Настройки','Режим логопеда, письма и выход','M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7M4 21Q4 14 12 14T20 21',acc);
+  profiles(c.querySelector('.people'))
+ }
+ new MutationObserver(update).observe(m,{childList:true});update();
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ addEventListener('storage',e=>{if(!e.key||e.key==='igl_cab'&&owner&&session()?.token!==owner)location.reload()})
+})();
+</script><script>(function(){var b=document.getElementById('hrBurger'),n=document.getElementById('hrNav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'\u2715':'\u2630';});n.addEventListener('click',function(){n.classList.remove('open');b.textContent='\u2630';b.setAttribute('aria-expanded','false');});}})();</script>
 </body>
 </html>

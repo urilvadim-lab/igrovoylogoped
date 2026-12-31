@@ -466,6 +466,7 @@ function diary(p,i,period=7){
  const panel='<div class="tabs10">'+[7,14,30,120].map((n,j)=>'<button data-days="'+n+'" aria-pressed="'+(period===n)+'">'+['7 дней','14 дней','30 дней','120 дней'][j]+'</button>').join('')+'</div><div class="journal10"><div><h2>Как проходили занятия</h2><p>Игровых дней — '+uniq(log.map(v=>v.date)).length+' · Заданий — '+log.length+' · Наблюдений — '+obs.length+'</p><div class="calendar10" style="--cols:'+ (period<=14?7:15)+'">'+days.map(d=>{let count=log.filter(v=>v.date===d).length;return '<span title="'+d+' · Заданий — '+count+'" class="'+(count?'played':'')+'">'+d.slice(0,2)+'</span>'}).join('')+'</div><small>'+days[0]+' — '+days.at(-1)+' · Зелёным отмечены дни с играми.</small><h2>Что изменилось</h2>'+(change||'<p>Отметьте, как ребёнок справился с одной и той же игрой в разные дни. Здесь появится сравнение.</p>')+'</div>'+workshop({...s,log:all})+'</div>'
  const history=log.slice().reverse().map(v=>{let j=s.log.findIndex(x=>x.stamp===v.stamp&&x.task===v.task);return '<article class="entry10"><div><small>'+v.date+' · '+goalNames[v.goal]+'</small><h3>'+esc(v.title)+'</h3>'+v.t+(v.note?'<p>'+esc(v.note)+'</p>':'')+'</div>'+(!demo&&j>=0?'<button class="actionlink" onclick="note7('+i+','+j+')">'+(v.n===4?'Добавить наблюдение':'Изменить наблюдение')+'</button>':'')+'</article>'}).join('')
  page(demo?'Пример дневника · Вымышленные данные':'Дневник',esc(s.name)+' · '+s.age,panel+'<h2>История занятий</h2>'+(history||'<p>После первого игрового шага здесь появится запись.</p>')+(demo?'':p.slice().reverse().map(a=>'<details class="entry10"><summary>Опрос от '+a.date+' · '+a.age+'</summary>'+(a.trialDone?'<p>Игра вместе · '+a.trial.map((v,i)=>['Просьба','Повторение','Общение'][i]+' — '+v).join(' · ')+'</p>':'')+(F[a.band]||[]).map(q=>'<p>'+q.text.replaceAll('{name}',esc(a.name))+'<br><b>'+(label14(a,q)||'Пропущено')+'</b></p>').join('')+'</details>').join('')),demo?[go('Начать знакомство',home)]:[go('К занятиям на сегодня',()=>day(i)),btn('Повторить опрос',()=>{state={...start(),id:s.id,name:s.name};ready=true;enter('years')},'one'),skip(cab,'Кабинет')])
+ if(!demo) decorate46(log.map(v=>v.date).reverse(),false,s.id)
  A.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>diary(p,i,+b.dataset.days))
 }
 function profilePage(i){ready=false;stack=[];step='profile';kids=current();let p=kids[i];if(!p)return cab();state=p.at(-1);diary(p,i)}
@@ -496,6 +497,7 @@ function pupil18(id){
  return '<article class="compare10"><b>'+get(y.game).name+' · '+goalNames[y.goal]+'</b>'+x.date+' · '+x.result+' → '+y.date+' · '+y.result+'</article>'
  }).join('')
  page('Дневник ученика',esc(s.name)+' · '+goalNames[s.goal],'<div class="tile"><h2>Как прошло занятие?</h2><label>Игра<select id="pGame">'+ids.map(k=>'<option value="'+k+'">'+get(k).name+'</option>').join('')+'</select></label><label>Заметка<input id="pNote" maxlength="160" placeholder="Например, сам составил фразу"></label><div class="tabs10">'+['Самостоятельно','С подсказкой','Пока сложно'].map(t=>'<button data-mark18>'+t+'</button>').join('')+'</div><small id="pStatus">Выберите результат, чтобы сохранить наблюдение в вашем кабинете.</small></div><h2>Динамика</h2>'+(trends||'<p>Сравнение появится после повторной отметки по одной игре и цели в другой день.</p>')+rows,[go('Открыть занятие',()=>teacherPlan(s)),skip(teacher,window.diaryUser?'К ученикам':'К обзору платформы')])
+ decorate46(events.map(v=>v.date).reverse(),true,id)
  A.querySelectorAll('[data-mark18]').forEach(b=>b.onclick=()=>{
  const next=read('localStorage',key)||[]
  next.push({date:date(),goal:s.goal,game:+A.querySelector('#pGame').value,result:b.textContent,note:A.querySelector('#pNote').value})
@@ -625,7 +627,8 @@ html.push('<div class="tile">'+pic(g)+'<small>№ '+g.id+' · '+g.preview+'</sma
 document.querySelector('#count').textContent='Игр — '+html.length+(e?'':' · вариантов — '+matched);document.querySelector('#list').innerHTML=html.join('')}
 A.querySelectorAll('input,select').forEach(el=>el.oninput=refresh);refresh()}
 window.addEventListener('pageshow',e=>{if(e.persisted){kids=current();navbar();if(step==='day')today()}})
-if(location.hash==='#resume'&&window.diaryUser&&!draft())today();else if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/games/segodnya/');resume()}
+if(location.pathname.startsWith('/start/')&&location.hash==='#cab'&&window.diaryUser&&new URLSearchParams(location.search).has('journal'))openJournal46()
+else if(location.hash==='#resume'&&window.diaryUser&&!draft())today();else if(location.hash==='#resume'&&window.diaryUser&&draft()){history.replaceState(null,'','/games/segodnya/');resume()}
 else if(location.hash==='#family18'){state=start();ready=true;enter('years')}
 else if(location.hash==='#teacher'){if(!saveAfterLogin())teacher()}
 else if(location.hash==='#cab')hub19();else if(location.hash==='#today')today();else if(location.hash==='#map')book();else if(location.hash==='#role'){history.replaceState(null,'',location.pathname+location.search);kids=current();if(draft())resume();else if(read('localStorage','iglMode19')==='teacher'&&read('localStorage','iglTeacher10')?.length)teacher();else if(kids.length){let last=read('localStorage',storeKey+'Last'),id=last?index(last):-1;profilePage(id<0?kids.length-1:id)}else{state=start();ready=true;enter('role')}}else home()
@@ -671,4 +674,59 @@ window.refreshFamilyPage=()=>{
  if(step==='day')today()
  else if(step==='cab')cab()
  else if(step==='profile'){let i=index(state.id);if(i>=0)profilePage(i)}
+}
+function openJournal46(){
+ const q=new URLSearchParams(location.search),type=q.get('journal'),id=q.get('id')
+ if(type==='new')return teacherForm()
+ if(type==='pupil')return pupil18(id)
+ let i=current().findIndex(p=>p.at(-1)?.id===id)
+ return i<0?hub19():profilePage(i)
+}
+function decorate46(dates,pro,id){
+ const copy=A.querySelector('.copy'),head=copy?.querySelector('h1')
+ if(!head||!location.pathname.startsWith('/start/'))return
+ copy.classList.add('journal46')
+ const header=document.createElement('div')
+ header.className='cover46'
+ header.innerHTML='<a href="/games/kabinet/">← Мой кабинет</a><div></div>'
+ const choices=pro?(read('localStorage','iglTeacher10')||[]):current().map(p=>p.at(-1))
+ const sel=document.createElement('select')
+ sel.setAttribute('aria-label',pro?'Выбрать ученика':'Выбрать ребёнка')
+ for(const kid of choices)sel.add(new Option(kid.name,kid.id,false,kid.id===id))
+ sel.onchange=()=>{
+  const next=sel.value
+  history.replaceState(null,'','/start/?journal='+(pro?'pupil':'child')+'&id='+encodeURIComponent(next)+'#cab')
+  if(pro)pupil18(next)
+  else{const i=current().findIndex(p=>p.at(-1)?.id===next);if(i>=0)profilePage(i)}
+ }
+ if(choices.length>1)header.lastChild.append(sel)
+ head.before(header);header.append(head)
+ const entries=[...copy.querySelectorAll('article.entry10')]
+ const cal=document.createElement('div')
+ cal.className='week46'
+ const status=document.createElement('button')
+ status.type='button';status.className='all46';status.textContent='Все записи · '+dates.length
+ const reset=()=>{entries.forEach(x=>x.hidden=false);cal.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));status.textContent='Все записи · '+dates.length}
+ status.onclick=reset
+ for(let j=6;j>=0;j--){
+  const d=new Date();d.setDate(d.getDate()-j)
+  const key=date(d),b=document.createElement('button')
+  b.type='button';b.title=key;b.setAttribute('aria-label',key);b.disabled=!dates.includes(key)
+  b.innerHTML=d.toLocaleDateString('ru',{weekday:'short'})+'<b>'+d.getDate()+'</b>'
+  b.onclick=()=>{
+   const off=b.getAttribute('aria-pressed')==='true';reset();if(off)return
+   b.setAttribute('aria-pressed','true')
+   entries.forEach((x,i)=>x.hidden=dates[i]!==key)
+   status.textContent=key+' · Показать все записи'
+   if(entries.length)entries.find(x=>!x.hidden)?.scrollIntoView({block:'nearest'})
+  }
+  cal.append(b)
+ }
+ header.after(cal,status)
+ const summary=copy.querySelector('.journal10')
+ if(summary){
+  const fold=document.createElement('details')
+  fold.innerHTML='<summary>Динамика и рекомендации</summary>'
+  summary.before(fold);fold.append(summary)
+ }
 }
