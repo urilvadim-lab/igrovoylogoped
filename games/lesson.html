@@ -1489,7 +1489,55 @@ body.gxl .stage{min-width:0}
 
 <div class="work">
 
-  <div class="stage" id="stage"><div class="frame" id="frame"><div class="tilt" id="tilt"></div></div></div>
+  <div class="stage" id="stage"><div class="frame" id="frame"><div class="tilt" id="tilt"></div></div></div><style>
+#iglWait{position:absolute;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;overflow:hidden;border-radius:16px;background:#faf5eb;color:#194f52;font:600 16px system-ui}
+#iglWait span:before{content:"";display:inline-block;width:15px;height:15px;border:2px solid #c5ddd6;border-top-color:#19786d;border-radius:50%;vertical-align:-3px;margin-right:10px;animation:iglSpin .85s linear infinite}
+@keyframes iglSpin{to{transform:rotate(360deg)}}
+#iglWait iframe{position:absolute;border:0;pointer-events:none;opacity:0}
+#stage{position:relative}
+</style><script>
+(function(){
+const host=document.getElementById('stage'),frame=document.getElementById('frame');
+const id=parseInt(new URLSearchParams(location.search).get('l'))||1;
+const theme='cccaababbaaccccccccccaaaabbbbbbddcacbcbabcccbcaaccbcbacabbbbbbab'[id-1]||'a';
+const box=document.createElement('div');
+box.id='iglWait';box.setAttribute('role','status');box.innerHTML='<span>Загружаем занятие</span>';
+let done=false,observer;
+function show(){
+ if(done||box.isConnected)return;
+ host.append(box);
+}
+const small=setTimeout(show,Math.max(0,1000-performance.now()));
+const big=setTimeout(()=>{
+ if(done)return;
+ show();
+ const f=document.createElement('iframe');
+ f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.title='Подготовка занятия';
+ f.onload=()=>{if(!done&&f.contentDocument?.querySelector('.stage img'))f.style.opacity=1};
+ f.src='assets/wait/screen.html?'+theme;
+ box.append(f);
+ const size=()=>{const w=Math.min(box.clientWidth,box.clientHeight*16/9);f.style.width=w+'px';f.style.height=w*9/16+'px'};
+ size();observer=new ResizeObserver(size);observer.observe(box);
+},Math.max(0,3000-performance.now()));
+function finish(){
+ done=true;clearTimeout(small);clearTimeout(big);clearTimeout(limit);observer?.disconnect();box.remove()
+}
+const limit=setTimeout(finish,30000);
+window.addEventListener('igl:first-frame',()=>requestAnimationFrame(()=>{
+ const slide=frame.querySelector('.slide.active');
+ if(!slide)return finish();
+ const images=[...slide.querySelectorAll('img[src]')].filter(el=>el.getClientRects().length&&el.loading!=='lazy');
+ const backgrounds=new Set();
+ for(const el of [slide,...slide.querySelectorAll('[style*=background]')]){
+ const bg=getComputedStyle(el).backgroundImage;
+ for(const m of bg.matchAll(/url\("([^"]+)"\)/g))backgrounds.add(m[1])
+ }
+ for(const src of backgrounds){const img=new Image();img.src=src;images.push(img)}
+ Promise.allSettled(images.map(img=>img.decode())).then(finish)
+}),{once:true});
+window.addEventListener('pagehide',finish,{once:true})
+})();
+</script>
 
   <aside class="side" id="side"></aside>
 
@@ -5275,7 +5323,7 @@ if("ResizeObserver" in window) new ResizeObserver(fit).observe($("stage"));
 
 setFx(fxOn);
 
-slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym","pike","speech4"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick);
+slides[0].classList.add("active"); sub=orderOf(0)[0]; updateUI(); fit(); if(["syll","want","hear","chain","gx","ng","gym","pike","speech4"].includes(PICS[0].kind)) onEnter(); requestAnimationFrame(blowTick); requestAnimationFrame(voiceTick); window.dispatchEvent(new Event('igl:first-frame'));
 
 let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; localStorage.setItem("w3_"+LESSON,"1"); }catch(e){}
 
