@@ -1173,4 +1173,8 @@ section#free.rd-free{padding-top:32px!important}
  background:#43301F!important;color:#FFF7EA!important;box-shadow:none!important
 }
 body:has(#price:target) #hrHead #hrNav a[href="/#price"]{background:#43301F!important;color:#FFF7EA!important}
-body:not(:has(:target)) #hrHead .hr-logo[aria-current="page"]{box-shadow:0 2px #1E6B53}
+#hrHead .hr-logo > span{position:relative}
+body:not(:has(:target)) #hrHead .hr-logo[aria-current="page"] > span::after{
+ content:"";position:absolute;inset:auto 0 -.36em;height:2px;border-radius:999px;
+ background:linear-gradient(90deg,#7ec1a5,#1e765a 32%,#1e765a 68%,#7ec1a5);
+}
