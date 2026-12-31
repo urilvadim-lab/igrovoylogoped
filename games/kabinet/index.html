@@ -299,8 +299,8 @@ var ERR={closed:"Оформить подписку пока нельзя.",conse
 function get(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return mem;}}
 var mem={};
 function set(v){mem=v;try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
-function call(action,data){var v=get(),q={action:action,email:v.email,token:v.token},k;for(k in data||{})q[k]=data[k];
- return fetch(API,{method:"POST",body:JSON.stringify(q)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:"network"};});}
+function call(action,data,signal){var v=get(),q={action:action,email:v.email,token:v.token},k;for(k in data||{})q[k]=data[k];
+ return fetch(API,{method:"POST",signal:signal,body:JSON.stringify(q)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:"network"};});}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function $(id){return document.getElementById(id);}
 function on(id,ev,fn){var e=$(id);if(e)e.addEventListener(ev,fn);}
@@ -402,7 +402,16 @@ function draw(){if(BLOGGER_ADMIN_VIEW){loadBloggerAdmin();return;}if($("sb")||m.
 function watch(){clearTimeout(timer);if(!st||!(st.pending||st.lavaPending&&!st.access)||polls>=8)return;timer=setTimeout(function(){polls++;call("check").then(function(r){if(!r.ok)return;remember(r);draw();watch();});},4000);}
 function loadBlogger(){call("blogger").then(function(r){if(r.ok){bloggerData=r;bloggerError="";}else{bloggerData=null;bloggerError=r.error||"server";}renderBloggerPanel();});}
 function renderBloggerPanel(){var area=$("blogger-area");if(!area)return;if(bloggerError==="not_blogger"){area.innerHTML="";return;}if(!bloggerData&&!bloggerError){area.innerHTML="";return;}var html=views.blogger().replace('<div class="narrow"><div class="box">','<div class="box blogger-panel">').replace('<div class="stack"><button class="b ln" id="out">Выйти</button><a class="b" href="../">Перейти к играм</a></div>','');if(html.slice(-12)==='</div></div>')html=html.slice(0,-6);area.innerHTML=html;[].forEach.call(area.querySelectorAll('[data-copy-ref]'),function(b){b.addEventListener('click',function(){var x=this;try{navigator.clipboard.writeText(x.getAttribute('data-copy-ref')).then(function(){x.textContent='Ссылка скопирована';setTimeout(function(){x.textContent='Скопировать ссылку';},1800);});}catch(e){x.textContent='Скопируйте ссылку выше';}});});bindPayoutRequest(area);}
-function loadBloggerAdmin(){call("bloggeradmin").then(function(r){if(r.ok){bloggerAdminData=r;bloggerAdminError="";}else{bloggerAdminData=null;bloggerAdminError=r.error||"server";}show("bloggeradmin");});}
+function loadBloggerAdmin(){
+ bloggerAdminData=null;bloggerAdminError="";show("bloggeradmin");
+ var controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},30000);
+ call("bloggeradmin",{},controller.signal).then(function(r){
+  if(r.error==="auth"){set({email:get().email});st=null;show("email");return;}
+  if(r.ok)bloggerAdminData=r;else bloggerAdminError=r.error||"server";
+  show("bloggeradmin");
+ }).catch(function(){bloggerAdminData=null;bloggerAdminError="server";show("bloggeradmin");})
+ .finally(function(){clearTimeout(timeout);});
+}
 function load(){call(returned?"check":"me").then(function(r){if(r.ok){remember(r);if(BLOGGER_ADMIN_VIEW)loadBloggerAdmin();else{draw();loadBlogger();if(new URLSearchParams(location.search).get("diaryOffer")==="1"&&$("choosePayment")&&!r.access&&!r.full&&!r.pending){history.replaceState(null,"",location.pathname);show("paymentChoice")}if(r.pending||r.lavaPending&&!r.access){call("check").then(function(c){if(c.ok){remember(c);draw();loadBlogger();watch();}});}}}else if(r.error==="auth"){set({email:get().email});st=null;show("email");}else say(r.error);});}
 /* до входа: что даёт подписка и сколько стоит. Цены здесь записаны вручную (сервер без входа их не присылает);
    новогодний блок после 31.12 пропадает сам */
@@ -440,7 +449,7 @@ blogger:function(){
  return '<div class="narrow"><div class="box"><h1>Кабинет блогера</h1><p class="small">'+esc(bloggerData.email)+'</p><h2 style="margin-top:22px">Ваш промокод и ссылка</h2>'+codes+'<div class="blogger-stats"><div class="blogger-stat"><span>Покупок</span><b>'+Number(bloggerData.count||0)+'</b></div><div class="blogger-stat"><span>Сумма покупок</span><b>'+rub(bloggerData.salesTotal||0)+'</b></div><div class="blogger-stat"><span>К выплате</span><b>'+rub(bloggerData.pending||0)+'</b></div><div class="blogger-stat"><span>Уже выплачено</span><b>'+rub(bloggerData.paid||0)+'</b></div></div>'+payoutRequestBox(bloggerData)+'<h2>Покупки по Вашему коду</h2>'+sales+'<p class="small" style="margin-top:18px">Начисление появляется после подтверждения первой оплаты. Продления в расчёт не входят.</p><div class="stack"><button class="b ln" id="out">Выйти</button><a class="b" href="../">Перейти к играм</a></div></div></div>';
  },
 bloggeradmin:function(){
- if(bloggerAdminError){var msg=bloggerAdminError==="admin"?'Эта страница доступна только владельцу сайта.':'Не удалось загрузить список выплат. Попробуйте обновить страницу.';return '<div class="narrow"><div class="box"><h1>Промокоды и выплаты</h1><p>'+msg+'</p><div class="stack"><button class="b ln" id="out">Выйти</button></div></div></div>';}
+ if(bloggerAdminError){var msg=bloggerAdminError==="admin"?'Эта страница доступна только владельцу сайта.':'Не удалось загрузить список выплат. Попробуйте ещё раз.';return '<div class="narrow"><div class="box"><h1>Промокоды и выплаты</h1><p>'+msg+'</p><div class="stack">'+(bloggerAdminError==="admin"?'':'<button class="b" id="retryAdmin">Повторить загрузку</button>')+'<button class="b ln" id="out">Выйти</button></div></div></div>';}
  if(!bloggerAdminData)return '<div class="narrow"><div class="box"><h1>Промокоды и выплаты</h1><p>Загружаем данные…</p></div></div>';
  var codes=(bloggerAdminData.codes||[]).map(function(c){return '<div class="blogger-code"><code>'+esc(c.code)+'</code> <span class="small">'+esc(c.email)+' · '+(c.active?'Включён':'Отключён')+'</span><div class="stack"><button class="b ln" type="button" data-edit-code="'+esc(c.code)+'" data-email="'+esc(c.email)+'" data-active="'+(c.active?'true':'false')+'">Изменить</button><button class="b ln" type="button" data-toggle-code="'+esc(c.code)+'" data-email="'+esc(c.email)+'" data-active="'+(c.active?'true':'false')+'">'+(c.active?'Отключить':'Включить')+'</button></div></div>';}).join('')||'<p class="small">Кодов пока нет.</p>';
  var cards=(bloggerAdminData.bloggers||[]).map(function(x){var codes=(x.codes||[]).map(esc).join(', ');return '<div class="blogger-sale"><h2>'+esc(x.email)+'</h2><p class="small">Коды: '+codes+'</p><div class="blogger-stats"><div class="blogger-stat"><span>Покупок</span><b>'+Number(x.count||0)+'</b></div><div class="blogger-stat"><span>Сумма продаж</span><b>'+rub(x.salesTotal||0)+'</b></div><div class="blogger-stat"><span>Доступно к выплате</span><b>'+rub(x.pending||0)+'</b></div><div class="blogger-stat"><span>Уже выплачено</span><b>'+rub(x.paid||0)+'</b></div></div></div>';}).join('')||'<p>Промокоды ещё не добавлены.</p>';
@@ -468,7 +477,7 @@ var promoVersion=0;
 function show(n){
  ++promoVersion;
 
- m.innerHTML=views[n]();if(n==="cab")renderBloggerPanel();window.scrollTo(0,0);
+ m.innerHTML=views[n]();if(n==="bloggeradmin")on("retryAdmin","click",loadBloggerAdmin);if(n==="cab")renderBloggerPanel();window.scrollTo(0,0);
  if(n==="ruAsk"&&promoCode&&!promoApplied&&promoAuto){promoAuto=false;var version=++promoVersion;$("applyPromo").disabled=true;call("promo",{code:promoCode}).then(function(r){if(version!==promoVersion)return;if(r.ok){promoCode=r.code;promoApplied=true;promoMessage="Скидка 10% применена к первой оплате.";try{localStorage.setItem("igl_blogger_ref",JSON.stringify({code:promoCode,at:Date.now()}));}catch(e){}}else{promoMessage=r.error==="promo_used"?"Промокод действует только на первую покупку.":r.error==="promo_self"?"Нельзя применить собственный промокод.":"Промокод не найден или отключён. Проверьте написание.";}show("ruAsk");});}
  on("promoInput","input",function(){
    ++promoVersion;$("applyPromo").disabled=false;
@@ -540,7 +549,7 @@ function show(n){
  on("yes","click",function(){var b=this;b.disabled=true;call("remove").then(function(r){if(r.ok){set({});show("email");}else{b.disabled=false;say(r.error);}});});
 }
 goal("cab_open");
-if(get().token){if(BLOGGER_ADMIN_VIEW){show("bloggeradmin");load();}else{show("cab");load();}}
+if(get().token){if(BLOGGER_ADMIN_VIEW){loadBloggerAdmin();}else{show("cab");load();}}
 else show("email");
 })();
 </script>
