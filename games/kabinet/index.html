@@ -437,9 +437,9 @@ function cut(k,sale){return introCut(k,sale)||saleCut(k,sale);}
 function payNow(k,sale){var base=cut(k,sale)||prices()[k];return sale&&promoApplied?Math.round(Number(base)*90)/100:base;}
 function payThen(k,sale){var c=saleCut(k,sale);return !introCut(k,sale)&&c&&st.sale.then==="same"?c:prices()[k];}
 function rub(v){var n=Number(v),s=n%1?n.toFixed(2).replace(".",","):String(n);return s+"&nbsp;₽";}
-function saleBar(){var s=st&&st.sale;if(!s)return '';return '<div class="salebar"><b>'+esc(s.title)+'</b>по '+day(s.until)+' включительно. '+(s.then==="same"?'Цена со скидкой сохранится при продлениях, пока подписка не отключена и тариф не изменён.':'Скидка на первую оплату, дальше обычная цена.')+'</div>';}
+function saleBar(){var s=st&&st.sale;if(!s)return '';if(!s.until)return '<div class="salebar"><b>Скидка на первую оплату</b>Далее подписка продлевается по обычной цене.</div>';return '<div class="salebar"><b>'+esc(s.title)+'</b>по '+day(s.until)+' включительно. '+(s.then==="same"?'Цена со скидкой сохранится при продлениях, пока подписка не отключена и тариф не изменён.':'Скидка на первую оплату, дальше обычная цена.')+'</div>';}
 function plansBox(title,sel,mine,sale){var p=prices(),many=Object.keys(p).length>1;return '<fieldset class="plans"><legend>'+title+'</legend>'+ORDER.filter(function(k){return p[k];}).map(function(k){var n=TERMS[k].months,now=payNow(k,sale),save=p["1"]*n-now,per=now/n,top=many&&k==="3",note=[];
- if(n>1&&save>0)note.push((per%1?"примерно ":"")+Math.floor(per)+'&nbsp;₽ в месяц, <i>выгода '+save+'&nbsp;₽</i>');
+ if(n>1&&save>0)note.push((per%1?'примерно ':'')+Math.round(per)+'&nbsp;₽ в месяц');
  if(introCut(k,sale))note.push('первый месяц для новых подписчиков');
  if(cut(k,sale)&&payThen(k,sale)!==now)note.push('дальше '+rub(payThen(k,sale))+' '+TERMS[k].every);
  return '<label class="pl'+(top?" top":"")+(k===sel?" on":"")+'">'+(top?'<u class="tag">★ Советуем</u><u class="shine"></u>':'')+'<input type="radio" name="pl" value="'+k+'"'+(k===sel?" checked":"")+'><b>'+TERMS[k].name+(k===mine?" · сейчас":"")+'</b><em>'+(cut(k,sale)?'<s>'+rub(p[k])+'</s>':'')+rub(now)+'</em>'+(note.length?'<span>'+note.join('<br>')+'</span>':'')+'</label>';}).join("")+'</fieldset>';}
