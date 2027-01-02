@@ -50,3 +50,22 @@
 .kto-root .acts button{pointer-events:auto}
 .kto-root .acts .ng-btn{font-size:2.5cqw;padding:1.5cqh 3.2cqw}
 .kto-root .acts .ng-btn.soft{font-size:2cqw;padding:1.2cqh 2.4cqw}
+
+.kto-root [data-kind=round] .say,.kto-root [data-kind=chapter] .say{left:50%!important;max-width:51cqw;text-align:center;box-sizing:border-box;font-size:2.65cqw;padding-inline:1.55cqw}
+.kto-root .sidebtn.ng-btn.pulse{animation-name:kto-sidepulse}
+@keyframes kto-sidepulse{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-50%) scale(1.055)}}
+.kto-root [data-chapter=meadow][data-kind=round] .sidebtn.left{left:23%;top:20%}
+.kto-root [data-chapter=meadow][data-kind=round] .sidebtn.right{top:16%}
+.slide:not(.active) .kto-root .diver-air i{animation-play-state:paused}
+.kto-root [data-r=accBox]{position:absolute;inset:0;z-index:4;pointer-events:none}
+.kto-root [data-r=accBox] img{filter:drop-shadow(0 .3cqh .28cqh #3d251522)}
+.kto-root .grounded:before{content:"";position:absolute;bottom:-.55cqh;left:5%;width:90%;height:1.55cqh;background:radial-gradient(ellipse,#57280745,transparent 71%)}
+.kto-root [data-chapter]:not([data-chapter=meadow])>.fx{display:none}
+.kto-root [data-chapter] [hidden]{display:none!important}
+.kto-root [data-chapter=home] .sidebtn,.kto-root [data-chapter=garden] .sidebtn,.kto-root [data-chapter=ocean] .sidebtn{top:16%}
+.kto-root [data-chapter] .halo{border:none;box-shadow:none;background:radial-gradient(ellipse,#ffeeb4aa,transparent 72%)}
+.kto-root [data-chapter=ocean] .halo{background:radial-gradient(ellipse,#adfff98c,transparent 72%)}
+.kto-root .diver-air{position:absolute;left:76%;top:6%;pointer-events:none}
+.kto-root .diver-air i{position:absolute;bottom:0;aspect-ratio:1;border-radius:50%;border:.11cqw solid #dfffffc9;box-shadow:inset -.17cqw -.15cqw .22cqw #55dbea88,0 .07cqw .18cqw #27889d80;background:radial-gradient(circle at 30% 26%,white 0 9%,#baffff88 15%,#9eeafa22 48%,#b3fbff99);opacity:0;animation:kto-air 4.2s ease-out infinite}
+@keyframes kto-air{0%{opacity:0;transform:translate(0,0) scale(.38)}9%{opacity:1}28%{transform:translate(1.7cqw,-10cqh) scale(.88)}48%{transform:translate(.4cqw,-19cqh)}70%{opacity:.9}88%,100%{opacity:0;transform:translate(var(--drift),-39cqh) scale(1.23)}}
+@media(prefers-reduced-motion:reduce){.kto-root .diver-air{display:none}}

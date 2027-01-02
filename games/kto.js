@@ -122,6 +122,16 @@ window.lessonWarmups.set(group,()=>{
     wrap.style.left=st.diving?"86%":"88%";
     wrap.style.width=st.diving?"18.2%":"23.7%";
     img.src=st.diving?DIVE_C:BEAR_C;
+    if(st.diving){
+      const stream=document.createElement("div");
+      stream.className="diver-air";stream.setAttribute("aria-hidden","true");
+      for(const [size,delay,drift] of [[1.1,0,2],[1.65,0.42,3.8],[.72,.8,1.3],[1.25,1.85,4.6],[.85,2.1,2.7],[1.45,3.1,3.4]]){
+        const bubble=document.createElement("i");
+        bubble.style.cssText="width:"+size+"cqw;--drift:"+drift+"cqw;animation-delay:"+(delay-4.2)+"s";
+        stream.append(bubble);
+      }
+      wrap.append(stream);
+    }
     if(st.diving && !st.diverVoice){st.diverVoice=new Image();st.diverVoice.src=DIVE_O;}
   }
   function mouthFlap(st, who){
@@ -271,11 +281,12 @@ window.lessonWarmups.set(group,()=>{
     } else if (r.move==="glide") {
       jump = Math.abs(Math.sin(raw*Math.PI*6))*0.18; rot = Math.sin(raw*Math.PI*6)*3;
     } else if (r.move==="rollsmall") {
-      rot = -p*70; jump = Math.abs(Math.sin(raw*Math.PI*5))*0.12;
+      rot = -Math.sin(p*Math.PI)*45; jump = Math.abs(Math.sin(raw*Math.PI*5))*0.12;
     }
     if (raw >= 1 && settleAge != null && settleAge < 0.35) {
       const lt = settleAge/0.35; sy = 1 - 0.11*Math.sin(lt*Math.PI); sx = 1 + 0.09*Math.sin(lt*Math.PI);
     }
+    if(raw>=1 && settleAge!=null && settleAge>=.35){sx=sy=1;rot=0;}
     const jumpH = (r.move==="fly" ? 7.5 : r.move==="hopbig" ? 8.5 : r.move==="hop" ? 5.5 : 1)*jump*(1 - p*0.25);
     wrap.style.left = cx+"%"; wrap.style.top = (cy - jumpH)+"%"; wrap.style.width = w+"%";
     img.src = r.img;
@@ -286,7 +297,9 @@ window.lessonWarmups.set(group,()=>{
   }
   function spawnAcc(st, r, hx, hy, hw, pond){
     const d = document.createElement("div"); d.className = "spr";
-    d.style.left = hx+"%"; d.style.top = hy+"%"; d.style.width = hw+"%"; d.style.zIndex = pond ? 5 : 4;
+    d.style.left = hx+"%"; d.style.top = hy+"%"; d.style.width = hw+"%"; d.style.zIndex = Math.round(hy*10);
+    d.dataset.item=r.key||r.name;
+    if(!["fish2","turtle","octopus","butterfly","bee"].includes(r.key))d.classList.add("grounded");
     const im = document.createElement("img"); im.src = r.img; im.alt = r.name || "";
     d.appendChild(im);
     R(st,"accBox").appendChild(d);
@@ -548,11 +561,15 @@ window.lessonWarmups.set(group,()=>{
         await wait(500);
         if (st.runId !== tk) return;
         setBtn(st,"btnWho",{}); setBtn(st,"btnWhat",{});
+        btnWho.hidden=btnWhat.hidden=true;
         const dur = r.move==="hopbig" ? 3800 : r.move==="hop" ? 3600 : 3400;
         await animate(st, tk, dur, (k) => drawObjMove(st, r, k, null));
         if (st.runId !== tk) return;
         await animate(st, tk, 350, (k) => drawObjMove(st, r, 1, k*0.9));
         if (st.runId !== tk) return;
+        spawnAcc(st,r,r.hx,r.hy,r.hw,!!r.pond);
+        R(st,"objWrap").style.display="none";
+        R(st,"objShadow").style.display="none";
         if (r.sfx) snd(st, r.sfx, .45);
         setSay(st, "");
         updateSide(st, sideAfterHTML(r));
@@ -560,19 +577,17 @@ window.lessonWarmups.set(group,()=>{
           const w = R(st,"catHostWrap"); if (w) w.style.top = (97 - Math.abs(Math.sin(age*7))*2.2*(1-Math.min(1,age))) + "%";
         }).then(() => { const w = R(st,"catHostWrap"); if (w) w.style.top = "97%"; }) : bearJoyBounce(st, tk, 1400);
         await joyP;
-        if (r.voice) {
-          R(st,"boyWrap").style.display = "block";
-          R(st,"boyShadow").style.display = "block";
-          bearCalm(st);
-          await talk(st, tk, "boy", r.modelText || "", "", 1800);
+        if (st.runId !== tk) return;
+        bearCalm(st);
+        if (r.modelText) {
+          st._speaker = host;
+          setSay(st, r.modelText);
+          await wait(1800);
           if (st.runId !== tk) return;
-          R(st,"boyWrap").style.display = "none";
-          R(st,"boyShadow").style.display = "none";
           setSay(st, "");
         }
-        if (st.runId !== tk) return;
         st.phase = "done";
-        acts(st, [[p.roundPos < 9 ? "Дальше ›" : "Завершить ✓", "green", () => next(), "next"]]);
+        acts(st, [[p.number < p.total ? "Дальше ›" : "Завершить ✓", "green", () => next(), "next"]]);
         st.actBtns.next.dataset.ok = "1";
       } else {
         const wrong = which === "who" ? btnWho : btnWhat;
@@ -608,8 +623,13 @@ window.lessonWarmups.set(group,()=>{
     st.root.className = "ng kto-root";
     const scene = document.createElement("div");
     scene.style.cssText = "position:absolute;inset:0";
+    scene.dataset.kind=st.picture.ktoKind;
+    scene.dataset.chapter = st.picture.chapter?.id || "meadow";
     scene.innerHTML = sceneHTML(st.picture.chapter ? st.picture.chapter.bg : SET.background);
     st.root.appendChild(scene);
+    if (st.picture.ktoKind !== "demo") {
+      for(const role of ["boyWrap","boyShadow","boyHalo"]) R(st,role).hidden=true;
+    }
     st.phase = "";
     st.sideHTML = null;
     if (st.picture.ktoKind === "demo") runDemo(st, tk);
