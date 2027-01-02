@@ -58,7 +58,7 @@ window.lessonWarmups.set(group,()=>{
       info:{skill:SET.aim, say:"Мишка спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «кто/что + название + живой/не живой».","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
   });
   CHAPTERS.forEach(ch => {
-    pics.push({ktoKind:"chapter", title:ch.name, level:ch.name, pos:ch.name, chapter:ch, number:0, total:0,
+    pics.push({ktoKind:"chapter", thumb:"assets/kto2/thumb_"+ch.id+".webp", title:ch.name, level:ch.name, pos:ch.name, chapter:ch, number:0, total:0,
       info:{skill:SET.aim, say:"Новая глава: ведёт "+(ch.host==="cat"?"котёнок":"Мишка")+".", q:["Послушайте вводную реплику ведущего.","Дальше — раунды этой главы."]}});
     const ord = shuffleIdx(ch.rounds.length);
     ord.forEach((ri, posIdx) => {
