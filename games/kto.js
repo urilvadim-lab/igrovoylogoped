@@ -17,6 +17,7 @@
     bigwin:"audio/ui/bigwin.mp3", cat:"audio/cat.mp3", dog:"audio/dog.mp3", duck:"audio/duck.mp3", horse:"audio/horse.mp3"};
   const BOY_C = "assets/adjkids/adj_misha.webp", BOY_O = "assets/adjkids/adj_misha_open.webp";
   const BEAR_C = "assets/lib/bear_calm.webp", BEAR_O = "assets/lib/bear_open.webp", BEAR_J = "assets/lib/bear_joy.webp";
+  const CAT_C = "assets/kto2/cat_calm.webp", CAT_O = "assets/kto2/cat_open.webp";
   const CAT_IMG = SET.demoCat.img, BALL_IMG = SET.demoBall.img;
   const BEAR_POS = {x:88, y:97}, BOY_POS = {x:8, y:98};
   const CAT0 = {x:50, y:88, w:13.5}, CAT1 = {x:72, y:56.5, w:5.4};
@@ -43,17 +44,31 @@ window.lessonWarmups.set(group,()=>{
   engine.groups.push({name:SET.name});
   engine.titles.push(SET.title);
   engine.aims.push(SET.aim);
-  engine.plans.push([["Пример","Кошка уходит на луг, мяч — на полку"],["10 раундов","5 живых и 5 неживых в случайном порядке"]]);
-  const TOTAL = 1 + SET.rounds.length;
+  engine.plans.push([["Пример","Кошка уходит на луг, мяч — на полку"],["Луг и полка","10 раундов в случайном порядке"],["Дома с котёнком","Семья и рыбка — живые, вещи по местам"],["Океан с Мишкой","Подводные жители плывут домой, снаряжение — в сундук"],["Сад с котёнком","Насекомые и цветы живые, инструменты — на столе"]]);
   const ASK_HTML = "Это <span class='pr'>кто</span> или <span class='pr'>что</span>?";
   const pics = [];
-  pics.push({ktoKind:"demo", title:"Пример", level:"Пример", pos:"Пример", number:1, total:TOTAL,
+  const CHAPTERS = SET.chapters && SET.chapters.length ? SET.chapters : [];
+  const shuffleIdx = n => { const a = Array.from({length:n}, (_,i)=>i); for (let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; };
+  const chapterOf = p => p.chapter || null;
+  pics.push({ktoKind:"demo", title:"Пример", level:"Пример", pos:"Пример", number:1, total:0,
     info:{skill:SET.aim, say:"Сначала Миша с Мишкой показывают всю игру на двух картинках.", q:["Мишка спрашивает: «Это кто или что?»","Миша отвечает целой фразой, Мишка хвалит и нажимает кнопку стороны.","Кошка уходит на луг, мяч — на полку. Дальше играет ребёнок сам."]}});
   playOrder.forEach((ri, posIdx) => {
     const r = SET.rounds[ri];
-    pics.push({ktoKind:"round", title:r.name, level:"Раунд "+(posIdx+1), pos:"Раунд "+(posIdx+1)+" · "+r.name, round:r, roundIdx:ri, roundPos:posIdx, number:posIdx+2, total:TOTAL,
+    pics.push({ktoKind:"round", title:r.name, level:"Раунд "+(posIdx+1), pos:"Раунд "+(posIdx+1)+" · "+r.name, round:r, roundIdx:ri, roundPos:posIdx, chapterOrder:playOrder, chapterRounds:SET.rounds, chapter:null, number:0, total:0,
       info:{skill:SET.aim, say:"Мишка спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «кто/что + название + живой/не живой».","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
   });
+  CHAPTERS.forEach(ch => {
+    pics.push({ktoKind:"chapter", title:ch.name, level:ch.name, pos:ch.name, chapter:ch, number:0, total:0,
+      info:{skill:SET.aim, say:"Новая глава: ведёт "+(ch.host==="cat"?"котёнок":"Мишка")+".", q:["Послушайте вводную реплику ведущего.","Дальше — раунды этой главы."]}});
+    const ord = shuffleIdx(ch.rounds.length);
+    ord.forEach((ri, posIdx) => {
+      const r = ch.rounds[ri];
+      pics.push({ktoKind:"round", title:r.name, level:ch.name+" · "+(posIdx+1), pos:ch.name+" · "+(posIdx+1)+"/"+ch.rounds.length+" · "+r.name, round:r, roundIdx:ri, roundPos:posIdx, chapterOrder:ord, chapterRounds:ch.rounds, chapter:ch, number:0, total:0,
+        info:{skill:SET.aim, say:"Ведущий спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «кто/что + название + живой/не живой».","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
+    });
+  });
+  const TOTAL = pics.length;
+  pics.forEach((p, i) => { p.number = i + 1; p.total = TOTAL; });
   pics.forEach(p => engine.pics.push(Object.assign({kind:"ng", t:tag, g:group, wide:true, alpha:true, thumb:SET.background, steps:[{}]}, p)));
 
   const active = () => states.get(PICS[cur]);
@@ -67,6 +82,23 @@ window.lessonWarmups.set(group,()=>{
     st.players.forEach(a => { try{ a.pause(); }catch(e){} }); st.players.clear();
   }
   const stop = () => { states.forEach(stopState); };
+
+  /* Автозвук без жеста браузер запрещает: демо стартует при загрузке страницы,
+     и первые фразы (вопрос Мишки, ответ Миши) играли молча. Ждём первого касания
+     взрослого (или 6 секунд — тогда дальше как раньше, без звука до касания). */
+  let audioGestured = false;
+  addEventListener("pointerdown", () => { audioGestured = true; }, { passive: true });
+  async function waitGesture(st, tk, ms) {
+    if (audioGestured) return;
+    setSay(st, "Нажмите на экран — пример будет со звуком");
+    await new Promise(res => {
+      const t0 = setTimeout(() => { cleanup(); res(); }, ms || 6000);
+      const on = () => { cleanup(); res(); };
+      function cleanup(){ clearTimeout(t0); removeEventListener("pointerdown", on); }
+      addEventListener("pointerdown", on, { once: true });
+    });
+    if (st.runId === tk) setSay(st, "");
+  }
 
   /* ---------- звук речи с ожиданием конца ---------- */
   function playAudioWait(st, file, minDur){
@@ -83,19 +115,30 @@ window.lessonWarmups.set(group,()=>{
       } catch(e){ setTimeout(finish, minDur); }
     });
   }
+  const DIVE_C="assets/kto2/diver_calm.webp", DIVE_O="assets/kto2/diver_open.webp";
+  function setDiver(st,ch){
+    const wrap=R(st,"bearWrap"),img=R(st,"bearImg");
+    st.diving=ch?.id==="ocean";
+    wrap.style.left=st.diving?"86%":"88%";
+    wrap.style.width=st.diving?"18.2%":"23.7%";
+    img.src=st.diving?DIVE_C:BEAR_C;
+    if(st.diving && !st.diverVoice){st.diverVoice=new Image();st.diverVoice.src=DIVE_O;}
+  }
   function mouthFlap(st, who){
-    const img = R(st, who==="boy" ? "boyImg" : "bearImg");
-    const openSrc = who==="boy" ? BOY_O : BEAR_O, closedSrc = who==="boy" ? BOY_C : BEAR_C;
+    const img = R(st, who==="boy" ? "boyImg" : who==="cat" ? "catHostImg" : "bearImg");
+    const openSrc = who==="boy" ? BOY_O : who==="cat" ? CAT_O : st.diving ? DIVE_O : BEAR_O, closedSrc = who==="boy" ? BOY_C : who==="cat" ? CAT_C : st.diving ? DIVE_C : BEAR_C;
     if(st.mouthIv) clearInterval(st.mouthIv);
     img.src = openSrc;
     st.mouthIv = setInterval(() => { img.src = (img.src.indexOf(openSrc.split("/").pop()) >= 0) ? closedSrc : openSrc; }, 175);
   }
   function mouthStop(st, who){
     if(st.mouthIv){ clearInterval(st.mouthIv); st.mouthIv = null; }
-    R(st, who==="boy" ? "boyImg" : "bearImg").src = who==="boy" ? BOY_C : BEAR_C;
+    R(st, who==="boy" ? "boyImg" : who==="cat" ? "catHostImg" : "bearImg").src = who==="boy" ? BOY_C : who==="cat" ? CAT_C : st.diving ? DIVE_C : BEAR_C;
   }
   function setSay(st, html){
     const say = R(st,"say");
+    /* Пузырь следует за говорящим: мальчик слева, остальные справа (у котёнка реплика больше не висит по центру). */
+    try { say.style.left = st._speaker === "boy" ? "20%" : "64%"; } catch(e){}
     say.style.visibility = html ? "visible" : "hidden";
     if(!html) return;
     say.innerHTML = html;
@@ -103,8 +146,12 @@ window.lessonWarmups.set(group,()=>{
     say.style.opacity = "1";
   }
   async function talk(st, tk, who, html, file, minDur){
+    st._speaker = who;
     setSay(st, html);
-    setSpeakers(st, who==="boy", who==="bear");
+    setSpeakers(st, who==="boy", who==="bear", who==="cat");
+    /* Без файла — реплика только текстом (пузырь), без звука и без хлопанья рта:
+       клоны голосов убраны, звучат только оригинальные голоса сайта (Мишка). */
+    if (!file) { await new Promise(res => setTimeout(res, minDur || 1500)); if (st.runId !== tk) return; setSpeakers(st, false, false, false); return; }
     if (!isMuted()) mouthFlap(st, who);
     await playAudioWait(st, "audio/kto/"+file, minDur);
     if (st.runId !== tk) return;
@@ -112,9 +159,10 @@ window.lessonWarmups.set(group,()=>{
     if (who==="boy") R(st,"boyWrap").style.transform = "translate(-50%,-100%)";
     setSpeakers(st, false, false);
   }
-  function setSpeakers(st, boyOn, bearOn){
+  function setSpeakers(st, boyOn, bearOn, catOn){
     R(st,"boyHalo").style.opacity = boyOn ? "1" : "0";
     R(st,"bearHalo").style.opacity = bearOn ? "1" : "0";
+    const ch = R(st,"catHalo"); if (ch) ch.style.opacity = catOn ? "1" : "0";
   }
   function setBtn(st, name, opts){
     const el = R(st,name); if(!el) return;
@@ -154,19 +202,19 @@ window.lessonWarmups.set(group,()=>{
   }
   function bearJoyBounce(st, tk, durMs){
     const wrap = R(st,"bearWrap"), img = R(st,"bearImg");
-    img.src = BEAR_J;
+    img.src = st.diving ? DIVE_O : BEAR_J;
     return animate(st, tk, durMs, (k, age) => {
       const bounce = Math.abs(Math.sin(age*7))*3.5*(1 - Math.min(1, age/1.4));
       const sq = 1 - 0.06*Math.sin(age*14)*(1 - Math.min(1, age/1.4));
       wrap.style.top = (BEAR_POS.y - bounce) + "%";
-      img.style.transform = "scale(1,"+sq+")";
+      img.style.transform = st.diving ? "" : "scale(1,"+sq+")";
     }).then(() => {
       if (st.runId === tk) { wrap.style.top = BEAR_POS.y + "%"; img.style.transform = ""; }
     });
   }
   function bearCalm(st){
     const wrap = R(st,"bearWrap"), img = R(st,"bearImg");
-    wrap.style.top = BEAR_POS.y + "%"; img.style.transform = ""; img.src = BEAR_C;
+    wrap.style.top = BEAR_POS.y + "%"; img.style.transform = ""; img.src = st.diving ? DIVE_C : BEAR_C;
   }
 
   /* ---------- отрисовки объектов (координаты пилота, % кадра) ---------- */
@@ -253,6 +301,7 @@ window.lessonWarmups.set(group,()=>{
     if (st.sideHTML) return st.sideHTML;
     const p = st.picture;
     if (p.ktoKind === "demo") return sideDemoHTML("show");
+    if (p.ktoKind === "chapter" || !p.round) return '<h3>Новая глава</h3><p class="kskill">' + SET.aim + '</p><p class="kask">Послушайте вводную реплику ведущего и нажмите «Дальше».</p>';
     return sideWaitHTML(p.round);
   }
   function updateSide(st, html){
@@ -268,12 +317,13 @@ window.lessonWarmups.set(group,()=>{
     return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">Что это? Какой он?</p><div class="kq"><b>1</b><span>Что это? — Это мяч.</span></div><div class="kq"><b>2</b><span>Какой он? — Круглый, резиновый, полосатый.</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
   }
   function sideWaitHTML(r){
-    const ans = r.kind === "who" ? r.extraAns : SET.whatAns[r.name];
+    if (!r) return "";
+    const ans = r.extraAns || (r.kind === "who" ? r.extraAns : (SET.whatAns[r.name] || ("Это "+r.name+". Неживое.")));
     return '<h3>Отрабатываем</h3><p class="kskill">Ребёнок отвечает сам — категорию не подсказываем. Всего 10 раундов, порядок каждый раз разный.</p><p class="kask">Спросите нейтрально: «Это кто или что?»</p><div class="kq"><b>1</b><span>Подождите, пусть ребёнок сам скажет «кто/что + название».</span></div><div class="kq"><b>2</b><span>Если трудно — дайте образец сами: «'+ans+'»</span></div><div class="ktip"><b>Что говорить</b>Правильно назвал — нажмите кнопку его стороны прямо на кадре (слева «Это что!», справа «Это кто!»). Ошибся — не поправляйте резко, похвалите за попытку («⭐ Молодец!») и дайте образец ещё раз.</div>';
   }
   function sideAfterHTML(r){
     const ask = r.kind === "who" ? r.extraAsk : "Что это? Какой он?";
-    const ans = r.kind === "who" ? r.extraAns : (SET.whatAns[r.name] || ("Это "+r.name+"."));
+    const ans = r.extraAns || (SET.whatAns[r.name] || ("Это "+r.name+"."));
     return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">'+ask+'</p><div class="kq"><b>1</b><span>'+ans+'</span></div><div class="kq"><b>2</b><span>'+(r.kind==="who" ? "Кто это? Что он делает?" : "Что это? Какой он?")+'</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
   }
 
@@ -289,13 +339,13 @@ window.lessonWarmups.set(group,()=>{
     });
   }
 
-  function sceneHTML(){
+  function sceneHTML(bg){
     return ''+
-    '<img class="bg" src="'+SET.background+'" alt="">'+
+    '<img class="bg" src="'+(bg||SET.background)+'" alt="">'+
     '<div class="fx cloud" style="left:6%;top:5.5%"></div>'+
     '<div class="fx cloud c2" style="left:47%;top:12%"></div>'+
-    '<div class="fx rays" style="left:79%;top:9%"></div>'+
-    '<div class="fx sunGlow" style="left:79%;top:9%"></div>'+
+    '<div class="fx rays" style="left:72%;top:-6%"></div>'+
+    '<div class="fx sunGlow" style="left:90%;top:-5%"></div>'+
     '<div class="fx ripple" style="left:91%;top:67%"></div>'+
     '<div class="fx ripple r2" style="left:96%;top:62%"></div>'+
     '<div class="centerGlow" data-r="glow"></div>'+
@@ -303,6 +353,7 @@ window.lessonWarmups.set(group,()=>{
     '<div class="zone zoneWho">🐾 Живое</div>'+
     '<div class="halo" data-r="boyHalo" style="left:8%;top:70%;width:17%;height:58%"></div>'+
     '<div class="halo" data-r="bearHalo" style="left:88%;top:74%;width:30%;height:50%"></div>'+
+    '<div class="halo" data-r="catHalo" style="left:88%;top:74%;width:30%;height:50%"></div>'+
     '<div class="shadow" data-r="boyShadow" style="left:8%;top:98.5%;width:12%;height:2.8%"></div>'+
     '<div class="shadow" style="left:88%;top:97.5%;width:24%;height:3.2%"></div>'+
     '<div class="shadow" data-r="objShadow"></div>'+
@@ -312,12 +363,15 @@ window.lessonWarmups.set(group,()=>{
     '<div class="spr" data-r="objWrap" style="left:50%;top:88%;width:13.5%;z-index:5"><img data-r="objImg" src="'+CAT_IMG+'" alt=""></div>'+
     '<div class="spr" data-r="ballWrap" style="left:64%;top:92%;width:11%;z-index:6;display:none"><img data-r="ballImg" src="'+BALL_IMG+'" alt="Мяч"></div>'+
     '<div class="spr" data-r="bearWrap" style="left:88%;top:97%;width:23.7%;z-index:7"><img data-r="bearImg" src="'+BEAR_C+'" alt="Мишка"></div>'+
+    '<div class="shadow" data-r="catShadow" style="left:88%;top:97.5%;width:19%;height:3%"></div>'+
+    '<div class="spr" data-r="catHostWrap" style="left:88%;top:97%;width:22%;z-index:7;display:none"><img data-r="catHostImg" src="'+CAT_C+'" alt="Котёнок"></div>'+
     '<div class="say" data-r="say"></div>'+
     '<button type="button" class="ng-btn soft sidebtn left dimmed" data-r="btnWhat">📦 Это что!</button>'+
     '<button type="button" class="ng-btn green sidebtn right dimmed" data-r="btnWho">🐾 Это кто!</button>'+
     '<div class="acts" data-r="acts"></div>';
   }
 
+  function clearAcc(st){ const b = R(st,"accBox"); if (b) b.replaceChildren(); }
   function finishDemoInstant(st){
     R(st,"boyWrap").style.display = "none";
     R(st,"boyShadow").style.display = "none";
@@ -350,12 +404,15 @@ window.lessonWarmups.set(group,()=>{
       finishDemoInstant(st);
     },"skip"]]);
 
+    await waitGesture(st, tk, 6000);
+    if (st.runId !== tk) return;
     /* кошка: вопрос → ответ Миши → похвала → нажатие → уход на луг */
     await talk(st, tk, "bear", ASK_HTML, "bear_ask.mp3", 2200);
     if (st.runId !== tk) return;
     await wait(700); if (st.runId !== tk) return;
     setBtn(st,"btnWho",{pulse:true});
     R(st,"boyWrap").style.transform = "translate(-50%,-100%) scale(1.09)";
+    R(st,"boyHalo").style.opacity = "1";
     await talk(st, tk, "boy", "Это <span class='pr'>кто</span>! <em>Это кошка. Она живая.</em>", "boy_cat.mp3", 2000);
     if (st.runId !== tk) return;
     setBtn(st,"btnWho",{});
@@ -393,6 +450,7 @@ window.lessonWarmups.set(group,()=>{
     await talk(st, tk, "bear", "Правильно. <em>Молодец!</em>", "bear_praise_demo.mp3", 1800);
     if (st.runId !== tk) return;
     updateSide(st, sideDemoHTML("afterBall"));
+    clearAcc(st); /* демо-кошка и мяч не едут в следующие раунды */
     setBtn(st,"btnWhat",{pressed:true});
     snd(st, "pop", .6);
     await wait(500); if (st.runId !== tk) return;
@@ -412,6 +470,7 @@ window.lessonWarmups.set(group,()=>{
     await talk(st, tk, "boy", "Теперь <em>ты!</em>", "boy_now.mp3", 1100);
     if (st.runId !== tk) return;
     const boyWrap = R(st,"boyWrap");
+    R(st,"ballWrap").style.display = "none"; /* демо-мяч не висит в финале примера */
     await animate(st, tk, 1200, (k) => {
       const p = easeIO(k);
       boyWrap.style.left = lerp(BOY_POS.x, -20, p) + "%";
@@ -428,18 +487,46 @@ window.lessonWarmups.set(group,()=>{
     st.phase = "done";
   }
 
-  async function runRound(st, tk){
-    const p = st.picture, r = p.round;
+  async function runChapterIntro(st, tk){
+    const ch = st.picture.chapter;
     st.phase = "enter";
     R(st,"boyWrap").style.display = "none";
     R(st,"boyShadow").style.display = "none";
     R(st,"ballWrap").style.display = "none";
+    R(st,"bearWrap").style.display = ch.host === "cat" ? "none" : "block";
+    const cw = R(st,"catHostWrap"); if (cw) cw.style.display = ch.host === "cat" ? "block" : "none";
+    const cs = R(st,"catShadow"); if (cs) cs.style.display = ch.host === "cat" ? "block" : "none";
+    /* Демо-кошка по центру кадра — только для луга/примера; в главах её нет. Маска медведя — только в океане. */
+    { const ow=R(st,"objWrap"); if(ow) ow.style.display="none"; const osh=R(st,"objShadow"); if(osh) osh.style.display="none"; setDiver(st,ch); }
+    bearCalm(st);
+    setSay(st, "");
+    await talk(st, tk, ch.host, ch.introText, ch.intro, 2000);
+    if (st.runId !== tk) return;
+    setSay(st, "");
+    acts(st, [["Дальше ›","green",() => next(),"next"]]);
+    st.actBtns.next.dataset.ok = "1";
+    st.phase = "done";
+  }
+
+  async function runRound(st, tk){
+    const p = st.picture, r = p.round, ch = p.chapter || null;
+    const host = ch ? ch.host : "bear";
+    st.phase = "enter";
+    R(st,"boyWrap").style.display = "none";
+    R(st,"boyShadow").style.display = "none";
+    R(st,"ballWrap").style.display = "none";
+    R(st,"bearWrap").style.display = host === "cat" ? "none" : "block";
+    const cw = R(st,"catHostWrap"); if (cw) cw.style.display = host === "cat" ? "block" : "none";
+    const cs = R(st,"catShadow"); if (cs) cs.style.display = host === "cat" ? "block" : "none";
+    /* objWrap в раундах НЕ прячем: там предмет вопроса (drawObjCenter ставит его по центру).
+       Демо-кошка по центру была только во вводных кадрах — там она спрятана в runChapterIntro. */
+    { setDiver(st,ch); }
     bearCalm(st);
     setSay(st, "");
     R(st,"glow").style.opacity = "1";
-    spawnDemoAcc(st);
+    if (!ch) spawnDemoAcc(st);
     for (let i = 0; i < p.roundPos; i++) {
-      const pr = SET.rounds[playOrder[i]];
+      const pr = p.chapterRounds[p.chapterOrder[i]];
       spawnAcc(st, pr, pr.hx, pr.hy, pr.hw, !!pr.pond);
     }
     const btnWho = R(st,"btnWho"), btnWhat = R(st,"btnWhat");
@@ -452,10 +539,10 @@ window.lessonWarmups.set(group,()=>{
         setBtn(st,"btnWhat",{pressed:which==="what"});
         /* Мишка хвалит голосом; звезда и фанфары — через 1,9 с */
         setSay(st, "<em>Молодец!</em> Правильно!");
-        setSpeakers(st, false, true);
-        if (!isMuted()) mouthFlap(st, "bear");
-        playAudioWait(st, "audio/kto/bear_praise.mp3", 2200).then(() => {
-          if (st.runId === tk) { mouthStop(st, "bear"); setSpeakers(st, false, false); }
+        setSpeakers(st, false, host === "bear", host === "cat");
+        if (!isMuted()) mouthFlap(st, host);
+        playAudioWait(st, host === "cat" ? "audio/kto/cat_praise.mp3" : "audio/kto/bear_praise.mp3", 2200).then(() => {
+          if (st.runId === tk) { mouthStop(st, host); setSpeakers(st, false, false, false); }
         });
         praiseFXLater(st, tk, 1900);
         await wait(500);
@@ -469,8 +556,20 @@ window.lessonWarmups.set(group,()=>{
         if (r.sfx) snd(st, r.sfx, .45);
         setSay(st, "");
         updateSide(st, sideAfterHTML(r));
-        const joyP = bearJoyBounce(st, tk, 1400);
+        const joyP = host === "cat" ? animate(st, tk, 900, (k, age) => {
+          const w = R(st,"catHostWrap"); if (w) w.style.top = (97 - Math.abs(Math.sin(age*7))*2.2*(1-Math.min(1,age))) + "%";
+        }).then(() => { const w = R(st,"catHostWrap"); if (w) w.style.top = "97%"; }) : bearJoyBounce(st, tk, 1400);
         await joyP;
+        if (r.voice) {
+          R(st,"boyWrap").style.display = "block";
+          R(st,"boyShadow").style.display = "block";
+          bearCalm(st);
+          await talk(st, tk, "boy", r.modelText || "", "", 1800);
+          if (st.runId !== tk) return;
+          R(st,"boyWrap").style.display = "none";
+          R(st,"boyShadow").style.display = "none";
+          setSay(st, "");
+        }
         if (st.runId !== tk) return;
         st.phase = "done";
         acts(st, [[p.roundPos < 9 ? "Дальше ›" : "Завершить ✓", "green", () => next(), "next"]]);
@@ -479,10 +578,10 @@ window.lessonWarmups.set(group,()=>{
         const wrong = which === "who" ? btnWho : btnWhat;
         wrong.classList.add("shake","pressed");
         snd(st, "bad", .6);
-        setSpeakers(st, false, true);
-        if (!isMuted()) mouthFlap(st, "bear");
-        playAudioWait(st, "audio/kto/bear_retry.mp3", 1600).then(() => {
-          if (st.runId === tk) { mouthStop(st, "bear"); setSpeakers(st, st.phase==="wait", false); }
+        setSpeakers(st, false, host === "bear", host === "cat");
+        if (!isMuted()) mouthFlap(st, host);
+        playAudioWait(st, host === "cat" ? "audio/kto/cat_retry.mp3" : "audio/kto/bear_retry.mp3", 1600).then(() => {
+          if (st.runId === tk) { mouthStop(st, host); setSpeakers(st, st.phase==="wait", false, false); }
         });
         setTimeout(() => wrong.classList.remove("shake","pressed"), 450);
       }
@@ -496,7 +595,7 @@ window.lessonWarmups.set(group,()=>{
     st.phase = "wait";
     setBtn(st,"btnWho",{pulse:true});
     setBtn(st,"btnWhat",{pulse:true});
-    await talk(st, tk, "bear", ASK_HTML, "bear_ask.mp3", 2200);
+    await talk(st, tk, host, ASK_HTML, host === "cat" ? "cat_ask.mp3" : "bear_ask.mp3", 2200);
     if (st.runId !== tk) return;
     /* во время ожидания обе кнопки пульсируют — взрослый жмёт по ответу ребёнка */
     if (st.phase === "wait") { setBtn(st,"btnWho",{pulse:true}); setBtn(st,"btnWhat",{pulse:true}); }
@@ -509,22 +608,13 @@ window.lessonWarmups.set(group,()=>{
     st.root.className = "ng kto-root";
     const scene = document.createElement("div");
     scene.style.cssText = "position:absolute;inset:0";
-    scene.innerHTML = sceneHTML();
+    scene.innerHTML = sceneHTML(st.picture.chapter ? st.picture.chapter.bg : SET.background);
     st.root.appendChild(scene);
     st.phase = "";
     st.sideHTML = null;
     if (st.picture.ktoKind === "demo") runDemo(st, tk);
+    else if (st.picture.ktoKind === "chapter") runChapterIntro(st, tk);
     else runRound(st, tk);
-    /* тестовый переход: ?ktoPic=N (номер внутри группы, 0-based) */
-    if (!st._testJumped) {
-      st._testJumped = true;
-      const ep = new URLSearchParams(location.search).get("ktoPic");
-      if (ep !== null) setTimeout(() => {
-        const modal = document.getElementById("modal"); if (modal) modal.style.display = "none";
-        const n = +ep || 0;
-        if (n > 0) { const idx = PICS.findIndex(p => p.t === tag); if (idx >= 0 && typeof go === "function") go(idx+n); }
-      }, 400);
-    }
   }
 
   engine.make = (slide, picture) => {

@@ -1,0 +1,89 @@
+/* «Что звучит?» (snd2) — дизайн английской версии 011: сцена-фон комнаты,
+   матовые полупрозрачные карточки, пузырь-реплика. Два режима:
+   «Слушаем и угадываем» (3 карточки) и «Первые звуки» (большая картинка).
+   Минимализм по замечаниям автора: никаких плашек-подсказок на экране,
+   кнопки компактные, размеры с потолком в px (в фулскрине не раздуваются). */
+.snd2-root{position:absolute;inset:0;container-type:size;overflow:hidden;background:#e9dfc9 url("assets/sounds2/bg_room.webp") center/cover no-repeat;font-family:inherit}
+
+/* ---------- старт / настройки ---------- */
+.snd2-screen{position:absolute;inset:0;display:grid;place-items:center;padding:3cqh 3cqw;overflow-y:auto}
+.snd2-panel{background:transparent;border-radius:0;box-shadow:none;padding:10px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(92cqw,780px);max-height:97cqh;overflow:visible}
+.snd2-title{font-size:min(5.8cqw,44px);font-weight:900;color:#3b2416;line-height:1.05;text-align:center;text-shadow:0 2px 14px rgba(255,251,242,.95),0 0 4px rgba(255,251,242,.9)}
+.snd2-sub{font-size:min(2.9cqw,20px);font-weight:600;color:#7a5a35;text-align:center;text-shadow:0 1px 10px rgba(255,251,242,.95)}
+.snd2-sets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.snd2-chipbtn{border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(84,62,32,.12);color:#6b4e2a;border-radius:999px;min-height:38px;padding:6px 15px;font-size:min(2.5cqw,18px);font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.snd2-chipbtn.on{background:rgba(255,180,58,.94);border-color:#e8930c;color:#4a2c00;font-weight:800}
+.snd2-chipbtn:active{transform:scale(.97)}
+.snd2-allbtn{border:0;background:transparent;color:#2e6b34;border-radius:999px;padding:2px 6px;font-size:min(2.4cqw,18px);font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.snd2-allbtn.on{color:#1e5c29;font-weight:900}
+.snd2-modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.snd2-note{font-size:min(2.4cqw,16px);font-weight:500;color:#8a6a44;text-align:center;text-shadow:0 1px 8px rgba(255,251,242,.95)}
+.snd2-play{font-size:min(3.2cqw,24px)!important;padding:11px 44px!important;border-radius:999px!important}
+
+/* ---------- сцена раунда ---------- */
+.snd2-stage{position:absolute;inset:0;padding:10cqh 4cqw 21cqh}
+.snd2-prog{position:absolute;top:12px;left:14px;z-index:35;background:rgba(255,251,242,.9);border-radius:999px;padding:7px 16px;font-weight:800;font-size:min(2.5cqw,22px);color:#6b4e2a;box-shadow:0 2px 8px rgba(84,62,32,.15)}
+.snd2-chip{border:2px solid #f0dcae;background:rgba(255,251,242,.92);color:#6b4e2a;border-radius:999px;padding:7px 14px;font-size:min(2.3cqw,20px);font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(84,62,32,.15);line-height:1}
+.snd2-chip:active{transform:scale(.96)}
+.snd2-cards{height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;gap:3cqw;align-items:center}
+.snd2-card{border:0;border-radius:24px;background:rgba(255,253,246,.78);backdrop-filter:blur(6px) saturate(1.15);-webkit-backdrop-filter:blur(6px) saturate(1.15);padding:3cqw;min-height:52px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqh;box-shadow:0 4px 16px rgba(84,62,32,.18);cursor:pointer;transition:transform .18s,opacity .3s;font-family:inherit}
+.snd2-card img{width:100%;max-height:40cqh;object-fit:contain;display:block;pointer-events:none}
+.snd2-clabel{font-size:min(2.6cqw,23px);font-weight:800;color:#6b4e2a;text-align:center;line-height:1.15}
+.snd2-biglabel{min-height:1.3em}
+.snd2-card:active{transform:scale(.97)}
+.snd2-card.good{background:rgba(233,246,223,.9);outline:4px solid #7bc47f}
+.snd2-card.dim{opacity:.5}
+.snd2-card.shake{animation:snd2shake .45s ease}
+@keyframes snd2shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2cqw)}75%{transform:translateX(1.2cqw)}}
+.snd2-bigwrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh}
+.snd2-bigimg{max-width:76cqw;max-height:56cqh;object-fit:contain;border-radius:24px;background:rgba(255,253,246,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:3cqw;box-shadow:0 4px 16px rgba(84,62,32,.18);display:block}
+
+/* пузырь-реплика по центру снизу (как в EN) */
+.snd2-bubble{position:absolute;left:50%;transform:translateX(-50%);bottom:4.6cqh;max-width:80cqw;z-index:60;cursor:pointer}
+.snd2-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:9px solid transparent;border-top:12px solid #ffb43a;border-bottom:0}
+.snd2-say{display:block;background:#ffb43a;color:#4a2c00;border-radius:999px;padding:10px 26px;font-size:min(3cqw,27px);font-weight:900;text-align:center;box-shadow:0 4px 14px rgba(84,62,32,.25);white-space:nowrap}
+.snd2-bubble.sounding .snd2-say{animation:snd2pulse .8s ease infinite}
+@keyframes snd2pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* кнопки справа внизу — компактные, с потолком размера */
+.snd2-adultbar{position:absolute;right:1.6cqw;bottom:1.8cqh;z-index:60}
+.snd2-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.snd2-btns .ng-btn{font-size:min(2.4cqw,21px)!important;padding:10px 22px!important;border-radius:999px!important}
+.snd2-listenbtn{font-size:min(2.6cqw,23px)!important;padding:11px 26px!important;border-radius:999px!important}
+
+/* финал */
+.snd2-big{font-size:min(8.5cqw,68px);font-weight:900;color:#3b2416;text-align:center}
+
+@media (orientation:portrait) and (max-width:720px){
+  .snd2-stage{padding:18cqh 3cqw 19cqh}
+  .snd2-card img{max-height:29cqh}
+  .snd2-clabel{font-size:min(3.4cqw,15px)}
+  .snd2-bubble{left:auto;right:2cqw;top:2cqh;bottom:auto;transform:none;max-width:51cqw}.snd2-bubble::after{display:none}
+  .snd2-say{font-size:min(3.35cqw,16px);padding:5px 8px;white-space:normal;line-height:1.04}
+  .snd2-panel{gap:10px;padding:16px 18px}
+  .snd2-title{font-size:min(7.5cqw,34px)}
+  .snd2-sub{font-size:min(3.6cqw,17px)}
+  .snd2-chipbtn{font-size:min(3cqw,15px);min-height:40px;padding:6px 8px}
+  .snd2-allbtn{font-size:min(3cqw,15px)}
+  .snd2-note{font-size:min(3cqw,14px)}
+  .snd2-play{font-size:min(4.6cqw,22px)!important;padding:11px 40px!important}
+  .snd2-prog{font-size:min(3cqw,14px);padding:5px 7px;top:2cqh;left:2cqw;max-width:44cqw}
+  .snd2-btns .ng-btn{font-size:min(3.2cqw,15px)!important;padding:8px 16px!important}
+  .snd2-listenbtn{font-size:min(3.4cqw,16px)!important;padding:9px 18px!important}
+  .snd2-chip{font-size:min(3.2cqw,15px);padding:6px 11px}
+  .snd2-screen{padding:2cqh 2cqw;overflow-y:auto}
+  .snd2-panel{max-height:none;overflow:visible;width:98cqw;padding:8px 6px}
+  .snd2-sets{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){ .snd2-card.shake,.snd2-bubble.sounding .snd2-say{animation:none} .snd2-card{transition:none} }
+
+/* compact sound sets */
+@container (max-width:660px){
+ .snd2-panel{width:96cqw;gap:2cqh;padding:0;max-height:none}
+ .snd2-sub,.snd2-note{display:none}
+ .snd2-title{font-size:9cqh}
+ .snd2-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh;width:100%}
+ .snd2-chipbtn{font-size:3cqw;padding:0 2px;min-height:17cqh;line-height:1.1}
+ .snd2-allbtn{padding:0;font-size:3.3cqw;min-height:10cqh}
+ .snd2-panel .snd2-play{font-size:4cqw!important;min-height:17cqh!important;padding:1cqh 9cqw!important}
+}

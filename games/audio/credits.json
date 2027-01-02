@@ -348,5 +348,61 @@
   "license": "Mixkit Sound Effects Free License",
   "artist": "Mixkit",
   "page": "https://mixkit.co/free-sound-effects/paper/"
+ },
+ {
+  "key": "blender",
+  "file": "audio/sounds2/blender.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "toaster",
+  "file": "audio/sounds2/toaster.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "pour",
+  "file": "audio/sounds2/pour.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "sink",
+  "file": "audio/sounds2/sink.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "bike-bell",
+  "file": "audio/sounds2/bike-bell.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "police-siren",
+  "file": "audio/sounds2/police-siren.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "truck-horn",
+  "file": "audio/sounds2/truck-horn.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
+ },
+ {
+  "key": "motorcycle",
+  "file": "audio/sounds2/motorcycle.mp3",
+  "license": "Mixkit Sound Effects Free License",
+  "artist": "Mixkit",
+  "page": "https://mixkit.co/free-sound-effects/"
  }
 ]

@@ -31,7 +31,7 @@
 .cd-item{position:absolute;height:auto;z-index:6;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 .8cqh .8cqh rgba(66,85,71,.28))}
 .cd-glow{position:absolute;z-index:5;width:22cqw;height:22cqw;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,244,180,.9) 0,rgba(255,232,142,.42) 42%,transparent 72%);transform:translate(-50%,-50%) scale(.45);transition:opacity .35s ease,transform .45s ease}
 .cd-glow.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.cd-status{position:absolute;left:50%;top:4%;transform:translateX(-50%);z-index:8;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
+.cd-status{position:absolute;left:50%;top:1.2cqh;transform:translateX(-50%);z-index:8;max-width:86%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,249,237,.94);border-radius:999px;padding:.9cqh 2.6cqw;font-size:2.9cqw;font-weight:800;color:#4a3b2e;box-shadow:0 .4cqh 1.5cqw rgba(35,61,44,.14)}
 .cd-root .ng-act{z-index:10}
 .cd-root .ng-btn{font-size:2.5cqw}
 .cd-root .ng-btn.soft{font-size:2.2cqw}
@@ -59,3 +59,8 @@
   .cd-hint-word{font-size:7cqw}
   .cd-hint-note{font-size:2.9cqw}
 }
+
+/* Слово для взрослого (слева внизу, нажатие скрывает) и маленькая кнопка речи (верхний угол) */
+.cd-wordchip{position:absolute;left:12px;bottom:12px;z-index:15;border:1px solid rgba(255,255,255,.7);background:rgba(255,251,242,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font:800 14px system-ui,sans-serif;color:#6b4e2a;box-shadow:0 2px 10px rgba(84,62,32,.18);cursor:pointer}
+.cd-wordchip.off{opacity:.45;letter-spacing:.25em}
+.cd-voicebtn{position:absolute;top:10px;right:12px;z-index:15;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,251,242,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:17px;line-height:1;box-shadow:0 2px 10px rgba(84,62,32,.18);cursor:pointer;display:grid;place-items:center}

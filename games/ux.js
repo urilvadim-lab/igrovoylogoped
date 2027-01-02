@@ -20,7 +20,7 @@
   st.textContent =
     "@keyframes uxglow{0%,100%{box-shadow:0 0 0 0 rgba(240,166,43,.75),0 6px 16px rgba(90,60,20,.16)}50%{box-shadow:0 0 0 9px rgba(240,166,43,0),0 6px 16px rgba(90,60,20,.16)}}" +
     ".ux-glow{animation:uxglow 1.7s ease-in-out infinite;outline:2px solid #f0a62b}" +
-    ".ux-tip{position:fixed;z-index:95;max-width:230px;background:#193449;color:#fff;font:700 13.5px/1.4 Nunito,system-ui,sans-serif;border-radius:12px;padding:9px 13px;box-shadow:0 8px 22px rgba(25,52,73,.28);cursor:pointer}" +
+    ".ux-tip{position:fixed;z-index:40;max-width:230px;background:#193449;color:#fff;font:700 13.5px/1.4 Nunito,system-ui,sans-serif;border-radius:12px;padding:9px 13px;box-shadow:0 8px 22px rgba(25,52,73,.28);cursor:pointer;pointer-events:none}" +
     ".ux-tip:before{content:'';position:absolute;width:10px;height:10px;background:#193449;transform:rotate(45deg);left:var(--ax,50%);margin-left:-5px}" +
     ".ux-tip.below:before{top:-5px}.ux-tip.above:before{bottom:-5px}" +
     ".ux-fs{position:absolute;z-index:75;right:176px;top:14px;font:800 14px/1 Nunito,system-ui,sans-serif;color:#194F52;background:#fffaf0;border:0;border-radius:999px;box-shadow:0 6px 16px rgba(90,60,20,.16);padding:11px 16px;cursor:pointer;white-space:nowrap}" +

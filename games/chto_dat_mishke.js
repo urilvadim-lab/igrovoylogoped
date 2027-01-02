@@ -13,6 +13,11 @@
   let flight = null;
 
   addEventListener("DOMContentLoaded", () => document.getElementById("snd")?.addEventListener("click", () => { if (muted) soundPlayers.forEach(player => player.pause()); }));
+  let voiceOn = true;
+  function playVoice(file) {
+    if (!voiceOn || muted || !file) return null;
+    try { const a = new Audio("assets/oy_smotri/" + file); a.volume = .95; a.play().catch(() => {}); return a; } catch (error) { return null; }
+  }
   function sound(file, volume = .36) {
     if (muted || !file) return;
     let player = soundPlayers.get(file);
@@ -29,12 +34,12 @@
   engine.groups.push({ name: set.name });
   engine.titles.push(set.title);
   engine.aims.push(set.aim);
-  engine.plans.push([["Девять дел", "Кисть и краски, ложка и каша, мяч и ворота, ключ и шкатулка, зонтик в дождь, зубная щётка, лейка для цветка, расчёска и полотенце: ребёнок называет нужный предмет"]]);
+  engine.plans.push([["Девять дел", "Кисть и краски, ложка и каша, мяч и ворота, ключ и шкатулка, зонтик в дождь, зубная щётка, лейка для цветка, расчёска и полотенце: ребёнок называет нужный предмет"], ["Пикник", "Солнечная шляпа, вода, одеяло, салфетки, фотоаппарат, бинокль, пузыри, пакет для мусора и фонарик: Мишка в парке"]]);
   set.rounds.forEach((round, index) => engine.pics.push({
     kind: "ng", t: tag, g: group, wide: true, alpha: true,
     title: round.title, level: "Первые слова",
     thumb: set.folder + round.done, round, number: index + 1, total: set.rounds.length, steps: [{}],
-    info: { skill: set.aim, say: "Прочитайте вопрос и подождите ответ ребёнка. «Получилось» показывает действие, «Подсказка» открывает слово для взрослого." }
+    info: { skill: set.aim, say: "Прочитайте вопрос и подождите ответ ребёнка. «Получилось» показывает действие, Слово для взрослого — маленькая плашка слева внизу; нажатие скрывает его." }
   }));
 
   const active = () => states.get(PICS[cur]);
@@ -47,29 +52,6 @@
     if (success) element.dataset.ok = "1";
     element.addEventListener("click", event => { event.stopPropagation(); if (element.disabled) return; action(element); });
     return element;
-  }
-
-  function closeHint(state) {
-    if (state.hint) { state.hint.remove(); state.hint = null; }
-  }
-
-  function openHint(state) {
-    if (state.phase !== "ready") return;
-    closeHint(state);
-    const round = state.round;
-    const overlay = document.createElement("div");
-    overlay.className = "cd-hint";
-    const card = document.createElement("div");
-    card.className = "cd-hint-card";
-    const label = document.createElement("p"); label.className = "cd-hint-label"; label.textContent = "Подсказка для взрослого";
-    const word = document.createElement("div"); word.className = "cd-hint-word"; word.textContent = round.answer;
-    const note = document.createElement("p"); note.className = "cd-hint-note";
-    note.textContent = "Назовите предмет и покажите его ребёнку. Подойдёт любое понятное слово, слог или жест. Нажмите вне карточки, чтобы закрыть.";
-    card.append(label, word, note);
-    overlay.append(card);
-    overlay.addEventListener("click", event => { if (event.target === overlay) closeHint(state); });
-    state.root.append(overlay);
-    state.hint = overlay;
   }
 
   function draw(state) {
@@ -139,7 +121,19 @@
 
     state.item = thing; state.doneImage = done; state.glow = glow; state.status = status; state.controls = controls;
     world.append(start, ...state.patchesStart, done, ...state.patchesDone);
+    const wordChip = document.createElement("button");
+    wordChip.type = "button"; wordChip.className = "cd-wordchip";
+    const wordText = (round.answer || "").split(".")[0].trim();
+    wordChip.textContent = wordText;
+    wordChip.title = "Слово для взрослого. Нажмите, чтобы скрыть";
+    wordChip.addEventListener("click", event => { event.stopPropagation(); wordChip.classList.toggle("off"); wordChip.textContent = wordChip.classList.contains("off") ? "•••" : wordText; });
+    const voiceBtn = document.createElement("button");
+    voiceBtn.type = "button"; voiceBtn.className = "cd-voicebtn";
+    voiceBtn.textContent = voiceOn ? "🔊" : "🔇";
+    voiceBtn.title = "Речь Мишки: вкл/выкл";
+    voiceBtn.addEventListener("click", event => { event.stopPropagation(); voiceOn = !voiceOn; voiceBtn.textContent = voiceOn ? "🔊" : "🔇"; });
     root.append(world, thing, glow, status, controls);
+    wordChip && root.append(wordChip, voiceBtn);
     if (state.phase === "done") {
       thing.style.opacity = "0";
       status.textContent = "Молодец!";
@@ -148,14 +142,22 @@
     }
     state.act = act;
     act();
+    /* Прелоад следующей сцены: без него быстрый переход показывал пустой кадр (UX-аудит, сцена 18). */
+    try {
+      const ni = set.rounds.indexOf(round) + 1;
+      if (ni < set.rounds.length) { const nr = set.rounds[ni]; [["start", nr.start], ["done", nr.done], ["item", nr.item]].forEach(([, f]) => { if (f) { const im = new Image(); im.src = set.folder + f; } }); }
+    } catch (e) {}
+    /* Верхняя фраза сцены («Мишка рисует. Что дать Мишке?») играет сама при входе.
+       Подсказок голосом нет совсем (решение автора). Одна кнопка «Получилось» — в кадре (дубль в навигации убран). */
+    if (state.phase === "ready" && round.voice && (!state._voiced || state._voiced.key !== round.key + "#" + state.run)) {
+      state._voiced = { key: round.key + "#" + state.run };
+      later(() => playVoice(round.voice), 350);
+    }
 
     function act() {
       controls.replaceChildren();
       if (state.phase === "ready") {
-        controls.append(
-          button("Подсказка", "soft", () => openHint(state)),
-          button("✓ Получилось", "green", () => {play(state, false);window.familyDone?.(51)})
-        );
+        controls.append(button("✓ Получилось", "green", () => {play(state, false);window.familyDone?.(51)}));
       } else if (state.phase === "done") {
         controls.append(
           button("Повторить", "soft", () => reset(state)),
@@ -167,7 +169,6 @@
 
   function play(state, fromHint) {
     if (state.phase !== "ready") return;
-    closeHint(state);
     stopFlight();
     const round = state.round;
     state.phase = "playing";
@@ -184,6 +185,7 @@
       later(() => {
         if (state.run !== run || state.phase !== "playing") return;
         state.doneImage.style.opacity = "1";
+        if (round.voiceResult) playVoice(round.voiceResult);
         if (state.patchesDone) state.patchesDone.forEach(el => el.style.opacity = "1");
         if (state.patchesStart) state.patchesStart.forEach(el => el.style.opacity = "0");
         if (state.chestGlow) state.chestGlow.style.opacity = "1";
@@ -260,7 +262,7 @@
       ["Что делает взрослый", "Прочитайте вопрос и подождите 5–10 секунд. Принимайте слово, слог, жест или взгляд. Когда ребёнок ответил, нажмите «Получилось»."],
       ["Вопрос", round.adult],
       ["Какой ответ принимаем", round.accepts.join(", ") + "."],
-      ["Если трудно", "Нажмите «Подсказка»: слово увидите только вы. Назовите предмет и покажите его ребёнку. Если слово пока недоступно, сами назовите предмет и нажмите «Получилось» — Мишка покажет действие, а вы назовёте предмет."],
+      ["Если трудно", "Сами назовите предмет (слово для взрослого — плашка слева внизу; нажатие её скрывает) и нажмите «Получилось» — Мишка покажет действие."],
       ["После ответа", round.comment],
       ["Перенос", "Дома оставьте нужный предмет у себя и подождите, пока ребёнок попросит его словом, слогом или жестом. Сразу отдайте предмет."]
     ];

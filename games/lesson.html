@@ -695,8 +695,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 
 /* --- Приветствие --- */
 
-.modal{position:fixed;inset:0;z-index:50;background:rgba(60,40,20,.5);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-
+.modal{position:fixed;inset:0;z-index:90;background:rgba(60,40,20,.5);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
 .modal.show{display:flex;animation:fadein .3s ease}
 
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -813,8 +812,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 
 .gx.gv-on .gx-img{animation:gxfade .5s ease both}
 
-.gv-char{position:absolute;bottom:6%;height:80%;z-index:2;pointer-events:none}
-
+.gv-char{position:absolute;bottom:6%;height:80%;z-index:2;pointer-events:auto}
 .gv-char img{height:100%;width:auto;display:block;filter:drop-shadow(0 12px 12px rgba(122,72,20,.18))}
 
 .gv-char.m{left:3.2%}
@@ -831,6 +829,7 @@ body.nofx .fxl,body.nofx .hov{display:none}
 
 .gv-item .gv-pad{position:absolute;inset:-11% -10% -9%;border-radius:46% 54% 52% 48%/58% 52% 48% 42%;background:radial-gradient(ellipse at 50% 35%,rgba(255,253,246,.92),rgba(255,240,214,.78) 55%,rgba(255,226,180,.55));border:3px solid rgba(255,255,255,.75);box-shadow:0 18px 28px rgba(122,72,20,.22),inset 0 -10px 18px rgba(240,166,43,.18);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 
+.gv-item.shake{animation:shk .5s}
 .gv-item img{position:relative;z-index:1}
 
 .gv-voice{position:absolute;right:2.5%;top:2.5%;z-index:8;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1.7cqw;color:#7a4a21;background:rgba(255,250,241,.94);border-radius:99px;padding:.8cqh 1.6cqw;box-shadow:var(--shadow)}
@@ -1490,7 +1489,7 @@ body.gxl .stage{min-width:0}
 <div class="work">
 
   <div class="stage" id="stage"><div class="frame" id="frame"><div class="tilt" id="tilt"></div></div></div><style>
-#iglWait{position:absolute;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;overflow:hidden;border-radius:16px;background:#faf5eb;color:#194f52;font:600 16px system-ui}
+#iglWait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;display:grid;place-items:center;pointer-events:none;overflow:hidden;border-radius:16px;background:#faf5eb;color:#194f52;font:600 16px system-ui}
 #iglWait span:before{content:"";display:inline-block;width:15px;height:15px;border:2px solid #c5ddd6;border-top-color:#19786d;border-radius:50%;vertical-align:-3px;margin-right:10px;animation:iglSpin .85s linear infinite}
 @keyframes iglSpin{to{transform:rotate(360deg)}}
 #iglWait iframe{position:absolute;border:0;pointer-events:none;opacity:0}
@@ -1502,10 +1501,10 @@ const id=parseInt(new URLSearchParams(location.search).get('l'))||1;
 const theme='cccaababbaaccccccccccaaaabbbbbbddcacbcbabcccbcaaccbcbacabbbbbbab'[id-1]||'a';
 const box=document.createElement('div');
 box.id='iglWait';box.setAttribute('role','status');box.innerHTML='<span>Загружаем занятие</span>';
-let done=false,observer;
+let done=false,observer,bounds;
 function show(){
  if(done||box.isConnected)return;
- host.append(box);
+const align=()=>{const w=frame.offsetWidth||Math.min(host.clientWidth,(host.clientHeight||host.clientWidth*9/16)*16/9);box.style.width=w+"px";box.style.height=(frame.offsetHeight||w*9/16)+"px"};align();bounds=new ResizeObserver(align);bounds.observe(frame);bounds.observe(host);host.append(box);
 }
 const small=setTimeout(show,Math.max(0,1000-performance.now()));
 const big=setTimeout(()=>{
@@ -1521,7 +1520,7 @@ const big=setTimeout(()=>{
 },Math.max(0,3000-performance.now()));
 function finish(){
  frame.inert=false;frame.style.opacity="";
- done=true;clearTimeout(small);clearTimeout(big);clearTimeout(limit);observer?.disconnect();box.remove()
+done=true;clearTimeout(small);clearTimeout(big);clearTimeout(limit);observer?.disconnect();bounds?.disconnect();box.remove()
 }
 frame.inert=true;
 frame.style.opacity='0';
@@ -1759,12 +1758,9 @@ window.addEventListener("error",function(e){
 
 <script src="oy_smotri.js?v=diary27"></script>
 
-<link rel="stylesheet" href="chto_dat_mishke.css">
-
-<script src="set_chto_dat_mishke.js"></script>
-
-<script src="chto_dat_mishke.js?v=diary27"></script>
-
+<link rel="stylesheet" href="chto_dat_mishke.css?v=ru0201">
+<script src="set_chto_dat_mishke.js?v=ru0201"></script>
+<script src="chto_dat_mishke.js?v=ru0201"></script>
 <link rel="stylesheet" href="kuda_poehala_mashina.css">
 
 <script src="set_kuda_poehala_mashina.js"></script>
@@ -1809,12 +1805,14 @@ window.addEventListener("error",function(e){
 
 <script src="etochto.js?v=20270101ready"></script>
 
-<link rel="stylesheet" href="kto.css?v=20261225b">
-
-<script src="set_kto.js"></script>
-
-<script src="kto.js?v=20270101ready"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
-
+<link rel="stylesheet" href="kto.css?v=ru0201">
+<script src="set_kto.js?v=ru0201"></script>
+<script src="kto.js?v=ru0201"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
+<script>
+if (parseInt(new URLSearchParams(location.search).get("l"),10)>=65) {
+ document.write('<link rel="stylesheet" href="sounds.css?v=ru0201"><script src="set_sounds.js?v=ru0201"><\/script><script src="sounds.js?v=ru0201"><\/script>');
+}
+</script>
 <script>
 
 /* ============ Данные ============ */
@@ -1849,32 +1847,33 @@ const PICS_ALL = [
 
   {kind:"ball", file:"assets/quick/i8489402ac802a4.webp", title:"Шкаф и стол", level:"Предлоги: в, на, под", home:{x:50,y:14},
 
-   zones:[{l:"в шкафу",x:24.6,y:49},{l:"в шкафу",x:24.6,y:68.5},{l:"в шкафу",x:24.6,y:31},{l:"на столе",x:71.8,y:45},{l:"под столом",x:73,y:85}]},
-
+zones:[{l:"в шкафу",put:"в шкаф",id:"in_the_wardrobe",x:24.6,y:49},{l:"в шкафу",put:"в шкаф",id:"in_the_wardrobe",x:24.6,y:68.5},{l:"в шкафу",put:"в шкаф",id:"in_the_wardrobe",x:24.6,y:31},{l:"на столе",put:"на стол",id:"on_the_table",x:71.8,y:45},{l:"под столом",put:"под стол",id:"under_the_table",x:73,y:85},{l:"на шкафу",put:"на шкаф",id:"on_the_wardrobe",x:26,y:14,s:0.8},{l:"перед шкафом",put:"перед шкафом",id:"in_front_of_the_wardrobe",x:26,y:88},{l:"около стола",put:"около стола",id:"next_to_the_table",x:88,y:78}]},
   {kind:"ball", file:"assets/quick/ie83c63765bc18d.webp", title:"Коробка", level:"Предлоги: в, за", home:{x:62,y:60},
 
-   zones:[{l:"в коробке",x:30,y:63,s:.75},{l:"за коробкой",x:32,y:46.5,s:.8}]},
-
+zones:[{l:"в коробке",put:"в коробку",id:"in_the_box",x:27,y:66,s:0.55},{l:"за коробкой",put:"за коробку",id:"behind_the_box",x:32,y:46.5,s:0.8},{l:"на полке",put:"на полку",id:"on_the_shelf",x:12,y:33,s:0.7},{l:"на комоде",put:"на комод",id:"on_the_dresser",x:85,y:24,s:0.7},{l:"около коробки",put:"около коробки",id:"next_to_the_box",x:48,y:72},{l:"перед коробкой",put:"перед коробкой",id:"in_front_of_the_box",x:30,y:84}]},
   {kind:"ball", file:"assets/quick/i06099fb1f5347c.webp", title:"Диван", level:"Предлоги: на, под", home:{x:88,y:55},
 
-   zones:[{l:"на диване",x:50,y:56},{l:"под диваном",x:52,y:82,s:.55}]},
-
+zones:[{l:"на диване",put:"на диван",id:"on_the_sofa",x:50,y:56},{l:"под диваном",put:"под диван",id:"under_the_sofa",x:52,y:82,s:0.55},{l:"на полке",put:"на полку",id:"on_the_shelf",x:12,y:42,s:0.6},{l:"около дивана",put:"около дивана",id:"next_to_the_sofa",x:24,y:74},{l:"перед диваном",put:"перед диваном",id:"in_front_of_the_sofa",x:50,y:88},{l:"на столе",put:"на стол",id:"on_the_table",x:88,y:44,s:0.65}]},
   {kind:"ball", file:"assets/quick/idad83d1817dc86.webp", title:"Сумка и шкаф", level:"Предлоги: в, около", home:{x:50,y:30},
 
-   zones:[{l:"в сумке",x:13,y:53,s:.8},{l:"около сумки",x:30,y:84},{l:"в шкафу",x:79.2,y:31.3},{l:"в шкафу",x:79.2,y:63.8}]},
-
+zones:[{l:"в сумке",put:"в сумку",id:"in_the_bag",x:13,y:53,s:0.8},{l:"около сумки",put:"около сумки",id:"next_to_the_bag",x:30,y:84},{l:"в шкафу",put:"в шкаф",id:"in_the_wardrobe",x:79.2,y:31.3},{l:"в шкафу",put:"в шкаф",id:"in_the_wardrobe",x:79.2,y:63.8},{l:"на шкафу",put:"на шкаф",id:"on_the_wardrobe",x:79,y:14,s:0.8},{l:"на полке",put:"на полку",id:"on_the_shelf",x:79,y:35,s:0.65},{l:"перед шкафом",put:"перед шкафом",id:"in_front_of_the_wardrobe",x:79,y:88}]},
   {kind:"ball", file:"assets/quick/iee9bfad18574ae.webp", title:"Детский столик", level:"Предлоги: на, под", home:{x:85,y:30},
 
-   zones:[{l:"на столике",x:50,y:31.5},{l:"под столиком",x:50,y:83}]},
-
+zones:[{l:"на столе",put:"на стол",id:"on_the_table",x:50,y:31.5},{l:"под столом",put:"под стол",id:"under_the_table",x:50,y:83},{l:"около стола",put:"около стола",id:"next_to_the_table",x:16,y:72},{l:"перед столом",put:"перед столом",id:"in_front_of_the_table",x:50,y:90},{l:"за столом",put:"за стол",id:"behind_the_table",x:50,y:55,s:0.8}]},
   {kind:"ball", file:"assets/quick/i119388ca9664e1.webp", title:"Машинка", level:"Предлоги: в, за", home:{x:50,y:18},
 
-   zones:[{l:"в машинке",x:38.3,y:54,s:.75},{l:"в машинке",x:54.5,y:58,s:.8},{l:"за машинкой",x:17,y:70}]},
-
+zones:[{l:"в машинке",put:"в машинку",id:"in_the_car",x:38.3,y:54,s:0.75},{l:"в машинке",put:"в машинку",id:"in_the_car",x:54.5,y:58,s:0.8},{l:"за машинкой",put:"за машинку",id:"behind_the_car",x:17,y:70},{l:"на полке",put:"на полку",id:"on_the_shelf",x:90,y:27,s:0.7},{l:"около машинки",put:"около машинки",id:"next_to_the_car",x:78,y:82},{l:"на маленьком столике",put:"на маленький столик",id:"on_the_small_table",x:70,y:42,s:0.6}]},
   {kind:"ball", file:"assets/quick/ie44d8a2ceee6d2.webp", title:"Баскетбольная корзина", level:"Предлоги: в, под", home:{x:85,y:50},
 
-   zones:[{l:"в корзине",x:50.2,y:32,s:.7},{l:"под корзиной",x:36,y:84},{l:"под корзиной",x:64,y:84},{l:"под корзиной",x:50,y:92,s:1.1}]},
-
+zones:[{l:"в корзине",put:"в корзину",id:"in_the_hoop",x:50.2,y:32,s:0.7},{l:"под корзиной",put:"под корзину",id:"under_the_hoop",x:36,y:84},{l:"под корзиной",put:"под корзину",id:"under_the_hoop",x:64,y:84},{l:"под корзиной",put:"под корзину",id:"under_the_hoop",x:50,y:92,s:1.1},{l:"на корзине",put:"на корзину",id:"on_the_hoop",x:50,y:16,s:0.7},{l:"у двери",put:"у двери",id:"by_the_door",x:92,y:74},{l:"у окна",put:"у окна",id:"by_the_window",x:8,y:74}]},
+{kind:"ball", file:"img/ball/b8_sandbox.webp", title:"Песочница", level:"Предлоги: в, на, около", home:{x:55,y:30},
+zones:[{l:"в песочнице",put:"в песочницу",id:"in_the_sandbox",x:40,y:53,s:0.9},{l:"на песочном замке",put:"на песочный замок",id:"on_the_sandcastle",x:30,y:47,s:0.6},{l:"в ведёрке",put:"в ведёрко",id:"in_the_bucket",x:71,y:48,s:0.55},{l:"у лейки",put:"у лейки",id:"by_the_watering_can",x:10,y:66},{l:"около песочницы",put:"около песочницы",id:"next_to_the_sandbox",x:85,y:68}]},
+{kind:"ball", file:"img/ball/b9_slide.webp", title:"Горка", level:"Предлоги: на, под, около", home:{x:47,y:20},
+zones:[{l:"наверху горки",put:"наверх горки",id:"on_top_of_the_slide",x:47,y:38,s:0.9,rollTo:{id:"at_the_bottom_of_the_slide",l:"внизу горки",put:"вниз к горке",x:84,y:76,s:0.9}},{l:"под горкой",put:"под горку",id:"under_the_slide",x:50,y:68,s:0.85},{l:"на ступеньках",put:"на ступеньки",id:"on_the_steps",x:24,y:68},{l:"около горки",put:"около горки",id:"next_to_the_slide",x:12,y:84},{l:"внизу горки",put:"вниз к горке",id:"at_the_bottom_of_the_slide",x:84,y:78}]},
+{kind:"ball", file:"img/ball/b10_tree.webp", title:"Дерево", level:"Предлоги: перед, около, на", home:{x:50,y:30},
+zones:[{l:"перед деревом",put:"перед деревом",id:"in_front_of_the_tree",x:35,y:82},{l:"около дерева",put:"около дерева",id:"next_to_the_tree",x:58,y:78},{l:"у цветов",put:"у цветов",id:"by_the_flowers",x:22,y:70},{l:"на пеньке",put:"на пенёк",id:"on_the_stump",x:82,y:60,s:0.85}]},
+{kind:"ball", file:"img/ball/b11_fridge.webp", title:"Холодильник", level:"Предлоги: в, на, перед", home:{x:38,y:30},
+zones:[{l:"в холодильнике",put:"в холодильник",id:"in_the_fridge",x:65,y:48,s:0.65},{l:"в шкафчике",put:"в шкафчик",id:"in_the_cupboard",x:27,y:34,s:0.6},{l:"на тумбе",put:"на тумбу",id:"on_the_counter",x:38,y:52},{l:"перед холодильником",put:"перед холодильником",id:"in_front_of_the_fridge",x:65,y:88}]},
 ];
 
 /* ---- Блок 3: «Кто как говорит» (kind:"sounds"; звуки — реальные записи, audio/*.mp3, авторы в audio/credits.json) ---- */
@@ -2125,8 +2124,14 @@ DATA.g2=[].concat(
 
   mk(4,"car","olya",{from:"misha",title:"Чью машинку взяла Оля?",say:"Оля берёт у Миши машинку поиграть.",goal:"Вопрос «чью?», притяжательное прилагательное в В. п.",qs:[{q:"Чью машинку взяла Оля?",a:["Мишину машинку.","Оля взяла Мишину машинку.","Машинку Миши."],goal:"«чью», В. п."}]}),
 
-  mk(4,"shorts","misha",{from:"olya",color:"red",title:"Какие шорты у Миши?",say:"Оля отдаёт красные шорты Мише.",goal:"Согласование прилагательного с существительным во мн. числе",qs:[{q:"Какие шорты у Миши?",a:["Красные.","У Миши красные шорты."],goal:"Согласование, мн. число"},{q:"Что Оля дала Мише?",a:["Красные шорты."],goal:"В. п. с прилагательным"}]})
-
+mk(4,"shorts","misha",{from:"olya",color:"red",title:"Какие шорты у Миши?",say:"Оля отдаёт красные шорты Мише.",goal:"Согласование прилагательного с существительным во мн. числе",qs:[{q:"Какие шорты у Миши?",a:["Красные.","У Миши красные шорты."],goal:"Согласование, мн. число"},{q:"Что Оля дала Мише?",a:["Красные шорты."],goal:"В. п. с прилагательным"}]}),
+mk(1,"skirt","olya",{second:"dress",free:true,title:"Что дать Оле?",say:"Что дать Оле? Выбери вещь и отдай Оле.",goal:"Выбор предмета по просьбе, Д. п.",qs:[{q:"Что ты дал Оле?",a:["Юбку.","Платье."],goal:"Д. п., выбор предмета"}]}),
+mk(1,"car","misha",{second:"ball",free:true,title:"Что дать Мише?",say:"Что дать Мише? Выбери вещь и отдай Мише.",goal:"Выбор предмета по просьбе, Д. п.",qs:[{q:"Что ты дал Мише?",a:["Машинку.","Мяч."],goal:"Д. п., выбор предмета"}]}),
+mk(3,"ball","misha",{color:"red",color2:"blue",title:"Какой мяч?",say:"Дай Мише красный мяч.",goal:"Согласование прилагательного, выбор по цвету",qs:[{q:"Какой мяч ты дал Мише?",a:["Красный мяч.","Красный."],goal:"Цвет и Д. п."}]}),
+mk(3,"dress","olya",{color:"green",color2:"yellow",title:"Какое платье?",say:"Дай Оле зелёное платье.",goal:"Согласование прилагательного, выбор по цвету",qs:[{q:"Какое платье ты дала Оле?",a:["Зелёное платье.","Зелёное."],goal:"Цвет и Д. п."}]}),
+mk(2,"scrunchie","olya",{memory:true,title:"Чья вещь? Запомни!",say:"Чья это вещь? Отдай хозяину.",goal:"Запоминание владельца, притяжательные формы",qs:[{q:"Чья это резинка?",a:["Олина резинка.","Резинка Оли."],goal:"Притяжательное прилагательное"}]}),
+mk(2,"backpack","misha",{memory:true,title:"Чья вещь? Запомни!",say:"Чья это вещь? Отдай хозяину.",goal:"Запоминание владельца, притяжательные формы",qs:[{q:"Чей это рюкзак?",a:["Мишин рюкзак.","Рюкзак Миши."],goal:"Притяжательное прилагательное"}]}),
+mk(2,"comb","olya",{memory:true,title:"Чья вещь? Запомни!",say:"Чья это вещь? Отдай хозяину.",goal:"Запоминание владельца, притяжательные формы",qs:[{q:"Чья это расчёска?",a:["Олина расчёска.","Расчёска Оли."],goal:"Притяжательное прилагательное"}]})
  ]);
 
 /* ---- Игра 3: эмоции ---- */
@@ -2253,8 +2258,7 @@ DATA.g2.forEach((s,i)=>{ const it=ITEMS[s.item], N=DATA.g2.filter(x=>x.lv===s.lv
 
   let react="Спасибо!"; if(s.lv===2) react=my+" "+NAME2[s.item]+"!"; if(s.lv===4) react="Спасибо, держи!";
 
-  add({g:12,t:"give",wide:true,bg:"assets/give/bg_wide.webp",item:s.item,to:s.to,from:s.from,color:s.color,say:s.say,title:s.title,level:LV[s.lv][0]+": "+LV[s.lv][1],pos:"Задание "+k+" из "+N.length,
-
+add({g:12,t:"give",wide:true,bg:"assets/give/bg_wide.webp",item:s.item,to:s.to,from:s.from,color:s.color,second:s.second,color2:s.color2,memory:s.memory,free:s.free,say:s.say,title:s.title,level:LV[s.lv][0]+": "+LV[s.lv][1],pos:"Задание "+k+" из "+N.length,
     thumb:SP(it.s),qs:s.qs,react:react,info:{skill:s.goal}}); });
 
 /* игра 3 */
@@ -2613,6 +2617,8 @@ const INFO_ALL=[
 
  { skill:"Предлоги «в» и «под»: баскетбольная корзина." },
 
+{ skill:"Предлоги «в», «на», «около»: песочница." }, { skill:"Предлоги «на», «под», «около»: горка." },
+{ skill:"Предлоги «перед», «около», «на»: дерево." }, { skill:"Предлоги «в», «на», «перед»: холодильник." },
  { skill:"Звукоподражания и первые слова: му, ав, мяу, кря, би-би." },
 
  { skill:"Последовательность действий и цельный рассказ: туалет, гигиена, мытьё рук. Слова «сначала», «потом», «после».",
@@ -2661,8 +2667,7 @@ const INFO_ALL=[
 
 ];
 
-INFO_ALL[14].panels=INFO_ALL[14].panels.map(a=>["Что мы видим на картинке?",...a]); /* индекс 14 = «Туалетные дела» */
-
+INFO_ALL[18].panels=INFO_ALL[18].panels.map(a=>["Что мы видим на картинке?",...a]); /* индекс 18 = «Туалетные дела» (было 14, +4 сцены мяча) */
 /* какое занятие открыто: lesson.html?l=1 (рассказ по картинкам) или ?l=2 («Где мячик?») */
 
 const LESSON=Math.max(0,Math.min(GROUPS.length-1,(parseInt(new URLSearchParams(location.search).get("l"))||1)-1));
@@ -2707,10 +2712,8 @@ if(PICS[0]?.t==="cd-mishke"){
 
   document.querySelector("header h1").textContent="Что дать Мишке?";
 
-  document.getElementById("good").textContent="✓ Получилось";
-
-  document.getElementById("good").title="Отметить ответ ребёнка (G)";
-
+/* Одна кнопка «Получилось» — внутри кадра; дубль в навигации скрываем (UX-аудит). */
+const gb=document.getElementById("good"); if(gb) gb.style.display="none";
 }
 
 
@@ -3009,30 +3012,69 @@ function gxRender(){
 
     const from=p.from;
 
-    const start=from==="misha"?{x:9,y:46,w:15}:(from==="olya"?{x:76,y:46,w:15}:{x:41,y:44,w:18});
-
-    const el=document.createElement("div"); el.className="gx-drag gv-item"; el.style.cssText=`left:${start.x}%;top:${start.y}%;width:${start.w}%`;
-
-    const fl=p.color?COLORS_GX[p.color]:""; el.innerHTML=`<span class="gv-pad" aria-hidden="true"></span><img src="assets/sprite_${ITEM_FILE[p.item]}.png" alt="" ${fl?`style="filter:${fl}"`:""}>`; dyn.appendChild(el);
-
-    const inZ=(cx,cy,sd)=>{ const z=Z[sd]; return cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h; };
-
-    gxDrag(st,el,start,(cx,cy)=>{
-
+let start=from==="misha"?{x:9,y:46,w:15}:(from==="olya"?{x:76,y:46,w:15}:{x:41,y:44,w:18});
+const hasSecond=!!(p.second||p.color2);
+if(hasSecond) start={x:39,y:44,w:15};
+const mkItem=(key,filter,startPos,isMain)=>{
+const e2=document.createElement("div"); e2.className="gx-drag gv-item"; e2.style.cssText=`left:${startPos.x}%;top:${startPos.y}%;width:${startPos.w}%`;
+e2.innerHTML=`<span class="gv-pad" aria-hidden="true"></span><img src="assets/sprite_${ITEM_FILE[key]}.png" alt="" ${filter?`style="filter:${filter}"`:""}>`; dyn.appendChild(e2);
+const hitFn=(cx,cy)=>{
+if(!isMain&&!p.free) return null;
       if(p.to==="any"){ if(inZ(cx,cy,"misha")) return "misha"; if(inZ(cx,cy,"olya")) return "olya"; return (cy>=8&&cy<=92)?(cx<50?"misha":"olya"):null; }
 
       return inZ(cx,cy,p.to)?p.to:null;
 
-    },side=>{
-
+};
+gxDrag(st,e2,startPos,hitFn,side=>deliver(e2,side,isMain,startPos));
+let t0=0,p0=null;
+e2.addEventListener("pointerdown",e=>{ t0=Date.now(); p0=[e.clientX,e.clientY]; },true);
+/* Тап-выбор на pointerup, а не click: gxDrag глушит click после pointerdown — на касании выбор умирал. */
+e2.addEventListener("pointerup",e=>{
+if(p.memory&&(isMain===true)&&elMemPhase()) return; /* фаза памяти: выбор заблокирован, пока вещь у владельца */
+if(e2.classList.contains("placed")||Date.now()-t0>450||!p0||Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>10) return;
+if(st.gvSel&&st.gvSel.el===e2){ st.gvSel=null; e2.style.boxShadow=""; return; }
+if(st.gvSel&&st.gvSel.el.style.boxShadow) st.gvSel.el.style.boxShadow="";
+st.gvSel={el:e2,main:isMain,start:startPos}; e2.style.boxShadow="0 0 0 5px #ffb43a";
+});
+return e2;
+};
+const elMemPhase=()=> (p.memory&&el.classList.contains("placed"));
+const el=mkItem(p.item,p.color?COLORS_GX[p.color]:"",start,true);
+const el2=hasSecond?mkItem(p.second||p.item,p.color2?COLORS_GX[p.color2]:"",{x:61,y:44,w:15},false):null;
+const inZ=(cx,cy,sd)=>{ const z=Z[sd]; return cx>=z.x&&cx<=z.x+z.w&&cy>=z.y&&cy<=z.y+z.h; };
+function deliver(e2,side,isMain,startPos){
+const correct=isMain||!!p.free;
+const wrongSide=p.to!=="any"&&side!==p.to;
+if(!correct||wrongSide){
+e2.style.left=startPos.x+"%"; e2.style.top=startPos.y+"%"; e2.style.width=startPos.w+"%"; e2.classList.remove("dragging");
+/* Не тот ребёнок/цвет: мягкая обратная связь, а не тишина (UX-аудит) */
+e2.classList.remove("shake"); void e2.offsetWidth; e2.classList.add("shake");
+if(gxLearn()){ fx("bad"); const host2=st.box||st.root; gxSay(host2,"Не то. Попробуй ещё раз!",50,30,GXFACE[side]); }
+if(st.gvSel&&st.gvSel.el===e2){ st.gvSel=null; e2.style.boxShadow=""; }
+return;
+}
       const sn=side==="misha"?{x:7.5,y:50,w:13}:{x:79.5,y:50,w:13};
 
-      el.style.width=sn.w+"%"; el.style.left=sn.x+"%"; el.style.top=sn.y+"%"; el.classList.add("placed"); st.placed=1;
-
-      gxReward(st,sn.x+sn.w/2,68,p.react,GXFACE[side]); const rcv=side==="misha"?"give_misha":"give_olya"; const pool=["mine","thanks","praise"]; let pk=pool[Math.floor(Math.random()*3)]; if(pk===gvLast[side]) pk=pool[(pool.indexOf(pk)+1)%3]; gvLast[side]=pk; if(from){ gvPlay((from==="misha"?"give_misha":"give_olya")+"_give", from, ()=>gvPlay(rcv+"_"+pk, side)); } else { gvPlay(rcv+"_"+pk, side); } });
-
-    if(p.say){ const sy=document.createElement("div"); sy.className="gx-say"; sy.textContent=p.say; st.root.appendChild(sy); }
-
+e2.style.width=sn.w+"%"; e2.style.left=sn.x+"%"; e2.style.top=sn.y+"%"; e2.classList.add("placed"); st.placed=1; e2.style.boxShadow=""; st.gvSel=null;
+if(el2&&e2!==el2) el2.style.display="none"; if(el2&&e2===el2) el.style.display="none";
+gxReward(st,sn.x+sn.w/2,68,p.react,GXFACE[side]); const rcv=side==="misha"?"give_misha":"give_olya"; const pool=["mine","thanks","praise"]; let pk=pool[Math.floor(Math.random()*3)]; if(pk===gvLast[side]) pk=pool[(pool.indexOf(pk)+1)%3]; gvLast[side]=pk; if(from){ gvPlay((from==="misha"?"give_misha":"give_olya")+"_give", from, ()=>gvPlay(rcv+"_"+pk, side)); } else { gvPlay(rcv+"_"+pk, side); }
+}
+[[chM,"misha"],[chO,"olya"]].forEach(([ch,sd])=>{
+ch.style.cursor="pointer";
+ch.addEventListener("pointerup",e=>{ e.stopPropagation(); /* Фаза памяти: ребёнок не принимает вещь, пока она не вернулась в центр */ if(p.memory&&el.classList.contains("placed")) return; if(st.gvSel&&!st.gvSel.el.classList.contains("placed")){ const s=st.gvSel; deliver(s.el,sd,s.main,s.start); } else if(!st.gvSel&&!el.classList.contains("placed")){ deliver(el,sd,true,start); } });
+});
+if(p.memory){
+/* Один таймер на кадр: старый таймер прошлого рендера нельзя оставлять —
+он сносил плашку/вещь нового кадра (память «умирала» сразу после входа). */
+if(st._memT){ clearTimeout(st._memT); st._memT=null; }
+const sn=p.to==="misha"?{x:7.5,y:50,w:13}:{x:79.5,y:50,w:13};
+el.classList.add("placed"); el.style.width=sn.w+"%"; el.style.left=sn.x+"%"; el.style.top=sn.y+"%";
+const star=document.createElement("div"); star.textContent="\u2B50"; star.style.cssText="position:absolute;top:-14%;right:-14%;font-size:2em;line-height:1;filter:drop-shadow(0 2px 3px rgba(90,55,15,.45))"; el.appendChild(star);
+const own=(p.to==="misha"?"Миши":"Оли"); /* локально: WHO объявлен позже в файле (TDZ при рендере) */
+const memSay=document.createElement("div"); memSay.className="gx-say"; memSay.textContent="Смотри: это вещь "+own+". Запомни!"; st.root.appendChild(memSay);
+st._memT=setTimeout(()=>{ st._memT=null; if(!el.isConnected) return; star.remove(); if(memSay.isConnected) memSay.remove(); el.classList.remove("placed"); el.style.transition="left .7s ease, top .7s ease, width .7s ease"; el.style.width=start.w+"%"; el.style.left=start.x+"%"; el.style.top=start.y+"%"; setTimeout(()=>{ el.style.transition=""; },780); },2400);
+}
+else if(p.say){ const sy=document.createElement("div"); sy.className="gx-say"; sy.textContent=p.say; st.root.appendChild(sy); }
   }
 
   if(p.t==="wrong"){
@@ -4474,6 +4516,9 @@ function placeBall(st){ st.el.style.left=st.x+"%"; st.el.style.top=st.y+"%"; st.
 
 function snapFx(st){if(typeof LESSON!=="undefined"&&LESSON===1)window.familyDone?.(2); st.el.classList.remove("snap"); void st.el.offsetWidth; st.el.classList.add("snap"); setTimeout(()=>st.el.classList.remove("snap"),950); }
 
+function ballSay(l){ try{ const pos=document.getElementById("pos"); if(pos&&l) pos.textContent="Мячик: "+l+"!"; }catch(e){} }
+/* озвучки мячика нет: мяч молчит, как на живом сайте (решение автора 01.01) */
+function ballRoll(st,rt){ const path=[[62,44],[75,58],[84,76]]; let k=0; const step=()=>{ if(k<path.length){ st.x=path[k][0]; st.y=path[k][1]; placeBall(st); k++; setTimeout(step,180);} else { st.x=rt.x; st.y=rt.y; st.s=rt.s||1; placeBall(st); snapFx(st); ballSay(rt.l); ballSfx("pop",1.15,.9); } }; step(); }
 function makeBall(s,p,i){
 
   const lay=document.createElement("div"); lay.className="balllay";
@@ -4512,8 +4557,7 @@ function makeBall(s,p,i){
 
     let best=null,bd=1e9; p.zones.forEach(z=>{ const d=Math.hypot(st.x-z.x,(st.y-z.y)*9/16); if(d<bd){bd=d;best=z;} });
 
-    if(best&&bd<=9){ st.x=best.x; st.y=best.y; st.s=best.s||1; placeBall(st); snapFx(st); ballSfx("pop",1.15,.9); }
-
+if(best&&bd<=9){ if(best.rollTo){ ballRoll(st,best.rollTo); } else { st.x=best.x; st.y=best.y; st.s=best.s||1; placeBall(st); snapFx(st); ballSay(best.l); ballSfx("pop",1.15,.9); } }
     else { ballSfx("drop",1,.75); }
 
   };
@@ -4522,17 +4566,18 @@ function makeBall(s,p,i){
 
 }
 
-function ballTo(i,z){ const st=balls[i]; st.x=z.x; st.y=z.y; st.s=z.s||1; placeBall(st); setTimeout(()=>snapFx(st),500); ballSfx("pop",1.15,.9); }
-
+function ballTo(i,z){ const st=balls[i]; if(z.rollTo){ ballRoll(st,z.rollTo); return; } st.x=z.x; st.y=z.y; st.s=z.s||1; placeBall(st); setTimeout(()=>{ snapFx(st); ballSay(z.l); },500); ballSfx("pop",1.15,.9); }
 function resetBall(){ const st=balls[cur]; if(!st) return; st.x=st.p.home.x; st.y=st.p.home.y; st.s=1; placeBall(st); SFX.all(); }
 
 const smallPreview={"img/01_olya_morning.jpg":"assets/quick/t111adae703a754.webp","img/02_olya_day_evening.jpg":"assets/quick/t2a3c69007e8863.webp","img/03_kitchen.jpg":"assets/quick/t73db58d7014142.webp","img/04_shop.jpg":"assets/quick/td4e4a4050e7324.webp","img/05_cleaning.jpg":"assets/quick/tf1a3ecaeabe589.webp","img/06_park_scooter.jpg":"assets/quick/tb8af9e12cc60b9.webp","assets/toddler.png":"assets/quick/t3ffc03dac551dc.webp","assets/sprite_kid_olya.png":"assets/quick/tab6dc064e022e1.webp","assets/toy_ball.png":"assets/quick/t689be0e7a26271.webp","assets/hr_drill.png":"assets/quick/t9bc8cedd4eff46.webp","assets/hr_water.png":"assets/quick/te0e55966a43ce2.webp","assets/an_dog.png":"assets/quick/tf505d330040e76.webp","img/gram/g1_s1.jpg":"assets/quick/t49b529fa0f7ee7.webp","img/gram/g1_s2.jpg":"assets/quick/t368af3797da57f.webp","img/gram/g1_s3.jpg":"assets/quick/t260c4e1d48c7e9.webp","img/gram/g1_s4.jpg":"assets/quick/t8ed89dbae2d1d9.webp","img/gram/g1_s5.jpg":"assets/quick/t3d85abcaf1afc7.webp","img/gram/g1_s6.jpg":"assets/quick/t1d42edb500b401.webp","img/gram/g1_s7.jpg":"assets/quick/tc1b8875e0032d1.webp","img/gram/g1_s8.jpg":"assets/quick/t0dbc928e78190d.webp","assets/sprite_dress.png":"assets/quick/tebff311064a394.webp","assets/sprite_cap.png":"assets/quick/t92f5e8ebb07f18.webp","assets/sprite_skirt.png":"assets/quick/ta6863f7833e45e.webp","assets/sprite_car.png":"assets/quick/taa5d436e857d11.webp","assets/sprite_bag.png":"assets/quick/tf3638bf679af33.webp","assets/sprite_shorts.png":"assets/quick/t95c156c6148036.webp","assets/sprite_scrunchie.png":"assets/quick/t0054d8803f5a2d.webp","assets/sprite_backpack.png":"assets/quick/ta5b369660557d6.webp","assets/sprite_ball.png":"assets/quick/t80df98ed8f6091.webp","assets/sprite_p_olya_sad.png":"assets/quick/tdea076de4a0874.webp","assets/sprite_p_misha_joy.png":"assets/quick/t56cdaa1c6f0b7f.webp","assets/sprite_p_olya_angry.png":"assets/quick/t576046ad51693a.webp","assets/sprite_p_misha_fear.png":"assets/quick/t964f47ae256ba1.webp","assets/sprite_p_olya_surprise.png":"assets/quick/t082d7a50bb0f56.webp","assets/sprite_p_olya_joy.png":"assets/quick/t740d8c22f2757c.webp","assets/sprite_p_misha_sad.png":"assets/quick/ta408dafd7ef172.webp","assets/sprite_p_misha_calm.png":"assets/quick/teddd4e92739b3b.webp","img/gram/g3_w1.jpg":"assets/quick/t3848266818beef.webp","img/gram/g3_w2.jpg":"assets/quick/tf6aee29f9d85e9.webp","img/gram/g3_w3.jpg":"assets/quick/tda5fd71a3a304d.webp","img/gram/g3_w4.jpg":"assets/quick/t6610ade9008397.webp","img/gram/g3_w5.jpg":"assets/quick/tce6e3e4a112180.webp","img/gram/g3_w6.jpg":"assets/quick/tf163ee1772b026.webp","img/gram/g3_w7.jpg":"assets/quick/tbccc100e1591e2.webp","img/gram/g3_w8.jpg":"assets/quick/tb8f70babb534bf.webp","img/gram/g4_a1.jpg":"assets/quick/ta5234373991a55.webp","img/gram/g4_a2.jpg":"assets/quick/t7a239973d1e130.webp","img/gram/g4_a3.jpg":"assets/quick/t233a32ead616fc.webp","img/gram/g4_a4.jpg":"assets/quick/t24f2f6cb732ff6.webp","img/gram/g4_a5.jpg":"assets/quick/t9e746afeee43a4.webp","img/gram/g4_a6.jpg":"assets/quick/tb7dcd01624edf2.webp","img/gram/g4_a7.jpg":"assets/quick/tfaa41849157e62.webp","img/gram/g4_a8.jpg":"assets/quick/t4a54026ed3800b.webp","assets/sprite_t_butterfly.png":"assets/quick/ta8a6676c9439c3.webp","assets/sprite_t_cat.png":"assets/quick/tf6f26fc11f67d8.webp","assets/sprite_t_hedgehog.png":"assets/quick/t90c953d7b01353.webp","assets/sprite_t_plane.png":"assets/quick/tff7f13bf0a0664.webp","assets/sprite_t_apple.png":"assets/quick/tdf397fa3cd0e68.webp","assets/sprite_t_umbrella.png":"assets/quick/t63db81839aed88.webp","assets/sprite_h_b1.png":"assets/quick/t5636e809f88d0a.webp","assets/sprite_h_g1.png":"assets/quick/td4da973cb37721.webp","assets/sprite_h_b2.png":"assets/quick/t4d09692a6a4f0f.webp","assets/sprite_h_g2.png":"assets/quick/t5773c49c6c1341.webp","assets/sprite_h_b3.png":"assets/quick/t7d5d093a55581f.webp","assets/sprite_h_g3.png":"assets/quick/t1b1ada183ff50e.webp","assets/sprite_h_b4.png":"assets/quick/t03729ed0a45d04.webp","assets/sprite_h_g4.png":"assets/quick/t269bfa81164d10.webp","assets/sprite_h_b5.png":"assets/quick/t8112d44896efe0.webp","assets/sprite_h_g5.png":"assets/quick/t6ca3ddc9247831.webp","assets/sprite_h_b6.png":"assets/quick/t86b15303574866.webp","assets/sprite_h_g6.png":"assets/quick/tb2efe1b91fe76f.webp","assets/sprite_m_cucumber_1.png":"assets/quick/t48b015b14227b1.webp","assets/sprite_m_pencil_1.png":"assets/quick/t0cdd6e421d55ed.webp","assets/sprite_m_book_1.png":"assets/quick/t13dd091fa45fe0.webp","assets/sprite_m_apple_1.png":"assets/quick/t9d6aa7752d3ad6.webp","assets/sprite_m_ball_1.png":"assets/quick/t71c05a410a2463.webp","assets/sprite_m_car_1.png":"assets/quick/t90226e8f3f2194.webp","assets/sprite_m_table_1.png":"assets/quick/t734fe66faf1cde.webp","assets/sprite_m_doll_1.png":"assets/quick/t9fef97f0d9ae2f.webp","assets/sprite_m_cup_1.png":"assets/quick/te0d9eb2c6c00bf.webp","assets/om/candy.webp":"assets/quick/t2da405b492d044.webp","assets/om/bow.webp":"assets/quick/t1134883e20a2a2.webp","assets/om/crown.webp":"assets/quick/t88164ad92075f6.webp","assets/om/shoe.webp":"assets/quick/td282400e490a1d.webp","assets/om/bag.webp":"assets/quick/t74fdaeccaa1d24.webp","assets/om/balloon.webp":"assets/quick/t67348dc2aab180.webp","assets/om/cube.webp":"assets/quick/t4bec2f7674d0cd.webp","assets/om/plate.webp":"assets/quick/t7a85ace772e2f3.webp","assets/om/pear.webp":"assets/quick/tde02b8cef61929.webp","assets/sprite_p_toothbrush.png":"assets/quick/td7aa3b5ce8c354.webp","assets/sprite_p_pencils.png":"assets/quick/t46d628eb0f328f.webp","assets/sprite_p_milk.png":"assets/quick/tc3600dc7a9e105.webp","assets/sprite_p_comb.png":"assets/quick/t26999bbd4f2682.webp","assets/sprite_p_bed.png":"assets/quick/t759fa9b5a4a196.webp","assets/sprite_p_scissors.png":"assets/quick/t9bedd01fdf8306.webp","assets/sprite_p_boots.png":"assets/quick/t1510f5e79e25e4.webp","assets/sprite_p_spoon.png":"assets/quick/t8590895b4ad477.webp","assets/sprite_p_car.png":"assets/quick/t667474727920bb.webp","assets/sprite_p_broom.png":"assets/quick/t529033ff8a09f0.webp","img/ball/b1_wardrobe_table.jpg":"assets/quick/tc3913e5e0fa8b8.webp","img/ball/b2_box.jpg":"assets/quick/t499f96d1423d86.webp","img/ball/b3_sofa.jpg":"assets/quick/t2908da1d638564.webp","img/ball/b4_bag_wardrobe.jpg":"assets/quick/t1bd418fd59b466.webp","img/ball/b5_kids_table.jpg":"assets/quick/ta1b2fd2bdfe3bf.webp","img/ball/b6_car.jpg":"assets/quick/t9ec73caf9be652.webp","img/ball/b7_hoop.jpg":"assets/quick/t995fc4e9b4fcad.webp","img/gram/g5_s1.jpg":"assets/quick/t793bd6a4d83ad7.webp","img/gram/g5_s2.jpg":"assets/quick/tddf51055e92419.webp","img/gram/g5_s3.jpg":"assets/quick/t4d339f73cc050a.webp","img/gram/g5_s4.jpg":"assets/quick/tc77f59ba3d2cff.webp","img/gram/g5_s5.jpg":"assets/quick/t3332233fce50ba.webp","img/gram/g5_s6.jpg":"assets/quick/ta57ca1ab3a6e7f.webp","img/gram/g5_s7.jpg":"assets/quick/t18320b83bcd621.webp","img/gram/g5_s8.jpg":"assets/quick/t9731a37d6d0350.webp","img/gram/g5_s9.jpg":"assets/quick/tf946686b77e202.webp","img/gram/g5_s10.jpg":"assets/quick/t0a638ca44c9157.webp","assets/hear2/plate_meet.webp":"assets/quick/tf659db3c318393.webp","assets/lib/tm_clap_b.webp":"assets/quick/t0be2abfb0d8944.webp","assets/lib/tm_thumb_b.webp":"assets/quick/t0da8f0a8dd548b.webp","assets/lib/tm_face_tongue.webp":"assets/quick/tcf289faebc984d.webp","assets/lib/tm_hat_b.webp":"assets/quick/tc4195ff974c140.webp","assets/lib/car.webp":"assets/quick/t837b0c109ce057.webp","assets/sp_balloon.png":"assets/quick/te3ee6431e7f1ee.webp","assets/lib/swing.webp":"assets/quick/tcafc8a29722dd2.webp","assets/lib/rocket.webp":"assets/quick/t2e38312d912225.webp","assets/toy_bubbles.png":"assets/quick/t2a892e5d004511.webp","assets/lib/box_closed.webp":"assets/quick/t331dd4bd68ade4.webp","assets/sp_train.png":"assets/quick/ta9910a0e0ec0c5.webp","assets/lib/food_apple.webp":"assets/quick/t6a5c03c9ac7276.webp","assets/lib/food_carrot.webp":"assets/quick/td13645a979d227.webp","assets/w_myach.png":"assets/quick/t0b7898f9d21937.webp","assets/an_horse.png":"assets/quick/tb423bdce2a3785.webp","assets/lib/var_ball.webp":"assets/quick/tdcc42b965728cf.webp","assets/pervye_slova/mach_before.webp":"assets/quick/t33dc1e0dcb6e8a.webp","assets/pervye_slova/yabloko_before.webp":"assets/quick/tae941f3d38b3b0.webp","assets/pervye_slova/sok_before.webp":"assets/quick/t46570766db038a.webp","assets/pervye_slova/kasha_before.webp":"assets/quick/t22bc5ca3c64680.webp","assets/pervye_slova/pomogi_before.webp":"assets/quick/te99aa4a0f6bdba.webp","assets/pervye_slova/banka_before.webp":"assets/quick/t04ac6a30023b33.webp","assets/pervye_slova/korobka_before.webp":"assets/quick/t86d19b6cb369a6.webp","assets/pervye_slova/dver_before.webp":"assets/quick/tf490e25e422b72.webp","assets/pervye_slova/vsyo_kasha_before.webp":"assets/quick/t54905882aac704.webp","assets/pervye_slova/vsyo_sok_before.webp":"assets/quick/t8f6a929c81f174.webp","assets/mama.png":"assets/quick/te2cfaa2ad5d706.webp","assets/lib/basket.webp":"assets/quick/tca56c6729d378f.webp","assets/lib/cubes_fallen.webp":"assets/quick/t4493a15f114c43.webp","assets/lib/food_cookie.webp":"assets/quick/t53635b13a8ccda.webp","assets/lib/drum_ready.webp":"assets/quick/t0112fca49a2701.webp","assets/w_lisa.png":"assets/quick/t5439f37bf254ec.webp","assets/w_mashina.png":"assets/quick/ta0725f22e5afb9.webp","img/potty/sequence.jpg":"assets/quick/t0af88119f8621c.webp","img/potty/hands.jpg":"assets/quick/ta0ee0960bea036.webp","assets/an_cow.png":"assets/quick/t7455d96e09495a.webp","assets/w_vertolet.png":"assets/quick/t97af5bdeeed951.webp","assets/lib/mama_gives.webp":"assets/quick/t3d4798fd5cb8fc.webp","assets/lib/cat_sleep.webp":"assets/quick/ted45614cf4edce.webp","assets/razminka/n_girl_2.webp":"assets/quick/t8ad558fd11dbb0.webp","assets/razminka/n_girl_3.webp":"assets/quick/tc27756cffced28.webp","assets/razminka/n_girl_8.webp":"assets/quick/t4057c92fffdeb5.webp","assets/razminka/n_girl_19.webp":"assets/quick/t132937b8cb7057.webp","assets/razminka/n_girl_23.webp":"assets/quick/tfe97507775fb0e.webp","assets/razminka/n_girl_4.webp":"assets/quick/t333091222fa364.webp","assets/razminka/n_girl_11.webp":"assets/quick/t728d2245ab060e.webp","assets/razminka/n_girl_13.webp":"assets/quick/t7f9704fb47d18e.webp","assets/razminka/n_girl_14.webp":"assets/quick/tbb9a1a0d637ede.webp","assets/razminka/n_girl_6.webp":"assets/quick/t530a1141beab0d.webp","assets/razminka/n_girl_15.webp":"assets/quick/tdad9109d9d45f5.webp","assets/razminka/n_girl_17.webp":"assets/quick/t0e9eae8864d46b.webp","assets/razminka/n_girl_16.webp":"assets/quick/td6b91f3f99be70.webp","assets/ny/ny_cone.webp":"assets/quick/t6e0aeb38623f1a.webp","assets/ny/ny_hat.webp":"assets/quick/t43550ef552f468.webp","assets/ny/ny_sack.webp":"assets/quick/tdc10c731cc46e0.webp","assets/ny/ny_tree.webp":"assets/quick/t9cccb00df40bfc.webp","assets/ny_room/ny_gift_blue.webp":"assets/quick/tac9810eac4c57b.webp","assets/ny_room/ny_table.webp":"assets/quick/t87d30e0a8d32a4.webp","assets/ny_room/ny_ball_blue.webp":"assets/quick/t8c463a52e0497d.webp","assets/ny_room/ny_ball_red.webp":"assets/quick/ta0666302f9fc7c.webp","assets/lib/no_shoe.webp":"assets/quick/tc13f6ee4b5952f.webp","assets/ny2/orn_bell.webp":"assets/quick/t9d6054a35300d1.webp","assets/ny2/orn_bird.webp":"assets/quick/t57d5317f0e3637.webp","assets/ny2/orn_heart.webp":"assets/quick/t5f0b34bfaf63b0.webp","assets/an_frog.png":"assets/quick/tb74407162dfa8b.webp","assets/robot/w_sleep.webp":"assets/quick/t6e3dabded8e2b2.webp","assets/robot/p_tiptoe.webp":"assets/quick/te9645e940973f4.webp","assets/robot/p_happy.webp":"assets/quick/t24b005f92e609f.webp","assets/robot/ice.webp":"assets/quick/tae48ba221cc5cf.webp","assets/robot/bridge.webp":"assets/quick/t593ca8965e7a30.webp","assets/robot/p_stop.webp":"assets/quick/t0b0e40144908e8.webp","assets/robot/trash.webp":"assets/quick/t8e480306537412.webp","assets/robot/p_listen.webp":"assets/quick/t443f912e94b8b0.webp","assets/robot/puppy.webp":"assets/quick/t8495b335bdb42e.webp","img/robot/story1.jpg":"assets/quick/t7d0b311e5971ad.webp","img/robot/story3.jpg":"assets/quick/t52afe0172abe8f.webp","img/robot/story8.jpg":"assets/quick/t134f91a8887db1.webp","assets/ny_room/ny_gift_red.webp":"assets/quick/tcc748566af42d1.webp","assets/sprite_m_chair_1.png":"assets/quick/tcd4b02b0b12e88.webp","assets/om/tree.webp":"assets/quick/te58a7cb11eee4f.webp","assets/om/leaf.webp":"assets/quick/t7f744a8186a21c.webp","assets/om/feather.webp":"assets/quick/t9cb59818723b62.webp","assets/om/wing.webp":"assets/quick/ta6b78053bc42e6.webp","assets/om/house.webp":"assets/quick/t6b5e1006b51c24.webp","assets/om/window.webp":"assets/quick/td07640f5fd75ac.webp","assets/om/wheel.webp":"assets/quick/td21210559d72a6.webp","assets/om/flower.webp":"assets/quick/t0645c5531483fc.webp","assets/om/bucket.webp":"assets/quick/t6fef1b2c7541bc.webp","assets/sp/v_drink.webp":"assets/quick/ta8ddd5fd77ed5f.webp","assets/sp/v_eat.webp":"assets/quick/t2369def8281368.webp","assets/sp/v_wash.webp":"assets/quick/t5fcae25d65ecd2.webp","assets/sp/v_cut.webp":"assets/quick/tc88b732273c780.webp","assets/sp/v_boil.webp":"assets/quick/t916d1b21b87b50.webp","assets/sp/v_iron.webp":"assets/quick/tb3e868c28cf6c6.webp","assets/sp/v_peel.webp":"assets/quick/tb5725d80cae111.webp","assets/sp/v_feed.webp":"assets/quick/tf4750f50b0ff7e.webp","assets/sp/v_carry.webp":"assets/quick/tf0513762dc5ae2.webp","assets/sp/v_read.webp":"assets/quick/t4e839d972167fa.webp","assets/sp/v_draw.webp":"assets/quick/t0a7180675b8c20.webp","assets/sp/v_launder.webp":"assets/quick/t45f75f758eb16d.webp","assets/sp/v_roll.webp":"assets/quick/t83698e42964c2e.webp","assets/sp/v_bathe.webp":"assets/quick/t6cb85c91d4dddc.webp","assets/lib/food_banana.webp":"assets/quick/td16211ca46626b.webp","assets/adj/strawberry.webp":"assets/quick/td38aad81bdf6b3.webp","assets/adj/tomato.webp":"assets/quick/tb50ccad7b03155.webp","assets/adj/lemon.webp":"assets/quick/t1397cd1bd60022.webp","assets/adj/tangerine.webp":"assets/quick/t76dc8f5a0cebe0.webp","assets/adj/grapes.webp":"assets/quick/t411a0bc673a2c0.webp","assets/lib/bear_calm.webp":"assets/quick/ta7ab5f803a92ad.webp","assets/adj/eggplant.webp":"assets/quick/tf0f3ccb1fe26e6.webp","assets/povt/bunny_calm.webp":"assets/quick/tf77c7eee4c4371.webp","assets/povt/bunny_joy.webp":"assets/quick/t13a516b2547808.webp","assets/repka/turnip.webp":"assets/quick/t003f30b19915df.webp","assets/repka/ded_pull.webp":"assets/quick/t33d7454a091973.webp","assets/dlya-chego/dryer.webp":"assets/quick/t7e6f6bffe32e3b.webp","assets/dlya-chego/fridge.webp":"assets/quick/t76e45c92303034.webp","assets/hr_washer.png":"assets/quick/t5ad26ca10c82a3.webp","assets/hr_kettle.png":"assets/quick/t4fed0bfbc6bb6f.webp","assets/hr_vacuum.png":"assets/quick/t4a5cb256795099.webp","assets/hr_micro.png":"assets/quick/t7665ba0530780f.webp","assets/sprite_p_umbrella.png":"assets/quick/td2f3512191d55a.webp","assets/sp_boat.png":"assets/quick/t716d5bd0433086.webp","assets/sprite_duck.png":"assets/quick/t9b5daebbe05c1d.webp","assets/oy_smotri/bg.webp":"assets/quick/t39304caae6ec01.webp","assets/chto_dat_mishke/r1_done.webp":"assets/quick/t5ea3dda3a9ce2d.webp","assets/chto_dat_mishke/r2_done.webp":"assets/quick/taeee3e9385dcf6.webp","assets/chto_dat_mishke/r3_done.webp":"assets/quick/tbc27f7075ff81e.webp","assets/chto_dat_mishke/r4_done.webp":"assets/quick/td611e59b89a7cc.webp","assets/chto_dat_mishke/r5_done.webp":"assets/quick/t8da048dcd22a67.webp","assets/chto_dat_mishke/r6_done.webp":"assets/quick/tf9cc4bd2518d5b.webp","assets/chto_dat_mishke/r7_done.webp":"assets/quick/tf62c95ae4e863f.webp","assets/chto_dat_mishke/r8_done.webp":"assets/quick/t4f6586182049fd.webp","assets/chto_dat_mishke/r9_done.webp":"assets/quick/t58a74bc3b62026.webp","assets/kuda_poehala_mashina/bg_garage.webp":"assets/quick/t52cd5c4789583a.webp","assets/kuda_poehala_mashina/bg_house.webp":"assets/quick/t53625ba922ee62.webp","assets/kuda_poehala_mashina/bg_bridge.webp":"assets/quick/t434858aeb86a18.webp","assets/kuda_poehala_mashina/bg_hill.webp":"assets/quick/t0423775305d43b.webp","assets/kuda_poehala_mashina/bg_tunnel.webp":"assets/quick/t10d8e6e5057d6e.webp","assets/kuda_poehala_mashina/bg_traffic.webp":"assets/quick/t75dcbb90f7081e.webp","assets/avtomoyka/am2_bg.jpg":"assets/quick/t28c8f0bde9a379.webp","assets/ptichka/bg_meadow.webp":"assets/quick/t598570c1ebc1f3.webp","assets/ptichka/bg_clouds.webp":"assets/quick/t02164bae5bd21e.webp","assets/ptichka/bg_sunset.webp":"assets/quick/t08aeabcfb13511.webp","assets/ptichka/bg_forest.webp":"assets/quick/t677482bf24f386.webp","assets/kakoy/sup_after.webp":"assets/quick/t3948b073ce5832.webp","assets/kakoy/pencil.webp":"assets/quick/tfb0cc62fbf8bd7.webp","assets/kakoy/hedgehog.webp":"assets/quick/t9f517d73cf2e6f.webp","assets/kakoy/honey_after.webp":"assets/quick/t04f040dd8b8999.webp","assets/kakoy/apple.webp":"assets/quick/t41067290364b66.webp","assets/kakoy/rain.webp":"assets/quick/tc90fd712cae2cb.webp","assets/kakoy/drum_after.webp":"assets/quick/t6430b96d79410b.webp","assets/kakoy/blanket_before.webp":"assets/quick/t437cd05976f0a0.webp","assets/kakoy/blanket.webp":"assets/quick/t24c7c85ba68518.webp","assets/sprite_pike_awake.png":"assets/quick/ta3b6b853089495.webp","img/new/bg_room_drum_wide.jpg":"assets/quick/t361d67b6de830a.webp","img/new/bg_kto_chto.jpg":"assets/quick/tf9da8dc35318f0.webp","coverecho.jpg":"assets/quick/te21106ded1df2a.webp","assets/w_dom.png":"assets/quick/t847a38a338a7a1.webp","coversuitcase.jpg":"assets/quick/ta12219549a6989.webp","coverpost.jpg":"assets/quick/tdfc8b4a06dc7c9.webp","coverorbit.jpg":"assets/quick/tb819b0843d19ec.webp","coverfire.jpg":"assets/quick/tb4df2eeca957fc.webp","covertrain.jpg":"assets/quick/t02c2243bb67ecf.webp","assets/an_cat.png":"assets/quick/t50ab4e0332a99d.webp","assets/an_duck.png":"assets/quick/t59393e1f13d624.webp","assets/an_pig.png":"assets/quick/t35cec8591ae7f5.webp","assets/an_sheep.png":"assets/quick/t397c05557ea510.webp","assets/an_hen.png":"assets/quick/td7d4fbdc94992e.webp","assets/an_goat.png":"assets/quick/tbe48db7bc296d3.webp","assets/an_rooster.png":"assets/quick/tc05200ca65fd69.webp","assets/vowel_a.webp":"assets/quick/t28f0db73289fcd.webp","assets/smile_calm.png":"assets/quick/t519ddc91651550.webp","assets/w_sok.png":"assets/quick/tc6fd54487a9f11.webp","assets/w_stol.png":"assets/quick/tea10a2e1f956df.webp","assets/quick/ica14e5bcbacff3.webp":"assets/quick/t9bc8cedd4eff46.webp","assets/quick/i62ad0122ea9bb2.webp":"assets/quick/te0e55966a43ce2.webp","assets/quick/i52cc6eeb1df663.webp":"assets/quick/te2cfaa2ad5d706.webp","assets/quick/ieb50524898607d.webp":"assets/quick/t519ddc91651550.webp","assets/quick/i63d0011d129643.webp":"assets/quick/te3ee6431e7f1ee.webp","assets/quick/i79d1f37e74b4de.webp":"assets/quick/t716d5bd0433086.webp","assets/quick/i386e61850ff269.webp":"assets/quick/ta9910a0e0ec0c5.webp","assets/quick/idd93484423313c.webp":"assets/quick/t9b5daebbe05c1d.webp","assets/quick/i26c98581d9730c.webp":"assets/quick/tab6dc064e022e1.webp","assets/quick/i0bb7ffdef4d6f3.webp":"assets/quick/t56cdaa1c6f0b7f.webp","assets/quick/iedaa1ce7104238.webp":"assets/quick/t740d8c22f2757c.webp","assets/quick/ifca1b63d594718.webp":"assets/quick/ta8a6676c9439c3.webp","assets/quick/i1d2236c3b32293.webp":"assets/quick/t3ffc03dac551dc.webp","assets/quick/i285578e4509cfd.webp":"assets/quick/t689be0e7a26271.webp","assets/quick/i98b83ff1bae6b6.webp":"assets/quick/t2a892e5d004511.webp","assets/quick/i433d5080e4c44e.webp":"assets/quick/t111adae703a754.webp","assets/quick/i7229a9338a5f2f.webp":"assets/quick/t2a3c69007e8863.webp","assets/quick/i2fbf015b4ee8d5.webp":"assets/quick/t73db58d7014142.webp","assets/quick/ib4f44bc260d947.webp":"assets/quick/td4e4a4050e7324.webp","assets/quick/i50513ca32f8f82.webp":"assets/quick/tf1a3ecaeabe589.webp","assets/quick/i62645b46fea095.webp":"assets/quick/tb8af9e12cc60b9.webp","assets/quick/i8489402ac802a4.webp":"assets/quick/tc3913e5e0fa8b8.webp","assets/quick/ie83c63765bc18d.webp":"assets/quick/t499f96d1423d86.webp","assets/quick/i06099fb1f5347c.webp":"assets/quick/t2908da1d638564.webp","assets/quick/idad83d1817dc86.webp":"assets/quick/t1bd418fd59b466.webp","assets/quick/iee9bfad18574ae.webp":"assets/quick/ta1b2fd2bdfe3bf.webp","assets/quick/i119388ca9664e1.webp":"assets/quick/t9ec73caf9be652.webp","assets/quick/ie44d8a2ceee6d2.webp":"assets/quick/t995fc4e9b4fcad.webp","assets/quick/iaa8af8b6757bb4.webp":"assets/quick/ta0ee0960bea036.webp","assets/quick/idee313eb7211cd.webp":"assets/quick/t0af88119f8621c.webp"};
 const dots=$("dots"); if(PICS.length>12) dots.classList.add("many");
 
+const seenGiveLv=new Set();
 PICS.forEach((p,i)=>{
 
-  const b=document.createElement("button"); b.className="thumb"; b.title=(i+1)+". "+p.title; b.setAttribute("aria-label",p.title);
-
+if(p.ktoKind==="round") return; /* «Кто это»: в ленте только локации (демо и главы), не каждый раунд */
+if(p.t==="give"){ if(seenGiveLv.has(p.level)) return; seenGiveLv.add(p.level); } /* «Чья вещь»: в ленте только уровни */
+const b=document.createElement("button"); b.className="thumb"; b.dataset.pic=i; b.title=(i+1)+". "+p.title; b.setAttribute("aria-label",p.title);
   b.innerHTML=`<img fetchpriority="low" src="${smallPreview[p.thumb||p.file]||p.thumb||p.file}" alt="" class="${p.alpha?"alpha":""}">`; b.onclick=()=>go(i); dots.appendChild(b);
 
 });
@@ -4969,8 +5014,7 @@ function updateUI(){
 
   $("ln").textContent=`${GROUPS[g].name} · ${idxIn} из ${totIn}`; $("ttl").textContent=p.title; $("lvl").textContent=p.level;
 
-  [...dots.children].forEach((d,i)=>d.classList.toggle("active",i===cur));
-
+{ let bestEl=null, bestPi=-1; [...dots.children].forEach(d=>{ const pi=+d.dataset.pic; if(pi<=cur&&pi>bestPi){ bestPi=pi; bestEl=d; } }); [...dots.children].forEach(d=>d.classList.toggle("active", d===bestEl)); }
   const ball=p.kind==="ball", custom=!!p.kind;
 
   const o=orderOf(cur), ix=o.indexOf(sub), N=p.animals?p.animals.length:0;
@@ -5428,12 +5472,17 @@ let welcomed=false; try{ welcomed=localStorage.getItem("w3_"+LESSON)==="1"; loca
 
 </script>
 
-<!--lock--><script src="lock.js?v=20261227r1"></script><!--/lock-->
+<!--lock--><script src="lock.js?v=20261227r1"></script><!--/lock--><script>
+(function syncChapterLocks(){
+ const gate=window.IGL_GATE;
+ if(!gate || ![12,57].includes(LESSON))return;
+ for(const d of document.querySelectorAll('#dots [data-pic]'))d.classList.toggle('locked',Number(d.dataset.pic)>=gate.first+gate.free);
+})();
+</script>
 
 <!--lock--><style>.cab-btn{position:fixed;z-index:75;display:inline-flex;align-items:center;gap:6px;font:800 14px/1 Nunito,system-ui,sans-serif;color:#194F52;background:#fffaf0;border-radius:999px;box-shadow:0 6px 16px rgba(90,60,20,.16);padding:11px 16px;text-decoration:none;white-space:nowrap;left:16px;bottom:46px}@media (max-width:900px){.cab-btn{display:none}}</style><a class="cab-btn" href="kabinet/">👤 <span>Мой кабинет</span></a><!--/lock-->
 
-<link rel="stylesheet" href="coach.css?v=1"><script src="coach.js?v=1"></script><script src="ux.js?v=day30"></script>
-
+<link rel="stylesheet" href="coach.css?v=1"><script src="coach.js?v=1"></script><script src="ux.js?v=ru0201"></script>
 <script src="/platform/today_run.js?v=day44"></script>
 
 <script src="/platform/after_try.js"></script>

@@ -6,7 +6,8 @@
 @keyframes kto-clouddrift{from{transform:translateX(-2.2cqw)}to{transform:translateX(3.4cqw)}}
 .kto-root .sunGlow{width:13cqw;aspect-ratio:1;border-radius:50%;z-index:1;background:radial-gradient(circle,rgba(255,238,160,.85),rgba(255,205,90,.28) 45%,transparent 70%);transform:translate(-50%,-50%);animation:kto-sunp 3.2s ease-in-out infinite}
 @keyframes kto-sunp{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.88)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
-.kto-root .rays{width:18cqw;aspect-ratio:1;border-radius:50%;z-index:1;opacity:.75;background:repeating-conic-gradient(rgba(255,235,150,0) 0 9deg,rgba(255,235,150,.5) 9deg 17deg);-webkit-mask:radial-gradient(circle,transparent 26%,#000 31%,transparent 68%);mask:radial-gradient(circle,transparent 26%,#000 31%,transparent 68%);transform:translate(-50%,-50%);animation:kto-sunspin 26s linear infinite}
+.kto-root .rays{width:30cqw;height:62cqh;z-index:1;opacity:.8;background:repeating-linear-gradient(105deg,rgba(255,235,150,0) 0 15px,rgba(255,235,150,.42) 15px 29px);-webkit-mask:linear-gradient(to bottom,#000 45%,transparent 96%);mask:linear-gradient(to bottom,#000 45%,transparent 96%);transform:skewX(-9deg)}
+
 @keyframes kto-sunspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .kto-root .ripple{width:10cqw;aspect-ratio:2.2;border-radius:50%;border:.55cqw solid rgba(255,255,255,.85);transform:translate(-50%,-50%) scale(.4);opacity:0;z-index:1;animation:kto-ripple 2.4s ease-out infinite}
 .kto-root .ripple.r2{animation-delay:1.2s}
@@ -22,7 +23,7 @@
 .kto-root .zone{position:absolute;z-index:7;color:#fff;font-weight:800;font-size:2.5cqw;letter-spacing:.14cqw;padding:.7cqh 2.2cqw;border-radius:999px;box-shadow:0 .6cqh 1.4cqh rgba(90,50,20,.25);white-space:nowrap;font-family:"Nunito",system-ui,sans-serif}
 .kto-root .zoneWhat{left:1.6%;top:2%;background:#c97b2d}
 .kto-root .zoneWho{right:1.6%;top:2%;background:#5b9d83}
-.kto-root .say{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:8;width:max-content;max-width:88%;white-space:nowrap;background:rgba(255,252,246,.97);border-radius:2cqw;padding:1.1cqh 2.8cqw;font-weight:800;font-size:2.9cqw;line-height:1.2;color:#4a3b2e;text-align:center;box-shadow:0 .5cqh 1.6cqh rgba(90,60,25,.14);font-family:"Nunito",system-ui,sans-serif;visibility:hidden}
+.kto-root .say{position:absolute;left:50%;top:3%;transform:translateX(-50%);z-index:8;width:max-content;max-width:88%;white-space:normal;background:rgba(255,252,246,.97);border-radius:2cqw;padding:1.1cqh 2.8cqw;font-weight:800;font-size:2.9cqw;line-height:1.2;color:#4a3b2e;text-align:center;box-shadow:0 .5cqh 1.6cqh rgba(90,60,25,.14);font-family:"Nunito",system-ui,sans-serif;visibility:hidden}
 .kto-root .say .pr{color:#2f7fb8}
 .kto-root .say em{font-style:normal;color:#d0621f}
 .kto-root .burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:9}
