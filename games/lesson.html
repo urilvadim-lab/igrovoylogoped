@@ -13,7 +13,7 @@ body.memory-screen .work{gap:0;padding:0 12px;min-height:0}
 body.memory-screen .stage{flex:1;min-width:0;min-height:0}
 body.memory-screen #hints,body.memory-screen #help{display:none!important}
 @media(max-width:900px) and (orientation:portrait){body.memory-screen .work{flex-direction:column;padding:0 8px;gap:0;overflow:hidden}body.memory-screen .stage{flex:1;width:100%;min-height:0}body.memory-screen .mem-board{width:94%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}body.memory-screen .mem{padding:1.2cqw;gap:.45cqw}}
-@media(max-width:700px){body.memory-screen .work{flex-direction:column;flex:1;min-height:0;padding:0 6px;gap:0;overflow:hidden}body.memory-screen .stage{flex:1;width:100%;min-height:0}body.memory-screen .frame{width:100%!important;height:100%!important;border-radius:12px}body.memory-screen .mem{padding:20vh 1.6cqw 1.6cqw;gap:1cqw}body.memory-screen .mem-board{width:72%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.2cqw}body.memory-screen .mem-instruction{max-width:75%;margin:0 auto;text-align:center;white-space:normal;font-size:clamp(12px,3cqw,18px)}body.memory-screen .mem-go{min-height:42px;font-size:clamp(14px,3.8cqw,19px)}}
+@media(max-width:700px) and (orientation:portrait){body.memory-screen .work{flex-direction:column;flex:1;min-height:0;padding:0 6px;gap:0;overflow:hidden}body.memory-screen .stage{flex:1;width:100%;min-height:0}body.memory-screen .frame{border-radius:12px}body.memory-screen .mem{padding:2cqw 1.6cqw;gap:1cqw}body.memory-screen .mem-board{width:94%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.2cqw}body.memory-screen .mem-instruction{max-width:75%;margin:0 auto;text-align:center;white-space:normal;font-size:clamp(12px,3cqw,18px)}body.memory-screen .mem-go{min-height:42px;font-size:clamp(14px,3.8cqw,19px)}}
 </style>
 
 <meta charset="utf-8">
@@ -600,14 +600,14 @@ body.nofx .fxl,body.nofx .hov{display:none}
 
 .ch-praise{top:8%;right:6%}
 
-.mem{--card-back-a:#f4dfad;--card-back-b:#e4bd7d;position:absolute;inset:0;container-type:size;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.7cqw;padding:8.2cqw 1.4cqw 1.05cqw;background-position:center;background-size:cover;background-repeat:no-repeat}
+.mem{--card-back-a:#f4dfad;--card-back-b:#e4bd7d;position:absolute;inset:0;container-type:size;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.7cqw;padding:1.55cqw 1.4cqw 1.05cqw;background-position:center;background-size:cover;background-repeat:no-repeat}
 .mem[data-theme="1"]{--card-back-a:#f5e6bf;--card-back-b:#e5c27e;background-image:url("assets/quick/i37a059e7996d15.webp")}
 .mem[data-theme="2"]{--card-back-a:#e2dff0;--card-back-b:#c0b9dc;background-image:url("assets/quick/iba3f8a8a2c3fbd.webp")}
 .mem[data-theme="3"]{--card-back-a:#f4dfaa;--card-back-b:#daa953;background-image:url("assets/quick/i052e428933385f.webp")}
 .mem[data-theme="4"]{--card-back-a:#e2eff5;--card-back-b:#b8d5e5;background-image:url("assets/quick/i7fb5598dc174da.webp")}
 .mem-head{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.3cqw;text-align:center}
 .mem-instruction{max-width:90%;margin:0;padding:.35cqw 1.45cqw;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(255,251,242,.85);backdrop-filter:blur(8px);color:#514b54;font-size:clamp(10px,1.35cqw,17px);line-height:1.25;font-weight:800;box-shadow:0 .35cqw 1cqw rgba(29,36,47,.11)}
-.mem-board{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1.05cqw;width:82%;height:100%;min-height:0;margin:0 auto}
+.mem-board{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.9cqw;width:65%;height:100%;min-height:0;margin:0 auto}
 .mem-card{border:0;background:none;padding:0;cursor:pointer;perspective:110cqw;min-height:0;filter:drop-shadow(0 .5cqw .55cqw rgba(81,55,31,.2));transition:transform .2s ease,filter .2s ease;transform:rotate(var(--tilt,0deg))}
 .mem-card:nth-child(4n+1){--tilt:-.35deg}.mem-card:nth-child(4n+3){--tilt:.35deg}.mem-card:hover:not(.ok){transform:translateY(-.28cqw) rotate(var(--tilt,0deg));filter:drop-shadow(0 .7cqw .6cqw rgba(81,55,31,.23))}
 .mc-in{position:relative;width:100%;height:100%;transition:transform .52s cubic-bezier(.2,.72,.25,1);transform-style:preserve-3d}
@@ -1806,8 +1806,8 @@ window.addEventListener("error",function(e){
 <script src="etochto.js?v=20270101ready"></script>
 
 <link rel="stylesheet" href="kto.css?v=ru0201b">
-<script src="set_kto.js?v=ru0201b"></script>
-<script src="kto.js?v=ru0201c"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
+<script src="set_kto.js?v=ru0201d"></script>
+<script src="kto.js?v=ru0201d"></script><style>.speech4{position:relative;width:100%;height:100%;container-type:size;overflow:hidden}.speechMode #fxb{display:none!important}.speechMode .slide{touch-action:manipulation}</style><script>window.SpeechGames=window.SpeechGames||{};</script><link rel="stylesheet" href="echo.css?v=20261226r1"><script src="echo.js?v=20261226r1"></script><link rel="stylesheet" href="suitcase.css?v=20261226r4"><script src="suitcase.js?v=20261226r3"></script><link rel="stylesheet" href="post.css?v=20261226r1"><script src="post.js?v=20261226r1"></script><link rel="stylesheet" href="orbit.css?v=20261226r1"><script src="orbit.js?v=20261226r1"></script><link rel="stylesheet" href="fire.css?v=20261226r1"><script src="fire.js?v=20261227r1"></script><link rel="stylesheet" href="train.css?v=20261226r1"><script src="train.js?v=20261227r1"></script><link rel="stylesheet" href="guide.css?v=20261226r2"><script src="guides.js?v=20261227r1"></script><script src="lips.js?v=20261226r1"></script><script src="example.js?v=20261227r1"></script><script src="speech4.js?v=20261226r1"></script>
 <script>
 if (parseInt(new URLSearchParams(location.search).get("l"),10)>=65) {
  document.write('<link rel="stylesheet" href="sounds.css?v=ru0201"><script src="set_sounds.js?v=ru0201"><\/script><script src="sounds.js?v=ru0201"><\/script>');
@@ -4591,7 +4591,7 @@ function STACK(){ return matchMedia("(max-width:900px) and (orientation:portrait
 function fit(){
 
   const st=$("stage"); let W=st.clientWidth, H=st.clientHeight;
-  if(PICS[cur].kind==="memory"){ frame.style.width=Math.floor(W)+"px"; frame.style.height=Math.floor(H)+"px"; applyView(); return; }
+  if(PICS[cur].kind==="memory"){ const ratio=matchMedia("(max-width:900px) and (orientation:portrait)").matches?0.75:16/9; W=Math.min(W,H*ratio); H=W/ratio; frame.style.width=Math.floor(W)+"px"; frame.style.height=Math.floor(H)+"px"; applyView(); return; }
 
   const wide=PICS.some(p=>p.wide);   /* новые игры: широкий кадр 16:9 на весь экран */
 

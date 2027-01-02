@@ -1,4 +1,4 @@
-/* «Кто это? Что это?» — живое уходит на луг, неживое на полку. Данные в set_kto.js.
+/* «Кто это? Что это?» — «Кто?» справа, «Что?» слева. Данные в set_kto.js.
    Порядок раундов перемешивается каждый запуск; отвеченные объекты остаются дома на сцене. */
 (() => {
   "use strict";
@@ -44,7 +44,7 @@ window.lessonWarmups.set(group,()=>{
   engine.groups.push({name:SET.name});
   engine.titles.push(SET.title);
   engine.aims.push(SET.aim);
-  engine.plans.push([["Пример","Кошка уходит на луг, мяч — на полку"],["Луг и полка","10 раундов в случайном порядке"],["Дома с котёнком","Семья и рыбка — живые, вещи по местам"],["Океан с Мишкой","Подводные жители плывут домой, снаряжение — в сундук"],["Сад с котёнком","Насекомые и цветы живые, инструменты — на столе"]]);
+  engine.plans.push([["Пример","Кошка уходит на луг, мяч — на полку"],["Луг и полка","10 раундов в случайном порядке"],["Дома с котёнком","Люди, домашние питомцы и вещи"],["Океан с Мишкой","Подводные жители плывут домой, снаряжение — в сундук"],["Сад с котёнком","Ищем улитку, насекомых и садовые инструменты"]]);
   const ASK_HTML = "Это <span class='pr'>кто</span> или <span class='pr'>что</span>?";
   const pics = [];
   const CHAPTERS = SET.chapters && SET.chapters.length ? SET.chapters : [];
@@ -55,7 +55,7 @@ window.lessonWarmups.set(group,()=>{
   playOrder.forEach((ri, posIdx) => {
     const r = SET.rounds[ri];
     pics.push({ktoKind:"round", title:r.name, level:"Раунд "+(posIdx+1), pos:"Раунд "+(posIdx+1)+" · "+r.name, round:r, roundIdx:ri, roundPos:posIdx, chapterOrder:playOrder, chapterRounds:SET.rounds, chapter:null, number:0, total:0,
-      info:{skill:SET.aim, say:"Мишка спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «кто/что + название + живой/не живой».","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
+      info:{skill:SET.aim, say:"Мишка спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «Кто это?» или «Что это?» и назовёт картинку.","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
   });
   CHAPTERS.forEach(ch => {
     pics.push({ktoKind:"chapter", thumb:"assets/kto2/thumb_"+ch.id+".webp", title:ch.name, level:ch.name, pos:ch.name, chapter:ch, number:0, total:0,
@@ -64,7 +64,7 @@ window.lessonWarmups.set(group,()=>{
     ord.forEach((ri, posIdx) => {
       const r = ch.rounds[ri];
       pics.push({ktoKind:"round", title:r.name, level:ch.name+" · "+(posIdx+1), pos:ch.name+" · "+(posIdx+1)+"/"+ch.rounds.length+" · "+r.name, round:r, roundIdx:ri, roundPos:posIdx, chapterOrder:ord, chapterRounds:ch.rounds, chapter:ch, number:0, total:0,
-        info:{skill:SET.aim, say:"Ведущий спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «кто/что + название + живой/не живой».","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
+        info:{skill:SET.aim, say:"Ведущий спрашивает нейтрально: «Это кто или что?» — категорию не подсказывайте.", q:["Подождите, пусть ребёнок сам скажет «Кто это?» или «Что это?» и назовёт картинку.","Трудно — дайте образец сами и повторите раунд.","Правильно назвал — нажмите кнопку его стороны прямо на кадре."]}});
     });
   });
   const TOTAL = pics.length;
@@ -299,7 +299,7 @@ window.lessonWarmups.set(group,()=>{
     const d = document.createElement("div"); d.className = "spr";
     d.style.left = hx+"%"; d.style.top = hy+"%"; d.style.width = hw+"%"; d.style.zIndex = Math.round(hy*10);
     d.dataset.item=r.key||r.name;
-    if(!["fish2","turtle","octopus","butterfly","bee"].includes(r.key))d.classList.add("grounded");
+    if(!["dolphin","fish2","turtle","octopus","butterfly","bee"].includes(r.key))d.classList.add("grounded");
     const im = document.createElement("img"); im.src = r.img; im.alt = r.name || "";
     d.appendChild(im);
     R(st,"accBox").appendChild(d);
@@ -324,20 +324,20 @@ window.lessonWarmups.set(group,()=>{
   }
   function sideDemoHTML(phase){
     if (phase === "show")
-      return '<h3>Отрабатываем</h3><p class="kskill">Понимание слов «кто» (живые) и «что» (неживые) и ответ целой фразой.</p><p class="kask">Мишка спрашивает «Это кто или что?», Миша отвечает…</p><div class="kq"><b>1</b><span>«Это кто! Это кошка. Она живая.»</span></div><div class="kq"><b>2</b><span>«Это что! Это мяч. Он не живой.»</span></div><div class="ktip"><b>Что говорить взрослому</b>Сначала Мишка хвалит («Правильно. Молодец!»), потом вы нажимаете кнопку стороны — и объект уходит в свой дом.</div>';
+      return '<h3>Отрабатываем</h3><p class="kskill">Выбор вопроса «Кто это?» или «Что это?» и ответ целой фразой.</p><p class="kask">Мишка спрашивает «Это кто или что?», Миша отвечает…</p><div class="kq"><b>1</b><span>«Кто это? Это кошка».</span></div><div class="kq"><b>2</b><span>«Что это? Это мяч».</span></div><div class="ktip"><b>Что говорить взрослому</b>Сначала Мишка хвалит («Правильно. Молодец!»), потом вы нажимаете кнопку стороны — и объект уходит в свой дом.</div>';
     if (phase === "afterCat")
       return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">Кто это? Что он делает? Как говорит?</p><div class="kq"><b>1</b><span>Кто это? — Это кошка.</span></div><div class="kq"><b>2</b><span>Что делает? — Сидит, мурлычет. Как говорит? — Мяу.</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
     return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">Что это? Какой он?</p><div class="kq"><b>1</b><span>Что это? — Это мяч.</span></div><div class="kq"><b>2</b><span>Какой он? — Круглый, резиновый, полосатый.</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
   }
   function sideWaitHTML(r){
     if (!r) return "";
-    const ans = r.extraAns || (r.kind === "who" ? r.extraAns : (SET.whatAns[r.name] || ("Это "+r.name+". Неживое.")));
-    return '<h3>Отрабатываем</h3><p class="kskill">Ребёнок отвечает сам — категорию не подсказываем. Всего 10 раундов, порядок каждый раз разный.</p><p class="kask">Спросите нейтрально: «Это кто или что?»</p><div class="kq"><b>1</b><span>Подождите, пусть ребёнок сам скажет «кто/что + название».</span></div><div class="kq"><b>2</b><span>Если трудно — дайте образец сами: «'+ans+'»</span></div><div class="ktip"><b>Что говорить</b>Правильно назвал — нажмите кнопку его стороны прямо на кадре (слева «Это что!», справа «Это кто!»). Ошибся — не поправляйте резко, похвалите за попытку («⭐ Молодец!») и дайте образец ещё раз.</div>';
+    const ans = r.extraAns || SET.whatAns[r.name] || ("Это "+r.name+".");
+    return '<h3>Отрабатываем</h3><p class="kskill">Ребёнок отвечает сам — категорию не подсказываем. В каждой главе 10 заданий в случайном порядке.</p><p class="kask">Спросите нейтрально: «Это кто или что?»</p><div class="kq"><b>1</b><span>Подождите, пусть ребёнок сам скажет «Кто это?» или «Что это?» и назовёт картинку.</span></div><div class="kq"><b>2</b><span>Если трудно — дайте образец сами: «'+ans+'»</span></div><div class="ktip"><b>Что говорить</b>Правильно назвал — нажмите кнопку его стороны прямо на кадре (слева «Что?», справа «Кто?»). Ошибся — не поправляйте резко, похвалите за попытку («⭐ Молодец!») и дайте образец ещё раз.</div>';
   }
   function sideAfterHTML(r){
-    const ask = r.kind === "who" ? r.extraAsk : "Что это? Какой он?";
-    const ans = r.extraAns || (SET.whatAns[r.name] || ("Это "+r.name+"."));
-    return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">'+ask+'</p><div class="kq"><b>1</b><span>'+ans+'</span></div><div class="kq"><b>2</b><span>'+(r.kind==="who" ? "Кто это? Что он делает?" : "Что это? Какой он?")+'</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
+    const ask = r.kind === "who" ? "Кто это?" : "Что это?";
+    const ans = r.extraAns || SET.whatAns[r.name] || ("Это "+r.name+".");
+    return '<h3>Отрабатываем</h3><p class="kskill">Ответ получен — дополнительные вопросы специалиста.</p><p class="kask">'+ask+'</p><div class="kq"><b>1</b><span>'+ans+'</span></div><div class="kq"><b>2</b><span>'+(r.kind==="who" ? "Что делает "+r.name+"?" : "Где можно увидеть этот предмет?")+'</span></div><div class="ktip"><b>Подсказка</b>Похвалите ребёнка кнопкой «⭐ Молодец!» в навигации.</div>';
   }
 
   function acts(st, list){
@@ -362,8 +362,6 @@ window.lessonWarmups.set(group,()=>{
     '<div class="fx ripple" style="left:91%;top:67%"></div>'+
     '<div class="fx ripple r2" style="left:96%;top:62%"></div>'+
     '<div class="centerGlow" data-r="glow"></div>'+
-    '<div class="zone zoneWhat">📦 Неживое</div>'+
-    '<div class="zone zoneWho">🐾 Живое</div>'+
     '<div class="halo" data-r="boyHalo" style="left:8%;top:70%;width:17%;height:58%"></div>'+
     '<div class="halo" data-r="bearHalo" style="left:88%;top:74%;width:30%;height:50%"></div>'+
     '<div class="halo" data-r="catHalo" style="left:88%;top:74%;width:30%;height:50%"></div>'+
@@ -379,8 +377,8 @@ window.lessonWarmups.set(group,()=>{
     '<div class="shadow" data-r="catShadow" style="left:88%;top:97.5%;width:19%;height:3%"></div>'+
     '<div class="spr" data-r="catHostWrap" style="left:88%;top:97%;width:22%;z-index:7;display:none"><img data-r="catHostImg" src="'+CAT_C+'" alt="Котёнок"></div>'+
     '<div class="say" data-r="say"></div>'+
-    '<button type="button" class="ng-btn soft sidebtn left dimmed" data-r="btnWhat">📦 Это что!</button>'+
-    '<button type="button" class="ng-btn green sidebtn right dimmed" data-r="btnWho">🐾 Это кто!</button>'+
+    '<button type="button" class="ng-btn soft sidebtn left dimmed" data-r="btnWhat">📦 Что?</button>'+
+    '<button type="button" class="ng-btn green sidebtn right dimmed" data-r="btnWho">🐾 Кто?</button>'+
     '<div class="acts" data-r="acts"></div>';
   }
 
@@ -426,7 +424,7 @@ window.lessonWarmups.set(group,()=>{
     setBtn(st,"btnWho",{pulse:true});
     R(st,"boyWrap").style.transform = "translate(-50%,-100%) scale(1.09)";
     R(st,"boyHalo").style.opacity = "1";
-    await talk(st, tk, "boy", "Это <span class='pr'>кто</span>! <em>Это кошка. Она живая.</em>", "boy_cat.mp3", 2000);
+    await talk(st, tk, "boy", "Это <span class='pr'>кто</span>? <em>Это кошка.</em>", "boy_cat_short.mp3", 2000);
     if (st.runId !== tk) return;
     setBtn(st,"btnWho",{});
     await wait(800); if (st.runId !== tk) return;
@@ -455,7 +453,7 @@ window.lessonWarmups.set(group,()=>{
     if (st.runId !== tk) return;
     setBtn(st,"btnWhat",{pulse:true});
     R(st,"boyWrap").style.transform = "translate(-50%,-100%) scale(1.09)";
-    await talk(st, tk, "boy", "Это <span class='pr'>что</span>! <em>Это мяч. Он не живой.</em>", "boy_ball.mp3", 2000);
+    await talk(st, tk, "boy", "Это <span class='pr'>что</span>? <em>Это мяч.</em>", "boy_ball_short.mp3", 2000);
     if (st.runId !== tk) return;
     setBtn(st,"btnWhat",{});
     await wait(700); if (st.runId !== tk) return;
